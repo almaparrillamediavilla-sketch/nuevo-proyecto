@@ -58,6 +58,14 @@ Son las decisiones que cambian el plan, el coste o el alcance. Cada una incluye 
 - **Necesito saber:** ¿«sin gastos» significa 0 € estrictos o aceptas gastos únicos pequeños y justificados, como los 25 USD de la cuenta de Google Play cuando toque publicar?
 - **Por qué importa:** cambia el plan de distribución del piloto (APK directo frente a Google Play con su prueba cerrada obligatoria).
 
+### D-09. Cómo compilar la app de campo (APK)
+
+- **Contexto:** GPS Lab está escrita y probada con GPS simulado, pero el entorno de Claude Code no puede descargar el SDK de Android y no puede compilar el APK.
+- **Opciones:**
+  - **A.** La compilas en tu ordenador con Flutter y Android Studio, gratis ([instrucciones](../../tools/gps_lab/README.md)).
+  - **B.** Un flujo de GitHub Actions que solo se lanza a mano y deja el APK para descargar. Los repositorios privados tienen 2.000 minutos gratis al mes. Antes de activarlo hay que comprobar en tu configuración de facturación de GitHub que, sin método de pago, se detiene al agotar la cuota en lugar de cobrar.
+- **Recomendación:** **A** si tienes ordenador. Si no, **B**, solo con tu aprobación explícita.
+
 ---
 
 ## Decisiones propuestas
@@ -73,7 +81,7 @@ Las aplico como base de trabajo salvo que las objetes.
 | ADR-005 | Motor de activación propio sobre el flujo de ubicación, sin geovallas del sistema | Límites de regiones en iOS y radios grandes en Android; necesitamos lógica de secuencia | Propuesta |
 | ADR-006 | Servicio de ubicación en primer plano con permiso «mientras se usa», sin ubicación «siempre» | Menos fricción con las tiendas y con los usuarios; suficiente para un recorrido activo | Propuesta (validar en la Fase 0.5) |
 | ADR-007 | No usar flutter_background_geolocation | Licencia de pago para producción | Propuesta |
-| ADR-008 | Motores de activación y de rutas en Dart puro | Se prueban con trazas reales sin salir a la calle | Propuesta |
+| ADR-008 | Motores de activación y de rutas en Dart puro | Se prueban con trazas reales sin salir a la calle | Aplicada al motor de activación (Fase 0.5) |
 | ADR-009 | Matriz de distancias y geometrías precalculadas con un motor de rutas libre local | Sin APIs de rutas en tiempo real ni costes | Propuesta |
 | ADR-010 | Contenido como código: YAML/Markdown en el repositorio con validador y empaquetador | Versionado, revisable, gratis; Claude Code ayuda a redactar y validar | Propuesta |
 | ADR-011 | Clasificación editorial y licencias obligatorias, comprobadas por el validador | Rigor y confianza como diferencial | Propuesta |
@@ -81,3 +89,4 @@ Las aplico como base de trabajo salvo que las objetes.
 | ADR-013 | AR progresiva (comparador, visor 3D, AR en superficie, AR geolocalizada) | Valor demostrable antes de invertir en la parte más cara e incierta | Propuesta |
 | ADR-014 | Sin analítica ni rastreadores en el MVP | Privacidad y coste; feedback con formularios | Propuesta |
 | ADR-015 | Fuentes tipográficas empaquetadas con licencia OFL | Funciona sin conexión; no envía peticiones a terceros | Propuesta |
+| ADR-016 | Prueba de campo con una app desechable (GPS Lab), separada de la app del producto | Mide el GPS antes de diseñar pantallas; reutiliza el motor real sin condicionar la arquitectura de la app | Aplicada (Fase 0.5) |

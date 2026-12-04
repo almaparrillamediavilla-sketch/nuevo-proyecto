@@ -2,7 +2,7 @@
 
 Aplicación móvil que convierte los paseos por una ciudad en experiencias narrativas: historias que se activan al llegar a cada lugar, que enseñan a mirar la ciudad y que separan con honestidad lo documentado de lo legendario. Ciudad piloto: **Córdoba (España)**.
 
-> **Estado del proyecto:** Fase 0, definición del producto. Solo hay documentación; **todavía no hay código.**
+> **Estado del proyecto:** Fase 0.5, validaciones de bajo coste. Hay documentación y código de prueba (motor de activación y app de campo GPS Lab); **todavía no hay app del producto.**
 
 ## Documentación
 
@@ -21,6 +21,14 @@ Aplicación móvil que convierte los paseos por una ciudad en experiencias narra
 | [Normas editoriales](docs/content/editorial-guidelines.md) | Clasificación obligatoria, fuentes, temas sensibles |
 | [Investigación de Córdoba](docs/content/cordoba-research.md) | Rutas candidatas y estado de verificación |
 | [Registro de decisiones](docs/development/technical-decisions.md) | Decisiones pendientes y propuestas |
+| [Protocolo de campo](docs/development/field-test-protocol.md) | Prueba del GPS en Córdoba: preparación, recorridos, análisis y hallazgos previos |
+
+## Código
+
+| Carpeta | Qué es | Estado |
+|---|---|---|
+| [`packages/trigger_engine`](packages/trigger_engine) | Motor de activación en Dart puro, formato de trazas y CLI `replay` para analizarlas | Implementado; probado con trazas sintéticas |
+| [`tools/gps_lab`](tools/gps_lab/README.md) | App Android mínima para grabar trazas en la calle | Implementado; probado con GPS simulado; sin compilar ni ejecutar en un móvil |
 
 ## Estados de las funcionalidades
 

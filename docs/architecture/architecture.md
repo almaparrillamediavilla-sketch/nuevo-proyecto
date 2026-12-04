@@ -76,6 +76,7 @@ Comprobado el 4 de diciembre de 2026. Las licencias de los paquetes se verificar
   /route_engine           motor de rutas (Dart puro)
   /content_schema         tipos y validación del contenido
 /tools/content_builder    CLI: valida, empaqueta y genera matrices de distancias
+/tools/gps_lab            app de campo de la Fase 0.5 (ya existe)
 /content/cities/cordoba   lugares, puntos, relatos, experiencias, fuentes, recursos
 /docs                     esta documentación
 ```
@@ -150,5 +151,5 @@ Comprobado el 4 de diciembre de 2026. Las licencias de los paquetes se verificar
 
 ## 10. Limitaciones del entorno de desarrollo
 
-- Claude Code puede escribir el código, la documentación y las pruebas, y ejecutar las pruebas en Dart puro en la nube **si el SDK se puede instalar en este entorno** (a comprobar en la Fase 0.5).
+- Claude Code puede escribir el código, la documentación y las pruebas. **Comprobado en la Fase 0.5:** en este entorno se instalan Flutter y Dart y se ejecutan `dart test`, `flutter analyze` y `flutter test`. **No** se puede descargar el SDK de Android, así que aquí no se compilan APK (ver D-09).
 - **No puede** ejecutar la app en un móvil real ni caminar por Córdoba. Las pruebas en dispositivo y en campo las harás tú (o quien designes) con un ordenador con Flutter y un móvil Android; para iOS hace falta un Mac o Codemagic.

@@ -1,6 +1,6 @@
 # Geolocalización y activación de audio
 
-> Estado: **Diseñado (borrador)**, pendiente de la prueba de campo de la Fase 0.5 · Última actualización: 2026-12-04
+> Estado: el motor de la sección 3 está **Implementado** en [`packages/trigger_engine`](../../packages/trigger_engine) y **Probado** solo con trazas sintéticas; el resto está **Diseñado (borrador)**, pendiente de la prueba de campo de la Fase 0.5 · Última actualización: 2026-12-04
 > Los valores numéricos (radios, tiempos, umbrales) son **hipótesis iniciales** que se ajustarán con trazas reales.
 
 ## 1. Principios
@@ -50,6 +50,8 @@ stateDiagram-v2
 6. **Arbitraje con el audio en curso:** si llega una parada mientras suena otro episodio, **no se interrumpe**. Se avisa con un earcon y la parada queda en cola; el audio de los tramos sí puede atenuarse y cerrarse con un fundido.
 7. **Modos para el usuario:** automático, semiautomático (earcon y *play* en los auriculares o la pantalla bloqueada) y manual. **Por defecto:** automático en los tramos y semiautomático en las paradas con observación.
 
+**Primer hallazgo (trazas sintéticas):** con estos valores la activación llega unos 30–40 s antes de alcanzar el punto de vista, porque la regla 2 suma la precisión al radio. Se decidirá con trazas reales si se reduce ese margen o se exige permanencia en las paradas de observación (detalle en el [protocolo de campo](../development/field-test-protocol.md#8-hallazgo-previo-con-trazas-sintéticas)).
+
 ## 4. Implementación por plataforma
 
 Según la documentación de cada plataforma; **se validará en la prueba técnica**.
@@ -84,8 +86,8 @@ Según la documentación de cada plataforma; **se validará en la prueba técnic
 
 ## 8. Pruebas
 
-- **Modo de grabación de trazas** (solo en versiones de desarrollo): guarda cada posición con su precisión, velocidad y hora.
-- **Reproducción de trazas** en pruebas unitarias del motor: cada traza real de Córdoba se convierte en un caso de prueba con el resultado esperado.
+- **Grabación de trazas:** la hace por ahora la app de campo [GPS Lab](../../tools/gps_lab/README.md); en el producto será un modo solo para versiones de desarrollo. Guarda cada posición con su precisión, velocidad y hora, además de marcadores de llegada, batería y notas.
+- **Reproducción de trazas:** el CLI `replay` del motor genera el informe y el barrido de parámetros. Cada traza real de Córdoba se convertirá en un caso de prueba con el resultado esperado.
 - **Métricas de campo** por ruta (recorrerla 3 veces, en distintas franjas):
   - Activaciones correctas (automáticas o semiautomáticas) **≥ 90 %**.
   - **0** activaciones repetidas y **0** reproducciones automáticas fuera de orden.
