@@ -15,9 +15,10 @@
    "file": "00-presentacion.mp3",
    "paragraphs": 4,
    "fingerprint": "deecf1dd",
-   "duration": 47.601,
+   "duration": 47.647,
    "starts": [0.0, 11.633, 34.099, 43.271],
    "ends": [11.308, 33.774, 42.76, 47.602],
+   "timing": "palabras de ElevenLabs",
    "elevenlabs": {
     "session": "V6cEsJ4jM9MFe8VNxW79",
     "generation": "wr5WSEkFMMTXyyfimpHP",
@@ -29,65 +30,70 @@
    "file": "01-torre-de-la-malmuerta.mp3",
    "paragraphs": 15,
    "fingerprint": "868be6ec",
-   "duration": 199.599,
-   "starts": null,
-   "ends": null,
+   "duration": 199.628,
+   "starts": [0.0, 10.437, 25.425, 28.059, 45.985, 64.802, 66.957, 94.227, 106.259, 123.6, 128.096, 144.338, 150.493, 175.453, 185.19],
+   "ends": [9.886, 24.521, 27.39, 45.231, 64.005, 66.184, 93.409, 105.618, 122.759, 127.337, 143.632, 149.665, 174.698, 184.379, 199.259],
    "elevenlabs": {
     "session": "ReyqHDTLyPETCvN0BaQD",
     "generation": "B2WCsfd6vX65ehzkcDRv",
     "credits": 2436
-   }
+   },
+   "timing": "alineación (tools/audio/align_paragraphs.py)"
   },
   {
    "id": "02-plaza-de-capuchinos",
    "file": "02-plaza-de-capuchinos.mp3",
    "paragraphs": 11,
    "fingerprint": "63f7696b",
-   "duration": 188.267,
-   "starts": null,
-   "ends": null,
+   "duration": 188.317,
+   "starts": [0.0, 15.312, 18.868, 53.605, 69.391, 95.385, 111.253, 126.736, 134.062, 172.863, 180.276],
+   "ends": [14.133, 18.18, 52.754, 68.451, 94.423, 110.355, 125.983, 133.14, 172.025, 179.53, 187.834],
    "elevenlabs": {
     "session": "FCp53ELPmqO1a2x3sM0A",
     "generation": "NSi44j9a7sxfF0ZF1Cbt",
     "credits": 2174
-   }
+   },
+   "timing": "alineación (tools/audio/align_paragraphs.py)"
   },
   {
    "id": "03-cuesta-del-bailio",
    "file": "03-cuesta-del-bailio.mp3",
    "paragraphs": 5,
    "fingerprint": "5bb65718",
-   "duration": 96.409,
-   "starts": null,
-   "ends": null,
+   "duration": 96.444,
+   "starts": [0.0, 8.093, 34.884, 55.352, 88.969],
+   "ends": [7.288, 34.102, 54.215, 88.319, 95.962],
    "elevenlabs": {
     "session": "EHN4lQCcO2K5ilsYeoch",
     "generation": "UBiXPpNyREEf7myV7noe",
     "credits": 1084
-   }
+   },
+   "timing": "alineación (tools/audio/align_paragraphs.py)"
   },
   {
    "id": "04-plaza-del-potro",
    "file": "04-plaza-del-potro.mp3",
    "paragraphs": 6,
    "fingerprint": "3429e3e0",
-   "duration": 117.029,
-   "starts": null,
-   "ends": null,
+   "duration": 117.055,
+   "starts": [0.0, 6.498, 33.06, 47.957, 80.0, 99.842],
+   "ends": [5.762, 31.859, 47.202, 79.024, 98.985, 116.735],
    "elevenlabs": {
     "session": "pZN06lEZpW3bY1XEk2Lf",
     "generation": "TMHenUV7bhE5hAP5aBGM",
     "credits": 1467
-   }
+   },
+   "timing": "alineación (tools/audio/align_paragraphs.py)"
   },
   {
    "id": "05-cierre-largo",
    "file": "05-cierre-largo.mp3",
    "paragraphs": 2,
    "fingerprint": "e4dc76ac",
-   "duration": 26.703,
+   "duration": 26.749,
    "starts": [0.0, 19.516],
    "ends": [19.075, 26.703],
+   "timing": "palabras de ElevenLabs",
    "elevenlabs": {
     "session": "YAXZPryesOzS8cZsHTT2",
     "generation": "EGCVOZE4B7QIj2hxWunV",
@@ -99,9 +105,10 @@
    "file": "05-cierre-corto.mp3",
    "paragraphs": 2,
    "fingerprint": "99f6135e",
-   "duration": 23.081,
+   "duration": 23.118,
    "starts": [0.0, 15.65],
    "ends": [15.209, 23.081],
+   "timing": "palabras de ElevenLabs",
    "elevenlabs": {
     "session": "cs3EzUjW4fYQjnxDA1VM",
     "generation": "G82KAeimSuX5B0yRMe0h",

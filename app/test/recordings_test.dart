@@ -82,18 +82,34 @@ void main() {
     }
   });
 
-  test('solo usa los bloques con cortes y archivo', () {
+  test('los cortes de cada bloque van en orden y dentro del audio', () {
+    for (final b in blocks) {
+      final starts = (b['starts'] as List).cast<num>();
+      final ends = (b['ends'] as List).cast<num>();
+      for (var i = 0; i < starts.length; i++) {
+        expect(starts[i], lessThan(ends[i]), reason: '${b['id']} párrafo ${i + 1}');
+        if (i > 0) expect(ends[i - 1], lessThanOrEqualTo(starts[i]), reason: '${b['id']}');
+      }
+      expect(ends.last, lessThanOrEqualTo(b['duration'] as num), reason: '${b['id']}');
+    }
+  });
+
+  test('usa todos los bloques con su archivo', () {
     final r = build();
-    expect(r.complete, isFalse);
-    expect(r.skipped['01-torre-de-la-malmuerta'], 'faltan los cortes entre párrafos');
-    expect(r.skipped.keys, isNot(contains('00-presentacion')));
+    expect(r.complete, isTrue);
+    expect(r.skipped, isEmpty);
     // Los dos cierres acaban con la misma frase: una sola grabación para ella.
-    expect(r.clipCount, 4 + 2 + 1);
+    final distinct = Recordings.blocksOf(route).values.expand((p) => p).toSet();
+    expect(r.clipCount, distinct.length);
     expect(r.credit, contains('ElevenLabs'));
+
+    final torre = '$_dir/01-torre-de-la-malmuerta.mp3';
+    final partial = build(available: allFiles.difference({torre}));
+    expect(partial.complete, isFalse);
+    expect(partial.skipped, {'01-torre-de-la-malmuerta': 'falta el archivo de audio'});
 
     final none = build(available: const {});
     expect(none.isEmpty, isTrue);
-    expect(none.skipped['00-presentacion'], 'falta el archivo de audio');
     expect(none.credit, isNull);
   });
 
@@ -108,7 +124,7 @@ void main() {
     expect(second.start, _s((11.308 + 11.633) / 2));
     expect(first.end, second.start);
     expect(second.speechStart, _s(11.633));
-    expect(last.end, _s(47.601));
+    expect(last.end, _s(47.647));
   });
 
   test('descarta un bloque cuyo guion cambió', () {
@@ -121,15 +137,13 @@ void main() {
     expect(r.find(text), isNull);
   });
 
-  test('completa cuando todos los bloques tienen cortes', () {
-    final full = jsonDecode(jsonEncode(manifest)) as Map<String, Object?>;
-    for (final b in (full['blocks'] as List).cast<Map<String, Object?>>()) {
-      final n = b['paragraphs'] as int;
-      final d = b['duration'] as num;
-      b['starts'] ??= [for (var i = 0; i < n; i++) d * i / n];
-      b['ends'] ??= [for (var i = 0; i < n; i++) d * (i + 1) / n - 0.2];
-    }
-    expect(build(from: full).complete, isTrue);
+  test('descarta un bloque sin cortes entre párrafos', () {
+    final changed = jsonDecode(jsonEncode(manifest)) as Map<String, Object?>;
+    final intro = (changed['blocks'] as List).first as Map<String, Object?>;
+    intro['starts'] = null;
+    final r = build(from: changed);
+    expect(r.skipped['00-presentacion'], 'faltan los cortes entre párrafos');
+    expect(r.complete, isFalse);
   });
 
   group('RecordedNarrator', () {
@@ -141,7 +155,11 @@ void main() {
     setUp(() async {
       player = FakeClipPlayer();
       fallback = FakeNarrator(autoComplete: false);
-      narrator = RecordedNarrator(recordings: build(), player: player, fallback: fallback);
+      // Sin el audio de la torre, para probar la voz del móvil.
+      final recordings = build(
+        available: allFiles.difference({'$_dir/01-torre-de-la-malmuerta.mp3'}),
+      );
+      narrator = RecordedNarrator(recordings: recordings, player: player, fallback: fallback);
       await narrator.init();
     });
 
@@ -193,7 +211,13 @@ void main() {
 
     test('sin voz del móvil, solo hay voz si todo está grabado', () async {
       final mute = _MuteNarrator();
-      final partial = RecordedNarrator(recordings: build(), player: player, fallback: mute);
+      final full = RecordedNarrator(recordings: build(), player: player, fallback: mute);
+      expect(await full.init(), isTrue);
+      final partial = RecordedNarrator(
+        recordings: build(available: allFiles.difference({'$_dir/00-presentacion.mp3'})),
+        player: player,
+        fallback: mute,
+      );
       expect(await partial.init(), isFalse);
       expect(await partial.speak('Has llegado.'), isFalse);
     });

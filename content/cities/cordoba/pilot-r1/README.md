@@ -23,7 +23,9 @@ El orden sigue el terreno según las fuentes: la Cuesta del Bailío desemboca en
 
 Grabación provisional con ElevenLabs (voz Gloria, modelo Multilingual v2, 5 de diciembre de 2026), hecha antes de cerrar las comprobaciones y solo para el prototipo de la app ([D-03](../../../../docs/development/technical-decisions.md)). Plan gratuito: uso no comercial y citando a ElevenLabs.
 
-[audio/manifest.json](audio/manifest.json) recoge cada bloque: archivo, identificadores de ElevenLabs, créditos, duración, dónde empieza y acaba cada párrafo y una huella del texto grabado. Si cambia el texto de un bloque, la app lo lee con la voz del móvil hasta que se vuelva a grabar, y la prueba `app/test/recordings_test.dart` falla para avisar. Los MP3 van en esa misma carpeta; aún faltan, porque no se pudieron descargar desde el entorno de desarrollo.
+[audio/manifest.json](audio/manifest.json) recoge cada bloque: archivo, identificadores de ElevenLabs, créditos, duración, dónde empieza y acaba cada párrafo y una huella del texto grabado. Si cambia el texto de un bloque, la app lo lee con la voz del móvil hasta que se vuelva a grabar, y la prueba `app/test/recordings_test.dart` falla para avisar. Los MP3 van en esa misma carpeta.
+
+ElevenLabs devolvió el momento de cada palabra en la presentación y los cierres, pero no en las cuatro paradas. En esas, los cortes los calcula [`tools/audio/align_paragraphs.py`](../../../../tools/audio/align_paragraphs.py) (campo `timing` del manifiesto). Falta comprobarlos escuchando en el móvil.
 
 ## Convenciones de los guiones
 

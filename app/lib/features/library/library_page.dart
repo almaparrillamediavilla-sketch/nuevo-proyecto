@@ -89,7 +89,7 @@ class LibraryPage extends StatelessWidget {
             onTap: () => showLicensePage(
               context: context,
               applicationName: 'Rutas a pie (nombre provisional)',
-              applicationVersion: 'Versión de prueba 0.1.0',
+              applicationVersion: 'Versión de prueba 0.2.0',
               applicationLegalese:
                   'Guiones en borrador. ${_voice(state)} Sin cuentas, sin '
                   'anuncios y sin enviar datos.',
