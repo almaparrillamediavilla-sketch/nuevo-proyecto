@@ -45,7 +45,7 @@ Primero preguntas abiertas y después las concretas, para no influir en las resp
 4. De lo que has oído en la torre, ¿qué era leyenda y qué estaba documentado? *(H2)*
 5. ¿Hubo algún momento demasiado largo, o alguna parada que se quedara corta?
 6. ¿Encontraste lo que se te pedía mirar? ¿Tuviste que mirar el móvil mientras caminabas?
-7. ¿Qué te pareció la voz? ¿Y cómo se contó la historia de la mujer de la Malmuerta? *(E-3)*
+7. ¿Qué te pareció la voz? ¿Sonaba natural? ¿Y cómo se contó la historia de la mujer de la Malmuerta? *(E-3)*
 8. Cuando el audio dice «no lo sabemos todavía», ¿te da confianza o te decepciona? *(E-2)*
 9. Del 0 al 10, ¿cuánto recomendarías este paseo a un amigo? ¿Por qué?
 10. ¿Qué le quitarías y qué le añadirías?
