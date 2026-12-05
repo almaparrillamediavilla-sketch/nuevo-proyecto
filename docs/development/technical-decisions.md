@@ -52,14 +52,9 @@ Son las decisiones que cambian el plan, el coste o el alcance. Solo queda pendie
 
 ### D-06. Nombre y marca
 
-- **Necesito:** tu preferencia sobre el nombre. Las primeras propuestas (*Capas*, *Palimpsesto*, *Umbral*, *Ecos de ciudad*) no te convencieron (5 de diciembre de 2026). Como ahora la app es para varias ciudades, el nombre no puede ser cordobés.
-- **Tercera tanda (5 de diciembre de 2026):**
-  - **Sotovoz**: de *sotto voce*, «en voz baja»; la ciudad contada al oído.
-  - **Cuentacalles**: como «cuentacuentos», pero de calles.
-  - **Soplo**: un soplo es un chivatazo; encaja con Misterio y con «te cuento lo que hay detrás».
-  - **Legajo**: el fajo de papeles del archivo; subraya que se separa lo documentado de la leyenda.
-  - **Dicen**: la fórmula de toda leyenda («dicen que…»); corto, pero muy genérico.
-- **Comprobación hecha:** una búsqueda web rápida por cada nombre no encontró apps con esos nombres. **No es una comprobación de marca:** antes de decidir hay que buscar en la OEPM y la EUIPO y en las tiendas de apps. En la misma búsqueda salieron apps parecidas a la nuestra: *Te Cuento* (audioguías culturales), *Hay Que Ver* y *Rutas con misterio y leyenda*.
+- **Necesito:** tu preferencia sobre el nombre. No te convencieron la primera tanda (*Capas*, *Palimpsesto*, *Umbral*, *Ecos de ciudad*), la segunda (*Trasluz*, *Andanzas*, *A pie de historia*, *Ciudad contada*, *Se cuenta*, *Callejea*) ni la tercera (*Sotovoz*, *Cuentacalles*, *Soplo*, *Legajo*, *Dicen*). Lo quieres **corto e intuitivo o sugerente**, y no puede ser cordobés porque la app es para varias ciudades.
+- **Cuarta tanda (5 de diciembre de 2026):** *Trama* (la trama de una historia y la trama urbana), *Rumor*, *Hilo* («tirar del hilo»), *Pista* y *Oído* («de oídas»).
+- **Comprobación hecha:** una búsqueda web rápida por cada nombre no encontró apps de rutas ni audioguías con esos nombres. *Farol* se descartó porque ya existe *Farol City Guides*, una app de guías de ciudades. **No es una comprobación de marca:** antes de decidir hay que buscar en la OEPM y la EUIPO y en las tiendas de apps. Hay apps parecidas a la nuestra con otros nombres: *Te Cuento*, *Hay Que Ver*, *Rutas con misterio y leyenda*, *VisitEscape*.
 - **Por qué importa ahora:** el nombre va en la app y en el icono. Mientras tanto se usa el provisional «Rutas a pie».
 
 ### D-07. Tipo de prototipo de la Fase 1 · `Aceptada` (2026-12-05)
