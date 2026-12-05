@@ -27,14 +27,12 @@ void main() {
     expect(cordoba.routesOf(catalog.topic('misterio')).length, greaterThanOrEqualTo(5));
   });
 
-  test('la ruta que se puede recorrer es la del piloto', () {
-    final playable = [
-      for (final c in catalog.activeCities)
-        for (final r in c.routes)
-          if (r.playable) r,
-    ];
-    expect(playable, hasLength(1));
-    expect(playable.single.title, loadRealRoute().title);
+  test('cada ruta que se puede recorrer tiene sus guiones y el mismo título', () {
+    final playable = catalog.playable;
+    expect(playable.map((r) => r.scripts), contains('pilot-r1'));
+    for (final r in playable) {
+      expect(loadRealRoute(r.scripts!).title, r.title, reason: r.id);
+    }
   });
 
   test('cada ruta tiene lugares y cada temática se usa', () {

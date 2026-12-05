@@ -22,25 +22,30 @@
    "id": "cor.exp.cronica-negra",
    "title": "Crónica negra",
    "theme": "misterio",
-   "status": "investigacion",
-   "pitch": "Sucesos reales que dejaron huella, contados solo con lo que consta en los papeles.",
-   "sensitive": "Trata violencia contra una mujer y persecución religiosa.",
+   "status": "disponible",
+   "scripts": "cronica-negra",
+   "minutes": "60 min (estimado)",
+   "pitch": "Un crimen de honra que Córdoba convirtió en canción y un inquisidor al que llamaron el Tenebroso. Solo lo que consta en los papeles.",
+   "sensitive": "Violencia contra una mujer, persecución religiosa y condenas a la hoguera. Recomendada a partir de 14 años.",
    "places": [
-    {"name": "Torre de la Malmuerta: el caso de los comendadores", "check": "contrastado", "note": "Falta cotejar el crimen con fuentes primarias"},
-    {"name": "Alcázar de los Reyes Cristianos: el inquisidor Lucero", "check": "contrastado", "note": "Las cifras de presos que circulan están sin contrastar"},
-    {"name": "Otros sucesos en hemerotecas", "check": "por-investigar"}
+    {"name": "Torre de la Malmuerta: el crimen de los comendadores", "check": "contrastado", "note": "Falta cotejar el caso en la edición de Laplana Gil"},
+    {"name": "Alcázar de los Reyes Cristianos: las celdas", "check": "contrastado"},
+    {"name": "Del lado del río: la huida de Lucero", "check": "contrastado"}
    ]
   },
   {
    "id": "cor.exp.calles-con-leyenda",
    "title": "Calles con nombre de leyenda",
    "theme": "misterio",
-   "status": "idea",
-   "pitch": "¿Por qué se llama así? Nombres de calles que esconden una historia, y si hay papeles que la respalden.",
+   "status": "disponible",
+   "scripts": "calles-con-leyenda",
+   "minutes": "60 min (estimado)",
+   "pitch": "Una calle que se mide con un pañuelo, otra que recuerda siete cabezas y un laberinto que olió a perfume. ¿Qué hay de leyenda y qué de papeles?",
    "places": [
-    {"name": "Cuesta del Bailío", "check": "contrastado", "note": "Origen del nombre según Ramírez de Arellano, sin documento"},
-    {"name": "Calleja del Pañuelo", "check": "pendiente"},
-    {"name": "Más calles en «Paseos por Córdoba»", "check": "por-investigar"}
+    {"name": "Calleja del Pañuelo", "check": "contrastado", "note": "Las leyendas, según Ramírez de Arellano; sin documento"},
+    {"name": "Calle Cabezas: los siete infantes de Lara", "check": "contrastado", "note": "Tradición cordobesa de una leyenda castellana"},
+    {"name": "Arco del Portillo", "check": "contrastado", "note": "Escritura de 1496 citada por Ramírez de Arellano"},
+    {"name": "Las Siete Revueltas", "check": "pendiente", "note": "Falta identificar la obra de Juan del Pino"}
    ]
   },
   {
