@@ -1,0 +1,506 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:trigger_engine/trigger_engine.dart';
+
+import '../../core/content/models.dart';
+import '../../core/services/feedback.dart';
+import '../../core/services/location.dart';
+import '../../core/services/narrator.dart';
+import '../../core/services/storage.dart';
+
+/// Momento del recorrido.
+enum TourPhase {
+  /// Suena la presentación.
+  intro,
+
+  /// Camino de la siguiente parada.
+  walking,
+
+  /// Llegada detectada en una parada con confirmación.
+  arrived,
+
+  /// Suena la parada.
+  atStop,
+
+  /// Pregunta por la parada opcional.
+  askOptional,
+
+  /// Suena el cierre.
+  closing,
+
+  finished,
+}
+
+/// Orquesta el recorrido: lectura del guion por párrafos, GPS, llegadas y
+/// sellos del pasaporte. No dibuja nada.
+///
+/// Las paradas cuyo punto de vista está marcado se activan con el motor de
+/// activación (`trigger_engine`). Las demás, con «Ya estoy aquí», que además
+/// guarda la posición como punto de la parada para el siguiente recorrido.
+class TourController extends ChangeNotifier {
+  TourController({
+    required this.route,
+    required this.narrator,
+    required this.location,
+    required this.storage,
+    required this.feedback,
+    DateTime Function()? clock,
+    this.paragraphGap = const Duration(milliseconds: 450),
+    this.segmentGap = const Duration(milliseconds: 900),
+  }) : _clock = clock ?? DateTime.now;
+
+  final RouteContent route;
+  final Narrator narrator;
+  final LocationSource location;
+  final AppStorage storage;
+  final TourFeedback feedback;
+  final DateTime Function() _clock;
+  final Duration paragraphGap;
+  final Duration segmentGap;
+
+  /// Precisión mínima para guardar un punto de vista (metros).
+  static const markAccuracy = 25.0;
+
+  /// Ritmo de locución con el que se estimaron los guiones.
+  static const wordsPerMinute = 150;
+
+  TourPhase _phase = TourPhase.intro;
+  int _target = 0;
+  bool _approaching = false;
+  bool _voiceAvailable = true;
+  bool _started = false;
+  LocationAccess? _access;
+  GpsReading? _last;
+  Map<String, GeoPoint> _points = {};
+  TriggerEngine? _engine;
+  StreamSubscription<GpsReading>? _sub;
+  Timer? _ticker;
+  final Set<String> _pendingArrivals = {};
+  final Set<String> _done = {};
+  final _notices = StreamController<String>.broadcast();
+
+  List<Segment> _content = const [];
+  int _seg = 0;
+  int _para = 0;
+  int _offset = 0;
+  bool _playing = false;
+  int _token = 0;
+  bool _disposed = false;
+
+  // ----- Estado para la interfaz -----
+
+  TourPhase get phase => _phase;
+  StopContent get targetStop => route.stops[_target];
+  int get targetIndex => _target;
+  bool get approaching => _approaching;
+  bool get voiceAvailable => _voiceAvailable;
+  LocationAccess? get locationAccess => _access;
+  double? get gpsAccuracy => _last?.fix.accuracy;
+  Stream<String> get notices => _notices.stream;
+  bool hasPoint(String stopId) => _points.containsKey(stopId);
+  GeoPoint? pointOf(String stopId) => _points[stopId];
+
+  /// Paradas de la ruta que se van a hacer: sin la opcional si se descarta.
+  int get plannedStops => route.mainStops.length;
+
+  List<Segment> get content => _content;
+  int get segmentIndex => _seg;
+  int get paragraphIndex => _para;
+  int get charOffset => _offset;
+  bool get isPlaying => _playing;
+  Segment? get currentSegment => _content.isEmpty ? null : _content[_seg];
+  String get currentParagraph =>
+      currentSegment == null ? '' : currentSegment!.paragraphs[_para];
+
+  /// Parada cuyo contenido suena (o `null` en el cierre).
+  StopContent? get playingStop => switch (_phase) {
+    TourPhase.intro => route.intro,
+    TourPhase.atStop => targetStop,
+    _ => null,
+  };
+
+  int get totalWords => _content.fold(0, (n, s) => n + s.wordCount);
+
+  int get elapsedWords {
+    if (_content.isEmpty) return 0;
+    var n = 0;
+    for (var i = 0; i < _seg; i++) {
+      n += _content[i].wordCount;
+    }
+    final seg = _content[_seg];
+    for (var i = 0; i < _para; i++) {
+      n += countWords(seg.paragraphs[i]);
+    }
+    final para = seg.paragraphs[_para];
+    return n + countWords(para.substring(0, _offset.clamp(0, para.length)));
+  }
+
+  Duration get estimatedElapsed => _wordsToDuration(elapsedWords);
+  Duration get estimatedTotal => _wordsToDuration(totalWords);
+
+  static Duration _wordsToDuration(int words) =>
+      Duration(seconds: (words * 60 / wordsPerMinute).round());
+
+  /// Distancia en línea recta a la siguiente parada, si su punto está marcado.
+  double? get distanceToTarget {
+    final p = _points[targetStop.id];
+    final last = _last;
+    if (p == null || last == null) return null;
+    return last.fix.position.distanceTo(p);
+  }
+
+  /// Giro hacia la siguiente parada respecto al rumbo de la marcha (grados).
+  double? get turnToTarget {
+    final p = _points[targetStop.id];
+    final last = _last;
+    if (p == null || last == null || last.heading == null) return null;
+    return (last.fix.position.bearingTo(p) - last.heading! + 360) % 360;
+  }
+
+  // ----- Acciones -----
+
+  Future<void> start() async {
+    if (_started) return;
+    _started = true;
+    _points = await storage.loadPoints();
+    _voiceAvailable = await narrator.init();
+    _buildEngine();
+    _startContent(route.intro.segments);
+    unawaited(_startLocation());
+  }
+
+  void togglePlay() => _playing ? pause() : play();
+
+  void play() {
+    if (_playing || _content.isEmpty || !_voiceAvailable) return;
+    _playing = true;
+    final token = ++_token;
+    _notify();
+    unawaited(_loop(token));
+  }
+
+  void pause() {
+    if (!_playing) return;
+    _token++;
+    _playing = false;
+    unawaited(narrator.stop());
+    _notify();
+  }
+
+  /// Siguiente parte del guion (o fin del contenido).
+  void nextPart() {
+    if (_content.isEmpty) return;
+    final wasPlaying = _playing;
+    _cancelPlayback();
+    if (_seg + 1 < _content.length) {
+      _seg++;
+      _para = 0;
+      _offset = 0;
+      _notify();
+      if (wasPlaying) play();
+    } else {
+      _notify();
+      _onContentFinished();
+    }
+  }
+
+  /// Vuelve al principio de la parte actual, o a la anterior si ya estaba ahí.
+  void previousPart() {
+    if (_content.isEmpty) return;
+    final wasPlaying = _playing;
+    _cancelPlayback();
+    if (_para == 0 && _offset == 0 && _seg > 0) _seg--;
+    _para = 0;
+    _offset = 0;
+    _notify();
+    if (wasPlaying) play();
+  }
+
+  /// «Ya estoy aquí»: empieza la parada y, si su punto no estaba marcado y el
+  /// GPS es preciso, lo guarda para la próxima vez.
+  Future<void> iAmHere() async {
+    if (_phase != TourPhase.walking && _phase != TourPhase.arrived) return;
+    final stop = targetStop;
+    final now = _clock();
+    if (!_points.containsKey(stop.id)) {
+      final last = _last;
+      if (last != null &&
+          last.fix.accuracy <= markAccuracy &&
+          now.difference(last.fix.timestamp).inSeconds.abs() <= 30) {
+        _points[stop.id] = last.fix.position;
+        await storage.savePoint(stop.id, last.fix.position);
+        _notices.add(
+          'Punto guardado: la próxima vez, esta parada empezará sola.',
+        );
+      }
+    } else if (_engineHas(stop.id)) {
+      _engine!.manualArrival(stop.id, now);
+    }
+    _beginStop();
+  }
+
+  /// Confirma una llegada detectada por el GPS.
+  void confirmArrival() {
+    if (_phase != TourPhase.arrived) return;
+    final id = targetStop.id;
+    if (_engineHas(id) &&
+        _engine!.statusOf(id) == StopStatus.awaitingConfirmation) {
+      _engine!.confirmArrival(id, _clock());
+    }
+    _beginStop();
+  }
+
+  /// «Todavía no»: sigue caminando.
+  void notYet() {
+    if (_phase != TourPhase.arrived) return;
+    unawaited(narrator.stop());
+    _phase = TourPhase.walking;
+    _notify();
+  }
+
+  /// Salta la siguiente parada sin escucharla.
+  void skipStop() {
+    if (_phase != TourPhase.walking && _phase != TourPhase.arrived) return;
+    final id = targetStop.id;
+    if (_engineHas(id)) _engine!.skip(id, _clock());
+    _afterStop();
+  }
+
+  /// Respuesta a «¿Seguís hasta la parada opcional?».
+  void chooseOptional(bool go) {
+    if (_phase != TourPhase.askOptional) return;
+    if (go) {
+      _goWalking(_target + 1);
+    } else {
+      _startClosing();
+    }
+  }
+
+  /// Termina el recorrido: para la voz y el GPS.
+  Future<void> exit() async {
+    _cancelPlayback();
+    await narrator.stop();
+    await _stopLocation();
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    _cancelPlayback();
+    unawaited(narrator.stop());
+    unawaited(_stopLocation());
+    _notices.close();
+    super.dispose();
+  }
+
+  // ----- Lectura del guion -----
+
+  void _startContent(List<Segment> segments) {
+    _cancelPlayback();
+    _content = segments;
+    _seg = 0;
+    _para = 0;
+    _offset = 0;
+    _notify();
+    play();
+  }
+
+  Future<void> _loop(int token) async {
+    while (token == _token && !_disposed) {
+      final seg = _content[_seg];
+      final para = seg.paragraphs[_para];
+      final base = _offset.clamp(0, para.length);
+      final ok = await narrator.speak(
+        para.substring(base),
+        onProgress: (o) {
+          if (token != _token) return;
+          _offset = base + o;
+          _notify();
+        },
+      );
+      if (token != _token || _disposed) return;
+      if (!ok) {
+        _playing = false;
+        _notify();
+        return;
+      }
+      _offset = 0;
+      if (_para + 1 < seg.paragraphs.length) {
+        _para++;
+        _notify();
+        await _delay(paragraphGap);
+      } else if (_seg + 1 < _content.length) {
+        _seg++;
+        _para = 0;
+        _notify();
+        await _delay(segmentGap);
+      } else {
+        _token++;
+        _playing = false;
+        _notify();
+        _onContentFinished();
+        return;
+      }
+    }
+  }
+
+  Future<void> _delay(Duration d) =>
+      d == Duration.zero ? Future<void>.value() : Future<void>.delayed(d);
+
+  void _cancelPlayback() {
+    _token++;
+    if (_playing) unawaited(narrator.stop());
+    _playing = false;
+  }
+
+  void _onContentFinished() {
+    switch (_phase) {
+      case TourPhase.intro:
+        _goWalking(0);
+      case TourPhase.atStop:
+        final id = targetStop.id;
+        _done.add(id);
+        unawaited(storage.addStamp(id, _clock()));
+        if (_engineHas(id)) _engine!.complete(id, _clock());
+        _afterStop();
+      case TourPhase.closing:
+        _phase = TourPhase.finished;
+        _content = const [];
+        unawaited(_stopLocation());
+        _notify();
+      default:
+        break;
+    }
+  }
+
+  void _afterStop() {
+    final next = _target + 1;
+    if (next >= route.stops.length) {
+      _startClosing();
+    } else if (route.stops[next].optional) {
+      _cancelPlayback();
+      _content = const [];
+      _phase = TourPhase.askOptional;
+      _notify();
+    } else {
+      _goWalking(next);
+    }
+  }
+
+  void _startClosing() {
+    final tookOptional = route.stops.any((s) => s.optional && _done.contains(s.id));
+    _phase = TourPhase.closing;
+    _startContent([tookOptional ? route.closingFull : route.closingShort]);
+  }
+
+  void _goWalking(int index) {
+    _cancelPlayback();
+    _content = const [];
+    _target = index;
+    _phase = TourPhase.walking;
+    _approaching = false;
+    _notify();
+    final id = targetStop.id;
+    if (_pendingArrivals.remove(id)) {
+      _arrive(needsConfirmation: targetStop.mode != ActivationMode.automatic);
+    }
+  }
+
+  void _beginStop() {
+    _pendingArrivals.remove(targetStop.id);
+    _approaching = false;
+    _phase = TourPhase.atStop;
+    _startContent(targetStop.segments);
+  }
+
+  void _arrive({required bool needsConfirmation}) {
+    feedback.arrived();
+    if (!needsConfirmation) {
+      _beginStop();
+      return;
+    }
+    _phase = TourPhase.arrived;
+    _notify();
+    if (_voiceAvailable) {
+      unawaited(narrator.speak('Has llegado: ${targetStop.title}.'));
+    }
+  }
+
+  // ----- GPS -----
+
+  void _buildEngine() {
+    final stops = [
+      for (final s in route.stops)
+        if (_points[s.id] != null)
+          StopConfig(
+            id: s.id,
+            title: s.title,
+            position: _points[s.id]!,
+            arrivalRadius: 30,
+            approachRadius: 100,
+            mode: s.mode,
+          ),
+    ];
+    _engine = stops.isEmpty ? null : TriggerEngine(stops: stops);
+  }
+
+  bool _engineHas(String id) => _engine?.stops.any((s) => s.id == id) ?? false;
+
+  Future<void> _startLocation() async {
+    _access = await location.ensurePermission();
+    _notify();
+    if (_access != LocationAccess.granted || _disposed) return;
+    _sub = location.readings().listen(_onReading, onError: (_) {});
+    _ticker = Timer.periodic(const Duration(seconds: 5), (_) {
+      final engine = _engine;
+      if (engine != null) _handle(engine.tick(_clock()));
+    });
+  }
+
+  Future<void> _stopLocation() async {
+    _ticker?.cancel();
+    _ticker = null;
+    await _sub?.cancel();
+    _sub = null;
+  }
+
+  void _onReading(GpsReading reading) {
+    _last = reading;
+    final engine = _engine;
+    if (engine != null) _handle(engine.process(reading.fix));
+    _notify();
+  }
+
+  void _handle(List<TriggerEvent> events) {
+    for (final e in events) {
+      switch (e) {
+        case ApproachingStop(:final stopId):
+          if (_phase == TourPhase.walking && stopId == targetStop.id) {
+            _approaching = true;
+            feedback.approaching();
+          }
+        case ArrivalNeedsConfirmation(:final stopId):
+          _onDetected(stopId, needsConfirmation: true);
+        case StopActivated(:final stopId, :final cause)
+            when cause == ActivationCause.automatic:
+          _onDetected(stopId, needsConfirmation: false);
+        default:
+          break;
+      }
+    }
+  }
+
+  void _onDetected(String stopId, {required bool needsConfirmation}) {
+    if (_phase == TourPhase.walking && stopId == targetStop.id) {
+      _arrive(needsConfirmation: needsConfirmation);
+    } else if (!_done.contains(stopId)) {
+      // Llega mientras suena otra cosa: se atiende al terminar (cola).
+      _pendingArrivals.add(stopId);
+    }
+  }
+
+  void _notify() {
+    if (!_disposed) notifyListeners();
+  }
+}

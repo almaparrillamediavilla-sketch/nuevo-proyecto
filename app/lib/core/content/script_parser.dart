@@ -28,6 +28,7 @@ class ScriptParser {
       duration: _duration(fields['Duración estimada']),
       segments: parseSegments(_section(lines, 'Guion')),
       observation: _observation(lines),
+      walkNote: _firstSentence(fields['Tramo previo']),
       optional: optional,
     );
   }
@@ -146,6 +147,13 @@ class ScriptParser {
       minutes: int.parse(m.group(1)!),
       seconds: int.parse(m.group(2)!),
     );
+  }
+
+  String? _firstSentence(String? value) {
+    if (value == null || value.isEmpty) return null;
+    final text = _plain(value);
+    final end = text.indexOf('. ');
+    return end > 0 ? text.substring(0, end + 1) : text;
   }
 
   String? _observation(List<String> lines) {

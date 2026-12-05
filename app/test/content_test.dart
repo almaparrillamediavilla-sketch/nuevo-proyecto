@@ -90,6 +90,14 @@ void main() {
     ]);
   });
 
+  test('nota del tramo previo a la parada opcional', () {
+    expect(
+      route.stops[3].walkNote,
+      'Unos 10 minutos a pie desde el final de la Cuesta del Bailío.',
+    );
+    expect(route.stops.first.walkNote, isNull);
+  });
+
   test('cierre en dos versiones y fuentes', () {
     expect(route.closingFull.paragraphs.first, contains('Cervantes'));
     expect(route.closingShort.paragraphs.first, isNot(contains('Cervantes')));

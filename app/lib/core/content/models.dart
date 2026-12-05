@@ -56,6 +56,7 @@ class StopContent {
     required this.duration,
     required this.segments,
     this.observation,
+    this.walkNote,
     this.optional = false,
   });
 
@@ -71,6 +72,9 @@ class StopContent {
 
   /// Qué mirar, si la parada tiene observación.
   final String? observation;
+
+  /// Lo que dice el guion del tramo previo, si lo indica.
+  final String? walkNote;
   final bool optional;
 
   int get wordCount => segments.fold(0, (n, s) => n + s.wordCount);

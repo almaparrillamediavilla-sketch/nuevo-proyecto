@@ -1,0 +1,262 @@
+import 'dart:async';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ruta_app/core/services/feedback.dart';
+import 'package:ruta_app/core/services/location.dart';
+import 'package:ruta_app/core/services/narrator.dart';
+import 'package:ruta_app/core/services/storage.dart';
+import 'package:ruta_app/features/route_player/tour_controller.dart';
+import 'package:trigger_engine/trigger_engine.dart';
+
+import 'content_test.dart' show loadRealRoute;
+
+class FakeNarrator implements Narrator {
+  FakeNarrator({this.autoComplete = true});
+
+  bool autoComplete;
+  final spoken = <String>[];
+  Completer<bool>? _pending;
+  void Function(int)? progress;
+  int stops = 0;
+
+  @override
+  Future<bool> init() async => true;
+
+  @override
+  Future<bool> speak(String text, {void Function(int offset)? onProgress}) {
+    spoken.add(text);
+    progress = onProgress;
+    if (autoComplete) return Future.value(true);
+    _pending?.complete(false);
+    return (_pending = Completer<bool>()).future;
+  }
+
+  void finishCurrent() {
+    final p = _pending;
+    _pending = null;
+    p?.complete(true);
+  }
+
+  @override
+  Future<void> stop() async {
+    stops++;
+    final p = _pending;
+    _pending = null;
+    p?.complete(false);
+  }
+}
+
+class FakeLocation implements LocationSource {
+  final controller = StreamController<GpsReading>.broadcast();
+
+  @override
+  Future<LocationAccess> ensurePermission() async => LocationAccess.granted;
+
+  @override
+  Stream<GpsReading> readings() => controller.stream;
+}
+
+class FakeFeedback implements TourFeedback {
+  int approachingCount = 0;
+  int arrivedCount = 0;
+
+  @override
+  void approaching() => approachingCount++;
+
+  @override
+  void arrived() => arrivedCount++;
+}
+
+Future<void> settle() => Future<void>.delayed(const Duration(milliseconds: 20));
+
+void main() {
+  final route = loadRealRoute();
+  final t0 = DateTime.utc(2026, 12, 6, 18);
+  late DateTime now;
+  late FakeNarrator narrator;
+  late FakeLocation location;
+  late MemoryStorage storage;
+  late FakeFeedback feedback;
+
+  TourController make() => TourController(
+    route: route,
+    narrator: narrator,
+    location: location,
+    storage: storage,
+    feedback: feedback,
+    clock: () => now,
+    paragraphGap: Duration.zero,
+    segmentGap: Duration.zero,
+  );
+
+  GpsReading at(GeoPoint p, {double accuracy = 5}) => GpsReading(
+    LocationFix(position: p, accuracy: accuracy, timestamp: now),
+  );
+
+  setUp(() {
+    now = t0;
+    narrator = FakeNarrator();
+    location = FakeLocation();
+    storage = MemoryStorage();
+    feedback = FakeFeedback();
+  });
+
+  test('recorrido a mano: presentación, paradas, sin la opcional y cierre', () async {
+    final c = make();
+    await c.start();
+    await settle();
+    expect(narrator.spoken.first, startsWith('Te doy la bienvenida'));
+    expect(c.phase, TourPhase.walking);
+    expect(c.targetStop.title, 'Torre de la Malmuerta');
+
+    // En la torre, con buen GPS: se guarda el punto y empieza la parada.
+    const torre = GeoPoint(37.8890, -4.7740);
+    location.controller.add(at(torre));
+    await settle();
+    final notices = <String>[];
+    final sub = c.notices.listen(notices.add);
+    await c.iAmHere();
+    await settle();
+    expect(storage.points.keys, ['01-torre-de-la-malmuerta']);
+    expect(notices.single, startsWith('Punto guardado'));
+    expect(narrator.spoken, contains(startsWith('Delante de ti tienes una torre')));
+    expect(c.phase, TourPhase.walking);
+    expect(c.targetIndex, 1);
+
+    // Con GPS impreciso no se guarda el punto, pero la parada suena igual.
+    location.controller.add(at(const GeoPoint(37.8870, -4.7760), accuracy: 60));
+    await settle();
+    await c.iAmHere();
+    await settle();
+    expect(storage.points, hasLength(1));
+    expect(c.targetIndex, 2);
+
+    await c.iAmHere();
+    await settle();
+    expect(c.phase, TourPhase.askOptional);
+
+    c.chooseOptional(false);
+    await settle();
+    expect(c.phase, TourPhase.finished);
+    expect(narrator.spoken.last, contains('¿esto se cuenta, o se sabe?'));
+    expect(narrator.spoken.join(' '), isNot(contains('Cervantes metió')));
+    expect(storage.stamps.keys, [
+      '01-torre-de-la-malmuerta',
+      '02-plaza-de-capuchinos',
+      '03-cuesta-del-bailio',
+    ]);
+    await sub.cancel();
+    c.dispose();
+  });
+
+  test('con la parada opcional, el cierre es la versión larga', () async {
+    final c = make();
+    await c.start();
+    await settle();
+    for (var i = 0; i < 3; i++) {
+      await c.iAmHere();
+      await settle();
+    }
+    c.chooseOptional(true);
+    expect(c.phase, TourPhase.walking);
+    expect(c.targetStop.title, 'Plaza del Potro');
+    await c.iAmHere();
+    await settle();
+    expect(c.phase, TourPhase.finished);
+    expect(narrator.spoken.join(' '), contains('Cervantes metió en su novela'));
+    expect(storage.stamps, hasLength(4));
+    c.dispose();
+  });
+
+  test('llegada detectada por GPS en una parada con confirmación', () async {
+    const torre = GeoPoint(37.8890, -4.7740);
+    storage.points['01-torre-de-la-malmuerta'] = torre;
+    final c = make();
+    await c.start();
+    await settle();
+    expect(c.phase, TourPhase.walking);
+
+    // Se acerca andando desde 150 m.
+    for (final (meters, seconds) in [(150.0, 0), (60.0, 60), (5.0, 100), (4.0, 102)]) {
+      now = t0.add(Duration(seconds: seconds));
+      location.controller.add(at(torre.offset(meters, 200)));
+      await settle();
+    }
+    expect(feedback.approachingCount, 1);
+    expect(c.phase, TourPhase.arrived);
+    expect(feedback.arrivedCount, 1);
+    expect(narrator.spoken.last, 'Has llegado: Torre de la Malmuerta.');
+    expect(c.distanceToTarget, lessThan(10));
+
+    c.confirmArrival();
+    await settle();
+    expect(narrator.spoken, contains(startsWith('Delante de ti tienes una torre')));
+    expect(c.targetIndex, 1);
+    c.dispose();
+  });
+
+  test('una llegada durante la presentación espera a que termine', () async {
+    const torre = GeoPoint(37.8890, -4.7740);
+    storage.points['01-torre-de-la-malmuerta'] = torre;
+    narrator.autoComplete = false;
+    final c = make();
+    await c.start();
+    await settle();
+    expect(c.phase, TourPhase.intro);
+
+    for (final s in [0, 2]) {
+      now = t0.add(Duration(seconds: s));
+      location.controller.add(at(torre));
+      await settle();
+    }
+    expect(c.phase, TourPhase.intro, reason: 'no interrumpe la presentación');
+
+    // Termina la presentación (4 párrafos).
+    for (var i = 0; i < 4; i++) {
+      narrator.finishCurrent();
+      await settle();
+    }
+    expect(c.phase, TourPhase.arrived);
+    c.dispose();
+  });
+
+  test('pausa y continúa desde la palabra en la que se quedó', () async {
+    narrator.autoComplete = false;
+    final c = make();
+    await c.start();
+    await settle();
+    final first = narrator.spoken.single;
+    narrator.progress!(10);
+    c.pause();
+    expect(c.isPlaying, isFalse);
+    expect(c.charOffset, 10);
+    c.play();
+    await settle();
+    expect(narrator.spoken.last, first.substring(10));
+    expect(c.elapsedWords, greaterThan(0));
+    c.dispose();
+  });
+
+  test('siguiente parte y parte anterior', () async {
+    narrator.autoComplete = false;
+    final c = make();
+    await c.start();
+    await settle();
+    // Presentación terminada a mano: se pasa al tramo.
+    c.nextPart();
+    expect(c.phase, TourPhase.walking);
+    await c.iAmHere();
+    await settle();
+    expect(c.currentSegment!.id, '1.1');
+    c.nextPart();
+    await settle();
+    expect(c.currentSegment!.id, '1.2');
+    expect(narrator.spoken.last, startsWith('Pero su nombre no habla de guerras'));
+    narrator.progress!(5);
+    c.previousPart();
+    expect(c.currentSegment!.id, '1.2');
+    c.previousPart();
+    expect(c.currentSegment!.id, '1.1');
+    c.dispose();
+  });
+}

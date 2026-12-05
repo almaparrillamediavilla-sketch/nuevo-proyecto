@@ -1,0 +1,36 @@
+import 'package:flutter/services.dart';
+import 'package:trigger_engine/trigger_engine.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+/// Avisos físicos del recorrido. Los sonidos de marca (earcons) llegarán con
+/// el diseño sonoro; de momento, vibración.
+abstract interface class TourFeedback {
+  void approaching();
+  void arrived();
+}
+
+class HapticTourFeedback implements TourFeedback {
+  @override
+  void approaching() => HapticFeedback.mediumImpact();
+
+  @override
+  void arrived() async {
+    for (var i = 0; i < 3; i++) {
+      await HapticFeedback.heavyImpact();
+      await Future<void>.delayed(const Duration(milliseconds: 180));
+    }
+  }
+}
+
+/// Abre la app de mapas del móvil (gratuita, sin API): con el punto marcado o,
+/// si no lo hay, buscando el lugar por su nombre.
+Future<bool> openInMaps(String placeName, {GeoPoint? point}) {
+  final label = Uri.encodeComponent('$placeName, Córdoba');
+  final uri = point == null
+      ? Uri.parse('geo:0,0?q=$label')
+      : Uri.parse(
+          'geo:${point.latitude},${point.longitude}'
+          '?q=${point.latitude},${point.longitude}($label)',
+        );
+  return launchUrl(uri, mode: LaunchMode.externalApplication);
+}

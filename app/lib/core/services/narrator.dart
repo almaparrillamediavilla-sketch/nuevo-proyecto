@@ -23,13 +23,25 @@ class DeviceNarrator implements Narrator {
   Completer<bool>? _current;
   void Function(int offset)? _onProgress;
 
+  /// Los avisos de fin o cancelación llegan sin decir de qué lectura son. Se
+  /// ignoran hasta que empieza la lectura en curso, para que el final de una
+  /// lectura interrumpida no cierre la siguiente.
+  bool _awaitingStart = false;
+
   @override
   Future<bool> init() async {
     await _tts.awaitSpeakCompletion(false);
-    _tts.setCompletionHandler(() => _finish(true));
-    _tts.setCancelHandler(() => _finish(false));
+    _tts.setStartHandler(() => _awaitingStart = false);
+    _tts.setCompletionHandler(() {
+      if (!_awaitingStart) _finish(true);
+    });
+    _tts.setCancelHandler(() {
+      if (!_awaitingStart) _finish(false);
+    });
     _tts.setErrorHandler((_) => _finish(false));
-    _tts.setProgressHandler((text, start, end, word) => _onProgress?.call(start));
+    _tts.setProgressHandler((text, start, end, word) {
+      if (!_awaitingStart) _onProgress?.call(start);
+    });
     for (final lang in const ['es-ES', 'es-US', 'es']) {
       final available = await _tts.isLanguageAvailable(lang);
       if (available == true || available == 1) {
@@ -57,6 +69,7 @@ class DeviceNarrator implements Narrator {
     final completer = Completer<bool>();
     _current = completer;
     _onProgress = onProgress;
+    _awaitingStart = true;
     final result = await _tts.speak(text);
     if (result != 1) _finish(false);
     return completer.future;
