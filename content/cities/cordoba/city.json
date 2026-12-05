@@ -164,13 +164,16 @@
    "id": "cor.exp.rio-y-molinos",
    "title": "El río y sus molinos",
    "theme": "capas",
-   "status": "idea",
+   "status": "disponible",
+   "scripts": "rio-y-molinos",
+   "minutes": "50 min (estimado)",
    "cover": "rio-y-molinos",
-   "pitch": "El Guadalquivir como frontera, motor y camino, siguiendo sus molinos.",
+   "pitch": "Molinos que cambiaron de oficio, calles recorridas en barca y madera bajando hasta Sevilla: el Guadalquivir como motor, amenaza y camino.",
    "places": [
-    {"name": "Puente Romano", "check": "pendiente"},
-    {"name": "Molino de la Albolafia", "check": "pendiente"},
-    {"name": "Otros molinos del río", "check": "por-investigar"}
+    {"name": "Molino de Martos", "check": "pendiente", "note": "Fuente orientativa"},
+    {"name": "Las riadas, en la Ribera", "check": "contrastado", "note": "Según manuscritos copiados por Ramírez de Arellano"},
+    {"name": "El río desde el Puente Romano", "check": "contrastado"},
+    {"name": "Molino de la Albolafia", "check": "pendiente", "note": "Fuente orientativa"}
    ]
   },
   {

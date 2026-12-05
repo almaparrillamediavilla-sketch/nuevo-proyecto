@@ -33,7 +33,7 @@ Consultadas el 5 de diciembre de 2026, salvo F6 y F7, consultadas en la [investi
 | F4 | Wikipedia. «Puerta de Sevilla (Córdoba)». [Enlace](https://es.wikipedia.org/wiki/Puerta_de_Sevilla_(C%C3%B3rdoba)) | Enciclopedia, orientativa | Leída |
 | F5 | Wikipedia. «Yacimiento arqueológico de Cercadilla». [Enlace](https://es.wikipedia.org/wiki/Yacimiento_arqueol%C3%B3gico_de_Cercadilla) | Enciclopedia, orientativa | Leída |
 | F6 | Junta de Andalucía. «Enclave arqueológico de Cercadilla». [PDF](https://www.juntadeandalucia.es/cultura/enclaves/sites/default/files/EA%20Cercadilla%20A4%20nueva%20marca_0.pdf) | Institucional | Leída |
-| F7 | Hidalgo Prieto, R. Memoria de excavación en Cercadilla, *Anuario Arqueológico de Andalucía* 1992 (título exacto y coautores por confirmar). [PDF](https://juntadeandalucia.es/cultura/tabula/bitstream/20.500.11947/8395/1/AAA_1992_065_hidalgoprieto_-_c%c3%b3rdoba.pdf) | Académica, memoria de excavación | Localizada en la investigación inicial; falta leerla entera |
+| F7 | Hidalgo Prieto. Memoria de excavación en Cercadilla, *Anuario Arqueológico de Andalucía* 1992 (título exacto y coautores por confirmar). [PDF](https://juntadeandalucia.es/cultura/tabula/bitstream/20.500.11947/8395/1/AAA_1992_065_hidalgoprieto_-_c%c3%b3rdoba.pdf) | Académica, memoria de excavación | Localizada en la investigación inicial; falta leerla entera |
 
 ### Discrepancias
 
