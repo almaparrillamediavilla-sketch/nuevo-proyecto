@@ -4,8 +4,18 @@ import '../../core/app_state.dart';
 import '../../core/ui/theme.dart';
 
 const _months = [
-  'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto',
-  'septiembre', 'octubre', 'noviembre', 'diciembre',
+  'enero',
+  'febrero',
+  'marzo',
+  'abril',
+  'mayo',
+  'junio',
+  'julio',
+  'agosto',
+  'septiembre',
+  'octubre',
+  'noviembre',
+  'diciembre',
 ];
 
 /// Pasaporte: un sello por parada escuchada.
@@ -15,9 +25,16 @@ class PassportPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final state = AppScope.of(context);
-    final route = state.route!;
     final scheme = Theme.of(context).colorScheme;
-    final count = route.stops.where((s) => state.stamps.containsKey(s.id)).length;
+    final routes = state.playableRoutes;
+    final all = [for (final r in routes) ...r.content.stops];
+    final count = all.where((s) => state.stamps.containsKey(s.id)).length;
+    // Primero las rutas empezadas; si no hay ninguna, la primera.
+    final started = [
+      for (final r in routes)
+        if (r.content.stops.any((s) => state.stamps.containsKey(s.id))) r,
+    ];
+    final shown = started.isEmpty ? routes.take(1).toList() : started;
     return SafeArea(
       bottom: false,
       child: ListView(
@@ -26,28 +43,32 @@ class PassportPage extends StatelessWidget {
           Text('pasaporte', style: Theme.of(context).textTheme.displayMedium),
           const SizedBox(height: 8),
           Text(
-            'Córdoba · $count de ${route.stops.length} sellos',
+            '$count de ${all.length} sellos en ${routes.length} '
+            '${routes.length == 1 ? 'ruta' : 'rutas'}',
             style: TextStyle(color: scheme.onSurfaceVariant),
           ),
-          const SizedBox(height: 20),
-          Text(route.title, style: Theme.of(context).textTheme.titleLarge),
-          const SizedBox(height: 12),
-          GridView.count(
-            crossAxisCount: 2,
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            mainAxisSpacing: 12,
-            crossAxisSpacing: 12,
-            childAspectRatio: 0.82,
-            children: [
-              for (final s in route.stops)
-                _Stamp(
-                  number: s.number,
-                  title: s.title,
-                  date: state.stamps[s.id],
-                ),
-            ],
-          ),
+          for (final r in shown) ...[
+            const SizedBox(height: 20),
+            Text(r.content.title, style: Theme.of(context).textTheme.titleLarge),
+            const SizedBox(height: 12),
+            GridView.count(
+              crossAxisCount: 2,
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              mainAxisSpacing: 12,
+              crossAxisSpacing: 12,
+              childAspectRatio: 0.82,
+              children: [
+                for (final s in r.content.stops)
+                  _Stamp(
+                    city: state.catalog.cityOf(r.entry)?.name ?? '',
+                    number: s.number,
+                    title: s.title,
+                    date: state.stamps[s.id],
+                  ),
+              ],
+            ),
+          ],
           if (count == 0)
             Padding(
               padding: const EdgeInsets.only(top: 20),
@@ -64,8 +85,9 @@ class PassportPage extends StatelessWidget {
 }
 
 class _Stamp extends StatelessWidget {
-  const _Stamp({required this.number, required this.title, this.date});
+  const _Stamp({required this.city, required this.number, required this.title, this.date});
 
+  final String city;
   final int number;
   final String title;
   final DateTime? date;
@@ -105,8 +127,13 @@ class _Stamp extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Text(
-                          'CÓRDOBA',
-                          style: TextStyle(fontSize: 9, letterSpacing: 1.6, color: ink, fontWeight: FontWeight.w700),
+                          city.toUpperCase(),
+                          style: TextStyle(
+                            fontSize: 9,
+                            letterSpacing: 1.6,
+                            color: ink,
+                            fontWeight: FontWeight.w700,
+                          ),
                         ),
                         Text(
                           '$number',

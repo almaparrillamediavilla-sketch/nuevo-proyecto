@@ -2,7 +2,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app.dart' show appName;
 import '../../core/app_state.dart';
+import '../../core/ui/cover.dart';
 import '../../core/ui/pop.dart';
+import '../../core/ui/theme.dart';
 import '../route_detail/route_detail_page.dart';
 
 /// Rutas guardadas en el móvil.
@@ -12,71 +14,25 @@ class LibraryPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final state = AppScope.of(context);
-    final route = state.route!;
+    final routes = state.playableRoutes;
     final scheme = Theme.of(context).colorScheme;
-    final heard = route.stops.where((s) => state.stamps.containsKey(s.id)).length;
-    final marked = route.stops.where((s) => state.points.containsKey(s.id)).length;
+    final marked = routes
+        .expand((r) => r.content.stops)
+        .where((s) => state.points.containsKey(s.id))
+        .length;
     return SafeArea(
       bottom: false,
       child: ListView(
         padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
         children: [
           Text('mis rutas', style: Theme.of(context).textTheme.displayMedium),
-          const SizedBox(height: 20),
-          Card(
-            elevation: 0,
-            color: scheme.surfaceContainer,
-            clipBehavior: Clip.antiAlias,
-            child: InkWell(
-              onTap: () => Navigator.of(context).push(
-                MaterialPageRoute<void>(builder: (_) => const RouteDetailPage()),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  if (state.playableEntry case final entry?)
-                    SizedBox(
-                      height: 120,
-                      child: ClipRect(
-                        child: TopicArt(topic: entry.topic, kind: BlobKind.squircle, seed: 2, clip: false),
-                      ),
-                    ),
-                  Padding(
-                    padding: const EdgeInsets.all(16),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(route.title, style: Theme.of(context).textTheme.titleLarge),
-                        const SizedBox(height: 6),
-                        Row(
-                          children: [
-                            Icon(Icons.offline_pin, size: 16, color: scheme.primary),
-                            const SizedBox(width: 4),
-                            Text(
-                              'En el móvil · funciona sin conexión',
-                              style: TextStyle(fontSize: 13, color: scheme.onSurfaceVariant),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 12),
-                        LinearProgressIndicator(
-                          value: heard / route.stops.length,
-                          borderRadius: BorderRadius.circular(4),
-                          minHeight: 6,
-                        ),
-                        const SizedBox(height: 6),
-                        Text(
-                          '$heard de ${route.stops.length} paradas escuchadas · '
-                          '$marked ${marked == 1 ? 'punto marcado' : 'puntos marcados'}',
-                          style: TextStyle(fontSize: 13, color: scheme.onSurfaceVariant),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
+          const SizedBox(height: 6),
+          Text(
+            'Van dentro de la app y funcionan sin conexión.',
+            style: TextStyle(color: scheme.onSurfaceVariant),
           ),
+          const SizedBox(height: 20),
+          for (final r in routes) ...[_RouteCard(route: r), const SizedBox(height: 14)],
           const SizedBox(height: 24),
           if (marked > 0)
             ListTile(
@@ -89,6 +45,12 @@ class LibraryPage extends StatelessWidget {
               ),
               onTap: () => _confirmClear(context, state),
             ),
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.photo_library_outlined),
+            title: const Text('Créditos de las fotos'),
+            onTap: () => showPhotoCredits(context),
+          ),
           ListTile(
             contentPadding: EdgeInsets.zero,
             leading: const Icon(Icons.info_outline),
@@ -108,13 +70,14 @@ class LibraryPage extends StatelessWidget {
   }
 
   static String _voice(AppState state) {
-    final r = state.recordings;
-    if (r.isEmpty) return 'Voz provisional: la síntesis del propio móvil.';
-    final credit = r.credit ?? 'Voz grabada';
-    return r.complete
-        ? '$credit. Grabación provisional.'
-        : '$credit. Grabación provisional; lo que no está grabado se lee con la '
-              'voz del móvil.';
+    final recorded = [
+      for (final r in state.playableRoutes)
+        if (!r.recordings.isEmpty) r.recordings,
+    ];
+    if (recorded.isEmpty) return 'Voz provisional: la síntesis del propio móvil.';
+    final credit = recorded.first.credit ?? 'Voz grabada';
+    return '$credit. Grabación provisional; lo que no está grabado se lee con '
+        'la voz del móvil.';
   }
 
   Future<void> _confirmClear(BuildContext context, AppState state) async {
@@ -127,13 +90,106 @@ class LibraryPage extends StatelessWidget {
             onPressed: () => Navigator.of(context).pop(false),
             child: const Text('Cancelar'),
           ),
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(true),
-            child: const Text('Borrar'),
-          ),
+          TextButton(onPressed: () => Navigator.of(context).pop(true), child: const Text('Borrar')),
         ],
       ),
     );
     if (ok == true) await state.clearPoints();
   }
+}
+
+class _RouteCard extends StatelessWidget {
+  const _RouteCard({required this.route});
+
+  final LoadedRoute route;
+
+  @override
+  Widget build(BuildContext context) {
+    final state = AppScope.of(context);
+    final scheme = Theme.of(context).colorScheme;
+    final stops = route.content.stops;
+    final heard = stops.where((s) => state.stamps.containsKey(s.id)).length;
+    final marked = stops.where((s) => state.points.containsKey(s.id)).length;
+    return Material(
+      color: AppColors.papel,
+      borderRadius: BorderRadius.circular(28),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () =>
+            Navigator.of(context)
+                .push(MaterialPageRoute<void>(builder: (_) => RouteDetailPage(route: route))),
+        child: Padding(
+          padding: const EdgeInsets.all(10),
+          child: Row(
+            children: [
+              SizedBox.square(
+                dimension: 92,
+                child: RouteCover(entry: route.entry, kind: BlobKind.pebble, seed: 2, border: 4),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(route.content.title, style: Theme.of(context).textTheme.titleLarge),
+                    const SizedBox(height: 10),
+                    LinearProgressIndicator(
+                      value: heard / stops.length,
+                      borderRadius: BorderRadius.circular(4),
+                      minHeight: 6,
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      '$heard de ${stops.length} paradas escuchadas'
+                      '${marked > 0 ? ' · $marked ${marked == 1 ? 'punto marcado' : 'puntos marcados'}' : ''}',
+                      style: TextStyle(fontSize: 13, color: scheme.onSurfaceVariant),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Autoría y licencia de todas las fotos de la app.
+void showPhotoCredits(BuildContext context) {
+  final photos = AppScope.of(context).photos.byId.values.toList();
+  showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    builder: (context) => DraggableScrollableSheet(
+      expand: false,
+      initialChildSize: 0.75,
+      maxChildSize: 0.95,
+      builder: (context, controller) => ListView(
+        controller: controller,
+        padding: const EdgeInsets.fromLTRB(24, 0, 24, 32),
+        children: [
+          Text('fotos', style: Theme.of(context).textTheme.displayMedium),
+          const SizedBox(height: 8),
+          const Text(
+            'Fotos de Wikimedia Commons con licencia libre. Se pueden usar '
+            'citando a quien las hizo y su licencia.',
+          ),
+          const SizedBox(height: 16),
+          for (final p in photos)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 14),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(p.title, style: const TextStyle(fontWeight: FontWeight.w800)),
+                  Text('${p.author} · ${p.license}'),
+                  Text(p.source, style: monoLabel(size: 10)),
+                ],
+              ),
+            ),
+        ],
+      ),
+    ),
+  );
 }

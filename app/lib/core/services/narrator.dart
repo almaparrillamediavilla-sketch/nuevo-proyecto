@@ -61,10 +61,7 @@ class DeviceNarrator implements Narrator {
   }
 
   @override
-  Future<bool> speak(
-    String text, {
-    void Function(int offset)? onProgress,
-  }) async {
+  Future<bool> speak(String text, {void Function(int offset)? onProgress}) async {
     _finish(false);
     final completer = Completer<bool>();
     _current = completer;

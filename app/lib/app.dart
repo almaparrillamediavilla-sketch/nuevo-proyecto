@@ -46,7 +46,7 @@ class _AppShellState extends State<AppShell> {
     final Widget body;
     if (state.loadError != null) {
       body = _LoadError(error: state.loadError!);
-    } else if (state.route == null) {
+    } else if (!state.loaded) {
       body = const Center(child: CircularProgressIndicator());
     } else {
       body = IndexedStack(
@@ -88,10 +88,7 @@ class _LoadError extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text(
-              'No se ha podido cargar la ruta.',
-              style: Theme.of(context).textTheme.titleLarge,
-            ),
+            Text('No se ha podido cargar la ruta.', style: Theme.of(context).textTheme.titleLarge),
             const SizedBox(height: 8),
             Text('$error', textAlign: TextAlign.center),
           ],

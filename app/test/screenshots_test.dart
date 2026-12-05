@@ -46,7 +46,9 @@ Future<void> _loadFonts() async {
   ]);
   await load('SpaceMono', ['assets/fonts/SpaceMono-400.ttf', 'assets/fonts/SpaceMono-700.ttf']);
   final root = Platform.environment['FLUTTER_ROOT'] ?? '/home/user/sdk/flutter';
-  await load('MaterialIcons', ['$root/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf']);
+  await load('MaterialIcons', [
+    '$root/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+  ]);
 }
 
 void main() {
@@ -69,12 +71,15 @@ void main() {
   Future<AppState> appState({bool withProgress = false}) async {
     final storage = MemoryStorage();
     if (withProgress) {
-      storage.stamps['01-torre-de-la-malmuerta'] = t0;
-      storage.stamps['02-plaza-de-capuchinos'] = t0;
-      storage.points['01-torre-de-la-malmuerta'] = const GeoPoint(37.8890, -4.7740);
+      storage.stamps['pilot-r1/01-torre-de-la-malmuerta'] = t0;
+      storage.stamps['pilot-r1/02-plaza-de-capuchinos'] = t0;
+      storage.points['pilot-r1/01-torre-de-la-malmuerta'] = const GeoPoint(37.8890, -4.7740);
     }
     final state = AppState(storage: storage);
-    await state.load(() async => route, catalog: () async => catalog);
+    await state.load(
+      catalog: () async => catalog,
+      route: (entry) async => loadRealRoute(entry.scripts!),
+    );
     return state;
   }
 
@@ -82,11 +87,7 @@ void main() {
     key: const Key('shot'),
     child: AppScope(
       state: state,
-      child: MaterialApp(
-        debugShowCheckedModeBanner: false,
-        theme: buildLightTheme(),
-        home: child,
-      ),
+      child: MaterialApp(debugShowCheckedModeBanner: false, theme: buildLightTheme(), home: child),
     ),
   );
 
@@ -106,7 +107,11 @@ void main() {
       await tester.pumpAndSettle();
       await shot(tester, '01-explorar-$i');
     }
-    for (final (tab, name) in [('Mapa', '07-mapa'), ('Mis rutas', '08-mis-rutas'), ('Pasaporte', '09-pasaporte')]) {
+    for (final (tab, name) in [
+      ('Mapa', '07-mapa'),
+      ('Mis rutas', '08-mis-rutas'),
+      ('Pasaporte', '09-pasaporte'),
+    ]) {
       await tester.tap(find.byTooltip(tab));
       await tester.pumpAndSettle();
       await shot(tester, name);
@@ -130,7 +135,7 @@ void main() {
   testWidgets('ficha', (tester) async {
     phone(tester);
     final state = await appState(withProgress: true);
-    await tester.pumpWidget(frame(state, const RouteDetailPage()));
+    await tester.pumpWidget(frame(state, RouteDetailPage(route: state.playableRoutes.first)));
     await shot(tester, '02-ficha');
     await tester.drag(find.byType(CustomScrollView), const Offset(0, -520));
     await tester.pumpAndSettle();
@@ -153,7 +158,9 @@ void main() {
       paragraphGap: Duration.zero,
       segmentGap: Duration.zero,
     );
-    await tester.pumpWidget(frame(state, TourPage(controller: c)));
+    await tester.pumpWidget(
+      frame(state, TourPage(route: state.playableRoutes.first, controller: c)),
+    );
     await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
     await tester.pump();
     narrator.progress!(68);
@@ -200,7 +207,7 @@ void main() {
     phone(tester);
     final state = await appState();
     const torre = GeoPoint(37.8890, -4.7740);
-    await state.storage.savePoint('01-torre-de-la-malmuerta', torre);
+    await state.storage.savePoint('pilot-r1/01-torre-de-la-malmuerta', torre);
     final narrator = FakeNarrator(autoComplete: false);
     final location = FakeLocation();
     var now = t0;
@@ -214,24 +221,28 @@ void main() {
       paragraphGap: Duration.zero,
       segmentGap: Duration.zero,
     );
-    await tester.pumpWidget(frame(state, TourPage(controller: c)));
+    await tester.pumpWidget(
+      frame(state, TourPage(route: state.playableRoutes.first, controller: c)),
+    );
     await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
     c.nextPart();
     for (final (m, s) in [(150.0, 0), (60.0, 60)]) {
       now = t0.add(Duration(seconds: s));
-      location.controller.add(GpsReading(
-        LocationFix(position: torre.offset(m, 200), accuracy: 5, timestamp: now),
-        heading: 20,
-      ));
+      location.controller.add(
+        GpsReading(
+          LocationFix(position: torre.offset(m, 200), accuracy: 5, timestamp: now),
+          heading: 20,
+        ),
+      );
       await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
     }
     await tester.pump();
     await shot(tester, '05c-tramo-cerca');
     for (final (m, s) in [(5.0, 100), (4.0, 102)]) {
       now = t0.add(Duration(seconds: s));
-      location.controller.add(GpsReading(
-        LocationFix(position: torre.offset(m, 200), accuracy: 5, timestamp: now),
-      ));
+      location.controller.add(
+        GpsReading(LocationFix(position: torre.offset(m, 200), accuracy: 5, timestamp: now)),
+      );
       await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
     }
     await tester.pump();

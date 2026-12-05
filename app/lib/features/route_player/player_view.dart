@@ -1,8 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/app_state.dart';
+import '../../core/content/catalog.dart';
 import '../../core/content/models.dart';
 import '../../core/services/feedback.dart';
+import '../../core/ui/cover.dart';
 import '../../core/ui/pop.dart';
 import '../../core/ui/seal.dart';
 import '../../core/ui/theme.dart';
@@ -12,9 +13,10 @@ const _ordinals = ['primero', 'segundo', 'tercero', 'cuarto', 'quinto', 'sexto']
 
 /// Lo que suena: presentación, parada o cierre.
 class PlayerView extends StatelessWidget {
-  const PlayerView({super.key, required this.controller});
+  const PlayerView({super.key, required this.controller, required this.entry});
 
   final TourController controller;
+  final RouteEntry entry;
 
   @override
   Widget build(BuildContext context) {
@@ -24,10 +26,7 @@ class PlayerView extends StatelessWidget {
     final (overline, title) = switch (c.phase) {
       TourPhase.intro => ('Antes de empezar', 'Presentación'),
       TourPhase.closing => ('Final', 'Cierre'),
-      _ => (
-        'Capítulo ${_ordinals[(stop!.number - 1).clamp(0, _ordinals.length - 1)]}',
-        stop.title,
-      ),
+      _ => ('Capítulo ${_ordinals[(stop!.number - 1).clamp(0, _ordinals.length - 1)]}', stop.title),
     };
     return Column(
       children: [
@@ -35,18 +34,18 @@ class PlayerView extends StatelessWidget {
           height: 190,
           child: Stack(
             children: [
-              if (AppScope.of(context).playableEntry case final entry?)
-                Positioned(
-                  top: 16,
-                  right: 12,
-                  bottom: 16,
-                  width: 118,
-                  child: TopicArt(
-                    topic: entry.topic,
-                    kind: BlobKind.values[(stop?.number ?? 1) % BlobKind.values.length],
-                    seed: stop?.number ?? 7,
-                  ),
+              Positioned(
+                top: 16,
+                right: 12,
+                bottom: 16,
+                width: 118,
+                child: RouteCover(
+                  entry: entry,
+                  kind: BlobKind.values[(stop?.number ?? 1) % BlobKind.values.length],
+                  seed: stop?.number ?? 7,
+                  border: 4,
                 ),
+              ),
               Positioned.fill(
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(20, 0, 140, 14),
@@ -56,7 +55,11 @@ class PlayerView extends StatelessWidget {
                     children: [
                       Text(
                         overline.toUpperCase(),
-                        style: monoLabel(size: 12, weight: FontWeight.w700, color: AppColors.acento),
+                        style: monoLabel(
+                          size: 12,
+                          weight: FontWeight.w700,
+                          color: AppColors.acento,
+                        ),
                       ),
                       const SizedBox(height: 6),
                       Text(
@@ -415,7 +418,10 @@ void showTranscript(BuildContext context, TourController c) {
                 if (s.seals.isNotEmpty)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 8),
-                    child: Wrap(spacing: 6, children: [for (final n in s.seals) SealChip(n, dense: true)]),
+                    child: Wrap(
+                      spacing: 6,
+                      children: [for (final n in s.seals) SealChip(n, dense: true)],
+                    ),
                   ),
                 for (final (j, p) in s.paragraphs.indexed)
                   Padding(

@@ -60,12 +60,13 @@ flutter:
   uses-material-design: true
 
   assets:
-    # Copia de content/ (catálogo y piloto R1), generada con
+    # Copia de content/ (catálogo, rutas, audios y fotos), generada con
     # `dart run tool/sync_content.dart` (no se versiona).
     - assets/content/
     - assets/content/cities/
-    - assets/content/cordoba/r1/
-    - assets/content/cordoba/r1/audio/
+    - assets/content/routes/
+    - assets/content/audio/
+    - assets/content/photos/
     - assets/fonts/OFL-Archivo.txt
     - assets/fonts/OFL-SpaceMono.txt
 

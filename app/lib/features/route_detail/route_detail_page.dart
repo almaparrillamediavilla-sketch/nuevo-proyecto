@@ -3,26 +3,29 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/app_state.dart';
 import '../../core/content/catalog.dart';
 import '../../core/content/models.dart';
+import '../../core/ui/cover.dart';
 import '../../core/ui/pop.dart';
 import '../../core/ui/seal.dart';
 import '../../core/ui/theme.dart';
 import '../route_player/tour_page.dart';
 
-/// Ficha de la ruta R1.
+/// Ficha de una ruta que se puede recorrer.
 class RouteDetailPage extends StatelessWidget {
-  const RouteDetailPage({super.key});
+  const RouteDetailPage({super.key, required this.route});
+
+  final LoadedRoute route;
 
   @override
   Widget build(BuildContext context) {
     final state = AppScope.of(context);
-    final route = state.route!;
-    final entry = state.playableEntry;
+    final content = route.content;
+    final entry = route.entry;
     final text = Theme.of(context).textTheme;
     final scheme = Theme.of(context).colorScheme;
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          [?entry?.topic.name, ?state.city?.name].join(' · ').toUpperCase(),
+          [entry.topic.name, ?state.catalog.cityOf(entry)?.name].join(' · ').toUpperCase(),
           style: monoLabel(size: 12, color: AppColors.tinta, weight: FontWeight.w700),
         ),
       ),
@@ -32,51 +35,70 @@ class RouteDetailPage extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
             sliver: SliverList.list(
               children: [
-                if (entry != null)
-                  SizedBox(
-                    height: 230,
-                    child: Stack(
-                      clipBehavior: Clip.none,
-                      children: [
-                        Positioned.fill(
-                          child: TopicArt(topic: entry.topic, kind: BlobKind.squircle, seed: 5),
+                SizedBox(
+                  height: 230,
+                  child: Stack(
+                    clipBehavior: Clip.none,
+                    children: [
+                      Positioned.fill(
+                        child: RouteCover(entry: entry, kind: BlobKind.squircle, seed: 5),
+                      ),
+                      const Positioned(
+                        top: 8,
+                        right: 0,
+                        child: StatusSticker(RouteStatus.available, angle: 0.08),
+                      ),
+                      Positioned(
+                        left: 0,
+                        bottom: 10,
+                        child: Sticker(
+                          label: '${content.stops.length} paradas',
+                          color: AppColors.tint(entry.topic.color),
+                          icon: Icons.place_outlined,
+                          angle: -0.06,
                         ),
-                        const Positioned(
-                          top: 8,
-                          right: 0,
-                          child: StatusSticker(RouteStatus.available, angle: 0.08),
-                        ),
-                        Positioned(
-                          left: 0,
-                          bottom: 10,
-                          child: Sticker(
-                            label: '${route.stops.length} paradas',
-                            color: AppColors.tint(entry.topic.color),
-                            icon: Icons.place_outlined,
-                            angle: -0.06,
-                          ),
-                        ),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
-                const SizedBox(height: 22),
-                Text(route.title.toUpperCase(), style: posterStyle(48)),
+                ),
+                const SizedBox(height: 8),
+                PhotoCredit(entry: entry),
+                const SizedBox(height: 14),
+                Text(content.title.toUpperCase(), style: posterStyle(48)),
                 const SizedBox(height: 12),
                 Text(
                   [
-                    ?entry?.pitch,
-                    '${route.stops.length} paradas, '
-                        '${formatMinutes(route.totalDuration)} de audio y el '
+                    entry.pitch,
+                    '${content.stops.length} paradas, '
+                        '${formatMinutes(content.totalDuration)} de audio y el '
                         'móvil en el bolsillo.',
                   ].join(' '),
                   style: text.bodyLarge,
                 ),
                 const SizedBox(height: 16),
-                const _DraftNotice(),
+                if (entry.sensitive != null) ...[
+                  _Notice(
+                    icon: Icons.warning_amber_rounded,
+                    color: AppColors.amarillo,
+                    text: entry.sensitive!,
+                  ),
+                  const SizedBox(height: 10),
+                ],
+                _Notice(
+                  icon: Icons.science_outlined,
+                  color: AppColors.papel,
+                  text: route.recordings.isEmpty
+                      ? 'Versión de prueba: los guiones están en borrador y '
+                            'todavía no hay voz grabada; la lee la voz del '
+                            'propio móvil.'
+                      : 'Versión de prueba: los guiones están en borrador. La '
+                            'voz grabada es provisional y lo que todavía no '
+                            'está grabado lo lee la voz del propio móvil.',
+                ),
                 const SizedBox(height: 24),
                 Text('Cada parte del audio lleva su sello', style: text.titleMedium),
                 const SizedBox(height: 12),
-                for (final n in route.natures)
+                for (final n in content.natures)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 10),
                     child: Row(
@@ -105,15 +127,18 @@ class RouteDetailPage extends StatelessWidget {
                 const SizedBox(height: 20),
                 Text('Paradas', style: text.titleLarge),
                 const SizedBox(height: 8),
-                for (final s in route.stops) _StopRow(stop: s, marked: state.points.containsKey(s.id)),
+                for (final s in content.stops)
+                  _StopRow(stop: s, marked: state.points.containsKey(s.id)),
                 const SizedBox(height: 8),
                 ListTile(
                   contentPadding: EdgeInsets.zero,
                   leading: const Icon(Icons.menu_book_outlined),
                   title: const Text('Fuentes'),
-                  subtitle: Text('${route.sources.length} referencias y cómo se consultó cada una'),
+                  subtitle: Text(
+                    '${content.sources.length} referencias y cómo se consultó cada una',
+                  ),
                   trailing: const Icon(Icons.chevron_right),
-                  onTap: () => showSources(context, route.sources),
+                  onTap: () => showSources(context, content.sources),
                 ),
               ],
             ),
@@ -140,36 +165,37 @@ class RouteDetailPage extends StatelessWidget {
       builder: (context) => const _BeforeStartSheet(),
     );
     if (go != true || !context.mounted) return;
-    await Navigator.of(context).push(
-      MaterialPageRoute<void>(builder: (_) => const TourPage()),
-    );
+    await Navigator.of(context)
+        .push(MaterialPageRoute<void>(builder: (_) => TourPage(route: route)));
     if (context.mounted) await AppScope.of(context).refresh();
   }
 }
 
-class _DraftNotice extends StatelessWidget {
-  const _DraftNotice();
+class _Notice extends StatelessWidget {
+  const _Notice({required this.icon, required this.color, required this.text});
+
+  final IconData icon;
+  final Color color;
+  final String text;
 
   @override
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: AppColors.papel,
+        color: color,
         borderRadius: BorderRadius.circular(22),
         border: Border.all(color: AppColors.tinta, width: 1.5),
       ),
-      child: const Row(
+      child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(Icons.science_outlined, size: 22, color: AppColors.tinta),
-          SizedBox(width: 10),
+          Icon(icon, size: 22, color: AppColors.tinta),
+          const SizedBox(width: 10),
           Expanded(
             child: Text(
-              'Versión de prueba: los guiones están en borrador. La voz grabada '
-              'es provisional y lo que todavía no está grabado lo lee la voz '
-              'del propio móvil.',
-              style: TextStyle(fontSize: 14, height: 1.4, color: AppColors.tinta),
+              text,
+              style: const TextStyle(fontSize: 14, height: 1.4, color: AppColors.tinta),
             ),
           ),
         ],
@@ -187,10 +213,7 @@ class _StopRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final parts = [
-      describeNatures(stop.natures),
-      if (stop.observation != null) 'Para mirar',
-    ];
+    final parts = [describeNatures(stop.natures), if (stop.observation != null) 'Para mirar'];
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 10),
       child: Row(
@@ -200,10 +223,7 @@ class _StopRow extends StatelessWidget {
             radius: 16,
             backgroundColor: stop.optional ? scheme.surfaceContainer : scheme.primary,
             foregroundColor: stop.optional ? scheme.onSurface : scheme.onPrimary,
-            child: Text(
-              '${stop.number}',
-              style: const TextStyle(fontWeight: FontWeight.w700),
-            ),
+            child: Text('${stop.number}', style: const TextStyle(fontWeight: FontWeight.w700)),
           ),
           const SizedBox(width: 14),
           Expanded(
@@ -239,7 +259,10 @@ class _StopRow extends StatelessWidget {
           const SizedBox(width: 12),
           Text(
             formatClock(stop.duration),
-            style: TextStyle(color: scheme.onSurfaceVariant, fontFeatures: const [FontFeature.tabularFigures()]),
+            style: TextStyle(
+              color: scheme.onSurfaceVariant,
+              fontFeatures: const [FontFeature.tabularFigures()],
+            ),
           ),
         ],
       ),
@@ -249,15 +272,14 @@ class _StopRow extends StatelessWidget {
 
 /// «Leyenda, hecho documentado e interpretación».
 String describeNatures(List<Nature> natures) {
-  final labels = [
-    for (final (i, n) in natures.indexed) i == 0 ? n.label : n.label.toLowerCase(),
-  ];
+  final labels = [for (final (i, n) in natures.indexed) i == 0 ? n.label : n.label.toLowerCase()];
   if (labels.isEmpty) return 'Orientación';
   if (labels.length == 1) return labels.single;
   final last = labels.last;
   final l = last.toLowerCase();
   // «e» ante sonido /i/: «e interpretación», pero «y hecho».
-  final iSound = l.startsWith('i') ||
+  final iSound =
+      l.startsWith('i') ||
       l.startsWith('í') ||
       (l.startsWith('hi') && !l.startsWith('hie') && !l.startsWith('hia'));
   final joiner = iSound ? ' e ' : ' y ';

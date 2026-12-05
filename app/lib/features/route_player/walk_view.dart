@@ -44,11 +44,7 @@ class WalkView extends StatelessWidget {
         ),
         const SizedBox(height: 24),
         Center(
-          child: _Compass(
-            number: stop.number,
-            turn: c.turnToTarget,
-            approaching: c.approaching,
-          ),
+          child: _Compass(number: stop.number, turn: c.turnToTarget, approaching: c.approaching),
         ),
         const SizedBox(height: 24),
         if (access != null && access != LocationAccess.granted)
@@ -119,8 +115,9 @@ class WalkView extends StatelessWidget {
         : 'La distancia se medirá cuando marques el punto de esta parada.';
   }
 
-  static String _meters(double d) =>
-      d >= 1000 ? '${(d / 1000).toStringAsFixed(1).replaceAll('.', ',')} km' : '${(d / 10).round() * 10} m';
+  static String _meters(double d) => d >= 1000
+      ? '${(d / 1000).toStringAsFixed(1).replaceAll('.', ',')} km'
+      : '${(d / 10).round() * 10} m';
 
   Future<void> _confirmSkip(BuildContext context) async {
     final skip = await showDialog<bool>(
@@ -133,10 +130,7 @@ class WalkView extends StatelessWidget {
             onPressed: () => Navigator.of(context).pop(false),
             child: const Text('Cancelar'),
           ),
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(true),
-            child: const Text('Saltar'),
-          ),
+          TextButton(onPressed: () => Navigator.of(context).pop(true), child: const Text('Saltar')),
         ],
       ),
     );
@@ -297,8 +291,7 @@ class OptionalView extends StatelessWidget {
           const SizedBox(height: 6),
           Text(stop.title, style: Theme.of(context).textTheme.headlineMedium),
           const SizedBox(height: 12),
-          if (stop.walkNote != null)
-            Text(stop.walkNote!, style: const TextStyle(fontSize: 16)),
+          if (stop.walkNote != null) Text(stop.walkNote!, style: const TextStyle(fontSize: 16)),
           const SizedBox(height: 8),
           Text(
             '${formatClock(stop.duration)} de audio',

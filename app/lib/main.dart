@@ -13,9 +13,10 @@ void main() {
   final state = AppState(storage: PrefsStorage());
   final content = ContentRepository();
   state.load(
-    content.loadPilotRoute,
     catalog: content.loadCatalog,
+    route: content.loadRoute,
     recordings: content.loadRecordings,
+    photos: content.loadPhotos,
   );
   runApp(RutaApp(state: state));
 }

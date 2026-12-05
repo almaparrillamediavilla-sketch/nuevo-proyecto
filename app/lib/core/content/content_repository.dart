@@ -4,51 +4,58 @@ import 'package:flutter/services.dart';
 
 import 'catalog.dart';
 import 'models.dart';
+import 'photos.dart';
 import 'recordings.dart';
 import 'script_parser.dart';
 
-/// Carga la ruta del piloto desde los recursos de la app.
+/// Carga el catálogo, las rutas y sus grabaciones desde los recursos de la
+/// app, copiados de content/ con `dart run tool/sync_content.dart`.
 ///
-/// Los archivos son una copia de content/cities/cordoba/pilot-r1, hecha con
-/// `dart run tool/sync_content.dart`.
+/// La copia aplana las carpetas: el guion `content/cities/<ciudad>/<ruta>/X.md`
+/// queda en `assets/content/routes/<ruta>--X.md`, y sus audios en
+/// `assets/content/audio/<ruta>--X`.
 class ContentRepository {
   ContentRepository({AssetBundle? bundle}) : _bundle = bundle ?? rootBundle;
 
   final AssetBundle _bundle;
-  static const _base = 'assets/content/cordoba/r1';
-  static const audioDir = '$_base/audio';
+  static const routesDir = 'assets/content/routes';
+  static const audioDir = 'assets/content/audio';
+  static const photosDir = 'assets/content/photos';
 
-  static const stopFiles = [
-    '01-torre-de-la-malmuerta',
-    '02-plaza-de-capuchinos',
-    '03-cuesta-del-bailio',
-    '04-plaza-del-potro',
-  ];
+  Future<Map<String, Object?>> _json(String path) async =>
+      jsonDecode(await _bundle.loadString(path)) as Map<String, Object?>;
 
   /// Temáticas, ciudades y rutas. Solo se leen las ciudades activas.
   Future<Catalog> loadCatalog() async {
-    Future<Map<String, Object?>> json(String path) async =>
-        jsonDecode(await _bundle.loadString(path)) as Map<String, Object?>;
-    final index = await json('assets/content/catalog.json');
+    final index = await _json('assets/content/catalog.json');
     final cities = <String, Map<String, Object?>>{};
     for (final c in index['cities'] as List) {
       final city = c as Map<String, Object?>;
       if (city['status'] != CityStatus.active.key) continue;
       final id = city['id'] as String;
-      cities[id] = await json('assets/content/cities/$id.json');
+      cities[id] = await _json('assets/content/cities/$id.json');
     }
     return Catalog.parse(index, (id) => cities[id]!);
   }
 
-  Future<RouteContent> loadPilotRoute() async {
-    const parser = ScriptParser();
-    Future<String> read(String name) => _bundle.loadString('$_base/$name.md');
+  /// Fotos con su autoría y licencia.
+  Future<PhotoIndex> loadPhotos() async {
+    try {
+      return PhotoIndex.parse(await _json('$photosDir/photos.json'), dir: photosDir);
+    } on Object {
+      return PhotoIndex.empty;
+    }
+  }
+
+  /// Guiones de una ruta que se puede recorrer.
+  Future<RouteContent> loadRoute(RouteEntry entry) async {
+    final key = entry.scripts!;
+    final index = await _json('$routesDir/index.json');
+    final files = (index[key] as List?)?.cast<String>();
+    if (files == null) throw FormatException('No están los guiones de $key');
     return buildRoute(
-      parser: parser,
-      readme: await read('README'),
-      intro: await read('00-presentacion'),
-      stops: {for (final f in stopFiles) f: await read(f)},
-      closing: await read('05-cierre'),
+      key: key,
+      files: {for (final f in files) f: await _bundle.loadString('$routesDir/$key--$f')},
     );
   }
 
@@ -57,7 +64,7 @@ class ContentRepository {
   Future<Recordings> loadRecordings(RouteContent route) async {
     final String manifest;
     try {
-      manifest = await _bundle.loadString('$audioDir/manifest.json');
+      manifest = await _bundle.loadString('$audioDir/${route.key}--manifest.json');
     } on Object {
       return Recordings.empty;
     }
@@ -65,32 +72,53 @@ class ContentRepository {
     return Recordings.fromManifest(
       jsonDecode(manifest) as Map<String, Object?>,
       route,
-      assetDir: audioDir,
+      asset: (file) => '$audioDir/${route.key}--$file',
       available: assets.toSet(),
     );
   }
 
-  /// Construye la ruta a partir del texto de los archivos (también en pruebas).
+  /// Construye la ruta a partir de sus archivos (también en pruebas):
+  /// `README.md`, la presentación `00-…`, las paradas `NN-…` y el cierre,
+  /// el archivo cuyo nombre contiene «cierre».
   static RouteContent buildRoute({
-    required ScriptParser parser,
-    required String readme,
-    required String intro,
-    required Map<String, String> stops,
-    required String closing,
+    required String key,
+    required Map<String, String> files,
+    ScriptParser parser = const ScriptParser(),
   }) {
-    final closingStop = parser.parseStop('05-cierre', closing);
-    final full = closingStop.segments.firstWhere(
-      (s) => !s.label.contains('sin la plaza'),
-    );
-    final short = closingStop.segments.firstWhere(
-      (s) => s.label.contains('sin la plaza'),
-    );
+    String? readme;
+    MapEntry<String, String>? intro;
+    MapEntry<String, String>? closing;
+    final stops = <MapEntry<String, String>>[];
+    for (final e in files.entries) {
+      final name = e.key.replaceAll(RegExp(r'\.md$'), '');
+      if (e.key == 'README.md') {
+        readme = e.value;
+      } else if (name.contains('cierre')) {
+        closing = MapEntry(name, e.value);
+      } else if (name.startsWith('00-')) {
+        intro = MapEntry(name, e.value);
+      } else if (RegExp(r'^\d\d-').hasMatch(name)) {
+        stops.add(MapEntry(name, e.value));
+      }
+    }
+    if (readme == null || intro == null || closing == null || stops.isEmpty) {
+      throw FormatException(
+        'A la ruta $key le falta el README, la presentación, el cierre o las paradas',
+      );
+    }
+    stops.sort((a, b) => a.key.compareTo(b.key));
+    final closingStop = parser.parseStop('$key/${closing.key}', closing.value);
+    final segments = closingStop.segments;
+    final short = segments.where((s) => s.label.toLowerCase().contains('sin ')).firstOrNull;
+    final full = segments.firstWhere((s) => s != short);
     return RouteContent(
+      key: key,
       title: parser.parseRouteTitle(readme),
-      intro: parser.parseStop('00-presentacion', intro),
-      stops: [for (final e in stops.entries) parser.parseStop(e.key, e.value)],
+      intro: parser.parseStop('$key/${intro.key}', intro.value),
+      stops: [for (final e in stops) parser.parseStop('$key/${e.key}', e.value)],
       closingFull: full,
-      closingShort: short,
+      closingShort: short ?? full,
+      closingFile: closing.key,
       sources: parser.parseSources(readme),
     );
   }

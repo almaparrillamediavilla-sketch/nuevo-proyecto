@@ -25,6 +25,7 @@ class Segment {
     required this.label,
     required this.natures,
     required this.paragraphs,
+    this.speakers = const [],
   });
 
   /// Número del guion, por ejemplo «1.3».
@@ -34,8 +35,17 @@ class Segment {
   final String label;
   final List<Nature> natures;
 
-  /// Texto locutado, por párrafos.
+  /// Texto locutado, por párrafos, sin las acotaciones de interpretación.
   final List<String> paragraphs;
+
+  /// Personaje que dice cada párrafo en las escenas (`**Nombre:**` en el
+  /// guion); vacío o `null` si lo dice el narrador.
+  final List<String?> speakers;
+
+  String? speakerOf(int paragraph) => paragraph < speakers.length ? speakers[paragraph] : null;
+
+  /// Fuentes que cita el rótulo («Hecho documentado · F2, F7» → F2 y F7).
+  List<String> get sourceIds => [for (final m in RegExp(r'\bF\d+\b').allMatches(label)) m[0]!];
 
   int get wordCount => paragraphs.fold(0, (n, p) => n + countWords(p));
 
@@ -60,8 +70,12 @@ class StopContent {
     this.optional = false,
   });
 
-  /// Identificador estable: el nombre del archivo sin extensión.
+  /// Identificador estable y único entre rutas: la carpeta de la ruta, una
+  /// barra y el nombre del archivo sin extensión (`pilot-r1/01-torre…`).
   final String id;
+
+  /// Nombre del archivo sin extensión (el bloque de la grabación).
+  String get file => id.substring(id.lastIndexOf('/') + 1);
   final int number;
   final String title;
   final ActivationMode mode;
@@ -91,7 +105,7 @@ class StopContent {
   }
 }
 
-/// Fuente citada en el README del piloto.
+/// Fuente citada en el README de la ruta.
 class Source {
   const Source({
     required this.id,
@@ -111,32 +125,37 @@ class Source {
 /// Una ruta completa con su presentación, paradas y cierre.
 class RouteContent {
   const RouteContent({
+    required this.key,
     required this.title,
     required this.intro,
     required this.stops,
     required this.closingFull,
     required this.closingShort,
     required this.sources,
+    this.closingFile = 'cierre',
   });
 
+  /// Carpeta de los guiones (`scripts` en city.json), única entre rutas.
+  final String key;
   final String title;
   final StopContent intro;
   final List<StopContent> stops;
 
-  /// Cierre con la parada opcional y sin ella.
+  /// Cierre con la parada opcional y sin ella (el mismo si no hay opcional).
   final Segment closingFull;
   final Segment closingShort;
   final List<Source> sources;
+
+  /// Nombre del archivo del cierre, sin extensión.
+  final String closingFile;
 
   List<StopContent> get mainStops => [
     for (final s in stops)
       if (!s.optional) s,
   ];
 
-  Duration get totalDuration => stops.fold(
-    intro.duration + const Duration(seconds: 30),
-    (d, s) => d + s.duration,
-  );
+  Duration get totalDuration =>
+      stops.fold(intro.duration + const Duration(seconds: 30), (d, s) => d + s.duration);
 
   List<Nature> get natures {
     final out = <Nature>[];
@@ -149,5 +168,4 @@ class RouteContent {
   }
 }
 
-int countWords(String text) =>
-    RegExp(r"[\p{L}\p{N}]+", unicode: true).allMatches(text).length;
+int countWords(String text) => RegExp(r"[\p{L}\p{N}]+", unicode: true).allMatches(text).length;

@@ -39,12 +39,18 @@ class ScriptParser {
     String? id;
     String? label;
     var paragraphs = <String>[];
+    var speakers = <String?>[];
     var current = StringBuffer();
+    String? speaker;
 
     void closeParagraph() {
       final text = current.toString().trim();
-      if (text.isNotEmpty) paragraphs.add(text);
+      if (text.isNotEmpty) {
+        paragraphs.add(text);
+        speakers.add(speaker);
+      }
       current = StringBuffer();
+      speaker = null;
     }
 
     void closeSegment() {
@@ -56,10 +62,12 @@ class ScriptParser {
             label: label!,
             natures: naturesOf(label),
             paragraphs: paragraphs,
+            speakers: speakers.any((s) => s != null) ? speakers : const [],
           ),
         );
       }
       paragraphs = <String>[];
+      speakers = <String?>[];
     }
 
     for (final raw in lines) {
@@ -70,12 +78,21 @@ class ScriptParser {
         id = parts.first.trim();
         label = parts.length > 1 ? _plain(parts[1].trim()) : '';
       } else if (line.startsWith('>')) {
-        final text = line.substring(1).trim();
+        var text = line.substring(1).trim();
         if (text.isEmpty) {
           closeParagraph();
         } else {
+          if (current.isEmpty) {
+            final who = _speaker.firstMatch(text);
+            if (who != null) {
+              speaker = who.group(1)!.trim();
+              text = who.group(2)!;
+            }
+          }
+          final spoken = spokenText(_plain(text));
+          if (spoken.isEmpty) continue;
           if (current.isNotEmpty) current.write(' ');
-          current.write(_plain(text));
+          current.write(spoken);
         }
       } else if (line.isEmpty) {
         closeParagraph();
@@ -110,6 +127,14 @@ class ScriptParser {
     return quoted?.group(1) ?? heading.substring(2).trim();
   }
 
+  static final _speaker = RegExp(r'^\*\*([^*:]+):\*\*\s*(.*)$');
+  static final _direction = RegExp(r'\[[^\]]*\](?!\()\s*');
+
+  /// Texto sin las acotaciones entre corchetes (`[tense]`, `[whispers]`…),
+  /// que solo sirven para grabar la voz.
+  static String spokenText(String text) =>
+      text.replaceAll(_direction, '').replaceAll(RegExp(r'\s{2,}'), ' ').trim();
+
   static List<Nature> naturesOf(String label) {
     final l = label.toLowerCase();
     return [
@@ -143,10 +168,7 @@ class ScriptParser {
   Duration _duration(String? value) {
     final m = RegExp(r'(\d+) min (\d+) s').firstMatch(value ?? '');
     if (m == null) return Duration.zero;
-    return Duration(
-      minutes: int.parse(m.group(1)!),
-      seconds: int.parse(m.group(2)!),
-    );
+    return Duration(minutes: int.parse(m.group(1)!), seconds: int.parse(m.group(2)!));
   }
 
   String? _firstSentence(String? value) {

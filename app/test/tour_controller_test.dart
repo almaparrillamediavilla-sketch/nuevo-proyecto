@@ -89,9 +89,8 @@ void main() {
     segmentGap: Duration.zero,
   );
 
-  GpsReading at(GeoPoint p, {double accuracy = 5}) => GpsReading(
-    LocationFix(position: p, accuracy: accuracy, timestamp: now),
-  );
+  GpsReading at(GeoPoint p, {double accuracy = 5}) =>
+      GpsReading(LocationFix(position: p, accuracy: accuracy, timestamp: now));
 
   setUp(() {
     now = t0;
@@ -117,7 +116,7 @@ void main() {
     final sub = c.notices.listen(notices.add);
     await c.iAmHere();
     await settle();
-    expect(storage.points.keys, ['01-torre-de-la-malmuerta']);
+    expect(storage.points.keys, ['pilot-r1/01-torre-de-la-malmuerta']);
     expect(notices.single, startsWith('Punto guardado'));
     expect(narrator.spoken, contains(startsWith('Delante de ti tienes una torre')));
     expect(c.phase, TourPhase.walking);
@@ -141,9 +140,9 @@ void main() {
     expect(narrator.spoken.last, contains('¿esto se cuenta, o se sabe?'));
     expect(narrator.spoken.join(' '), isNot(contains('Cervantes metió')));
     expect(storage.stamps.keys, [
-      '01-torre-de-la-malmuerta',
-      '02-plaza-de-capuchinos',
-      '03-cuesta-del-bailio',
+      'pilot-r1/01-torre-de-la-malmuerta',
+      'pilot-r1/02-plaza-de-capuchinos',
+      'pilot-r1/03-cuesta-del-bailio',
     ]);
     await sub.cancel();
     c.dispose();
@@ -170,7 +169,7 @@ void main() {
 
   test('llegada detectada por GPS en una parada con confirmación', () async {
     const torre = GeoPoint(37.8890, -4.7740);
-    storage.points['01-torre-de-la-malmuerta'] = torre;
+    storage.points['pilot-r1/01-torre-de-la-malmuerta'] = torre;
     final c = make();
     await c.start();
     await settle();
@@ -197,7 +196,7 @@ void main() {
 
   test('una llegada durante la presentación espera a que termine', () async {
     const torre = GeoPoint(37.8890, -4.7740);
-    storage.points['01-torre-de-la-malmuerta'] = torre;
+    storage.points['pilot-r1/01-torre-de-la-malmuerta'] = torre;
     narrator.autoComplete = false;
     final c = make();
     await c.start();

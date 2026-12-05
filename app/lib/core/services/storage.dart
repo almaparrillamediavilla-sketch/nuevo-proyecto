@@ -59,9 +59,7 @@ class PrefsStorage implements AppStorage {
     stamps.putIfAbsent(stopId, () => at);
     await (await _prefs).setString(
       _stampsKey,
-      jsonEncode({
-        for (final e in stamps.entries) e.key: e.value.toIso8601String(),
-      }),
+      jsonEncode({for (final e in stamps.entries) e.key: e.value.toIso8601String()}),
     );
   }
 }
@@ -75,8 +73,7 @@ class MemoryStorage implements AppStorage {
   Future<Map<String, GeoPoint>> loadPoints() async => Map.of(points);
 
   @override
-  Future<void> savePoint(String stopId, GeoPoint point) async =>
-      points[stopId] = point;
+  Future<void> savePoint(String stopId, GeoPoint point) async => points[stopId] = point;
 
   @override
   Future<void> clearPoints() async => points.clear();
@@ -85,6 +82,5 @@ class MemoryStorage implements AppStorage {
   Future<Map<String, DateTime>> loadStamps() async => Map.of(stamps);
 
   @override
-  Future<void> addStamp(String stopId, DateTime at) async =>
-      stamps.putIfAbsent(stopId, () => at);
+  Future<void> addStamp(String stopId, DateTime at) async => stamps.putIfAbsent(stopId, () => at);
 }

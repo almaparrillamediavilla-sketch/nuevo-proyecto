@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -6,16 +7,15 @@ import 'package:ruta_app/core/content/models.dart';
 import 'package:ruta_app/core/content/script_parser.dart';
 import 'package:trigger_engine/trigger_engine.dart';
 
-/// Lee los guiones reales del repositorio (no la copia de assets).
-RouteContent loadRealRoute() {
-  const dir = '../content/cities/cordoba/pilot-r1';
-  String read(String name) => File('$dir/$name.md').readAsStringSync();
+/// Lee los guiones reales de una ruta del repositorio (no la copia de assets).
+RouteContent loadRealRoute([String key = 'pilot-r1', String city = 'cordoba']) {
+  final dir = Directory('../content/cities/$city/$key');
   return ContentRepository.buildRoute(
-    parser: const ScriptParser(),
-    readme: read('README'),
-    intro: read('00-presentacion'),
-    stops: {for (final f in ContentRepository.stopFiles) f: read(f)},
-    closing: read('05-cierre'),
+    key: key,
+    files: {
+      for (final f in dir.listSync().whereType<File>())
+        if (f.path.endsWith('.md')) f.uri.pathSegments.last: f.readAsStringSync(),
+    },
   );
 }
 
@@ -48,14 +48,7 @@ void main() {
 
   test('segmentos y naturalezas', () {
     final torre = route.stops.first;
-    expect(torre.segments.map((s) => s.id), [
-      '1.1',
-      '1.2',
-      '1.3',
-      '1.4',
-      '1.5',
-      '1.6',
-    ]);
+    expect(torre.segments.map((s) => s.id), ['1.1', '1.2', '1.3', '1.4', '1.5', '1.6']);
     expect(torre.segments[1].natures, [Nature.legend]);
     expect(torre.segments[4].natures, [Nature.documented, Nature.legend]);
     expect(torre.segments[5].natures, [Nature.interpretation]);
@@ -110,5 +103,89 @@ void main() {
 
   test('la duración total ronda los 10 minutos', () {
     expect(route.totalDuration.inMinutes, inInclusiveRange(9, 10));
+  });
+
+  group('dirección de locución y diálogos', () {
+    const stop = """# 09 · Prueba
+
+| Campo | Valor |
+|---|---|
+| Modo de activación | Manual |
+| Duración estimada | ≈ 0 min 30 s |
+
+## Guion
+
+### 9.1 · Recreación · F1
+
+> [whispers] Es de noche. [slowly] Nadie ve nada, dice [F1](fuentes.md).
+>
+> **Alcaide:** [deep voice] ¡Abrid la puerta!
+>
+> **Narradora:** Y la puerta no se abre.
+>
+> Silencio.
+""";
+
+    test('las marcas entre corchetes no se leen ni se ven', () {
+      expect(
+        ScriptParser.spokenText('[whispers] Es de noche. [slowly] Nadie ve nada.'),
+        'Es de noche. Nadie ve nada.',
+      );
+      final seg = const ScriptParser().parseStop('x/09-prueba', stop).segments.single;
+      expect(seg.paragraphs.first, 'Es de noche. Nadie ve nada, dice F1.');
+      expect(seg.paragraphs[1], '¡Abrid la puerta!');
+    });
+
+    test('cada párrafo sabe quién habla', () {
+      final seg = const ScriptParser().parseStop('x/09-prueba', stop).segments.single;
+      expect(
+        [for (var i = 0; i < seg.paragraphs.length; i++) seg.speakerOf(i)],
+        [null, 'Alcaide', 'Narradora', null],
+      );
+      expect(seg.paragraphs[2], 'Y la puerta no se abre.');
+    });
+  });
+
+  group('todas las rutas que se pueden recorrer', () {
+    final city = jsonDecode(
+      File('../content/cities/cordoba/city.json').readAsStringSync(),
+    ) as Map<String, Object?>;
+    final keys = [
+      for (final r in city['routes'] as List)
+        if ((r as Map)['scripts'] case final String key) key,
+    ];
+
+    test('hay al menos una', () => expect(keys, contains('pilot-r1')));
+
+    for (final key in keys) {
+      test(key, () {
+        final r = loadRealRoute(key);
+        expect(r.title, isNotEmpty);
+        expect(r.stops, isNotEmpty);
+        expect(r.sources, isNotEmpty);
+        final ids = <String>{};
+        for (final stop in [r.intro, ...r.stops]) {
+          expect(stop.id, startsWith('$key/'));
+          expect(ids.add(stop.id), isTrue, reason: stop.id);
+          expect(stop.segments, isNotEmpty, reason: stop.id);
+          expect(stop.duration, greaterThan(Duration.zero), reason: stop.id);
+          for (final s in stop.segments) {
+            expect(s.paragraphs, isNotEmpty, reason: '${stop.id} ${s.id}');
+            for (final p in s.paragraphs) {
+              expect(p, isNot(contains('[')), reason: '${stop.id} ${s.id}: $p');
+              expect(p, isNot(contains('*')), reason: '${stop.id} ${s.id}: $p');
+            }
+          }
+        }
+        final sourceIds = {for (final s in r.sources) s.id};
+        for (final stop in [r.intro, ...r.stops]) {
+          for (final s in stop.segments) {
+            for (final f in s.sourceIds) {
+              expect(sourceIds, contains(f), reason: '${stop.id} ${s.id} cita $f');
+            }
+          }
+        }
+      });
+    }
   });
 }

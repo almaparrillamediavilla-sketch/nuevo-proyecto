@@ -34,8 +34,7 @@ class GeolocatorLocationSource implements LocationSource {
       permission = await Geolocator.requestPermission();
     }
     return switch (permission) {
-      LocationPermission.whileInUse ||
-      LocationPermission.always => LocationAccess.granted,
+      LocationPermission.whileInUse || LocationPermission.always => LocationAccess.granted,
       LocationPermission.deniedForever => LocationAccess.deniedForever,
       _ => LocationAccess.denied,
     };

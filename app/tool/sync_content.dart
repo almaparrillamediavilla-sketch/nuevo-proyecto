@@ -1,55 +1,96 @@
-// Copia el catálogo (temáticas, ciudades y rutas), los guiones del piloto R1
-// y sus grabaciones a los recursos de la app.
+// Copia el contenido a los recursos de la app: el catálogo, los guiones y
+// audios de cada ruta que se puede recorrer y las fotos.
 //
 // Uso, desde app/:  dart run tool/sync_content.dart
 //
-// La fuente de verdad es content/cities/cordoba/pilot-r1 (contenido como
-// código, ADR-010). La copia en assets/ no se versiona.
+// La fuente de verdad es content/ (contenido como código, ADR-010). La copia
+// en assets/ no se versiona. Las carpetas se aplanan para no tener que
+// declarar cada ruta en pubspec.yaml:
+//   content/cities/<ciudad>/<guiones>/X.md     → assets/content/routes/<guiones>--X.md
+//   content/cities/<ciudad>/<guiones>/audio/X  → assets/content/audio/<guiones>--X
+//   content/photos/X                           → assets/content/photos/X
+// y assets/content/routes/index.json dice qué archivos tiene cada ruta.
+import 'dart:convert';
 import 'dart:io';
 
 void main() {
-  final source = Directory('../content/cities/cordoba/pilot-r1');
-  final target = Directory('assets/content/cordoba/r1');
-  if (!source.existsSync()) {
-    stderr.writeln('No encuentro ${source.path}. Ejecuta el script desde app/.');
+  final content = Directory('../content');
+  if (!File('${content.path}/catalog.json').existsSync()) {
+    stderr.writeln('No encuentro ../content. Ejecuta el script desde app/.');
     exitCode = 1;
     return;
   }
-  if (target.existsSync()) target.deleteSync(recursive: true);
-  target.createSync(recursive: true);
-  var n = 0;
-  for (final f in source.listSync().whereType<File>()) {
-    if (!f.path.endsWith('.md')) continue;
-    f.copySync('${target.path}/${f.uri.pathSegments.last}');
-    n++;
+  Directory fresh(String path) {
+    final d = Directory(path);
+    if (d.existsSync()) d.deleteSync(recursive: true);
+    return d..createSync(recursive: true);
   }
-  // Grabaciones: el manifiesto siempre (pubspec.yaml declara la carpeta) y los
-  // audios que haya.
-  final audioSource = Directory('${source.path}/audio');
-  final audioTarget = Directory('${target.path}/audio')..createSync();
+
+  // Restos del formato anterior (una sola ruta en assets/content/cordoba).
+  final old = Directory('assets/content/cordoba');
+  if (old.existsSync()) old.deleteSync(recursive: true);
+
+  final cities = fresh('assets/content/cities');
+  final routes = fresh('assets/content/routes');
+  final audio = fresh('assets/content/audio');
+  final photos = fresh('assets/content/photos');
+  File('${content.path}/catalog.json').copySync('assets/content/catalog.json');
+
+  final index = <String, List<String>>{};
   var audios = 0;
-  if (audioSource.existsSync()) {
-    for (final f in audioSource.listSync().whereType<File>()) {
-      final name = f.uri.pathSegments.last;
-      if (name != 'manifest.json' && !name.endsWith('.mp3')) continue;
-      f.copySync('${audioTarget.path}/$name');
-      if (name.endsWith('.mp3')) audios++;
+  for (final dir in Directory('${content.path}/cities').listSync().whereType<Directory>()) {
+    final cityFile = File('${dir.path}/city.json');
+    if (!cityFile.existsSync()) continue;
+    final cityId = dir.uri.pathSegments.where((s) => s.isNotEmpty).last;
+    cityFile.copySync('${cities.path}/$cityId.json');
+    final city = jsonDecode(cityFile.readAsStringSync()) as Map<String, Object?>;
+    for (final r in city['routes'] as List) {
+      final key = (r as Map<String, Object?>)['scripts'] as String?;
+      if (key == null) continue;
+      if (index.containsKey(key)) {
+        stderr.writeln('Dos rutas usan la carpeta de guiones $key');
+        exitCode = 1;
+        return;
+      }
+      final source = Directory('${dir.path}/$key');
+      if (!source.existsSync()) {
+        stderr.writeln('Falta la carpeta ${source.path}');
+        exitCode = 1;
+        return;
+      }
+      final files = [
+        for (final f in source.listSync().whereType<File>())
+          if (f.path.endsWith('.md')) f.uri.pathSegments.last,
+      ]..sort();
+      for (final f in files) {
+        File('${source.path}/$f').copySync('${routes.path}/$key--$f');
+      }
+      index[key] = files;
+      final audioSource = Directory('${source.path}/audio');
+      if (!audioSource.existsSync()) continue;
+      for (final f in audioSource.listSync().whereType<File>()) {
+        final name = f.uri.pathSegments.last;
+        if (name != 'manifest.json' && !name.endsWith('.mp3')) continue;
+        f.copySync('${audio.path}/$key--$name');
+        if (name.endsWith('.mp3')) audios++;
+      }
     }
   }
-  // Catálogo: el índice y el city.json de cada ciudad, en una sola carpeta.
-  final catalogTarget = Directory('assets/content/cities');
-  if (catalogTarget.existsSync()) catalogTarget.deleteSync(recursive: true);
-  catalogTarget.createSync(recursive: true);
-  File('../content/catalog.json').copySync('assets/content/catalog.json');
-  var cities = 0;
-  for (final dir in Directory('../content/cities').listSync().whereType<Directory>()) {
-    final city = File('${dir.path}/city.json');
-    if (!city.existsSync()) continue;
-    city.copySync('${catalogTarget.path}/${dir.uri.pathSegments.where((s) => s.isNotEmpty).last}.json');
-    cities++;
+  File('${routes.path}/index.json')
+      .writeAsStringSync(const JsonEncoder.withIndent('  ').convert(index));
+
+  var pics = 0;
+  final photoSource = Directory('${content.path}/photos');
+  if (photoSource.existsSync()) {
+    for (final f in photoSource.listSync().whereType<File>()) {
+      final name = f.uri.pathSegments.last;
+      if (name != 'photos.json' && !name.endsWith('.jpg')) continue;
+      f.copySync('${photos.path}/$name');
+      if (name.endsWith('.jpg')) pics++;
+    }
   }
   stdout.writeln(
-    'Copiados el catálogo ($cities ${cities == 1 ? 'ciudad' : 'ciudades'}), '
-    '$n guiones y $audios audios',
+    'Copiados el catálogo, ${index.length} '
+    '${index.length == 1 ? 'ruta' : 'rutas'}, $audios audios y $pics fotos',
   );
 }

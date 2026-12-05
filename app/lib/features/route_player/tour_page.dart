@@ -15,7 +15,9 @@ import 'walk_view.dart';
 
 /// Modo recorrido: pantalla oscura con el tinte de la temática (Misterio).
 class TourPage extends StatefulWidget {
-  const TourPage({super.key, this.controller});
+  const TourPage({super.key, required this.route, this.controller});
+
+  final LoadedRoute route;
 
   /// Para pruebas y capturas; si falta, se crea con los servicios del móvil.
   final TourController? controller;
@@ -37,8 +39,8 @@ class _TourPageState extends State<TourPage> {
     final c =
         widget.controller ??
         TourController(
-          route: state.route!,
-          narrator: _narrator(state),
+          route: widget.route.content,
+          narrator: _narrator(widget.route),
           location: GeolocatorLocationSource(),
           storage: state.storage,
           feedback: HapticTourFeedback(),
@@ -53,10 +55,10 @@ class _TourPageState extends State<TourPage> {
     unawaited(c.start());
   }
 
-  Narrator _narrator(AppState state) {
-    if (state.recordings.isEmpty) return DeviceNarrator();
+  Narrator _narrator(LoadedRoute route) {
+    if (route.recordings.isEmpty) return DeviceNarrator();
     return RecordedNarrator(
-      recordings: state.recordings,
+      recordings: route.recordings,
       player: _player = JustAudioClipPlayer(),
       fallback: DeviceNarrator(),
     );
@@ -133,7 +135,7 @@ class _TourPageState extends State<TourPage> {
   Widget _body(TourController c) => switch (c.phase) {
     TourPhase.intro ||
     TourPhase.atStop ||
-    TourPhase.closing => PlayerView(controller: c),
+    TourPhase.closing => PlayerView(controller: c, entry: widget.route.entry),
     TourPhase.walking => WalkView(controller: c),
     TourPhase.arrived => ArrivedView(controller: c),
     TourPhase.askOptional => OptionalView(controller: c),
@@ -154,8 +156,7 @@ class TourHeader extends StatelessWidget {
     return switch (c.phase) {
       TourPhase.intro => 'Presentación',
       TourPhase.atStop => 'Parada ${c.targetStop.number} de $n',
-      TourPhase.walking ||
-      TourPhase.arrived => 'Camino de la parada ${c.targetStop.number}',
+      TourPhase.walking || TourPhase.arrived => 'Camino de la parada ${c.targetStop.number}',
       TourPhase.askOptional => 'Parada opcional',
       TourPhase.closing => 'Cierre',
       TourPhase.finished => 'Recorrido completado',
@@ -204,7 +205,13 @@ class TourHeader extends StatelessWidget {
               children: [
                 for (final (i, s) in c.route.stops.indexed) ...[
                   if (i > 0) const SizedBox(width: 6),
-                  Expanded(child: _StopTick(done: c.completed.contains(s.id), current: _isCurrent(i), optional: s.optional)),
+                  Expanded(
+                    child: _StopTick(
+                      done: c.completed.contains(s.id),
+                      current: _isCurrent(i),
+                      optional: s.optional,
+                    ),
+                  ),
                 ],
               ],
             ),
@@ -246,7 +253,11 @@ class _StopTick extends StatelessWidget {
             return Row(
               children: [
                 for (var i = 0; i < dashes; i++) ...[
-                  Container(width: 6, height: 4, decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(2))),
+                  Container(
+                    width: 6,
+                    height: 4,
+                    decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(2)),
+                  ),
                   const SizedBox(width: 4),
                 ],
               ],

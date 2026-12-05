@@ -27,14 +27,14 @@ class RecordedClip {
 
 /// Grabaciones de la ruta, párrafo a párrafo.
 ///
-/// Se leen de `audio/manifest.json`, junto a los guiones. Un bloque solo se
+/// Se leen de `audio/manifest.json`, en la carpeta de los guiones de la ruta. Un bloque solo se
 /// usa si su texto sigue siendo el que se grabó (misma huella), si se conocen
 /// los cortes entre párrafos y si su archivo va dentro de la app. Si no, ese
 /// bloque se lee con la voz del móvil.
 class Recordings {
-  Recordings._(this._byText, {required this.complete, required this.skipped, this.credit});
+  const Recordings._(this._byText, {required this.complete, required this.skipped, this.credit});
 
-  static final empty = Recordings._(const {}, complete: false, skipped: const {});
+  static const empty = Recordings._({}, complete: false, skipped: {});
 
   final Map<String, RecordedClip> _byText;
 
@@ -65,12 +65,17 @@ class Recordings {
   }
 
   /// Bloques grabados de la ruta, en el orden en que se generaron.
+  /// Las claves son los nombres de archivo (sin la carpeta de la ruta). Si el
+  /// cierre tiene dos versiones, `<cierre>-largo` y `<cierre>-corto`.
   static Map<String, List<String>> blocksOf(RouteContent route) => {
-    route.intro.id: [for (final s in route.intro.segments) ...s.paragraphs],
-    for (final stop in route.stops)
-      stop.id: [for (final s in stop.segments) ...s.paragraphs],
-    '05-cierre-largo': route.closingFull.paragraphs,
-    '05-cierre-corto': route.closingShort.paragraphs,
+    route.intro.file: [for (final s in route.intro.segments) ...s.paragraphs],
+    for (final stop in route.stops) stop.file: [for (final s in stop.segments) ...s.paragraphs],
+    if (identical(route.closingFull, route.closingShort))
+      route.closingFile: route.closingFull.paragraphs
+    else ...{
+      '${route.closingFile}-largo': route.closingFull.paragraphs,
+      '${route.closingFile}-corto': route.closingShort.paragraphs,
+    },
   };
 
   /// Huella del texto de un bloque: FNV-1a de 32 bits sobre los párrafos en
@@ -84,12 +89,13 @@ class Recordings {
     return h.toRadixString(16).padLeft(8, '0');
   }
 
-  /// Valida el manifiesto contra la ruta. [assetDir] es la carpeta de los
-  /// audios dentro de la app y [available], los recursos que existen.
+  /// Valida el manifiesto contra la ruta. [asset] da la ruta del audio dentro
+  /// de la app a partir del archivo del manifiesto y [available] son los
+  /// recursos que existen.
   static Recordings fromManifest(
     Map<String, Object?> manifest,
     RouteContent route, {
-    required String assetDir,
+    required String Function(String file) asset,
     required Set<String> available,
   }) {
     final expected = blocksOf(route);
@@ -100,7 +106,7 @@ class Recordings {
       final b = raw as Map<String, Object?>;
       final id = b['id'] as String;
       final paragraphs = expected[id];
-      final asset = '$assetDir/${b['file']}';
+      final path = asset(b['file'] as String);
       final starts = _seconds(b['starts']);
       final ends = _seconds(b['ends']);
       final duration = _duration(b['duration'] as num);
@@ -113,7 +119,7 @@ class Recordings {
         _ when starts == null || ends == null => 'faltan los cortes entre párrafos',
         _ when starts.length != paragraphs.length || ends.length != paragraphs.length =>
           'los cortes no cuadran con los párrafos',
-        _ when !available.contains(asset) => 'falta el archivo de audio',
+        _ when !available.contains(path) => 'falta el archivo de audio',
         _ => null,
       };
       if (problem != null) {
@@ -130,7 +136,7 @@ class Recordings {
       for (var i = 0; i < n; i++) {
         byText[paragraphs[i]] = RecordedClip(
           text: paragraphs[i],
-          asset: asset,
+          asset: path,
           start: cut(i),
           end: cut(i + 1),
           speechStart: starts![i],

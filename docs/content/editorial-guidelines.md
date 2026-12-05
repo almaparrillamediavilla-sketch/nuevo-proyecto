@@ -85,6 +85,31 @@ Las rutas de Misterio y los crímenes se cuentan **como una escena**, no como un
 - **Personajes de leyenda** (el caballero, doña Blanca) pueden hablar dentro de lo que cuenta la leyenda. **Personas reales** (Fernando Alfonso de Córdoba, el inquisidor Lucero) solo dicen palabras documentadas, citadas como tales; si no las hay, la escena se cuenta desde un testigo anónimo o desde el narrador. Así se cumple el §7.2.
 - Sigue valiendo el §7.4: tensión y detalle, sí; violencia descrita con regodeo, no. La escena se corta antes del crimen.
 
+### 8.2 Contar, no leer
+
+El guion se escribe para que suene como un pódcast narrativo de crimen real y leyendas, el estilo que pediste como referencia (5 de diciembre de 2026): alguien que te cuenta una historia, no que lee una ficha. Se toma el estilo, nunca textos ni fórmulas de un programa concreto.
+
+- **Empieza con un gancho.** Cada parada arranca con una imagen, una pregunta o un momento de la historia, no con «Estás en…». La orientación va después, en una frase.
+- **Dosifica.** Se retiene un dato y se revela más tarde; la parada puede acabar con una pregunta que se resuelve en la siguiente.
+- **Habla con quien escucha:** «Fíjate…», «¿Te imaginas…?», «Ahora date la vuelta». Lenguaje hablado, sin subordinadas largas ni cifras seguidas.
+- **El ritmo cuenta:** frases muy cortas para la tensión y más largas para la calma.
+- **El rigor no cambia:** un gancho no puede adelantar como hecho lo que luego es leyenda. Las marcas verbales del §2 siguen en su sitio.
+
+**Tono de cada ruta.** El README de la ruta dice su tono, y el texto y las indicaciones lo siguen:
+
+| Temática | Tono | Cómo suena |
+|---|---|---|
+| Misterio | Tensión | Voz baja, pausas largas, el ritmo se acelera hacia el final de cada escena |
+| Capas de la historia | Asombro | Curiosidad de detective: pistas en la piedra que se van juntando |
+| Amor y palabra | Intimidad | Cálido y lento; los versos se dicen, no se recitan |
+| Oficios y sabores | Cercanía | Conversación de barra, con humor |
+| Temporada | Fiesta | Energía y alegría; en Navidad, también nostalgia |
+| En familia | Aventura | Misiones, retos y preguntas a los peques; mucha energía |
+
+**Indicaciones de locución.** Van en el propio texto, entre corchetes y en inglés, que es lo que entiende el modelo de voz: `[whispers]`, `[slowly]`, `[pause]`, `[excited]`, `[laughs]`, `[sighs]`, `[deep voice]`, `[trembling voice]`. La app las quita: no se leen con la voz del móvil, no salen en pantalla y no cuentan en la duración. Una como mucho por frase, y solo donde cambia algo. Antes de grabar se comprueban en la guía del modelo, porque la lista puede cambiar.
+
+**Voces.** El narrador cambia con el tono (en Misterio, Carmelo, D-03) y cada personaje de una escena tiene la suya (§8.1). La cabecera de cada parada con escenas dice qué voz hace cada personaje.
+
 ## 9. Observación del entorno
 
 - Instrucciones concretas y orientadas: «Arriba a tu izquierda, sobre el balcón…».

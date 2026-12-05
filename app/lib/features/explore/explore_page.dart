@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/app_state.dart';
 import '../../core/content/catalog.dart';
 import '../../core/content/models.dart';
+import '../../core/ui/cover.dart';
 import '../../core/ui/pop.dart';
 import '../../core/ui/seal.dart';
 import '../../core/ui/theme.dart';
@@ -30,7 +31,7 @@ class _ExplorePageState extends State<ExplorePage> {
     if (city == null) {
       return const Center(child: Text('No hay ciudades en el catálogo.'));
     }
-    final featured = city.routes.where((r) => r.playable).firstOrNull;
+    final featured = [for (final r in city.routes) ?state.routeOf(r)].firstOrNull;
     final topics = [
       for (final t in catalog.topics)
         if (city.routesOf(t).isNotEmpty) t,
@@ -58,10 +59,7 @@ class _ExplorePageState extends State<ExplorePage> {
           const SizedBox(height: 10),
           Text(city.tagline, style: text.bodyLarge),
           const SizedBox(height: 24),
-          if (featured != null && state.route != null) ...[
-            _FeaturedCard(entry: featured, route: state.route!),
-            const SizedBox(height: 36),
-          ],
+          if (featured != null) ...[_FeaturedCard(route: featured), const SizedBox(height: 36)],
           Row(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
@@ -215,7 +213,10 @@ class _ExplorePageState extends State<ExplorePage> {
 void openRoute(BuildContext context, RouteEntry entry) {
   Navigator.of(context).push(
     MaterialPageRoute<void>(
-      builder: (_) => entry.playable ? const RouteDetailPage() : RoutePreviewPage(entry: entry),
+      builder: (_) => switch (AppScope.of(context).routeOf(entry)) {
+        final loaded? => RouteDetailPage(route: loaded),
+        null => RoutePreviewPage(entry: entry),
+      },
     ),
   );
 }
@@ -261,14 +262,15 @@ class _CityButton extends StatelessWidget {
 }
 
 class _FeaturedCard extends StatelessWidget {
-  const _FeaturedCard({required this.entry, required this.route});
+  const _FeaturedCard({required this.route});
 
-  final RouteEntry entry;
-  final RouteContent route;
+  final LoadedRoute route;
 
   @override
   Widget build(BuildContext context) {
-    final seals = route.natures.where((n) => n != Nature.interpretation).take(3).toList();
+    final entry = route.entry;
+    final content = route.content;
+    final seals = content.natures.where((n) => n != Nature.interpretation).take(3).toList();
     return Material(
       color: AppColors.papel,
       borderRadius: BorderRadius.circular(32),
@@ -286,7 +288,7 @@ class _FeaturedCard extends StatelessWidget {
                   clipBehavior: Clip.none,
                   children: [
                     Positioned.fill(
-                      child: TopicArt(topic: entry.topic, kind: BlobKind.pebble, seed: 3),
+                      child: RouteCover(entry: entry, kind: BlobKind.pebble, seed: 3),
                     ),
                     const Positioned(
                       top: 6,
@@ -311,17 +313,14 @@ class _FeaturedCard extends StatelessWidget {
               Text(entry.pitch, style: Theme.of(context).textTheme.bodyLarge),
               const SizedBox(height: 12),
               Text(
-                '${route.stops.length} PARADAS · '
-                '${formatMinutes(route.totalDuration).toUpperCase()} DE AUDIO · A PIE',
+                '${content.stops.length} PARADAS · '
+                '${formatMinutes(content.totalDuration).toUpperCase()} DE AUDIO · A PIE',
                 style: Theme.of(context).textTheme.labelSmall,
               ),
               const SizedBox(height: 10),
               Row(
                 children: [
-                  for (final n in seals) ...[
-                    Seal(n, size: 22),
-                    const SizedBox(width: 6),
-                  ],
+                  for (final n in seals) ...[Seal(n, size: 22), const SizedBox(width: 6)],
                   Expanded(
                     child: Text(
                       seals.map((n) => n.label).join(' · '),
@@ -533,7 +532,12 @@ class RouteTile extends StatelessWidget {
             children: [
               SizedBox.square(
                 dimension: 84,
-                child: TopicArt(topic: entry.topic, kind: kind, seed: seed + entry.title.length),
+                child: RouteCover(
+                  entry: entry,
+                  kind: kind,
+                  seed: seed + entry.title.length,
+                  border: 4,
+                ),
               ),
               const SizedBox(width: 14),
               Expanded(
@@ -544,14 +548,22 @@ class RouteTile extends StatelessWidget {
                     const SizedBox(height: 8),
                     Text(
                       entry.title,
-                      style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 17, height: 1.15),
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w800,
+                        fontSize: 17,
+                        height: 1.15,
+                      ),
                     ),
                     const SizedBox(height: 4),
                     Text(
                       entry.pitch,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(fontSize: 13.5, color: AppColors.tintaSuave, height: 1.3),
+                      style: const TextStyle(
+                        fontSize: 13.5,
+                        color: AppColors.tintaSuave,
+                        height: 1.3,
+                      ),
                     ),
                   ],
                 ),
@@ -633,7 +645,11 @@ class _ActionRow extends StatelessWidget {
             Expanded(
               child: Text(
                 label,
-                style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 18, letterSpacing: -0.3),
+                style: const TextStyle(
+                  fontWeight: FontWeight.w800,
+                  fontSize: 18,
+                  letterSpacing: -0.3,
+                ),
               ),
             ),
             const Icon(Icons.north_east, size: 22),

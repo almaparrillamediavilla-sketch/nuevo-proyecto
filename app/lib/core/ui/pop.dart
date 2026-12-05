@@ -48,10 +48,7 @@ Path blobPath(BlobKind kind, Size size, {int seed = 0}) {
         x = rx * r * cosT;
         y = ry * r * sinT;
       case BlobKind.pebble:
-        final r =
-            0.88 +
-            0.07 * math.sin(2 * t + seed) +
-            0.05 * math.cos(3 * t + seed * 1.7);
+        final r = 0.88 + 0.07 * math.sin(2 * t + seed) + 0.05 * math.cos(3 * t + seed * 1.7);
         x = rx * r * cosT;
         y = ry * r * sinT;
     }
@@ -85,17 +82,18 @@ class TopicArt extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final art = CustomPaint(
-      painter: _TopicPainter(
-        pattern: topic.id,
-        tint: AppColors.tint(topic.color),
-        seed: seed,
-      ),
+      painter: _TopicPainter(pattern: topic.id, tint: AppColors.tint(topic.color), seed: seed),
       child: const SizedBox.expand(),
     );
     return Semantics(
       label: 'Ilustración de la temática ${topic.name}',
       excludeSemantics: true,
-      child: clip ? ClipPath(clipper: BlobClipper(kind, seed: seed), child: art) : art,
+      child: clip
+          ? ClipPath(
+              clipper: BlobClipper(kind, seed: seed),
+              child: art,
+            )
+          : art,
     );
   }
 }
@@ -381,7 +379,12 @@ class PopNavBar extends StatelessWidget {
 }
 
 class _NavItem extends StatelessWidget {
-  const _NavItem({required this.icon, required this.label, required this.selected, required this.onTap});
+  const _NavItem({
+    required this.icon,
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
 
   final IconData icon;
   final String label;

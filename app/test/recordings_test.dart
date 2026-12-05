@@ -9,7 +9,8 @@ import 'package:ruta_app/core/services/recorded_narrator.dart';
 import 'content_test.dart' show loadRealRoute;
 import 'tour_controller_test.dart' show FakeNarrator;
 
-const _dir = 'assets/content/cordoba/r1/audio';
+/// Como los nombra ContentRepository.loadRecordings.
+const _prefix = 'assets/content/audio/pilot-r1--';
 
 class FakeClipPlayer implements ClipPlayer {
   final played = <(String, Duration, Duration)>[];
@@ -52,21 +53,18 @@ Duration _s(num seconds) => Duration(microseconds: (seconds * 1e6).round());
 
 void main() {
   final route = loadRealRoute();
-  final manifest =
-      jsonDecode(
-            File('../content/cities/cordoba/pilot-r1/audio/manifest.json').readAsStringSync(),
-          )
-          as Map<String, Object?>;
+  final manifest = jsonDecode(
+    File('../content/cities/cordoba/pilot-r1/audio/manifest.json').readAsStringSync(),
+  ) as Map<String, Object?>;
   final blocks = [for (final b in manifest['blocks'] as List) b as Map<String, Object?>];
-  final allFiles = {for (final b in blocks) '$_dir/${b['file']}'};
+  final allFiles = {for (final b in blocks) '$_prefix${b['file']}'};
 
-  Recordings build({Set<String>? available, Map<String, Object?>? from}) =>
-      Recordings.fromManifest(
-        from ?? manifest,
-        route,
-        assetDir: _dir,
-        available: available ?? allFiles,
-      );
+  Recordings build({Set<String>? available, Map<String, Object?>? from}) => Recordings.fromManifest(
+    from ?? manifest,
+    route,
+    asset: (file) => '$_prefix$file',
+    available: available ?? allFiles,
+  );
 
   test('el manifiesto corresponde a los guiones actuales', () {
     final expected = Recordings.blocksOf(route);
@@ -103,7 +101,7 @@ void main() {
     expect(r.clipCount, distinct.length);
     expect(r.credit, contains('ElevenLabs'));
 
-    final torre = '$_dir/01-torre-de-la-malmuerta.mp3';
+    final torre = '${_prefix}01-torre-de-la-malmuerta.mp3';
     final partial = build(available: allFiles.difference({torre}));
     expect(partial.complete, isFalse);
     expect(partial.skipped, {'01-torre-de-la-malmuerta': 'falta el archivo de audio'});
@@ -119,7 +117,7 @@ void main() {
     final first = r.find(intro[0])!.clip;
     final second = r.find(intro[1])!.clip;
     final last = r.find(intro[3])!.clip;
-    expect(first.asset, '$_dir/00-presentacion.mp3');
+    expect(first.asset, '${_prefix}00-presentacion.mp3');
     expect(first.start, Duration.zero);
     expect(second.start, _s((11.308 + 11.633) / 2));
     expect(first.end, second.start);
@@ -157,7 +155,7 @@ void main() {
       fallback = FakeNarrator(autoComplete: false);
       // Sin el audio de la torre, para probar la voz del móvil.
       final recordings = build(
-        available: allFiles.difference({'$_dir/01-torre-de-la-malmuerta.mp3'}),
+        available: allFiles.difference({'${_prefix}01-torre-de-la-malmuerta.mp3'}),
       );
       narrator = RecordedNarrator(recordings: recordings, player: player, fallback: fallback);
       await narrator.init();
@@ -166,7 +164,7 @@ void main() {
     test('suena la grabación del párrafo', () async {
       final done = narrator.speak(intro[1]);
       await Future<void>.delayed(Duration.zero);
-      expect(player.played.single.$1, '$_dir/00-presentacion.mp3');
+      expect(player.played.single.$1, '${_prefix}00-presentacion.mp3');
       expect(player.played.single.$2, _s((11.308 + 11.633) / 2));
       expect(fallback.spoken, isEmpty);
       player.finish();
@@ -214,7 +212,7 @@ void main() {
       final full = RecordedNarrator(recordings: build(), player: player, fallback: mute);
       expect(await full.init(), isTrue);
       final partial = RecordedNarrator(
-        recordings: build(available: allFiles.difference({'$_dir/00-presentacion.mp3'})),
+        recordings: build(available: allFiles.difference({'${_prefix}00-presentacion.mp3'})),
         player: player,
         fallback: mute,
       );

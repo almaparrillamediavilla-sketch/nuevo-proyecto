@@ -81,6 +81,7 @@ class RouteEntry {
     this.scripts,
     this.minutes,
     this.sensitive,
+    this.cover,
   });
 
   final String id;
@@ -98,6 +99,9 @@ class RouteEntry {
 
   /// Aviso de temas delicados.
   final String? sensitive;
+
+  /// Foto de portada (id de content/photos/photos.json).
+  final String? cover;
 
   bool get playable => status == RouteStatus.available && scripts != null;
 }
@@ -133,6 +137,30 @@ class Catalog {
 
   List<City> get activeCities => [for (final c in cities) ?loaded[c.id]];
 
+  /// Rutas que se pueden recorrer, de todas las ciudades activas.
+  List<RouteEntry> get playable => [
+    for (final c in activeCities)
+      for (final r in c.routes)
+        if (r.playable) r,
+  ];
+
+  /// Ciudad a la que pertenece una ruta.
+  City? cityOf(RouteEntry entry) {
+    for (final c in activeCities) {
+      if (c.routes.any((r) => r.id == entry.id)) return c;
+    }
+    return null;
+  }
+
+  RouteEntry? entry(String id) {
+    for (final c in activeCities) {
+      for (final r in c.routes) {
+        if (r.id == id) return r;
+      }
+    }
+    return null;
+  }
+
   List<CityRef> get upcoming => [
     for (final c in cities)
       if (c.status == CityStatus.proposed) c,
@@ -165,6 +193,7 @@ class Catalog {
           ),
     ];
     final loaded = <String, City>{};
+    final scripts = <String>{};
     for (final ref in refs) {
       if (ref.status != CityStatus.active) continue;
       final json = cityJson(ref.id);
@@ -187,18 +216,27 @@ class Catalog {
           scripts: r['scripts'] as String?,
           minutes: r['minutes'] as String?,
           sensitive: r['sensitive'] as String?,
+          cover: r['cover'] as String?,
           places: [
             for (final p in r['places'] as List)
               if (p case final Map<String, Object?> place)
                 CandidatePlace(
                   name: place['name'] as String,
-                  check: _enum(PlaceCheck.values, place['check'], (c) => c.key, 'verificación en $id'),
+                  check: _enum(
+                    PlaceCheck.values,
+                    place['check'],
+                    (c) => c.key,
+                    'verificación en $id',
+                  ),
                   note: place['note'] as String?,
                 ),
           ],
         );
         if (entry.status == RouteStatus.available && entry.scripts == null) {
           throw FormatException('La ruta $id está disponible pero no tiene guiones');
+        }
+        if (entry.scripts != null && !scripts.add(entry.scripts!)) {
+          throw FormatException('Dos rutas usan los mismos guiones: ${entry.scripts}');
         }
         routes.add(entry);
       }

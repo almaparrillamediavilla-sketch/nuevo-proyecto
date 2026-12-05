@@ -3,24 +3,42 @@ import 'package:trigger_engine/trigger_engine.dart';
 
 import 'content/catalog.dart';
 import 'content/models.dart';
+import 'content/photos.dart';
 import 'content/recordings.dart';
 import 'services/storage.dart';
 
-/// Estado compartido por las pestañas: la ruta cargada y lo guardado en el
-/// móvil (puntos marcados y sellos).
+/// Una ruta que se puede recorrer, con sus guiones y grabaciones.
+class LoadedRoute {
+  const LoadedRoute({
+    required this.entry,
+    required this.content,
+    this.recordings = Recordings.empty,
+  });
+
+  final RouteEntry entry;
+  final RouteContent content;
+  final Recordings recordings;
+}
+
+/// Estado compartido por las pestañas: el catálogo, las rutas cargadas y lo
+/// guardado en el móvil (puntos marcados y sellos).
 class AppState extends ChangeNotifier {
   AppState({required this.storage});
 
   final AppStorage storage;
 
   Catalog catalog = Catalog.empty;
+  PhotoIndex photos = PhotoIndex.empty;
 
   /// Ciudad elegida en Explorar (la primera activa si no se ha elegido).
   String? cityId;
 
-  /// Ruta jugable (el piloto R1).
-  RouteContent? route;
-  Recordings recordings = Recordings.empty;
+  /// Rutas que se pueden recorrer, por id del catálogo.
+  Map<String, LoadedRoute> routes = {};
+
+  /// Rutas que no se pudieron cargar y por qué.
+  Map<String, Object> routeErrors = {};
+  bool loaded = false;
   Object? loadError;
   Map<String, GeoPoint> points = {};
   Map<String, DateTime> stamps = {};
@@ -31,33 +49,43 @@ class AppState extends ChangeNotifier {
     return active.firstWhere((c) => c.id == cityId, orElse: () => active.first);
   }
 
-  /// Entrada del catálogo de la ruta que se puede recorrer.
-  RouteEntry? get playableEntry {
-    for (final c in catalog.activeCities) {
-      for (final r in c.routes) {
-        if (r.playable) return r;
-      }
-    }
-    return null;
-  }
+  /// Rutas cargadas, en el orden del catálogo.
+  List<LoadedRoute> get playableRoutes => [for (final e in catalog.playable) ?routes[e.id]];
+
+  /// Primera ruta que se puede recorrer (la destacada).
+  RouteEntry? get playableEntry => playableRoutes.firstOrNull?.entry;
+
+  LoadedRoute? routeOf(RouteEntry entry) => routes[entry.id];
 
   void selectCity(String id) {
     cityId = id;
     notifyListeners();
   }
 
-  Future<void> load(
-    Future<RouteContent> Function() loader, {
-    Future<Catalog> Function()? catalog,
+  Future<void> load({
+    required Future<Catalog> Function() catalog,
+    required Future<RouteContent> Function(RouteEntry entry) route,
     Future<Recordings> Function(RouteContent route)? recordings,
+    Future<PhotoIndex> Function()? photos,
   }) async {
     try {
-      if (catalog != null) this.catalog = await catalog();
-      final r = route = await loader();
-      if (recordings != null) {
-        // Sin grabaciones, la ruta se lee con la voz del móvil.
-        this.recordings = await recordings(r).catchError((_) => Recordings.empty);
+      this.catalog = await catalog();
+      if (photos != null) this.photos = await photos();
+      for (final entry in this.catalog.playable) {
+        try {
+          final content = await route(entry);
+          // Sin grabaciones, la ruta se lee con la voz del móvil.
+          final recorded = recordings == null
+              ? Recordings.empty
+              : await recordings(content).catchError((_) => Recordings.empty);
+          routes[entry.id] = LoadedRoute(entry: entry, content: content, recordings: recorded);
+        } catch (e) {
+          routeErrors[entry.id] = e;
+          debugPrint('No se pudo cargar ${entry.id}: $e');
+        }
       }
+      if (routes.isEmpty && routeErrors.isNotEmpty) loadError = routeErrors.values.first;
+      loaded = true;
       await refresh();
     } catch (e) {
       loadError = e;
@@ -66,9 +94,22 @@ class AppState extends ChangeNotifier {
   }
 
   Future<void> refresh() async {
-    points = await storage.loadPoints();
-    stamps = await storage.loadStamps();
+    points = _migrate(await storage.loadPoints());
+    stamps = _migrate(await storage.loadStamps());
     notifyListeners();
+  }
+
+  /// Hasta la versión 0.3 solo había una ruta y las paradas se guardaban sin
+  /// la carpeta de la ruta.
+  static Map<String, T> _migrate<T>(Map<String, T> raw) {
+    final out = <String, T>{};
+    for (final e in raw.entries) {
+      if (!e.key.contains('/')) out['pilot-r1/${e.key}'] = e.value;
+    }
+    for (final e in raw.entries) {
+      if (e.key.contains('/')) out[e.key] = e.value;
+    }
+    return out;
   }
 
   Future<void> clearPoints() async {

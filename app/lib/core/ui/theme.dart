@@ -127,15 +127,20 @@ ThemeData _base(ColorScheme scheme) {
     scaffoldBackgroundColor: scheme.surface,
   );
   final t = base.textTheme;
-  TextStyle grotesk(TextStyle? s, double size, FontWeight w, {double spacing = 0, double height = 1.1}) =>
-      (s ?? const TextStyle()).copyWith(
-        fontFamily: AppFonts.text,
-        fontWeight: w,
-        fontSize: size,
-        height: height,
-        letterSpacing: spacing,
-        color: scheme.onSurface,
-      );
+  TextStyle grotesk(
+    TextStyle? s,
+    double size,
+    FontWeight w, {
+    double spacing = 0,
+    double height = 1.1,
+  }) => (s ?? const TextStyle()).copyWith(
+    fontFamily: AppFonts.text,
+    fontWeight: w,
+    fontSize: size,
+    height: height,
+    letterSpacing: spacing,
+    color: scheme.onSurface,
+  );
   TextStyle poster(TextStyle? s, double size) =>
       (s ?? const TextStyle()).merge(posterStyle(size, color: scheme.onSurface));
   return base.copyWith(
@@ -164,7 +169,11 @@ ThemeData _base(ColorScheme scheme) {
       style: FilledButton.styleFrom(
         minimumSize: const Size(64, 56),
         shape: const StadiumBorder(),
-        textStyle: const TextStyle(fontFamily: AppFonts.text, fontWeight: FontWeight.w800, fontSize: 16),
+        textStyle: const TextStyle(
+          fontFamily: AppFonts.text,
+          fontWeight: FontWeight.w800,
+          fontSize: 16,
+        ),
       ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
@@ -173,7 +182,11 @@ ThemeData _base(ColorScheme scheme) {
         shape: const StadiumBorder(),
         side: BorderSide(color: scheme.outline, width: 1.5),
         foregroundColor: scheme.onSurface,
-        textStyle: const TextStyle(fontFamily: AppFonts.text, fontWeight: FontWeight.w700, fontSize: 15),
+        textStyle: const TextStyle(
+          fontFamily: AppFonts.text,
+          fontWeight: FontWeight.w700,
+          fontSize: 15,
+        ),
       ),
     ),
     cardTheme: CardThemeData(
@@ -196,7 +209,11 @@ ThemeData _base(ColorScheme scheme) {
     dividerTheme: DividerThemeData(color: scheme.outlineVariant, space: 1),
     listTileTheme: ListTileThemeData(
       titleTextStyle: grotesk(t.titleMedium, 16, FontWeight.w600),
-      subtitleTextStyle: TextStyle(fontFamily: AppFonts.text, fontSize: 14, color: scheme.onSurfaceVariant),
+      subtitleTextStyle: TextStyle(
+        fontFamily: AppFonts.text,
+        fontSize: 14,
+        color: scheme.onSurfaceVariant,
+      ),
     ),
   );
 }

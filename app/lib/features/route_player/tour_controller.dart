@@ -116,8 +116,7 @@ class TourController extends ChangeNotifier {
   int get charOffset => _offset;
   bool get isPlaying => _playing;
   Segment? get currentSegment => _content.isEmpty ? null : _content[_seg];
-  String get currentParagraph =>
-      currentSegment == null ? '' : currentSegment!.paragraphs[_para];
+  String get currentParagraph => currentSegment == null ? '' : currentSegment!.paragraphs[_para];
 
   /// Parada cuyo contenido suena (o `null` en el cierre).
   StopContent? get playingStop => switch (_phase) {
@@ -236,9 +235,7 @@ class TourController extends ChangeNotifier {
           now.difference(last.fix.timestamp).inSeconds.abs() <= 30) {
         _points[stop.id] = last.fix.position;
         await storage.savePoint(stop.id, last.fix.position);
-        _notices.add(
-          'Punto guardado: la próxima vez, esta parada empezará sola.',
-        );
+        _notices.add('Punto guardado: la próxima vez, esta parada empezará sola.');
       }
     } else if (_engineHas(stop.id)) {
       _engine!.manualArrival(stop.id, now);
@@ -250,8 +247,7 @@ class TourController extends ChangeNotifier {
   void confirmArrival() {
     if (_phase != TourPhase.arrived) return;
     final id = targetStop.id;
-    if (_engineHas(id) &&
-        _engine!.statusOf(id) == StopStatus.awaitingConfirmation) {
+    if (_engineHas(id) && _engine!.statusOf(id) == StopStatus.awaitingConfirmation) {
       _engine!.confirmArrival(id, _clock());
     }
     _beginStop();
@@ -488,8 +484,7 @@ class TourController extends ChangeNotifier {
           }
         case ArrivalNeedsConfirmation(:final stopId):
           _onDetected(stopId, needsConfirmation: true);
-        case StopActivated(:final stopId, :final cause)
-            when cause == ActivationCause.automatic:
+        case StopActivated(:final stopId, :final cause) when cause == ActivationCause.automatic:
           _onDetected(stopId, needsConfirmation: false);
         default:
           break;

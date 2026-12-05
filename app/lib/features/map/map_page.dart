@@ -5,13 +5,23 @@ import '../../core/services/feedback.dart';
 
 /// Lugares de la ruta. El mapa propio (sin conexión) llegará más adelante;
 /// mientras, cada lugar se abre en la app de mapas del móvil.
-class MapPage extends StatelessWidget {
+class MapPage extends StatefulWidget {
   const MapPage({super.key});
+
+  @override
+  State<MapPage> createState() => _MapPageState();
+}
+
+class _MapPageState extends State<MapPage> {
+  String? _routeId;
 
   @override
   Widget build(BuildContext context) {
     final state = AppScope.of(context);
-    final route = state.route!;
+    final routes = state.playableRoutes;
+    if (routes.isEmpty) return const SizedBox.shrink();
+    final loaded = routes.firstWhere((r) => r.entry.id == _routeId, orElse: () => routes.first);
+    final route = loaded.content;
     final scheme = Theme.of(context).colorScheme;
     return SafeArea(
       bottom: false,
@@ -25,7 +35,21 @@ class MapPage extends StatelessWidget {
             'abre cada lugar en la app de mapas del móvil.',
             style: TextStyle(color: scheme.onSurfaceVariant),
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: 16),
+          if (routes.length > 1)
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final r in routes)
+                  ChoiceChip(
+                    label: Text(r.entry.title),
+                    selected: r == loaded,
+                    onSelected: (_) => setState(() => _routeId = r.entry.id),
+                  ),
+              ],
+            ),
+          const SizedBox(height: 16),
           Text(route.title, style: Theme.of(context).textTheme.titleLarge),
           const SizedBox(height: 8),
           for (final s in route.stops)

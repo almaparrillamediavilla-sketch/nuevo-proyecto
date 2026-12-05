@@ -25,11 +25,7 @@ abstract interface class ClipPlayer {
 /// Lee con las grabaciones de ElevenLabs y, lo que no esté grabado (como
 /// «Has llegado: …» o un bloque cuyo guion cambió), con la voz del móvil.
 class RecordedNarrator implements Narrator {
-  RecordedNarrator({
-    required this.recordings,
-    required this.player,
-    required this.fallback,
-  });
+  RecordedNarrator({required this.recordings, required this.player, required this.fallback});
 
   final Recordings recordings;
   final ClipPlayer player;
@@ -60,9 +56,7 @@ class RecordedNarrator implements Narrator {
     final clip = hit.clip;
     final length = clip.text.length;
     final speech = clip.speechEnd - clip.speechStart;
-    final from = hit.skip == 0
-        ? clip.start
-        : clip.speechStart + speech * (hit.skip / length);
+    final from = hit.skip == 0 ? clip.start : clip.speechStart + speech * (hit.skip / length);
     var last = -1;
     return player.play(
       clip.asset,
@@ -71,8 +65,7 @@ class RecordedNarrator implements Narrator {
       onPosition: onProgress == null || speech <= Duration.zero
           ? null
           : (position) {
-              final done = (position - clip.speechStart).inMicroseconds /
-                  speech.inMicroseconds;
+              final done = (position - clip.speechStart).inMicroseconds / speech.inMicroseconds;
               final offset = (done.clamp(0.0, 1.0) * length).round() - hit.skip;
               if (offset < 0 || offset == last) return;
               last = offset;
