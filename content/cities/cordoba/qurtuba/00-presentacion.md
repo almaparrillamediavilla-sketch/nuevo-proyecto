@@ -1,0 +1,19 @@
+# 00 · Presentación
+
+| Campo | Valor |
+|---|---|
+| Cuándo suena | Antes de entrar al recinto: en el camino o en el museo |
+| Duración estimada | ≈ 0 min 40 s (103 palabras a 150 por minuto, sin contar pausas) |
+| Estado editorial | `borrador` |
+
+## Guion
+
+### 0.1 · Hecho documentado · F1
+
+> En el año 929, el emir de Córdoba, Abderramán Tercero, se proclamó califa. Y un califa, en el siglo diez, necesitaba algo más que un título. Necesitaba una ciudad nueva.
+>
+> Mandó levantarla aquí, a los pies de la sierra. Duró menos de ochenta años. Después pasó casi mil bajo tierra, y la gente la llamaba Córdoba la Vieja, sin saber muy bien qué era.
+
+### 0.2 · Orientación
+
+> Vamos a recorrerla separando tres cosas: lo que está en pie, lo que se ha reconstruido y lo que solo conocemos por los textos. [pause] Algunas de las mejores historias de este sitio son de las tres clases a la vez.

@@ -119,12 +119,13 @@
    "id": "cor.exp.qurtuba",
    "title": "Qurtuba, capital omeya",
    "theme": "capas",
-   "status": "idea",
+   "status": "disponible",
+   "scripts": "qurtuba",
+   "minutes": "60 min en el yacimiento (estimado), sin contar el viaje",
    "cover": "qurtuba",
-   "pitch": "La ciudad del califato: qué queda en pie, qué se ha reconstruido y qué solo conocemos por los textos.",
+   "pitch": "Medina Azahara, la ciudad brillante del califa: qué queda en pie, qué se ha reconstruido y qué solo conocemos por los textos.",
    "places": [
-    {"name": "Lugares del centro, compartidos con «De Corduba a Qurtuba»", "check": "pendiente"},
-    {"name": "Medina Azahara", "check": "pendiente", "note": "A unos kilómetros: experiencia aparte, no a pie desde el centro"}
+    {"name": "Medina Azahara", "check": "pendiente", "note": "A unos 8 km del centro: se escucha dentro del conjunto arqueológico. Una sola fuente orientativa; falta comprobar el recorrido de la visita."}
    ]
   },
   {
