@@ -299,12 +299,16 @@
    "id": "cor.exp.guardianes-del-puente",
    "title": "Guardianes del puente",
    "theme": "en-familia",
-   "status": "idea",
+   "status": "disponible",
+   "scripts": "guardianes-del-puente",
+   "minutes": "40 min (estimado)",
    "cover": "guardianes-del-puente",
-   "pitch": "Pistas por el puente y su puerta para descubrir quién vigila la ciudad según la tradición.",
+   "pitch": "Cuatro pistas entre la Puerta del Puente y la Calahorra para descubrir quién vigila la ciudad: una puerta, un puente, una torre y, según la tradición, un ángel.",
    "places": [
-    {"name": "Puente Romano y Puerta del Puente", "check": "pendiente"},
-    {"name": "Triunfo de san Rafael", "check": "pendiente"}
+    {"name": "Puerta del Puente", "check": "pendiente", "note": "Fuente orientativa"},
+    {"name": "Puente Romano y su san Rafael", "check": "pendiente", "note": "Fuente orientativa"},
+    {"name": "Torre de la Calahorra", "check": "pendiente", "note": "Fuente orientativa"},
+    {"name": "Triunfo de san Rafael: la tradición del ángel custodio", "check": "pendiente", "note": "Tradición religiosa, contada como tal. Junto a calles con tráfico."}
    ]
   }
  ]
