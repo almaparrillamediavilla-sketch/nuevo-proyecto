@@ -1,0 +1,70 @@
+import 'dart:async';
+
+import 'package:flutter_tts/flutter_tts.dart';
+
+/// Lee el guion en voz alta.
+///
+/// En este prototipo la voz es la síntesis del propio móvil, gratuita y sin
+/// conexión. Cuando existan los audios de ElevenLabs (D-03), otra
+/// implementación reproducirá los archivos grabados.
+abstract interface class Narrator {
+  /// Prepara la voz. Devuelve `false` si el móvil no tiene voz en español.
+  Future<bool> init();
+
+  /// Lee [text]. Termina con `true` al acabar y con `false` si se detuvo o
+  /// falló. [onProgress] recibe la posición del carácter que se está leyendo.
+  Future<bool> speak(String text, {void Function(int offset)? onProgress});
+
+  Future<void> stop();
+}
+
+class DeviceNarrator implements Narrator {
+  final FlutterTts _tts = FlutterTts();
+  Completer<bool>? _current;
+  void Function(int offset)? _onProgress;
+
+  @override
+  Future<bool> init() async {
+    await _tts.awaitSpeakCompletion(false);
+    _tts.setCompletionHandler(() => _finish(true));
+    _tts.setCancelHandler(() => _finish(false));
+    _tts.setErrorHandler((_) => _finish(false));
+    _tts.setProgressHandler((text, start, end, word) => _onProgress?.call(start));
+    for (final lang in const ['es-ES', 'es-US', 'es']) {
+      final available = await _tts.isLanguageAvailable(lang);
+      if (available == true || available == 1) {
+        await _tts.setLanguage(lang);
+        await _tts.setSpeechRate(0.47);
+        await _tts.setPitch(1.0);
+        return true;
+      }
+    }
+    return false;
+  }
+
+  void _finish(bool completed) {
+    final c = _current;
+    _current = null;
+    if (c != null && !c.isCompleted) c.complete(completed);
+  }
+
+  @override
+  Future<bool> speak(
+    String text, {
+    void Function(int offset)? onProgress,
+  }) async {
+    _finish(false);
+    final completer = Completer<bool>();
+    _current = completer;
+    _onProgress = onProgress;
+    final result = await _tts.speak(text);
+    if (result != 1) _finish(false);
+    return completer.future;
+  }
+
+  @override
+  Future<void> stop() async {
+    await _tts.stop();
+    _finish(false);
+  }
+}

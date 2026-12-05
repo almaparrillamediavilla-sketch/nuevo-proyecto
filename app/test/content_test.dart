@@ -1,0 +1,106 @@
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ruta_app/core/content/content_repository.dart';
+import 'package:ruta_app/core/content/models.dart';
+import 'package:ruta_app/core/content/script_parser.dart';
+import 'package:trigger_engine/trigger_engine.dart';
+
+/// Lee los guiones reales del repositorio (no la copia de assets).
+RouteContent loadRealRoute() {
+  const dir = '../content/cities/cordoba/pilot-r1';
+  String read(String name) => File('$dir/$name.md').readAsStringSync();
+  return ContentRepository.buildRoute(
+    parser: const ScriptParser(),
+    readme: read('README'),
+    intro: read('00-presentacion'),
+    stops: {for (final f in ContentRepository.stopFiles) f: read(f)},
+    closing: read('05-cierre'),
+  );
+}
+
+void main() {
+  final route = loadRealRoute();
+
+  test('título y paradas de la ruta', () {
+    expect(route.title, 'Lo que se cuenta y lo que se sabe');
+    expect(route.stops.map((s) => s.title), [
+      'Torre de la Malmuerta',
+      'Plaza de Capuchinos y Cristo de los Faroles',
+      'Cuesta del Bailío',
+      'Plaza del Potro',
+    ]);
+    expect(route.stops.map((s) => s.optional), [false, false, false, true]);
+    expect(route.mainStops, hasLength(3));
+  });
+
+  test('modo de activación y duración de cada parada', () {
+    expect(route.intro.mode, ActivationMode.manual);
+    expect(route.stops.map((s) => s.mode), [
+      ActivationMode.semiAutomatic,
+      ActivationMode.semiAutomatic,
+      ActivationMode.automatic,
+      ActivationMode.automatic,
+    ]);
+    expect(route.stops.map((s) => s.duration.inSeconds), [180, 150, 80, 105]);
+    expect(route.intro.duration.inSeconds, 40);
+  });
+
+  test('segmentos y naturalezas', () {
+    final torre = route.stops.first;
+    expect(torre.segments.map((s) => s.id), [
+      '1.1',
+      '1.2',
+      '1.3',
+      '1.4',
+      '1.5',
+      '1.6',
+    ]);
+    expect(torre.segments[1].natures, [Nature.legend]);
+    expect(torre.segments[4].natures, [Nature.documented, Nature.legend]);
+    expect(torre.segments[5].natures, [Nature.interpretation]);
+    expect(route.stops[1].segments.first.natures, [Nature.orientation]);
+    expect(route.stops[1].segments.first.seals, isEmpty);
+    expect(route.intro.segments.single.paragraphs, hasLength(4));
+  });
+
+  test('el texto locutado no arrastra marcado de Markdown', () {
+    for (final stop in [route.intro, ...route.stops]) {
+      for (final s in stop.segments) {
+        for (final p in s.paragraphs) {
+          expect(p, isNot(contains('*')), reason: '${s.id}: $p');
+          expect(p, isNot(startsWith('>')), reason: s.id);
+          expect(p, isNot(contains('](')), reason: s.id);
+        }
+      }
+    }
+    expect(
+      route.stops.first.segments[2].paragraphs[1],
+      startsWith('Mira bajo el arco: hay una lápida'),
+    );
+    expect(route.stops[3].segments.first.paragraphs.first, contains('Quijote'));
+  });
+
+  test('qué mirar en cada parada', () {
+    expect(route.stops.map((s) => s.observation), [
+      'La lápida bajo el arco',
+      'Los ocho faroles y la placa de 1794',
+      'La escalinata, la fuente y la fachada de la Casa del Bailío',
+      'El potro de la fuente, la posada y el triunfo de San Rafael',
+    ]);
+  });
+
+  test('cierre en dos versiones y fuentes', () {
+    expect(route.closingFull.paragraphs.first, contains('Cervantes'));
+    expect(route.closingShort.paragraphs.first, isNot(contains('Cervantes')));
+    expect(route.sources.map((s) => s.id), contains('F15'));
+    expect(route.sources, hasLength(15));
+    final f4 = route.sources.firstWhere((s) => s.id == 'F4');
+    expect(f4.status, startsWith('No consultada'));
+    expect(f4.citation, isNot(contains('](')));
+  });
+
+  test('la duración total ronda los 10 minutos', () {
+    expect(route.totalDuration.inMinutes, inInclusiveRange(9, 10));
+  });
+}
