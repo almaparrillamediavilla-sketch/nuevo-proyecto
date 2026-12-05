@@ -11,11 +11,11 @@ Guiones de la **prueba de contenido de la Fase 0.5 B**: tres paradas y una opcio
 | 0 | [00-presentacion.md](00-presentacion.md) | Presentación, antes de la torre | ≈ 0:40 | Manual |
 | 1 | [01-torre-de-la-malmuerta.md](01-torre-de-la-malmuerta.md) | Torre de la Malmuerta | ≈ 3:00 | Con confirmación |
 | 2 | [02-plaza-de-capuchinos.md](02-plaza-de-capuchinos.md) | Plaza de Capuchinos y Cristo de los Faroles | ≈ 2:30 | Con confirmación |
-| 3 | [03-cuesta-del-bailio.md](03-cuesta-del-bailio.md) | Cuesta del Bailío | ≈ 1:15 | Automático |
+| 3 | [03-cuesta-del-bailio.md](03-cuesta-del-bailio.md) | Cuesta del Bailío | ≈ 1:20 | Automático |
 | 4 | [04-plaza-del-potro.md](04-plaza-del-potro.md) | Plaza del Potro (opcional) | ≈ 1:45 | Automático |
 | 5 | [05-cierre.md](05-cierre.md) | Cierre (dos versiones) | ≈ 0:30 | — |
 
-Unos 9,5 minutos de audio con la parada opcional y 8 sin ella. Las distancias, los puntos de vista y las indicaciones de los tramos se fijarán en la pasada de marcado del [protocolo de campo](../../../../docs/development/field-test-protocol.md). Hasta entonces, los tramos van sin audio.
+Casi 10 minutos de audio con la parada opcional y unos 8 sin ella. Las distancias, los puntos de vista y las indicaciones de los tramos se fijarán en la pasada de marcado del [protocolo de campo](../../../../docs/development/field-test-protocol.md). Hasta entonces, los tramos van sin audio.
 
 El orden sigue el terreno según las fuentes: la Cuesta del Bailío desemboca en la plaza de Capuchinos (F3, F6). El tramo de la Malmuerta a Capuchinos y el del Bailío al Potro están por medir.
 
@@ -45,6 +45,7 @@ Consultadas el 5 de diciembre de 2026.
 | F12 | Guías turísticas que afirman que Cervantes se alojó en la Posada del Potro (por ejemplo, [GPSmyCity](https://gpsmycity.com/attractions/posada-del-potro-(potro-inn)-60693.html)) | Atestigua la tradición, no el hecho | Vista solo en resultados de búsqueda |
 | F13 | López Martín, I. (2017). «*Los comendadores de Córdoba*, de Lope, desde la agnición y el simbolismo». *Anuario de Estudios Filológicos*, XL, 81-97. ISSN 0210-8178. [PDF en Dialnet](https://dialnet.unirioja.es/descarga/articulo/6163119.pdf) | Académica (estudio literario que resume el caso histórico y remite a la edición de Laplana Gil, 1998) | Leída la parte histórica |
 | F14 | Instituto Andaluz del Patrimonio Histórico. «Fuente Cuesta del Bailío en Cuesta del Bailío». Fotografías del proyecto PAMUA, 2015. [hdl:11532/317748](https://hdl.handle.net/11532/317748) | Registro institucional del patrimonio | Leída la ficha; describe la fuente con la materia «Mármol», no granito |
+| F15 | Real Academia Española. *Diccionario de la lengua española*, en línea, «bailío». [Enlace](https://dle.rae.es/bail%C3%ADo) | Diccionario normativo | Consultada en un navegador; la web bloquea el acceso automático |
 
 Las fuentes divulgativas sirven para orientarse. Según las normas, un hecho documentado necesita una fuente primaria o académica, así que antes de publicar falta sobre todo F4. El crimen de los comendadores ya tiene fuente académica (F13), la cita del *Quijote* está cotejada (F10) y F11 confirma la mayoría de los datos. Lo que solo cuenta F11 va atribuido en el guion («según Ramírez de Arellano»).
 
