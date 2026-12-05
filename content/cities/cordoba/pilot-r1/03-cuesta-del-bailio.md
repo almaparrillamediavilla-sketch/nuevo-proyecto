@@ -15,9 +15,9 @@
 >
 > Por aquí pasaba una de las entradas de la muralla que unía dos Córdobas: la Villa, la ciudad antigua, encerrada en el recinto romano, y la Ajerquía, la ciudad que creció fuera de él y que más tarde tuvo su propia muralla.
 
-### 3.2 · Hecho documentado · F7, F6
+### 3.2 · Hecho documentado · F7, F6, F14
 
-> La fuente que tienes al lado es mucho más reciente: es de granito negro y la diseñó en 1944 el arquitecto municipal Víctor Escribano Ucelay. Y aquí arriba está la Casa del Bailío, con su fachada renacentista.
+> La fuente que tienes al lado es mucho más reciente: es de piedra negra pulida y la diseñó en 1944 el arquitecto municipal Víctor Escribano Ucelay. Y aquí arriba está la Casa del Bailío, con su fachada renacentista.
 
 ### 3.3 · Orientación, con un dato pendiente
 
@@ -33,4 +33,5 @@
 
 - [ ] **Origen del nombre:** qué bailío, de qué orden y cuándo (una fuente no oficial menciona a un «bailío de Lora» de la Orden de San Juan en el siglo XVI). Definición de «bailío» en el Diccionario de la RAE.
 - [ ] **Muralla:** qué lado de la cuesta es la Villa y cuál la Ajerquía, y si hubo puerta con nombre propio. El guion no lo dice hasta confirmarlo.
+- [ ] **Piedra de la fuente:** F7 dice granito negro pulido de Los Arenales; la ficha del IAPH (F14) la clasifica como mármol. El guion dice «piedra negra pulida», que vale con las dos, hasta aclararlo.
 - [ ] **Escalinata:** fecha de su forma actual (una fuente no oficial dice 1943–1944).

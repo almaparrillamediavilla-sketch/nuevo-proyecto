@@ -4,8 +4,8 @@
 |---|---|
 | Punto de vista | Por fijar en la pasada de marcado: en la acera o el jardín, con el arco a la vista y **sin cruzar la calzada** (la torre está entre la plaza de Colón y la avenida de las Ollerías) |
 | Modo de activación | Con confirmación: es una parada de observación |
-| Duración estimada | ≈ 3 min 00 s (443 palabras a 150 por minuto, sin contar pausas) |
-| Estado editorial | `documentado` en parte; pendiente de fuente académica para el crimen de los comendadores y de revisión |
+| Duración estimada | ≈ 3 min 05 s (460 palabras a 150 por minuto, sin contar pausas) |
+| Estado editorial | `documentado` en parte; el crimen de los comendadores tiene fuente académica (F13). Pendiente de revisión |
 | Tema sensible | Violencia contra una mujer ([normas, §7.5](../../../../docs/content/editorial-guidelines.md#7-crónica-negra-y-temas-sensibles)) |
 
 ## Guion
@@ -38,11 +38,13 @@
 
 > Esa lápida tiene su propia leyenda. Dicen que quien pase bajo el arco al galope y consiga leerla verá caer la torre y aparecer un tesoro escondido. Como ya no se puede leer, el tesoro sigue esperando.
 
-### 1.5 · Leyenda y hecho documentado · F2 · *pendiente de fuente académica*
+### 1.5 · Leyenda y hecho documentado · F13 (académica), F2
 
-> Hay otra versión de la historia que llega más lejos: la une a un crimen real, el de los comendadores de Córdoba. Los documentos dicen que aquel crimen ocurrió: un caballero mató a su esposa y a otras personas de su casa. Lope de Vega lo llevó al teatro en *Los comendadores de Córdoba*.
+> Otra versión une la torre a un crimen real: el de los comendadores de Córdoba.
 >
-> Pero sucedió décadas después de que esta torre estuviera terminada. La leyenda juntó dos historias que no tienen nada que ver.
+> Ese crimen sí está documentado. Hacia 1448, el caballero Fernando Alfonso de Córdoba mató a su esposa, doña Beatriz de Hinestrosa, a dos comendadores y a criados de su casa. Lo hizo en nombre de la honra. Al año siguiente, el rey lo indultó. Lope de Vega lo llevó al teatro en *Los comendadores de Córdoba*.
+>
+> Pero el crimen ocurrió unos cuarenta años después de terminarse esta torre. La leyenda juntó dos historias que no tienen nada que ver.
 
 ### 1.6 · Comentario del narrador (ver la cuestión E-1 del [README](README.md))
 
@@ -54,7 +56,7 @@
 
 ## Pendiente de verificar antes de grabar
 
-- [ ] **Crimen de los comendadores:** fecha (las fuentes dan 1448 y 1488; F2 da las dos), víctimas e indulto real, en una fuente primaria o académica. El guion evita la fecha y los nombres hasta entonces; «décadas después» vale con cualquiera de las dos.
+- [x] **Crimen de los comendadores:** F13 da hacia 1448, en el reinado de Juan II; el veinticuatro Fernando Alfonso de Córdoba mató a su mujer, Beatriz de Hinestrosa, a los comendadores Jorge y Fernando Fernández de Córdoba y Solier y a criados de su casa, y fue indultado al año siguiente por privilegio real. El 1488 de F2 es un error. El guion no dice que hubiera adulterio: esa es la versión de la obra de Lope, no un hecho acreditado. *Opcional:* la edición de Laplana Gil (1998), citada en F13, estudia las fuentes del caso por si hace falta llegar al documento del indulto.
 - [ ] **Inscripción:** cotejar la cita con *Paseos por Córdoba* (F11). F1 y F2 la transcriben con pequeñas diferencias.
 - [ ] **Documento de financiación:** F1 lo fecha en 1404 o 1405 y lo sitúa en el Archivo Municipal; localizar la signatura o un estudio que lo cite.
 - [ ] **Otras versiones de la leyenda:** F2 la asocia directamente a los comendadores; F1 cuenta la de doña Blanca. El guion usa la de F1 y menciona la otra.
