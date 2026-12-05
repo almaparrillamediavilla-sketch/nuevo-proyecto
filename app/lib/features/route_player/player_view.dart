@@ -1,8 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/app_state.dart';
 import '../../core/content/models.dart';
 import '../../core/services/feedback.dart';
-import '../../core/ui/cover_art.dart';
+import '../../core/ui/pop.dart';
 import '../../core/ui/seal.dart';
 import '../../core/ui/theme.dart';
 import 'tour_controller.dart';
@@ -32,30 +33,42 @@ class PlayerView extends StatelessWidget {
       children: [
         SizedBox(
           height: 190,
-          child: CoverArt(
-            arches: c.phase == TourPhase.atStop ? 1 + stop!.number % 3 : 3,
-            seed: stop?.number ?? 7,
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(20, 0, 20, 14),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
-                  Text(
-                    overline.toUpperCase(),
-                    style: const TextStyle(
-                      fontFamily: AppFonts.display,
-                      fontSize: 13,
-                      fontWeight: FontWeight.w600,
-                      letterSpacing: 2.6,
-                      color: AppColors.oro,
-                    ),
+          child: Stack(
+            children: [
+              if (AppScope.of(context).playableEntry case final entry?)
+                Positioned(
+                  top: 16,
+                  right: 12,
+                  bottom: 16,
+                  width: 118,
+                  child: TopicArt(
+                    topic: entry.topic,
+                    kind: BlobKind.values[(stop?.number ?? 1) % BlobKind.values.length],
+                    seed: stop?.number ?? 7,
                   ),
-                  const SizedBox(height: 4),
-                  Text(title, style: Theme.of(context).textTheme.headlineMedium),
-                ],
+                ),
+              Positioned.fill(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 0, 140, 14),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      Text(
+                        overline.toUpperCase(),
+                        style: monoLabel(size: 12, weight: FontWeight.w700, color: AppColors.acento),
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        title.toUpperCase(),
+                        style: posterStyle(title.length > 24 ? 30 : 38, color: AppColors.claro),
+                        maxLines: 4,
+                      ),
+                    ],
+                  ),
+                ),
               ),
-            ),
+            ],
           ),
         ),
         Expanded(
@@ -113,17 +126,17 @@ class _Karaoke extends StatelessWidget {
     const base = TextStyle(fontSize: 21, height: 1.45, fontWeight: FontWeight.w400);
     return Text.rich(
       TextSpan(
-        style: base.copyWith(color: AppColors.pergamino),
+        style: base.copyWith(color: AppColors.claro),
         children: [
           TextSpan(
             text: text.substring(0, o),
-            style: const TextStyle(color: AppColors.pergaminoApagado),
+            style: const TextStyle(color: AppColors.claroApagado),
           ),
           TextSpan(
             text: text.substring(o, end),
             style: const TextStyle(
               decoration: TextDecoration.underline,
-              decorationColor: AppColors.oro,
+              decorationColor: AppColors.acento,
               decorationThickness: 2,
             ),
           ),
@@ -147,11 +160,11 @@ class _LookAt extends StatelessWidget {
       decoration: BoxDecoration(
         color: const Color(0xFF1E1A17),
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.oroBorde),
+        border: Border.all(color: AppColors.acentoBorde),
       ),
       child: Row(
         children: [
-          const Icon(Icons.visibility_outlined, color: AppColors.oro),
+          const Icon(Icons.visibility_outlined, color: AppColors.acento),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -163,7 +176,7 @@ class _LookAt extends StatelessWidget {
                     fontSize: 12,
                     fontWeight: FontWeight.w700,
                     letterSpacing: 1.4,
-                    color: AppColors.oro,
+                    color: AppColors.acento,
                   ),
                 ),
                 Text(text, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
@@ -222,7 +235,7 @@ class _SegmentProgress extends StatelessWidget {
 
     const small = TextStyle(
       fontSize: 13,
-      color: AppColors.pergaminoTenue,
+      color: AppColors.claroTenue,
       fontFeatures: [FontFeature.tabularFigures()],
     );
     return Column(
@@ -240,7 +253,7 @@ class _SegmentProgress extends StatelessWidget {
                     child: LinearProgressIndicator(
                       value: fill(i),
                       minHeight: 6,
-                      color: AppColors.pergamino,
+                      color: AppColors.claro,
                       backgroundColor: AppColors.nocheTenue,
                     ),
                   ),
@@ -279,7 +292,7 @@ class _Controls extends StatelessWidget {
     final side = IconButton.styleFrom(
       fixedSize: const Size(58, 58),
       side: const BorderSide(color: AppColors.nocheBorde),
-      foregroundColor: AppColors.pergamino,
+      foregroundColor: AppColors.claro,
     );
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 12),
@@ -296,7 +309,7 @@ class _Controls extends StatelessWidget {
           IconButton.filled(
             style: IconButton.styleFrom(
               fixedSize: const Size(80, 80),
-              backgroundColor: AppColors.pergamino,
+              backgroundColor: AppColors.claro,
               foregroundColor: AppColors.noche,
               disabledBackgroundColor: AppColors.nocheTenue,
             ),
@@ -343,8 +356,8 @@ class _NextUp extends StatelessWidget {
         children: [
           CircleAvatar(
             radius: 20,
-            backgroundColor: AppColors.granate,
-            foregroundColor: AppColors.pergamino,
+            backgroundColor: AppColors.acentoFondo,
+            foregroundColor: AppColors.claro,
             child: Text('${next.number}', style: const TextStyle(fontWeight: FontWeight.w700)),
           ),
           const SizedBox(width: 12),
@@ -354,7 +367,7 @@ class _NextUp extends StatelessWidget {
               children: [
                 Text(
                   next.optional ? 'Después (opcional)' : 'Después',
-                  style: const TextStyle(fontSize: 12, color: AppColors.pergaminoTenue),
+                  style: const TextStyle(fontSize: 12, color: AppColors.claroTenue),
                 ),
                 Text(
                   next.title,
@@ -413,8 +426,8 @@ void showTranscript(BuildContext context, TourController c) {
                         fontSize: 17,
                         height: 1.45,
                         color: i == c.segmentIndex && j == c.paragraphIndex
-                            ? AppColors.pergamino
-                            : AppColors.pergaminoTenue,
+                            ? AppColors.claro
+                            : AppColors.claroTenue,
                       ),
                     ),
                   ),

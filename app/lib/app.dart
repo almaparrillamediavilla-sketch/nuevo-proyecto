@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'core/app_state.dart';
+import 'core/ui/pop.dart';
 import 'core/ui/theme.dart';
 import 'features/explore/explore_page.dart';
 import 'features/library/library_page.dart';
@@ -60,30 +61,14 @@ class _AppShellState extends State<AppShell> {
     }
     return Scaffold(
       body: body,
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _tab,
-        onDestinationSelected: (i) => setState(() => _tab = i),
-        destinations: const [
-          NavigationDestination(
-            icon: Icon(Icons.explore_outlined),
-            selectedIcon: Icon(Icons.explore),
-            label: 'Explorar',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.map_outlined),
-            selectedIcon: Icon(Icons.map),
-            label: 'Mapa',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.bookmark_outline),
-            selectedIcon: Icon(Icons.bookmark),
-            label: 'Mis rutas',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.approval_outlined),
-            selectedIcon: Icon(Icons.approval),
-            label: 'Pasaporte',
-          ),
+      bottomNavigationBar: PopNavBar(
+        selected: _tab,
+        onSelect: (i) => setState(() => _tab = i),
+        items: const [
+          (Icons.explore_outlined, 'Explorar'),
+          (Icons.map_outlined, 'Mapa'),
+          (Icons.bookmark_outline, 'Mis rutas'),
+          (Icons.approval_outlined, 'Pasaporte'),
         ],
       ),
     );

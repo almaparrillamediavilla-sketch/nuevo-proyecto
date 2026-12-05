@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/app_state.dart';
-import '../../core/ui/cover_art.dart';
+import '../../core/ui/pop.dart';
 import '../route_detail/route_detail_page.dart';
 
 /// Rutas guardadas en el móvil.
@@ -20,7 +20,7 @@ class LibraryPage extends StatelessWidget {
       child: ListView(
         padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
         children: [
-          Text('Mis rutas', style: Theme.of(context).textTheme.displaySmall),
+          Text('mis rutas', style: Theme.of(context).textTheme.displayMedium),
           const SizedBox(height: 20),
           Card(
             elevation: 0,
@@ -33,7 +33,13 @@ class LibraryPage extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  const SizedBox(height: 120, child: CoverArt(arches: 4, seed: 2)),
+                  if (state.playableEntry case final entry?)
+                    SizedBox(
+                      height: 120,
+                      child: ClipRect(
+                        child: TopicArt(topic: entry.topic, kind: BlobKind.squircle, seed: 2, clip: false),
+                      ),
+                    ),
                   Padding(
                     padding: const EdgeInsets.all(16),
                     child: Column(
@@ -89,7 +95,7 @@ class LibraryPage extends StatelessWidget {
             onTap: () => showLicensePage(
               context: context,
               applicationName: 'Rutas a pie (nombre provisional)',
-              applicationVersion: 'Versión de prueba 0.2.0',
+              applicationVersion: 'Versión de prueba 0.3.0',
               applicationLegalese:
                   'Guiones en borrador. ${_voice(state)} Sin cuentas, sin '
                   'anuncios y sin enviar datos.',

@@ -18,7 +18,7 @@ class MapPage extends StatelessWidget {
       child: ListView(
         padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
         children: [
-          Text('Mapa', style: Theme.of(context).textTheme.displaySmall),
+          Text('mapa', style: Theme.of(context).textTheme.displayMedium),
           const SizedBox(height: 8),
           Text(
             'El mapa de la ciudad sin conexión está en preparación. Mientras, '

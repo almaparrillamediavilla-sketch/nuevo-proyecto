@@ -1,6 +1,6 @@
 # Normas editoriales
 
-> Estado: **Propuesto** · Fase 0 · Última actualización: 2026-12-04
+> Estado: **Propuesto** · Fase 0 · Última actualización: 2026-12-05
 > Se aplican a todo contenido narrativo, visual y reconstruido. El validador automático (Fase 2) hará obligatorias las reglas marcadas con **[V]**.
 
 ## 1. Propósito
@@ -19,7 +19,7 @@ El contenido es el principal diferencial del producto y también su principal ri
 
 **Reglas:**
 - La clasificación se aplica a cada **segmento de guion**: un episodio puede mezclar naturalezas, pero cada fragmento tiene una sola **[V]**.
-- La interfaz muestra el sello de la naturaleza de cada segmento o tarjeta ([design-system.md](../ux-ui/design-system.md#7-sellos-editoriales-componente-de-marca)).
+- La interfaz muestra el sello de la naturaleza de cada segmento o tarjeta ([design-system.md](../ux-ui/design-system.md#6-sellos-editoriales-componente-de-marca)).
 - Como el usuario casi siempre **escucha** sin mirar, las marcas verbales son obligatorias en los cambios de naturaleza.
 - Cuando una leyenda contradice los hechos, se cuentan ambos y se explica la diferencia. Esa tensión suele ser la mejor historia.
 - **Orientación** es una etiqueta interna, sin sello visible, para los segmentos que no afirman nada histórico: lo que se ve hoy, las instrucciones de camino u observación y los resúmenes. No necesita fuentes.
@@ -74,6 +74,16 @@ Nunca se presenta una hipótesis como reconstrucción exacta. Las fuentes de cad
 - Las fechas, solo las imprescindibles. Una fecha bien contada vale más que diez enumeradas.
 - Duraciones orientativas: parada de 1,5 a 4 minutos; un tramo no debe durar más que el tiempo que se tarda en caminarlo.
 - Los recursos dramáticos (pausas, silencios, ambiente, diálogo, humor, preguntas al oyente) se usan con intención.
+
+### 8.1 Escenas narradas y diálogos
+
+Las rutas de Misterio y los crímenes se cuentan **como una escena**, no como una explicación: con detalles, como si el oyente estuviera allí o fuera uno de los personajes (petición tuya del 5 de diciembre de 2026). La primera prueba es la escena del rey en la leyenda de la Malmuerta (ver D-03).
+
+- **La escena es un segmento de Recreación,** con su sello y su marca verbal de entrada («Imaginemos la escena…») y de salida («Hasta aquí, la leyenda»).
+- **Los detalles de ambiente** (el frío, la luz, el olor, el barro de las botas) se pueden imaginar: no afirman nada histórico. **Los hechos de la escena no:** quién, qué, cuándo y dónde salen de la leyenda o del documento que se recrea, sin añadir ni cambiar nada.
+- **Diálogos:** cada personaje tiene su voz y su manera de hablar (el rey, pausado y seco; el caballero, roto). Se marca en el guion con `**Personaje:**` al inicio del párrafo, y la cabecera del guion dice qué voz hace cada uno.
+- **Personajes de leyenda** (el caballero, doña Blanca) pueden hablar dentro de lo que cuenta la leyenda. **Personas reales** (Fernando Alfonso de Córdoba, el inquisidor Lucero) solo dicen palabras documentadas, citadas como tales; si no las hay, la escena se cuenta desde un testigo anónimo o desde el narrador. Así se cumple el §7.2.
+- Sigue valiendo el §7.4: tensión y detalle, sí; violencia descrita con regodeo, no. La escena se corta antes del crimen.
 
 ## 9. Observación del entorno
 

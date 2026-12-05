@@ -32,7 +32,7 @@ class WalkView extends StatelessWidget {
             fontSize: 12,
             fontWeight: FontWeight.w700,
             letterSpacing: 1.4,
-            color: AppColors.oro,
+            color: AppColors.acento,
           ),
         ),
         const SizedBox(height: 4),
@@ -40,7 +40,7 @@ class WalkView extends StatelessWidget {
         const SizedBox(height: 8),
         Text(
           _distanceText(distance, marked, stop),
-          style: const TextStyle(fontSize: 15, color: AppColors.pergaminoTenue),
+          style: const TextStyle(fontSize: 15, color: AppColors.claroTenue),
         ),
         const SizedBox(height: 24),
         Center(
@@ -66,7 +66,7 @@ class WalkView extends StatelessWidget {
                 : 'Cuando llegues, pulsa «Ya estoy aquí». Guardaremos el punto '
                       'para la próxima vez.',
             textAlign: TextAlign.center,
-            style: const TextStyle(color: AppColors.pergaminoTenue),
+            style: const TextStyle(color: AppColors.claroTenue),
           ),
           if (c.gpsAccuracy != null)
             Padding(
@@ -74,7 +74,7 @@ class WalkView extends StatelessWidget {
               child: Text(
                 'GPS ±${c.gpsAccuracy!.round()} m',
                 textAlign: TextAlign.center,
-                style: const TextStyle(fontSize: 12, color: AppColors.pergaminoApagado),
+                style: const TextStyle(fontSize: 12, color: AppColors.claroApagado),
               ),
             ),
         ],
@@ -162,7 +162,7 @@ class _Compass extends StatelessWidget {
           Container(
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: approaching ? AppColors.granate : AppColors.nocheAlta,
+              color: approaching ? AppColors.acentoFondo : AppColors.nocheAlta,
               border: Border.all(color: AppColors.nocheBorde, width: 1.5),
             ),
           ),
@@ -173,7 +173,7 @@ class _Compass extends StatelessWidget {
                 alignment: Alignment.topCenter,
                 child: Padding(
                   padding: EdgeInsets.only(top: 6),
-                  child: Icon(Icons.navigation, size: 40, color: AppColors.oro),
+                  child: Icon(Icons.navigation, size: 40, color: AppColors.acento),
                 ),
               ),
             ),
@@ -181,7 +181,7 @@ class _Compass extends StatelessWidget {
             width: 72,
             height: 72,
             alignment: Alignment.center,
-            decoration: const BoxDecoration(shape: BoxShape.circle, color: AppColors.pergamino),
+            decoration: const BoxDecoration(shape: BoxShape.circle, color: AppColors.claro),
             child: Text(
               '$number',
               style: const TextStyle(
@@ -251,7 +251,7 @@ class ArrivedView extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           const Spacer(),
-          const Icon(Icons.where_to_vote, size: 56, color: AppColors.oro),
+          const Icon(Icons.where_to_vote, size: 56, color: AppColors.acento),
           const SizedBox(height: 16),
           const Text('Has llegado', textAlign: TextAlign.center, style: TextStyle(fontSize: 18)),
           const SizedBox(height: 6),
@@ -265,7 +265,7 @@ class ArrivedView extends StatelessWidget {
             Text(
               'Busca: ${stop.observation}',
               textAlign: TextAlign.center,
-              style: const TextStyle(color: AppColors.pergaminoTenue),
+              style: const TextStyle(color: AppColors.claroTenue),
             ),
           ],
           const Spacer(),
@@ -302,7 +302,7 @@ class OptionalView extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             '${formatClock(stop.duration)} de audio',
-            style: const TextStyle(color: AppColors.pergaminoTenue),
+            style: const TextStyle(color: AppColors.claroTenue),
           ),
           const SizedBox(height: 12),
           Wrap(
@@ -343,7 +343,7 @@ class FinishedView extends StatelessWidget {
       padding: const EdgeInsets.all(24),
       children: [
         const SizedBox(height: 12),
-        const Center(child: Icon(Icons.approval, size: 72, color: AppColors.oro)),
+        const Center(child: Icon(Icons.approval, size: 72, color: AppColors.acento)),
         const SizedBox(height: 20),
         Text(
           'Recorrido completado',
@@ -357,12 +357,12 @@ class FinishedView extends StatelessWidget {
               : 'Has sumado ${heard.length} '
                     '${heard.length == 1 ? 'sello' : 'sellos'} a tu pasaporte.',
           textAlign: TextAlign.center,
-          style: const TextStyle(fontSize: 16, color: AppColors.pergaminoTenue),
+          style: const TextStyle(fontSize: 16, color: AppColors.claroTenue),
         ),
         const SizedBox(height: 24),
         for (final s in heard)
           ListTile(
-            leading: const Icon(Icons.check_circle, color: AppColors.oro),
+            leading: const Icon(Icons.check_circle, color: AppColors.acento),
             title: Text(s.title),
           ),
         if (c.markedPoints > 0) ...[
@@ -373,7 +373,7 @@ class FinishedView extends StatelessWidget {
                 : 'Tienes ${c.markedPoints} puntos marcados: esas paradas '
                       'empezarán solas la próxima vez.',
             textAlign: TextAlign.center,
-            style: const TextStyle(color: AppColors.pergaminoTenue),
+            style: const TextStyle(color: AppColors.claroTenue),
           ),
         ],
         const SizedBox(height: 32),

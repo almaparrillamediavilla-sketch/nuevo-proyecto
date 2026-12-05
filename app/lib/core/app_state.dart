@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:trigger_engine/trigger_engine.dart';
 
+import 'content/catalog.dart';
 import 'content/models.dart';
 import 'content/recordings.dart';
 import 'services/storage.dart';
@@ -12,17 +13,46 @@ class AppState extends ChangeNotifier {
 
   final AppStorage storage;
 
+  Catalog catalog = Catalog.empty;
+
+  /// Ciudad elegida en Explorar (la primera activa si no se ha elegido).
+  String? cityId;
+
+  /// Ruta jugable (el piloto R1).
   RouteContent? route;
   Recordings recordings = Recordings.empty;
   Object? loadError;
   Map<String, GeoPoint> points = {};
   Map<String, DateTime> stamps = {};
 
+  City? get city {
+    final active = catalog.activeCities;
+    if (active.isEmpty) return null;
+    return active.firstWhere((c) => c.id == cityId, orElse: () => active.first);
+  }
+
+  /// Entrada del catálogo de la ruta que se puede recorrer.
+  RouteEntry? get playableEntry {
+    for (final c in catalog.activeCities) {
+      for (final r in c.routes) {
+        if (r.playable) return r;
+      }
+    }
+    return null;
+  }
+
+  void selectCity(String id) {
+    cityId = id;
+    notifyListeners();
+  }
+
   Future<void> load(
     Future<RouteContent> Function() loader, {
+    Future<Catalog> Function()? catalog,
     Future<Recordings> Function(RouteContent route)? recordings,
   }) async {
     try {
+      if (catalog != null) this.catalog = await catalog();
       final r = route = await loader();
       if (recordings != null) {
         // Sin grabaciones, la ruta se lee con la voz del móvil.

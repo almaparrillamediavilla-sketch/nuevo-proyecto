@@ -29,8 +29,13 @@ Son las decisiones que cambian el plan, el coste o el alcance. Solo queda pendie
   - El plan gratuito da 10.000 créditos al mes, que no se acumulan. Los guiones del piloto suman unos 8.500 caracteres locutados, así que caben en un mes solo si casi no hay que repetir tomas. Por eso se generan cuando los guiones estén cerrados, y antes se prueban las voces con un fragmento corto.
   - Con el plan gratuito el audio solo puede usarse sin fines comerciales y citando a ElevenLabs. Sirve para la prueba de contenido; **para publicar haría falta un plan de pago** (el más barato, unos 6 USD al mes) o volver a locutar. Se decidirá con la D-08 antes de publicar.
   - La cuenta no debe tener activada la facturación por exceso de uso.
-- **Estado (5 de diciembre de 2026):** confirmado por ti que la cuenta tiene el plan gratuito (el conector sigue sin permiso para consultarlo). Generados los 7 bloques del piloto, una toma por bloque: 8.557 créditos contando la prueba inicial. Si el plan sigue dando 10.000 al mes, quedan unos 1.400 hasta la renovación, que no alcanzan para volver a grabar la torre ni Capuchinos. Se grabaron **antes de cerrar las comprobaciones de los guiones**, a petición tuya, para el prototipo de la app; la grabación de la prueba de contenido sigue esperando a cerrarlas. Los MP3 y los datos de cada audio están junto a los guiones ([manifiesto de audio](../../content/cities/cordoba/pilot-r1/audio/manifest.json)), y el APK 0.2.0 los lleva dentro.
-- **Voz propuesta:** «Gloria – Warm Storytelling Narrator», de la biblioteca de ElevenLabs: castellano peninsular, mujer de mediana edad, pensada para narración y documentales.
+- **Estado (5 de diciembre de 2026):** confirmado por ti que la cuenta tiene el plan gratuito (el conector sigue sin permiso para consultarlo). Generados los 7 bloques del piloto, una toma por bloque: 8.557 créditos contando la prueba inicial. Si el plan sigue dando 10.000 al mes, quedaban unos 1.400 hasta la renovación. Se grabaron **antes de cerrar las comprobaciones de los guiones**, a petición tuya, para el prototipo de la app; la grabación de la prueba de contenido sigue esperando a cerrarlas. Los MP3 y los datos de cada audio están junto a los guiones ([manifiesto de audio](../../content/cities/cordoba/pilot-r1/audio/manifest.json)), y el APK 0.2.0 los lleva dentro.
+- **Reparto de voces (5 de diciembre de 2026):** la voz cambia según lo que se cuente.
+  - **Misterio:** narra «Carmelo – Mature, Mysterious» (`5egO01tkUjEzu7xSSE8M`), elegida por ti en un muestrario de siete voces con la misma frase del guion.
+  - **Personajes de las escenas** ([normas, §8.1](../content/editorial-guidelines.md#81-escenas-narradas-y-diálogos)): en la prueba de la Malmuerta, el caballero es «Danny» (`wnKyx1zkUEUnfURKiuaP`) y el rey una voz grave de la biblioteca (`sDuUJMeNJR828mXTRrDh`). Las escenas se generan con el modelo `eleven_v4`, que acepta indicaciones de interpretación entre corchetes (`[trembling voice]`, `[slowly]`); cuestan lo mismo por carácter que `eleven_multilingual_v2`, contando los corchetes.
+  - **Otras temáticas:** voz por elegir con el mismo muestrario (Lulú, Aitana, Danny, Mario y Rafael están probadas).
+  - Las grabaciones del APK 0.2.0 siguen con «Gloria» hasta volver a grabar la ruta.
+- **Créditos (5 de diciembre de 2026):** el muestrario y la escena de prueba gastaron 1.294 créditos. Si el plan da 10.000 al mes, quedan unos 150 hasta la renovación. La regrabación de R1 con Carmelo y escenas espera a la renovación y a que reescriba los guiones con escenas.
 
 ### D-04. Idiomas del MVP · `Aceptada` (2026-12-05)
 
@@ -47,8 +52,15 @@ Son las decisiones que cambian el plan, el coste o el alcance. Solo queda pendie
 
 ### D-06. Nombre y marca
 
-- **Necesito:** tu preferencia sobre el nombre. Las primeras propuestas (*Capas*, *Palimpsesto*, *Umbral*, *Ecos de ciudad*) no te convencieron (5 de diciembre de 2026); hay una segunda tanda en la conversación. Habrá que comprobar la disponibilidad de la marca y del nombre en las tiendas antes de decidir.
-- **Por qué importa ahora:** afecta a la identidad visual de la Fase 1. Se puede trabajar con un nombre provisional.
+- **Necesito:** tu preferencia sobre el nombre. Las primeras propuestas (*Capas*, *Palimpsesto*, *Umbral*, *Ecos de ciudad*) no te convencieron (5 de diciembre de 2026). Como ahora la app es para varias ciudades, el nombre no puede ser cordobés.
+- **Tercera tanda (5 de diciembre de 2026):**
+  - **Sotovoz**: de *sotto voce*, «en voz baja»; la ciudad contada al oído.
+  - **Cuentacalles**: como «cuentacuentos», pero de calles.
+  - **Soplo**: un soplo es un chivatazo; encaja con Misterio y con «te cuento lo que hay detrás».
+  - **Legajo**: el fajo de papeles del archivo; subraya que se separa lo documentado de la leyenda.
+  - **Dicen**: la fórmula de toda leyenda («dicen que…»); corto, pero muy genérico.
+- **Comprobación hecha:** una búsqueda web rápida por cada nombre no encontró apps con esos nombres. **No es una comprobación de marca:** antes de decidir hay que buscar en la OEPM y la EUIPO y en las tiendas de apps. En la misma búsqueda salieron apps parecidas a la nuestra: *Te Cuento* (audioguías culturales), *Hay Que Ver* y *Rutas con misterio y leyenda*.
+- **Por qué importa ahora:** el nombre va en la app y en el icono. Mientras tanto se usa el provisional «Rutas a pie».
 
 ### D-07. Tipo de prototipo de la Fase 1 · `Aceptada` (2026-12-05)
 
@@ -71,6 +83,12 @@ Son las decisiones que cambian el plan, el coste o el alcance. Solo queda pendie
 - **Decisión:** el APK lo compila Claude en su entorno y te lo pasa para instalarlo en el móvil. Sin GitHub Actions ni otros servicios.
 - **Cómo:** se añadió `dl.google.com` a la red del entorno, con tu aprobación, para descargar el SDK de Android, que es gratuito. El APK va firmado con la clave de depuración: sirve para instalarlo a mano, no para Google Play.
 - **Estado:** GPS Lab 0.1.0 compilado y comprobado (firma, permisos y Android 7.0 o posterior). Falta instalarlo y probarlo en vuestros móviles.
+
+### D-10. Qué ciudades van después de Córdoba · `Propuesta`, por decidir
+
+- **Contexto:** pediste que la app no sea solo de Córdoba. El [catálogo](../../content/README.md) ya separa las temáticas (comunes) de las ciudades (solo contenido).
+- **Propuesta:** Toledo, Granada y Sevilla, como candidatas de partida: cascos históricos que se recorren a pie y con leyendas conocidas. No están investigadas; la investigación dirá si hay historias con fuentes suficientes. Están en el catálogo como `propuesta` y la app las enseña como «próximas ciudades, por decidir».
+- **Necesito:** que confirmes, cambies o quites ciudades, y cuál iría primero. Antes de añadir rutas de una ciudad hace falta su documento de investigación con fuentes, como el de Córdoba.
 
 ---
 
@@ -96,3 +114,4 @@ Las aplico como base de trabajo salvo que las objetes.
 | ADR-014 | Sin analítica ni rastreadores en el MVP | Privacidad y coste; feedback con formularios | Propuesta |
 | ADR-015 | Fuentes tipográficas empaquetadas con licencia OFL | Funciona sin conexión; no envía peticiones a terceros | Aplicada en el prototipo |
 | ADR-016 | Prueba de campo con una app desechable (GPS Lab), separada de la app del producto | Mide el GPS antes de diseñar pantallas; reutiliza el motor real sin condicionar la arquitectura de la app | Aplicada (Fase 0.5) |
+| ADR-017 | Catálogo de varias ciudades: temáticas comunes en `catalog.json` y un `city.json` por ciudad ([formato](../../content/README.md)) | Añadir una ciudad es añadir contenido, sin tocar el código ni el diseño | Aplicada en la app 0.3.0 |

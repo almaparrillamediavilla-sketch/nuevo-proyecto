@@ -14,10 +14,12 @@ import 'package:ruta_app/core/services/location.dart';
 import 'package:ruta_app/core/services/storage.dart';
 import 'package:ruta_app/core/ui/theme.dart';
 import 'package:ruta_app/features/route_detail/route_detail_page.dart';
+import 'package:ruta_app/features/route_detail/route_preview_page.dart';
 import 'package:ruta_app/features/route_player/tour_controller.dart';
 import 'package:ruta_app/features/route_player/tour_page.dart';
 import 'package:trigger_engine/trigger_engine.dart';
 
+import 'catalog_test.dart' show loadRealCatalog;
 import 'content_test.dart' show loadRealRoute;
 import 'tour_controller_test.dart' show FakeFeedback, FakeLocation, FakeNarrator;
 
@@ -33,18 +35,23 @@ Future<void> _loadFonts() async {
     await loader.load();
   }
 
-  await load('Fraunces', ['assets/fonts/Fraunces-400.ttf', 'assets/fonts/Fraunces-600.ttf']);
-  await load('Atkinson', [
-    'assets/fonts/AtkinsonHyperlegibleNext-400.ttf',
-    'assets/fonts/AtkinsonHyperlegibleNext-600.ttf',
-    'assets/fonts/AtkinsonHyperlegibleNext-700.ttf',
+  await load('ArchivoCondensada', [
+    'assets/fonts/ArchivoExtraCondensed-700.ttf',
+    'assets/fonts/ArchivoExtraCondensed-900.ttf',
   ]);
+  await load('Archivo', [
+    'assets/fonts/Archivo-400.ttf',
+    'assets/fonts/Archivo-600.ttf',
+    'assets/fonts/Archivo-800.ttf',
+  ]);
+  await load('SpaceMono', ['assets/fonts/SpaceMono-400.ttf', 'assets/fonts/SpaceMono-700.ttf']);
   final root = Platform.environment['FLUTTER_ROOT'] ?? '/home/user/sdk/flutter';
   await load('MaterialIcons', ['$root/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf']);
 }
 
 void main() {
   final route = loadRealRoute();
+  final catalog = loadRealCatalog();
   final t0 = DateTime(2026, 12, 6, 18, 30);
 
   setUpAll(_loadFonts);
@@ -67,7 +74,7 @@ void main() {
       storage.points['01-torre-de-la-malmuerta'] = const GeoPoint(37.8890, -4.7740);
     }
     final state = AppState(storage: storage);
-    await state.load(() async => route);
+    await state.load(() async => route, catalog: () async => catalog);
     return state;
   }
 
@@ -94,10 +101,29 @@ void main() {
     final state = await appState(withProgress: true);
     await tester.pumpWidget(frame(state, const AppShell()));
     await shot(tester, '01-explorar');
-    for (final (i, name) in [(1, '07-mapa'), (2, '08-mis-rutas'), (3, '09-pasaporte')]) {
-      await tester.tap(find.byType(NavigationDestination).at(i));
+    for (final (i, offset) in [(1, 700.0), (2, 700.0), (3, 700.0), (4, 900.0), (5, 900.0)]) {
+      await tester.drag(find.byType(ListView).first, Offset(0, -offset));
+      await tester.pumpAndSettle();
+      await shot(tester, '01-explorar-$i');
+    }
+    for (final (tab, name) in [('Mapa', '07-mapa'), ('Mis rutas', '08-mis-rutas'), ('Pasaporte', '09-pasaporte')]) {
+      await tester.tap(find.byTooltip(tab));
       await tester.pumpAndSettle();
       await shot(tester, name);
+    }
+  }, skip: _dir == null);
+
+  testWidgets('ficha de ruta en preparación', (tester) async {
+    phone(tester);
+    final state = await appState();
+    final cordoba = catalog.loaded['cordoba']!;
+    for (final id in ['cor.exp.cronica-negra', 'cor.exp.corduba-qurtuba']) {
+      final entry = cordoba.routes.firstWhere((r) => r.id == id);
+      await tester.pumpWidget(frame(state, RoutePreviewPage(entry: entry)));
+      await shot(tester, '10-${id.split('.').last}');
+      await tester.drag(find.byType(ListView), const Offset(0, -500));
+      await tester.pumpAndSettle();
+      await shot(tester, '10-${id.split('.').last}-b');
     }
   }, skip: _dir == null);
 

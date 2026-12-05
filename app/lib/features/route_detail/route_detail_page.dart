@@ -1,8 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/app_state.dart';
+import '../../core/content/catalog.dart';
 import '../../core/content/models.dart';
-import '../../core/ui/cover_art.dart';
+import '../../core/ui/pop.dart';
 import '../../core/ui/seal.dart';
 import '../../core/ui/theme.dart';
 import '../route_player/tour_page.dart';
@@ -15,41 +16,59 @@ class RouteDetailPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final state = AppScope.of(context);
     final route = state.route!;
+    final entry = state.playableEntry;
     final text = Theme.of(context).textTheme;
     final scheme = Theme.of(context).colorScheme;
     return Scaffold(
+      appBar: AppBar(
+        title: Text(
+          [?entry?.topic.name, ?state.city?.name].join(' · ').toUpperCase(),
+          style: monoLabel(size: 12, color: AppColors.tinta, weight: FontWeight.w700),
+        ),
+      ),
       body: CustomScrollView(
         slivers: [
-          SliverAppBar(
-            expandedHeight: 260,
-            pinned: true,
-            backgroundColor: AppColors.noche,
-            foregroundColor: AppColors.pergamino,
-            flexibleSpace: const FlexibleSpaceBar(
-              background: CoverArt(arches: 2, seed: 1),
-            ),
-          ),
           SliverPadding(
-            padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
+            padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
             sliver: SliverList.list(
               children: [
-                Text(
-                  'MISTERIO · CÓRDOBA',
-                  style: TextStyle(
-                    fontSize: 12,
-                    letterSpacing: 1.6,
-                    fontWeight: FontWeight.w700,
-                    color: scheme.primary,
+                if (entry != null)
+                  SizedBox(
+                    height: 230,
+                    child: Stack(
+                      clipBehavior: Clip.none,
+                      children: [
+                        Positioned.fill(
+                          child: TopicArt(topic: entry.topic, kind: BlobKind.squircle, seed: 5),
+                        ),
+                        const Positioned(
+                          top: 8,
+                          right: 0,
+                          child: StatusSticker(RouteStatus.available, angle: 0.08),
+                        ),
+                        Positioned(
+                          left: 0,
+                          bottom: 10,
+                          child: Sticker(
+                            label: '${route.stops.length} paradas',
+                            color: AppColors.tint(entry.topic.color),
+                            icon: Icons.place_outlined,
+                            angle: -0.06,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-                const SizedBox(height: 8),
-                Text(route.title, style: text.headlineMedium),
+                const SizedBox(height: 22),
+                Text(route.title.toUpperCase(), style: posterStyle(48)),
                 const SizedBox(height: 12),
                 Text(
-                  'Leyendas de Córdoba y lo que dicen los documentos sobre '
-                  'ellas. ${route.stops.length} paradas, '
-                  '${formatMinutes(route.totalDuration)} de audio y el móvil '
-                  'en el bolsillo.',
+                  [
+                    ?entry?.pitch,
+                    '${route.stops.length} paradas, '
+                        '${formatMinutes(route.totalDuration)} de audio y el '
+                        'móvil en el bolsillo.',
+                  ].join(' '),
                   style: text.bodyLarge,
                 ),
                 const SizedBox(height: 16),
@@ -133,23 +152,24 @@ class _DraftNotice extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
     return Container(
-      padding: const EdgeInsets.all(12),
+      padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: scheme.surfaceContainer,
-        borderRadius: BorderRadius.circular(14),
+        color: AppColors.papel,
+        borderRadius: BorderRadius.circular(22),
+        border: Border.all(color: AppColors.tinta, width: 1.5),
       ),
-      child: Row(
+      child: const Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(Icons.info_outline, size: 20, color: scheme.onSurfaceVariant),
-          const SizedBox(width: 10),
+          Icon(Icons.science_outlined, size: 22, color: AppColors.tinta),
+          SizedBox(width: 10),
           Expanded(
             child: Text(
-              'Versión de prueba: los guiones están en borrador y la voz es la '
-              'del propio móvil hasta que se graben los audios.',
-              style: TextStyle(fontSize: 13, color: scheme.onSurfaceVariant),
+              'Versión de prueba: los guiones están en borrador. La voz grabada '
+              'es provisional y lo que todavía no está grabado lo lee la voz '
+              'del propio móvil.',
+              style: TextStyle(fontSize: 14, height: 1.4, color: AppColors.tinta),
             ),
           ),
         ],

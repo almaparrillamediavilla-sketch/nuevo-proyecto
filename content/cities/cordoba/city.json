@@ -1,0 +1,248 @@
+{
+ "id": "cordoba",
+ "name": "Córdoba",
+ "tagline": "Corduba, Qurtuba, Córdoba: la misma ciudad escrita encima de sí misma.",
+ "research": "docs/content/cordoba-research.md",
+ "routes": [
+  {
+   "id": "cor.exp.se-cuenta-se-sabe",
+   "title": "Lo que se cuenta y lo que se sabe",
+   "theme": "misterio",
+   "status": "disponible",
+   "scripts": "pilot-r1",
+   "pitch": "Cuatro leyendas de Córdoba y lo que dicen los documentos de cada una.",
+   "places": [
+    {"name": "Torre de la Malmuerta", "check": "contrastado"},
+    {"name": "Plaza de Capuchinos y Cristo de los Faroles", "check": "contrastado"},
+    {"name": "Cuesta del Bailío", "check": "contrastado"},
+    {"name": "Plaza del Potro", "check": "contrastado", "note": "Parada opcional"}
+   ]
+  },
+  {
+   "id": "cor.exp.cronica-negra",
+   "title": "Crónica negra",
+   "theme": "misterio",
+   "status": "investigacion",
+   "pitch": "Sucesos reales que dejaron huella, contados solo con lo que consta en los papeles.",
+   "sensitive": "Trata violencia contra una mujer y persecución religiosa.",
+   "places": [
+    {"name": "Torre de la Malmuerta: el caso de los comendadores", "check": "contrastado", "note": "Falta cotejar el crimen con fuentes primarias"},
+    {"name": "Alcázar de los Reyes Cristianos: el inquisidor Lucero", "check": "contrastado", "note": "Las cifras de presos que circulan están sin contrastar"},
+    {"name": "Otros sucesos en hemerotecas", "check": "por-investigar"}
+   ]
+  },
+  {
+   "id": "cor.exp.calles-con-leyenda",
+   "title": "Calles con nombre de leyenda",
+   "theme": "misterio",
+   "status": "idea",
+   "pitch": "¿Por qué se llama así? Nombres de calles que esconden una historia, y si hay papeles que la respalden.",
+   "places": [
+    {"name": "Cuesta del Bailío", "check": "contrastado", "note": "Origen del nombre según Ramírez de Arellano, sin documento"},
+    {"name": "Calleja del Pañuelo", "check": "pendiente"},
+    {"name": "Más calles en «Paseos por Córdoba»", "check": "por-investigar"}
+   ]
+  },
+  {
+   "id": "cor.exp.angel-custodio",
+   "title": "Tras el ángel custodio",
+   "theme": "misterio",
+   "status": "investigacion",
+   "pitch": "La tradición de san Rafael como custodio de la ciudad y los «triunfos» que lo recuerdan en las plazas.",
+   "places": [
+    {"name": "La tradición de san Rafael y sus triunfos", "check": "contrastado"},
+    {"name": "Triunfo junto a la Puerta del Puente", "check": "pendiente"},
+    {"name": "Situación de cada triunfo", "check": "por-investigar"}
+   ]
+  },
+  {
+   "id": "cor.exp.tesoros-y-enigmas",
+   "title": "Tesoros y enigmas",
+   "theme": "misterio",
+   "status": "idea",
+   "pitch": "Inscripciones, tesoros escondidos y piedras con historia que nadie termina de explicar.",
+   "places": [
+    {"name": "Inscripción de la Torre de la Malmuerta y su leyenda del tesoro", "check": "contrastado", "note": "Consta que existe la leyenda, no el tesoro"},
+    {"name": "Columna del Cautivo, en la Mezquita-Catedral", "check": "pendiente", "note": "Interior con entrada: solo como recomendación"},
+    {"name": "Otras inscripciones y marcas en la piedra", "check": "por-investigar"}
+   ]
+  },
+  {
+   "id": "cor.exp.faroles",
+   "title": "A la luz de los faroles",
+   "theme": "misterio",
+   "status": "idea",
+   "pitch": "Las mismas leyendas, de noche. Antes hay que medir la luz y la tranquilidad de cada punto.",
+   "places": [
+    {"name": "Plaza de Capuchinos y Cristo de los Faroles", "check": "contrastado"},
+    {"name": "Iluminación nocturna de cada parada", "check": "por-investigar"}
+   ]
+  },
+  {
+   "id": "cor.exp.corduba-qurtuba",
+   "title": "De Corduba a Qurtuba",
+   "theme": "capas",
+   "status": "en-preparacion",
+   "minutes": "75–90 min (estimado)",
+   "pitch": "Leer la ciudad por épocas: lo romano, lo omeya y lo que vino después, en el mismo paseo.",
+   "places": [
+    {"name": "Templo romano de la calle Claudio Marcelo", "check": "pendiente"},
+    {"name": "Puente Romano y Puerta del Puente", "check": "pendiente"},
+    {"name": "Molino de la Albolafia", "check": "pendiente"},
+    {"name": "Mausoleo romano junto a la Puerta de Gallegos", "check": "pendiente"},
+    {"name": "Puerta de Almodóvar y murallas", "check": "pendiente"},
+    {"name": "Baños del Alcázar Califal", "check": "pendiente"},
+    {"name": "Plano de 1811 como capa del mapa", "check": "contrastado"}
+   ]
+  },
+  {
+   "id": "cor.exp.qurtuba",
+   "title": "Qurtuba, capital omeya",
+   "theme": "capas",
+   "status": "idea",
+   "pitch": "La ciudad del califato: qué queda en pie, qué se ha reconstruido y qué solo conocemos por los textos.",
+   "places": [
+    {"name": "Lugares del centro, compartidos con «De Corduba a Qurtuba»", "check": "pendiente"},
+    {"name": "Medina Azahara", "check": "pendiente", "note": "A unos kilómetros: experiencia aparte, no a pie desde el centro"}
+   ]
+  },
+  {
+   "id": "cor.exp.ciudad-1236",
+   "title": "La ciudad después de 1236",
+   "theme": "capas",
+   "status": "investigacion",
+   "pitch": "Qué cambió cuando Córdoba pasó a ser castellana: iglesias, torres y nuevos poderes.",
+   "places": [
+    {"name": "Iglesias fernandinas", "check": "pendiente"},
+    {"name": "Sinagoga", "check": "pendiente"},
+    {"name": "Torre de la Malmuerta", "check": "contrastado"},
+    {"name": "Alcázar de los Reyes Cristianos", "check": "contrastado"}
+   ]
+  },
+  {
+   "id": "cor.exp.lo-que-ya-no-esta",
+   "title": "Lo que ya no está",
+   "theme": "capas",
+   "status": "investigacion",
+   "pitch": "Murallas, puertas y palacios desaparecidos, buscados sobre el plano de 1811 y en fotos antiguas.",
+   "places": [
+    {"name": "Cercadilla", "check": "contrastado", "note": "Junto a la estación, lejos del casco: epílogo o visita aparte"},
+    {"name": "Plano de 1811 («Plano de los Franceses»)", "check": "contrastado"},
+    {"name": "Murallas y puertas derribadas", "check": "pendiente"},
+    {"name": "Fotografías antiguas con derechos claros", "check": "por-investigar"}
+   ]
+  },
+  {
+   "id": "cor.exp.rio-y-molinos",
+   "title": "El río y sus molinos",
+   "theme": "capas",
+   "status": "idea",
+   "pitch": "El Guadalquivir como frontera, motor y camino, siguiendo sus molinos.",
+   "places": [
+    {"name": "Puente Romano", "check": "pendiente"},
+    {"name": "Molino de la Albolafia", "check": "pendiente"},
+    {"name": "Otros molinos del río", "check": "por-investigar"}
+   ]
+  },
+  {
+   "id": "cor.exp.historias-de-amor",
+   "title": "Historias de amor",
+   "theme": "amor-y-palabra",
+   "status": "investigacion",
+   "minutes": "45 min (estimado)",
+   "pitch": "Amores documentados, legendarios y literarios, cada uno con su sello.",
+   "places": [
+    {"name": "Monumento a los Enamorados", "check": "contrastado"},
+    {"name": "Calleja de las Flores", "check": "pendiente"},
+    {"name": "Plaza del Potro y Julio Romero de Torres", "check": "pendiente"},
+    {"name": "Patios (en mayo)", "check": "pendiente"}
+   ]
+  },
+  {
+   "id": "cor.exp.poetas",
+   "title": "Poetas en la calle",
+   "theme": "amor-y-palabra",
+   "status": "idea",
+   "pitch": "Versos leídos donde se escribieron o donde se recuerdan a sus autores.",
+   "places": [
+    {"name": "Wallada e Ibn Zaydún, en el Monumento a los Enamorados", "check": "contrastado", "note": "Faltan traducciones con derechos claros"},
+    {"name": "Lugares de memoria de Góngora", "check": "por-investigar"},
+    {"name": "Lugares de memoria de Ibn Hazm", "check": "por-investigar"}
+   ]
+  },
+  {
+   "id": "cor.exp.sabios",
+   "title": "Los sabios de Córdoba",
+   "theme": "amor-y-palabra",
+   "status": "idea",
+   "pitch": "Séneca, Averroes, Maimónides: qué se sabe de su vida en la ciudad y qué es retrato posterior.",
+   "places": [
+    {"name": "Estatuas y lugares de memoria de cada uno", "check": "por-investigar"}
+   ]
+  },
+  {
+   "id": "cor.exp.manos",
+   "title": "Manos de Córdoba",
+   "theme": "oficios-y-sabores",
+   "status": "idea",
+   "pitch": "Platería, cuero labrado y otros oficios que dieron fama a la ciudad, y dónde siguen vivos.",
+   "places": [
+    {"name": "Platería cordobesa", "check": "por-investigar"},
+    {"name": "Guadamecí y cordobán", "check": "por-investigar"}
+   ]
+  },
+  {
+   "id": "cor.exp.tabernas",
+   "title": "Tabernas y mercados con historia",
+   "theme": "oficios-y-sabores",
+   "status": "idea",
+   "pitch": "De dónde vienen los platos y los locales que se dan por eternos.",
+   "places": [
+    {"name": "Lugares por elegir", "check": "por-investigar"}
+   ]
+  },
+  {
+   "id": "cor.exp.mayo",
+   "title": "Mayo: cruces, patios y feria",
+   "theme": "temporada",
+   "status": "idea",
+   "pitch": "El mes en que la ciudad abre sus casas y sale a la calle.",
+   "places": [
+    {"name": "Fiesta de los Patios", "check": "pendiente"},
+    {"name": "Cruces de Mayo", "check": "pendiente"},
+    {"name": "Feria", "check": "pendiente"}
+   ]
+  },
+  {
+   "id": "cor.exp.navidad",
+   "title": "Córdoba en Navidad",
+   "theme": "temporada",
+   "status": "idea",
+   "pitch": "Paseo nocturno de diciembre: tradiciones, luces y belenes.",
+   "places": [
+    {"name": "Tradiciones, iluminación y belenes", "check": "por-investigar"}
+   ]
+  },
+  {
+   "id": "cor.exp.mision-malmuerta",
+   "title": "Misión Malmuerta",
+   "theme": "en-familia",
+   "status": "idea",
+   "pitch": "Versión juego de la torre: buscar la inscripción, contar sus lados y separar la leyenda del documento.",
+   "places": [
+    {"name": "Torre de la Malmuerta", "check": "contrastado"}
+   ]
+  },
+  {
+   "id": "cor.exp.guardianes-del-puente",
+   "title": "Guardianes del puente",
+   "theme": "en-familia",
+   "status": "idea",
+   "pitch": "Pistas por el puente y su puerta para descubrir quién vigila la ciudad según la tradición.",
+   "places": [
+    {"name": "Puente Romano y Puerta del Puente", "check": "pendiente"},
+    {"name": "Triunfo de san Rafael", "check": "pendiente"}
+   ]
+  }
+ ]
+}

@@ -23,7 +23,7 @@ class PassportPage extends StatelessWidget {
       child: ListView(
         padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
         children: [
-          Text('Pasaporte', style: Theme.of(context).textTheme.displaySmall),
+          Text('pasaporte', style: Theme.of(context).textTheme.displayMedium),
           const SizedBox(height: 8),
           Text(
             'Córdoba · $count de ${route.stops.length} sellos',
@@ -74,7 +74,7 @@ class _Stamp extends StatelessWidget {
   Widget build(BuildContext context) {
     final got = date != null;
     final scheme = Theme.of(context).colorScheme;
-    final ink = got ? AppColors.almagre : scheme.outline;
+    final ink = got ? AppColors.rojo : scheme.outline;
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(

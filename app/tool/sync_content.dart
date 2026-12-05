@@ -1,4 +1,5 @@
-// Copia los guiones del piloto R1 y sus grabaciones a los recursos de la app.
+// Copia el catálogo (temáticas, ciudades y rutas), los guiones del piloto R1
+// y sus grabaciones a los recursos de la app.
 //
 // Uso, desde app/:  dart run tool/sync_content.dart
 //
@@ -35,5 +36,20 @@ void main() {
       if (name.endsWith('.mp3')) audios++;
     }
   }
-  stdout.writeln('Copiados $n guiones y $audios audios a ${target.path}');
+  // Catálogo: el índice y el city.json de cada ciudad, en una sola carpeta.
+  final catalogTarget = Directory('assets/content/cities');
+  if (catalogTarget.existsSync()) catalogTarget.deleteSync(recursive: true);
+  catalogTarget.createSync(recursive: true);
+  File('../content/catalog.json').copySync('assets/content/catalog.json');
+  var cities = 0;
+  for (final dir in Directory('../content/cities').listSync().whereType<Directory>()) {
+    final city = File('${dir.path}/city.json');
+    if (!city.existsSync()) continue;
+    city.copySync('${catalogTarget.path}/${dir.uri.pathSegments.where((s) => s.isNotEmpty).last}.json');
+    cities++;
+  }
+  stdout.writeln(
+    'Copiados el catálogo ($cities ${cities == 1 ? 'ciudad' : 'ciudades'}), '
+    '$n guiones y $audios audios',
+  );
 }

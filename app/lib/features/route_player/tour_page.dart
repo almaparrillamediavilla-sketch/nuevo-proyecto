@@ -7,6 +7,7 @@ import '../../core/services/feedback.dart';
 import '../../core/services/location.dart';
 import '../../core/services/narrator.dart';
 import '../../core/services/recorded_narrator.dart';
+import '../../core/ui/pop.dart';
 import '../../core/ui/theme.dart';
 import 'player_view.dart';
 import 'tour_controller.dart';
@@ -113,12 +114,14 @@ class _TourPageState extends State<TourPage> {
         child: ListenableBuilder(
           listenable: c,
           builder: (context, _) => Scaffold(
-            body: SafeArea(
-              child: Column(
-                children: [
-                  TourHeader(controller: c, onClose: _requestExit),
-                  Expanded(child: _body(c)),
-                ],
+            body: DotGrid(
+              child: SafeArea(
+                child: Column(
+                  children: [
+                    TourHeader(controller: c, onClose: _requestExit),
+                    Expanded(child: _body(c)),
+                  ],
+                ),
               ),
             ),
           ),
@@ -230,9 +233,9 @@ class _StopTick extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final color = done
-        ? AppColors.pergamino
+        ? AppColors.claro
         : current
-        ? AppColors.oro
+        ? AppColors.acento
         : AppColors.nocheTenue;
     if (optional && !done && !current) {
       return SizedBox(

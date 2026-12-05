@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 
+import 'catalog.dart';
 import 'models.dart';
 import 'recordings.dart';
 import 'script_parser.dart';
@@ -23,6 +24,21 @@ class ContentRepository {
     '03-cuesta-del-bailio',
     '04-plaza-del-potro',
   ];
+
+  /// Temáticas, ciudades y rutas. Solo se leen las ciudades activas.
+  Future<Catalog> loadCatalog() async {
+    Future<Map<String, Object?>> json(String path) async =>
+        jsonDecode(await _bundle.loadString(path)) as Map<String, Object?>;
+    final index = await json('assets/content/catalog.json');
+    final cities = <String, Map<String, Object?>>{};
+    for (final c in index['cities'] as List) {
+      final city = c as Map<String, Object?>;
+      if (city['status'] != CityStatus.active.key) continue;
+      final id = city['id'] as String;
+      cities[id] = await json('assets/content/cities/$id.json');
+    }
+    return Catalog.parse(index, (id) => cities[id]!);
+  }
 
   Future<RouteContent> loadPilotRoute() async {
     const parser = ScriptParser();

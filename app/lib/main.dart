@@ -12,7 +12,11 @@ void main() {
   _registerFontLicenses();
   final state = AppState(storage: PrefsStorage());
   final content = ContentRepository();
-  state.load(content.loadPilotRoute, recordings: content.loadRecordings);
+  state.load(
+    content.loadPilotRoute,
+    catalog: content.loadCatalog,
+    recordings: content.loadRecordings,
+  );
   runApp(RutaApp(state: state));
 }
 
@@ -20,8 +24,8 @@ void main() {
 void _registerFontLicenses() {
   LicenseRegistry.addLicense(() async* {
     for (final (name, file) in const [
-      ('Fraunces', 'OFL-Fraunces.txt'),
-      ('Atkinson Hyperlegible Next', 'OFL-AtkinsonHyperlegibleNext.txt'),
+      ('Archivo', 'OFL-Archivo.txt'),
+      ('Space Mono', 'OFL-SpaceMono.txt'),
     ]) {
       final text = await rootBundle.loadString('assets/fonts/$file');
       yield LicenseEntryWithLineBreaks([name], text);

@@ -1,70 +1,121 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Colores del sistema de diseño (docs/ux-ui/design-system.md).
+/// Colores del sistema de diseño v2, «pop editorial» (docs/ux-ui/design-system.md).
 abstract final class AppColors {
-  // Base «cal».
-  static const cal = Color(0xFFF6F1E7);
-  static const calSombra = Color(0xFFECE4D6);
-  static const linea = Color(0xFFD6CBB8);
-  static const tinta = Color(0xFF1F1B17);
-  static const tintaSuave = Color(0xFF5A524A);
-  static const almagre = Color(0xFFA8432F);
+  // Base clara: rosa pastel, tinta negra y papel blanco.
+  static const rosa = Color(0xFFF6C6E7);
+  static const rosaSombra = Color(0xFFEDB2DA);
+  static const papel = Color(0xFFFFFFFF);
+  static const linea = Color(0xFF111111);
+  static const tinta = Color(0xFF111111);
+  static const tintaSuave = Color(0xFF4D3F49);
+  static const rojo = Color(0xFFD13A40);
 
-  // Tinte «Misterio» del modo recorrido.
-  static const noche = Color(0xFF141113);
-  static const nocheAlta = Color(0xFF221C1E);
-  static const nocheBorde = Color(0xFF4A3F42);
-  static const nocheTenue = Color(0xFF3A3134);
-  static const granate = Color(0xFF5E1A24);
-  static const oro = Color(0xFFA88B4A);
-  static const oroBorde = Color(0xFF6B5A35);
-  static const pergamino = Color(0xFFE8DFCF);
-  static const pergaminoTenue = Color(0xFF9C8E7C);
-  static const pergaminoApagado = Color(0xFF8F8273);
+  // Tintes de las temáticas.
+  static const lila = Color(0xFFB9A6FF);
+  static const amarillo = Color(0xFFFFDA47);
+  static const coral = Color(0xFFFF7D5E);
+  static const lima = Color(0xFFCFF25B);
+  static const celeste = Color(0xFF8FD6FF);
+  static const menta = Color(0xFF8FE3B8);
+
+  // Modo recorrido: negro con retícula de puntos y acento lila.
+  static const noche = Color(0xFF0E0E0E);
+  static const nocheAlta = Color(0xFF1B1B1B);
+  static const nocheBorde = Color(0xFF3A3A3A);
+  static const nocheTenue = Color(0xFF2A2A2A);
+  static const punto = Color(0xFF2C2C2C);
+  static const acento = lila;
+  static const acentoBorde = Color(0xFF6E5FB3);
+  static const acentoFondo = Color(0xFF2B2440);
+  static const claro = Color(0xFFF7F3EE);
+  static const claroTenue = Color(0xFFA9A4A0);
+  static const claroApagado = Color(0xFF8A8580);
+
+  /// Tinte de una temática por el nombre de color del catálogo.
+  static Color tint(String name) => switch (name) {
+    'lila' => lila,
+    'amarillo' => amarillo,
+    'coral' => coral,
+    'lima' => lima,
+    'celeste' => celeste,
+    'menta' => menta,
+    _ => papel,
+  };
 }
 
 abstract final class AppFonts {
-  static const display = 'Fraunces';
-  static const text = 'Atkinson';
+  /// Grotesca extracondensada para titulares en mayúsculas.
+  static const display = 'ArchivoCondensada';
+
+  /// Grotesca de texto y de titulares en minúsculas.
+  static const text = 'Archivo';
+
+  /// Monoespaciada para etiquetas y datos.
+  static const mono = 'SpaceMono';
 }
+
+/// Etiqueta monoespaciada en mayúsculas («4 PARADAS · A PIE»).
+TextStyle monoLabel({double size = 11, Color? color, FontWeight weight = FontWeight.w400}) =>
+    TextStyle(
+      fontFamily: AppFonts.mono,
+      fontSize: size,
+      letterSpacing: 0.4,
+      fontWeight: weight,
+      height: 1.3,
+      color: color,
+    );
+
+/// Titular extracondensado en mayúsculas.
+TextStyle posterStyle(double size, {Color color = AppColors.tinta}) => TextStyle(
+  fontFamily: AppFonts.display,
+  fontWeight: FontWeight.w900,
+  fontSize: size,
+  height: 0.92,
+  letterSpacing: 0,
+  color: color,
+);
 
 ThemeData buildLightTheme() {
   final scheme = ColorScheme.fromSeed(
-    seedColor: AppColors.almagre,
-    primary: AppColors.almagre,
-    onPrimary: Colors.white,
-    surface: AppColors.cal,
+    seedColor: AppColors.lila,
+    primary: AppColors.tinta,
+    onPrimary: AppColors.papel,
+    secondary: AppColors.lila,
+    onSecondary: AppColors.tinta,
+    surface: AppColors.rosa,
     onSurface: AppColors.tinta,
     onSurfaceVariant: AppColors.tintaSuave,
     outline: AppColors.linea,
-    outlineVariant: AppColors.linea,
-    surfaceContainerLowest: Colors.white,
-    surfaceContainerLow: const Color(0xFFF9F5EE),
-    surfaceContainer: AppColors.calSombra,
-    surfaceContainerHigh: AppColors.calSombra,
-    surfaceContainerHighest: const Color(0xFFE4DACA),
-    secondaryContainer: const Color(0xFFF0D9CF),
+    outlineVariant: AppColors.rosaSombra,
+    surfaceContainerLowest: AppColors.papel,
+    surfaceContainerLow: AppColors.papel,
+    surfaceContainer: AppColors.papel,
+    surfaceContainerHigh: AppColors.papel,
+    surfaceContainerHighest: AppColors.rosaSombra,
+    secondaryContainer: AppColors.lila,
     onSecondaryContainer: AppColors.tinta,
+    error: AppColors.rojo,
   );
   return _base(scheme);
 }
 
 ThemeData buildTourTheme() {
   const scheme = ColorScheme.dark(
-    primary: AppColors.pergamino,
+    primary: AppColors.claro,
     onPrimary: AppColors.noche,
-    secondary: AppColors.oro,
+    secondary: AppColors.acento,
     onSecondary: AppColors.noche,
     surface: AppColors.noche,
-    onSurface: AppColors.pergamino,
-    onSurfaceVariant: AppColors.pergaminoTenue,
+    onSurface: AppColors.claro,
+    onSurfaceVariant: AppColors.claroTenue,
     outline: AppColors.nocheBorde,
     outlineVariant: AppColors.nocheTenue,
     surfaceContainerLow: AppColors.nocheAlta,
     surfaceContainer: AppColors.nocheAlta,
-    surfaceContainerHigh: Color(0xFF2A2326),
-    surfaceContainerHighest: Color(0xFF332A2D),
-    error: Color(0xFFE5A49A),
+    surfaceContainerHigh: Color(0xFF232323),
+    surfaceContainerHighest: Color(0xFF2C2C2C),
+    error: Color(0xFFFF9A8A),
   );
   return _base(scheme);
 }
@@ -76,32 +127,30 @@ ThemeData _base(ColorScheme scheme) {
     scaffoldBackgroundColor: scheme.surface,
   );
   final t = base.textTheme;
-  TextStyle display(TextStyle? s, double size, {double height = 1.15}) =>
+  TextStyle grotesk(TextStyle? s, double size, FontWeight w, {double spacing = 0, double height = 1.1}) =>
       (s ?? const TextStyle()).copyWith(
-        fontFamily: AppFonts.display,
-        fontWeight: FontWeight.w600,
+        fontFamily: AppFonts.text,
+        fontWeight: w,
         fontSize: size,
         height: height,
-        letterSpacing: 0,
+        letterSpacing: spacing,
         color: scheme.onSurface,
       );
+  TextStyle poster(TextStyle? s, double size) =>
+      (s ?? const TextStyle()).merge(posterStyle(size, color: scheme.onSurface));
   return base.copyWith(
     textTheme: t.copyWith(
-      displaySmall: display(t.displaySmall, 34, height: 1.08),
-      headlineMedium: display(t.headlineMedium, 30, height: 1.1),
-      headlineSmall: display(t.headlineSmall, 24),
-      titleLarge: display(t.titleLarge, 20),
-      titleMedium: t.titleMedium?.copyWith(
-        fontWeight: FontWeight.w600,
-        fontSize: 16,
-        color: scheme.onSurface,
-      ),
+      displayLarge: poster(t.displayLarge, 72),
+      displayMedium: grotesk(t.displayMedium, 44, FontWeight.w600, spacing: -1.6, height: 1.0),
+      displaySmall: poster(t.displaySmall, 40),
+      headlineMedium: poster(t.headlineMedium, 34),
+      headlineSmall: grotesk(t.headlineSmall, 24, FontWeight.w800, spacing: -0.6),
+      titleLarge: grotesk(t.titleLarge, 20, FontWeight.w800, spacing: -0.4),
+      titleMedium: grotesk(t.titleMedium, 16, FontWeight.w600, spacing: -0.1, height: 1.25),
       bodyLarge: t.bodyLarge?.copyWith(fontSize: 17, height: 1.45),
       bodyMedium: t.bodyMedium?.copyWith(fontSize: 15, height: 1.4),
-      labelLarge: t.labelLarge?.copyWith(
-        fontWeight: FontWeight.w600,
-        fontSize: 15,
-      ),
+      labelLarge: t.labelLarge?.copyWith(fontWeight: FontWeight.w600, fontSize: 15),
+      labelSmall: monoLabel(color: scheme.onSurfaceVariant),
     ),
     appBarTheme: AppBarTheme(
       backgroundColor: scheme.surface,
@@ -109,46 +158,30 @@ ThemeData _base(ColorScheme scheme) {
       surfaceTintColor: Colors.transparent,
       elevation: 0,
       scrolledUnderElevation: 0,
-      titleTextStyle: display(t.titleLarge, 20),
+      titleTextStyle: grotesk(t.titleLarge, 20, FontWeight.w800, spacing: -0.4),
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
-        minimumSize: const Size(64, 52),
+        minimumSize: const Size(64, 56),
         shape: const StadiumBorder(),
-        textStyle: const TextStyle(
-          fontFamily: AppFonts.text,
-          fontWeight: FontWeight.w700,
-          fontSize: 16,
-        ),
+        textStyle: const TextStyle(fontFamily: AppFonts.text, fontWeight: FontWeight.w800, fontSize: 16),
       ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
-        minimumSize: const Size(64, 48),
+        minimumSize: const Size(64, 52),
         shape: const StadiumBorder(),
-        side: BorderSide(color: scheme.outline),
+        side: BorderSide(color: scheme.outline, width: 1.5),
         foregroundColor: scheme.onSurface,
-        textStyle: const TextStyle(
-          fontFamily: AppFonts.text,
-          fontWeight: FontWeight.w600,
-          fontSize: 15,
-        ),
+        textStyle: const TextStyle(fontFamily: AppFonts.text, fontWeight: FontWeight.w700, fontSize: 15),
       ),
     ),
-    navigationBarTheme: NavigationBarThemeData(
-      backgroundColor: scheme.surface,
-      indicatorColor: scheme.secondaryContainer,
+    cardTheme: CardThemeData(
+      color: scheme.surfaceContainer,
       surfaceTintColor: Colors.transparent,
-      labelTextStyle: WidgetStateProperty.resolveWith(
-        (states) => TextStyle(
-          fontFamily: AppFonts.text,
-          fontSize: 12,
-          fontWeight: states.contains(WidgetState.selected)
-              ? FontWeight.w700
-              : FontWeight.w400,
-          color: scheme.onSurface,
-        ),
-      ),
+      elevation: 0,
+      margin: EdgeInsets.zero,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
     ),
     bottomSheetTheme: BottomSheetThemeData(
       backgroundColor: scheme.surface,
@@ -161,6 +194,10 @@ ThemeData _base(ColorScheme scheme) {
     ),
     snackBarTheme: const SnackBarThemeData(behavior: SnackBarBehavior.floating),
     dividerTheme: DividerThemeData(color: scheme.outlineVariant, space: 1),
+    listTileTheme: ListTileThemeData(
+      titleTextStyle: grotesk(t.titleMedium, 16, FontWeight.w600),
+      subtitleTextStyle: TextStyle(fontFamily: AppFonts.text, fontSize: 14, color: scheme.onSurfaceVariant),
+    ),
   );
 }
 
