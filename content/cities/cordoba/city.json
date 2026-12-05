@@ -195,13 +195,16 @@
    "id": "cor.exp.poetas",
    "title": "Poetas en la calle",
    "theme": "amor-y-palabra",
-   "status": "idea",
+   "status": "disponible",
+   "scripts": "poetas",
+   "minutes": "60 min (45 sin Ibn Hazm, estimado)",
    "cover": "poetas",
-   "pitch": "Versos leídos donde se escribieron o donde se recuerdan a sus autores.",
+   "pitch": "En 1862 Córdoba se llenó de calles con nombre de poeta. Quién hay detrás de cada rótulo, y dónde murió Góngora.",
    "places": [
-    {"name": "Wallada e Ibn Zaydún, en el Monumento a los Enamorados", "check": "contrastado", "note": "Faltan traducciones con derechos claros"},
-    {"name": "Lugares de memoria de Góngora", "check": "por-investigar"},
-    {"name": "Lugares de memoria de Ibn Hazm", "check": "por-investigar"}
+    {"name": "Calle Lucano", "check": "contrastado", "note": "Los nombres antiguos, en Ramírez de Arellano; la vida del poeta, solo en Wikipedia."},
+    {"name": "Calle Juan de Mena", "check": "contrastado", "note": "La calle del Hilete, en Ramírez de Arellano."},
+    {"name": "Plaza de la Trinidad, casa donde murió Góngora", "check": "contrastado", "note": "Casa y partida de entierro en Ramírez de Arellano; falta localizar la casa hoy."},
+    {"name": "Monumento a Ibn Hazm (opcional)", "check": "pendiente", "note": "Solo en Wikipedia: falta contrastar."}
    ]
   },
   {
