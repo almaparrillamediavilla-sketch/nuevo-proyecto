@@ -58,7 +58,7 @@ class LibraryPage extends StatelessWidget {
             onTap: () => showLicensePage(
               context: context,
               applicationName: appName,
-              applicationVersion: 'Versión de prueba 0.3.1',
+              applicationVersion: 'Versión de prueba 0.4.0',
               applicationLegalese:
                   'Guiones en borrador. ${_voice(state)} Sin cuentas, sin '
                   'anuncios y sin enviar datos.',

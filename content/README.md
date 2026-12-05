@@ -5,6 +5,7 @@ Todo lo que cuenta la app está aquí, como texto versionado (ADR-010). La app n
 ```
 content/
 ├── catalog.json            temáticas comunes y lista de ciudades
+├── photos/                 portadas: photos.json y las fotos
 └── cities/
     └── <ciudad>/
         ├── city.json       rutas de la ciudad y su estado
@@ -26,7 +27,7 @@ content/
   - `id`, `title`, `theme` (un `id` de `catalog.json`) y `pitch`;
   - `status`: `disponible`, `en-preparacion`, `investigacion` o `idea`;
   - `places`: lugares candidatos, cada uno con `name`, `check` (`contrastado`, `pendiente` o `por-investigar`, como en la [investigación de Córdoba](../docs/content/cordoba-research.md)) y `note` opcional;
-  - opcionales: `scripts` (carpeta de guiones; obligatoria si está `disponible`), `minutes` (texto, puede ser estimado) y `sensitive` (aviso de temas delicados, [normas editoriales §7](../docs/content/editorial-guidelines.md)).
+  - opcionales: `scripts` (carpeta de guiones; obligatoria si está `disponible`), `minutes` (texto, puede ser estimado), `cover` (el `id` de su foto en `photos/photos.json`) y `sensitive` (aviso de temas delicados, [normas editoriales §7](../docs/content/editorial-guidelines.md)).
 
 La app rechaza el catálogo si una ruta repite `id`, usa una temática que no existe o un estado desconocido, o está `disponible` sin guiones. Lo comprueba [`catalog_test.dart`](../app/test/catalog_test.dart) con estos mismos ficheros.
 
@@ -36,4 +37,12 @@ La app rechaza el catálogo si una ruta repite `id`, usa una temática que no ex
 2. Crear `cities/<id>/city.json` con sus rutas en estado `idea` o `investigacion`, a partir de un documento de investigación con fuentes.
 3. Pasarla a `activa`. Sus rutas aparecen en Explorar con la ficha de lo que se está preparando.
 
-**Límite actual:** la app solo sabe reproducir la ruta piloto R1 ([`pilot-r1`](cities/cordoba/pilot-r1/README.md)). Para que una segunda ruta se pueda recorrer, el cargador tiene que seguir el campo `scripts` en lugar de la carpeta fija del piloto.
+## Rutas que se pueden recorrer
+
+Una ruta `disponible` se recorre en la app con los guiones de su carpeta `scripts`: un `README.md` con el título entre «», el recorrido y las fuentes, y un archivo por parada con el formato del piloto ([`pilot-r1`](cities/cordoba/pilot-r1/README.md)). Hasta que se graba, la app la lee con la voz del móvil. [`content_test.dart`](../app/test/content_test.dart) comprueba cada ruta disponible: paradas, segmentos, duraciones y que cada fuente citada exista. La duración estimada de cada parada se calcula con [`tools/content/durations.py`](../tools/content/durations.py).
+
+## `photos/`
+
+`photos.json` lista cada foto con `id`, `file`, `title` (qué se ve), `author`, `license` y `source` (su página en Wikimedia Commons). Solo se aceptan licencias que permiten el uso con atribución: CC BY, CC BY-SA, CC0 o dominio público, sin cláusulas NC ni ND. La app muestra el crédito bajo cada portada y en «Créditos de las fotos». Las fotos se guardan a unos 1000 px de lado.
+
+La app no lee `content/` directamente: `dart run tool/sync_content.dart`, desde `app/`, lo copia a `app/assets/content/` antes de compilar.

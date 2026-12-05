@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ruta_app/core/content/catalog.dart';
+import 'package:ruta_app/core/content/photos.dart';
 
 import 'content_test.dart' show loadRealRoute;
 
@@ -32,6 +33,19 @@ void main() {
     expect(playable.map((r) => r.scripts), contains('pilot-r1'));
     for (final r in playable) {
       expect(loadRealRoute(r.scripts!).title, r.title, reason: r.id);
+    }
+  });
+
+  test('cada portada es una foto con licencia libre, autor y archivo', () {
+    final json = jsonDecode(File('../content/photos/photos.json').readAsStringSync());
+    final photos = PhotoIndex.parse(json as Map<String, Object?>, dir: '../content/photos');
+    for (final p in photos.byId.values) {
+      expect(File(p.asset).existsSync(), isTrue, reason: p.asset);
+      expect(p.author.trim(), isNotEmpty, reason: p.id);
+      expect(p.source, startsWith('https://commons.wikimedia.org/wiki/File:'), reason: p.id);
+    }
+    for (final r in catalog.loaded['cordoba']!.routes) {
+      expect(photos[r.cover], isNotNull, reason: 'portada de ${r.id}');
     }
   });
 

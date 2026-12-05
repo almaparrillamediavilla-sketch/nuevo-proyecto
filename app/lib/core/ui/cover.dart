@@ -14,7 +14,7 @@ class RouteCover extends StatelessWidget {
     required this.entry,
     this.kind = BlobKind.squircle,
     this.seed = 0,
-    this.border = 6,
+    this.border = 9,
   });
 
   final RouteEntry entry;
@@ -47,7 +47,7 @@ class PhotoBlob extends StatelessWidget {
     required this.tint,
     this.kind = BlobKind.squircle,
     this.seed = 0,
-    this.border = 6,
+    this.border = 9,
   });
 
   final Photo photo;

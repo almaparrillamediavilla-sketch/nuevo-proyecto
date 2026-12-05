@@ -1,6 +1,7 @@
 // Capturas de las pantallas para revisarlas a ojo. Solo se ejecuta con
 // SCREENSHOTS_DIR definido:
 //   SCREENSHOTS_DIR=/ruta flutter test test/screenshots_test.dart
+import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -10,6 +11,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:ruta_app/app.dart';
 import 'package:ruta_app/core/app_state.dart';
+import 'package:ruta_app/core/content/content_repository.dart';
+import 'package:ruta_app/core/content/photos.dart';
 import 'package:ruta_app/core/services/location.dart';
 import 'package:ruta_app/core/services/storage.dart';
 import 'package:ruta_app/core/ui/theme.dart';
@@ -59,6 +62,12 @@ void main() {
   setUpAll(_loadFonts);
 
   Future<void> shot(WidgetTester tester, String name) async {
+    // Las fotos se decodifican fuera del reloj falso de los tests.
+    await tester.runAsync(() async {
+      for (final e in find.byType(Image).evaluate()) {
+        await precacheImage((e.widget as Image).image, e);
+      }
+    });
     await tester.pump(const Duration(milliseconds: 50));
     final boundary = tester.renderObject<RenderRepaintBoundary>(find.byKey(const Key('shot')));
     await tester.runAsync(() async {
@@ -79,6 +88,10 @@ void main() {
     await state.load(
       catalog: () async => catalog,
       route: (entry) async => loadRealRoute(entry.scripts!),
+      photos: () async => PhotoIndex.parse(
+        jsonDecode(File('../content/photos/photos.json').readAsStringSync()) as Map<String, Object?>,
+        dir: ContentRepository.photosDir,
+      ),
     );
     return state;
   }

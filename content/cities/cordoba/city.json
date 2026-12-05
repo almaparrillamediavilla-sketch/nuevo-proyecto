@@ -10,6 +10,7 @@
    "theme": "misterio",
    "status": "disponible",
    "scripts": "pilot-r1",
+   "cover": "se-cuenta-se-sabe",
    "pitch": "Cuatro leyendas de Córdoba y lo que dicen los documentos de cada una.",
    "places": [
     {"name": "Torre de la Malmuerta", "check": "contrastado"},
@@ -25,6 +26,7 @@
    "status": "disponible",
    "scripts": "cronica-negra",
    "minutes": "60 min (estimado)",
+   "cover": "cronica-negra",
    "pitch": "Un crimen de honra que Córdoba convirtió en canción y un inquisidor al que llamaron el Tenebroso. Solo lo que consta en los papeles.",
    "sensitive": "Violencia contra una mujer, persecución religiosa y condenas a la hoguera. Recomendada a partir de 14 años.",
    "places": [
@@ -40,6 +42,7 @@
    "status": "disponible",
    "scripts": "calles-con-leyenda",
    "minutes": "60 min (estimado)",
+   "cover": "calles-con-leyenda",
    "pitch": "Una calle que se mide con un pañuelo, otra que recuerda siete cabezas y un laberinto que olió a perfume. ¿Qué hay de leyenda y qué de papeles?",
    "places": [
     {"name": "Calleja del Pañuelo", "check": "contrastado", "note": "Las leyendas, según Ramírez de Arellano; sin documento"},
@@ -55,6 +58,7 @@
    "status": "disponible",
    "scripts": "angel-custodio",
    "minutes": "60 min (estimado)",
+   "cover": "angel-custodio",
    "pitch": "Un cura enfermo, cinco jinetes y un juramento escrito en piedra: por qué Córdoba tiene a un ángel por guarda.",
    "places": [
     {"name": "Iglesia del Juramento: la tradición del padre Roelas", "check": "contrastado", "note": "Tradición religiosa, contada como tal"},
@@ -69,6 +73,7 @@
    "status": "disponible",
    "scripts": "tesoros-y-enigmas",
    "minutes": "45 min (estimado)",
+   "cover": "tesoros-y-enigmas",
    "pitch": "Un asesino que se esfumó, dos caras de piedra con un recado y una calle con tesoro. Casos raros que Córdoba lleva siglos contando.",
    "places": [
     {"name": "Puerta de Gallegos: el duelo fingido", "check": "contrastado", "note": "Leyenda de los «Casos raros de Córdoba»"},
@@ -81,6 +86,7 @@
    "title": "A la luz de los faroles",
    "theme": "misterio",
    "status": "idea",
+   "cover": "faroles",
    "pitch": "Las mismas leyendas, de noche. Antes hay que medir la luz y la tranquilidad de cada punto.",
    "places": [
     {"name": "Plaza de Capuchinos y Cristo de los Faroles", "check": "contrastado"},
@@ -93,6 +99,7 @@
    "theme": "capas",
    "status": "en-preparacion",
    "minutes": "75–90 min (estimado)",
+   "cover": "corduba-qurtuba",
    "pitch": "Leer la ciudad por épocas: lo romano, lo omeya y lo que vino después, en el mismo paseo.",
    "places": [
     {"name": "Templo romano de la calle Claudio Marcelo", "check": "pendiente"},
@@ -109,6 +116,7 @@
    "title": "Qurtuba, capital omeya",
    "theme": "capas",
    "status": "idea",
+   "cover": "qurtuba",
    "pitch": "La ciudad del califato: qué queda en pie, qué se ha reconstruido y qué solo conocemos por los textos.",
    "places": [
     {"name": "Lugares del centro, compartidos con «De Corduba a Qurtuba»", "check": "pendiente"},
@@ -120,6 +128,7 @@
    "title": "La ciudad después de 1236",
    "theme": "capas",
    "status": "investigacion",
+   "cover": "ciudad-1236",
    "pitch": "Qué cambió cuando Córdoba pasó a ser castellana: iglesias, torres y nuevos poderes.",
    "places": [
     {"name": "Iglesias fernandinas", "check": "pendiente"},
@@ -133,6 +142,7 @@
    "title": "Lo que ya no está",
    "theme": "capas",
    "status": "investigacion",
+   "cover": "lo-que-ya-no-esta",
    "pitch": "Murallas, puertas y palacios desaparecidos, buscados sobre el plano de 1811 y en fotos antiguas.",
    "places": [
     {"name": "Cercadilla", "check": "contrastado", "note": "Junto a la estación, lejos del casco: epílogo o visita aparte"},
@@ -146,6 +156,7 @@
    "title": "El río y sus molinos",
    "theme": "capas",
    "status": "idea",
+   "cover": "rio-y-molinos",
    "pitch": "El Guadalquivir como frontera, motor y camino, siguiendo sus molinos.",
    "places": [
     {"name": "Puente Romano", "check": "pendiente"},
@@ -159,6 +170,7 @@
    "theme": "amor-y-palabra",
    "status": "investigacion",
    "minutes": "45 min (estimado)",
+   "cover": "historias-de-amor",
    "pitch": "Amores documentados, legendarios y literarios, cada uno con su sello.",
    "places": [
     {"name": "Monumento a los Enamorados", "check": "contrastado"},
@@ -172,6 +184,7 @@
    "title": "Poetas en la calle",
    "theme": "amor-y-palabra",
    "status": "idea",
+   "cover": "poetas",
    "pitch": "Versos leídos donde se escribieron o donde se recuerdan a sus autores.",
    "places": [
     {"name": "Wallada e Ibn Zaydún, en el Monumento a los Enamorados", "check": "contrastado", "note": "Faltan traducciones con derechos claros"},
@@ -184,6 +197,7 @@
    "title": "Los sabios de Córdoba",
    "theme": "amor-y-palabra",
    "status": "idea",
+   "cover": "sabios",
    "pitch": "Séneca, Averroes, Maimónides: qué se sabe de su vida en la ciudad y qué es retrato posterior.",
    "places": [
     {"name": "Estatuas y lugares de memoria de cada uno", "check": "por-investigar"}
@@ -194,6 +208,7 @@
    "title": "Manos de Córdoba",
    "theme": "oficios-y-sabores",
    "status": "idea",
+   "cover": "manos",
    "pitch": "Platería, cuero labrado y otros oficios que dieron fama a la ciudad, y dónde siguen vivos.",
    "places": [
     {"name": "Platería cordobesa", "check": "por-investigar"},
@@ -205,6 +220,7 @@
    "title": "Tabernas y mercados con historia",
    "theme": "oficios-y-sabores",
    "status": "idea",
+   "cover": "tabernas",
    "pitch": "De dónde vienen los platos y los locales que se dan por eternos.",
    "places": [
     {"name": "Lugares por elegir", "check": "por-investigar"}
@@ -215,6 +231,7 @@
    "title": "Mayo: cruces, patios y feria",
    "theme": "temporada",
    "status": "idea",
+   "cover": "mayo",
    "pitch": "El mes en que la ciudad abre sus casas y sale a la calle.",
    "places": [
     {"name": "Fiesta de los Patios", "check": "pendiente"},
@@ -227,6 +244,7 @@
    "title": "Córdoba en Navidad",
    "theme": "temporada",
    "status": "idea",
+   "cover": "navidad",
    "pitch": "Paseo nocturno de diciembre: tradiciones, luces y belenes.",
    "places": [
     {"name": "Tradiciones, iluminación y belenes", "check": "por-investigar"}
@@ -237,6 +255,7 @@
    "title": "Misión Malmuerta",
    "theme": "en-familia",
    "status": "idea",
+   "cover": "mision-malmuerta",
    "pitch": "Versión juego de la torre: buscar la inscripción, contar sus lados y separar la leyenda del documento.",
    "places": [
     {"name": "Torre de la Malmuerta", "check": "contrastado"}
@@ -247,6 +266,7 @@
    "title": "Guardianes del puente",
    "theme": "en-familia",
    "status": "idea",
+   "cover": "guardianes-del-puente",
    "pitch": "Pistas por el puente y su puerta para descubrir quién vigila la ciudad según la tradición.",
    "places": [
     {"name": "Puente Romano y Puerta del Puente", "check": "pendiente"},
