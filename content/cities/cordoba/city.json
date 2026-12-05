@@ -131,14 +131,15 @@
    "id": "cor.exp.ciudad-1236",
    "title": "La ciudad después de 1236",
    "theme": "capas",
-   "status": "investigacion",
+   "status": "disponible",
+   "scripts": "ciudad-1236",
+   "minutes": "75 min (estimado)",
    "cover": "ciudad-1236",
-   "pitch": "Qué cambió cuando Córdoba pasó a ser castellana: iglesias, torres y nuevos poderes.",
+   "pitch": "Una iglesia sobre algo que ya no está, otra con un alminar dentro y una sinagoga escondida tras un altar: Córdoba después de 1236.",
    "places": [
-    {"name": "Iglesias fernandinas", "check": "pendiente"},
-    {"name": "Sinagoga", "check": "pendiente"},
-    {"name": "Torre de la Malmuerta", "check": "contrastado"},
-    {"name": "Alcázar de los Reyes Cristianos", "check": "contrastado"}
+    {"name": "Iglesia de Santa Marina", "check": "pendiente", "note": "Fuentes orientativas"},
+    {"name": "Iglesia de San Lorenzo", "check": "pendiente", "note": "Fuentes orientativas"},
+    {"name": "Sinagoga", "check": "pendiente", "note": "Fuentes orientativas"}
    ]
   },
   {
