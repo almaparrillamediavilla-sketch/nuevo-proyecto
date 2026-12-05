@@ -85,12 +85,16 @@
    "id": "cor.exp.faroles",
    "title": "A la luz de los faroles",
    "theme": "misterio",
-   "status": "idea",
+   "status": "disponible",
+   "scripts": "faroles",
+   "minutes": "45 min (estimado)",
    "cover": "faroles",
-   "pitch": "Las mismas leyendas, de noche. Antes hay que medir la luz y la tranquilidad de cada punto.",
+   "pitch": "Para hacer de noche: cuando las calles se alumbraban con los faroles de los santos, un farol demasiado alto y un fantasma que salía de una alcantarilla.",
    "places": [
+    {"name": "Plaza de Don Gome: el farol del marqués", "check": "contrastado", "note": "Una sola fuente"},
+    {"name": "Calle Osario: la alcantarilla y la ternera sin cabeza", "check": "pendiente", "note": "Falta localizar la antigua calle del Caño"},
     {"name": "Plaza de Capuchinos y Cristo de los Faroles", "check": "contrastado"},
-    {"name": "Iluminación nocturna de cada parada", "check": "por-investigar"}
+    {"name": "Luz y tranquilidad de cada punto de noche", "check": "por-investigar"}
    ]
   },
   {
