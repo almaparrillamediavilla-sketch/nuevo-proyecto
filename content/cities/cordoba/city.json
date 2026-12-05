@@ -286,11 +286,13 @@
    "id": "cor.exp.mision-malmuerta",
    "title": "Misión Malmuerta",
    "theme": "en-familia",
-   "status": "idea",
+   "status": "disponible",
+   "scripts": "mision-malmuerta",
+   "minutes": "20 min",
    "cover": "mision-malmuerta",
-   "pitch": "Versión juego de la torre: buscar la inscripción, contar sus lados y separar la leyenda del documento.",
+   "pitch": "Tres pistas delante de la torre: contar sus lados, encontrar la lápida y descubrir quién la pagó. Y decidir qué es leyenda.",
    "places": [
-    {"name": "Torre de la Malmuerta", "check": "contrastado"}
+    {"name": "Torre de la Malmuerta", "check": "contrastado", "note": "Mismos datos y fuentes que la ruta piloto. Torre junto a calles con tráfico: mirar desde la acera."}
    ]
   },
   {
