@@ -9,7 +9,7 @@ import 'features/map/map_page.dart';
 import 'features/passport/passport_page.dart';
 
 /// Nombre provisional: el definitivo está pendiente (D-06).
-const appName = 'Rutas a pie';
+const appName = 'Andamira';
 
 class RutaApp extends StatelessWidget {
   const RutaApp({super.key, required this.state});

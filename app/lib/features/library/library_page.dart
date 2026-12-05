@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../app.dart' show appName;
 import '../../core/app_state.dart';
 import '../../core/ui/pop.dart';
 import '../route_detail/route_detail_page.dart';
@@ -94,8 +95,8 @@ class LibraryPage extends StatelessWidget {
             title: const Text('Acerca de esta versión'),
             onTap: () => showLicensePage(
               context: context,
-              applicationName: 'Rutas a pie (nombre provisional)',
-              applicationVersion: 'Versión de prueba 0.3.0',
+              applicationName: appName,
+              applicationVersion: 'Versión de prueba 0.3.1',
               applicationLegalese:
                   'Guiones en borrador. ${_voice(state)} Sin cuentas, sin '
                   'anuncios y sin enviar datos.',

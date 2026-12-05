@@ -1,8 +1,8 @@
-# Rutas a pie (nombre provisional): prototipo de la app
+# Andamira: prototipo de la app
 
 Prototipo en Flutter con el aspecto y el comportamiento de la app final, hecho para recorrer la ruta piloto R1 («Lo que se cuenta y lo que se sabe») con los guiones reales de [`content/cities/cordoba/pilot-r1`](../content/cities/cordoba/pilot-r1/README.md). No es aún la app del producto: sirve para probar el recorrido completo en la calle.
 
-**Estado:** implementado y compilado (APK 0.3.0). Pruebas automáticas del contenido y del recorrido en verde. **Sin ejecutar todavía en un móvil:** en el entorno de compilación no hay emulador de Android.
+**Estado:** implementado y compilado (APK 0.3.1). Pruebas automáticas del contenido y del recorrido en verde. **Sin ejecutar todavía en un móvil:** en el entorno de compilación no hay emulador de Android.
 
 ## Qué hace
 

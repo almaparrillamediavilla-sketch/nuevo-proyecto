@@ -50,12 +50,13 @@ Son las decisiones que cambian el plan, el coste o el alcance. Solo queda pendie
 - **Opciones:** ver [cordoba-research.md §6](../content/cordoba-research.md#6-recomendación-para-el-piloto).
 - **Recomendación:** R1 (Leyendas y misterios) y R2 (Capas de Córdoba).
 
-### D-06. Nombre y marca
+### D-06. Nombre y marca · `Aceptada` (2026-12-05): Andamira
 
-- **Necesito:** tu preferencia sobre el nombre. No te convencieron la primera tanda (*Capas*, *Palimpsesto*, *Umbral*, *Ecos de ciudad*), la segunda (*Trasluz*, *Andanzas*, *A pie de historia*, *Ciudad contada*, *Se cuenta*, *Callejea*) ni la tercera (*Sotovoz*, *Cuentacalles*, *Soplo*, *Legajo*, *Dicen*). Lo quieres **corto e intuitivo o sugerente**, y no puede ser cordobés porque la app es para varias ciudades.
-- **Cuarta tanda (5 de diciembre de 2026):** *Trama* (la trama de una historia y la trama urbana), *Rumor*, *Hilo* («tirar del hilo»), *Pista* y *Oído* («de oídas»).
-- **Comprobación hecha:** una búsqueda web rápida por cada nombre no encontró apps de rutas ni audioguías con esos nombres. *Farol* se descartó porque ya existe *Farol City Guides*, una app de guías de ciudades. **No es una comprobación de marca:** antes de decidir hay que buscar en la OEPM y la EUIPO y en las tiendas de apps. Hay apps parecidas a la nuestra con otros nombres: *Te Cuento*, *Hay Que Ver*, *Rutas con misterio y leyenda*, *VisitEscape*.
-- **Por qué importa ahora:** el nombre va en la app y en el icono. Mientras tanto se usa el provisional «Rutas a pie».
+- **Decisión:** **Andamira**, de «anda» y «mira», que es también la exclamación de quien descubre algo («¡anda, mira!»). Sale de tus propuestas *Camira* (camina y mira) y *Mira y andurrea*. Corto y sin ciudad, sirve para todas.
+- **Icono:** un ojo negro y lila sobre rosa, generado con [`make_icon.py`](../../app/tool/make_icon.py). Sustituye al arco de herradura, que era cordobés.
+- **Descartados:** *Capas*, *Palimpsesto*, *Umbral*, *Ecos de ciudad*, *Trasluz*, *Andanzas*, *A pie de historia*, *Ciudad contada*, *Se cuenta*, *Callejea*, *Sotovoz*, *Cuentacalles*, *Soplo*, *Legajo*, *Dicen*, *Trama*, *Rumor*, *Hilo*, *Pista* y *Oído*. *Camira* ya lo usan dos apps de cámara de iPhone y una marca británica de tejidos; *Farol*, una app de guías de ciudades.
+- **Comprobado:** una búsqueda web no encontró apps, marcas ni empresas llamadas Andamira; solo una cueva de Guatemala, «Andá Mirá».
+- **Pendiente:** buscar en los registros de marcas (OEPM y EUIPO, por ejemplo en TMview). Desde este entorno no se puede: la red no llega a esas webs. Registrar la marca cuesta dinero y queda fuera mientras rija D-08; el nombre se puede usar sin registrar, con el riesgo de que otro lo registre antes.
 
 ### D-07. Tipo de prototipo de la Fase 1 · `Aceptada` (2026-12-05)
 

@@ -1,4 +1,4 @@
-# Experiencias urbanas inmersivas (nombre provisional)
+# Andamira
 
 Aplicación móvil que convierte los paseos por una ciudad en experiencias narrativas: historias que se activan al llegar a cada lugar, que enseñan a mirar la ciudad y que separan con honestidad lo documentado de lo legendario. Ciudad piloto: **Córdoba (España)**; el catálogo está preparado para añadir más ciudades ([D-10](docs/development/technical-decisions.md#d-10-qué-ciudades-van-después-de-córdoba--propuesta-por-decidir)).
 
@@ -30,7 +30,7 @@ Aplicación móvil que convierte los paseos por una ciudad en experiencias narra
 |---|---|---|
 | [`packages/trigger_engine`](packages/trigger_engine) | Motor de activación en Dart puro, formato de trazas y CLI `replay` para analizarlas | Implementado; probado con trazas sintéticas |
 | [`tools/gps_lab`](tools/gps_lab/README.md) | App Android mínima para grabar trazas en la calle | Implementado y compilado (APK 0.1.0); probado con GPS simulado; sin ejecutar aún en un móvil |
-| [`app`](app/README.md) | Prototipo de la app con el aspecto de la final: catálogo de rutas por temáticas, fichas, modo recorrido con voz grabada (ElevenLabs), llegadas por GPS y pasaporte | Implementado y compilado (APK 0.3.0); pruebas automáticas en verde; sin ejecutar aún en un móvil |
+| [`app`](app/README.md) | Prototipo de la app con el aspecto de la final: catálogo de rutas por temáticas, fichas, modo recorrido con voz grabada (ElevenLabs), llegadas por GPS y pasaporte | Implementado y compilado (APK 0.3.1); pruebas automáticas en verde; sin ejecutar aún en un móvil |
 | [`tools/audio`](tools/audio/align_paragraphs.py) | Cortes entre párrafos de las grabaciones cuando ElevenLabs no da los tiempos | Probado en los 3 bloques con tiempos de ElevenLabs: error máximo de 0,06 s |
 | [`content`](content/README.md) | Catálogo: 6 temáticas comunes, Córdoba con 20 rutas (1 disponible, 1 en preparación, 5 en investigación, 13 ideas) y 3 ciudades propuestas | Rutas y lugares sacados de la investigación de Córdoba; ver el estado de cada lugar en su ficha |
 | [`content/cities/cordoba/pilot-r1`](content/cities/cordoba/pilot-r1/README.md) | Guiones de 4 paradas de la ruta R1 para la prueba de contenido | Borrador con fuentes; sin revisar; grabación provisional para el prototipo |
