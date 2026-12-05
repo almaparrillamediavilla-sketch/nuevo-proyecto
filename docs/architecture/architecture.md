@@ -151,5 +151,5 @@ Comprobado el 4 de diciembre de 2026. Las licencias de los paquetes se verificar
 
 ## 10. Limitaciones del entorno de desarrollo
 
-- Claude Code puede escribir el código, la documentación y las pruebas. **Comprobado en la Fase 0.5:** en este entorno se instalan Flutter y Dart y se ejecutan `dart test`, `flutter analyze` y `flutter test`. **No** se puede descargar el SDK de Android, así que aquí no se compilan APK (ver D-09).
+- Claude Code puede escribir el código, la documentación y las pruebas. **Comprobado en la Fase 0.5:** en este entorno se instalan Flutter y Dart y se ejecutan `dart test`, `flutter analyze` y `flutter test`. Desde el 5 de diciembre de 2026 el entorno permite descargar el SDK de Android y compila el APK de GPS Lab (ver D-09).
 - **No puede** ejecutar la app en un móvil real ni caminar por Córdoba. Las pruebas en dispositivo y en campo las harás tú (o quien designes) con un ordenador con Flutter y un móvil Android; para iOS hace falta un Mac o Codemagic.

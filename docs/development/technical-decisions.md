@@ -1,6 +1,6 @@
 # Registro de decisiones
 
-> Última actualización: 2026-12-04
+> Última actualización: 2026-12-05
 > **Estados:** `Pendiente` (necesita tu decisión) · `Propuesta` (recomendación mía, se acepta si no la objetas) · `Aceptada` · `Descartada` · `Sustituida`.
 > El detalle técnico está en [architecture.md](../architecture/architecture.md); aquí solo se registra qué se decide y por qué.
 
@@ -16,18 +16,19 @@ Son las decisiones que cambian el plan, el coste o el alcance. Cada una incluye 
   - **C.** Android en el piloto e iOS en cuanto se valide.
 - **Recomendación:** **C.** Flutter permite añadir iOS sin rehacer la app; solo se paga cuando haya algo validado que publicar.
 
-### D-02. Equipo disponible y pruebas de campo
+### D-02. Equipo disponible y pruebas de campo · `Aceptada` (2026-12-05)
 
-- **Necesito saber:** ¿tienes ordenador con Windows, macOS o Linux? ¿Un móvil Android para pruebas? ¿Un iPhone? ¿Vives en Córdoba o tienes a alguien allí para las pruebas de campo?
-- **Por qué importa:** determina si la Fase 0.5 es viable y quién recorre las rutas.
+- **Decisión:** las pruebas de campo en Córdoba las hacéis tú y tu pareja.
+- **Falta saber:** qué móviles usaréis. GPS Lab solo funciona en Android; con un iPhone se puede acompañar la prueba de contenido, pero no grabar trazas.
 
-### D-03. Voz de las narraciones
+### D-03. Voz de las narraciones · `Aceptada` (2026-12-05): ElevenLabs
 
-- **Opciones:**
-  - **A.** Voz humana grabada por ti o por voluntarios, con un buen micrófono y edición en Audacity: 0 € y la máxima calidad emocional, pero requiere tiempo.
-  - **B.** TTS libre sin conexión (Piper): 0 €, rápido y con calidad variable. Hay que revisar la licencia de cada voz.
-  - **C.** Mixto: TTS para prototipos y pruebas internas, voz humana para lo que se publica.
-- **Recomendación:** **C.** La voz es la mitad de la experiencia: conviene validarla con personas reales en la Fase 0.5.
+- **Decisión:** voces sintéticas de ElevenLabs para el piloto.
+- **Condiciones para mantener los 0 €** (consultado el 5 de diciembre de 2026 en la [página de precios](https://elevenlabs.io/pricing) y la [documentación de facturación](https://elevenlabs.io/docs/overview/administration/billing); hay fuentes que no coinciden en los detalles, así que hay que confirmarlo en la cuenta):
+  - El plan gratuito da 10.000 créditos al mes, que no se acumulan. Los guiones del piloto suman unos 8.500 caracteres locutados, así que caben en un mes solo si casi no hay que repetir tomas. Por eso se generan cuando los guiones estén cerrados, y antes se prueban las voces con un fragmento corto.
+  - Con el plan gratuito el audio solo puede usarse sin fines comerciales y citando a ElevenLabs. Sirve para la prueba de contenido; **para publicar haría falta un plan de pago** (el más barato, unos 6 USD al mes) o volver a locutar. Se decidirá con la D-08 antes de publicar.
+  - La cuenta no debe tener activada la facturación por exceso de uso.
+- **Estado:** el conector de ElevenLabs de esta sesión pide que lo vuelvas a conectar con más permisos (desde la configuración de conectores de Claude). Hasta entonces no puedo ver tu plan ni generar audio.
 
 ### D-04. Idiomas del MVP
 
@@ -58,13 +59,11 @@ Son las decisiones que cambian el plan, el coste o el alcance. Cada una incluye 
 - **Necesito saber:** ¿«sin gastos» significa 0 € estrictos o aceptas gastos únicos pequeños y justificados, como los 25 USD de la cuenta de Google Play cuando toque publicar?
 - **Por qué importa:** cambia el plan de distribución del piloto (APK directo frente a Google Play con su prueba cerrada obligatoria).
 
-### D-09. Cómo compilar la app de campo (APK)
+### D-09. Cómo compilar la app de campo (APK) · `Aceptada` (2026-12-05)
 
-- **Contexto:** GPS Lab está escrita y probada con GPS simulado, pero el entorno de Claude Code no puede descargar el SDK de Android y no puede compilar el APK.
-- **Opciones:**
-  - **A.** La compilas en tu ordenador con Flutter y Android Studio, gratis ([instrucciones](../../tools/gps_lab/README.md)).
-  - **B.** Un flujo de GitHub Actions que solo se lanza a mano y deja el APK para descargar. Los repositorios privados tienen 2.000 minutos gratis al mes. Antes de activarlo hay que comprobar en tu configuración de facturación de GitHub que, sin método de pago, se detiene al agotar la cuota en lugar de cobrar.
-- **Recomendación:** **A** si tienes ordenador. Si no, **B**, solo con tu aprobación explícita.
+- **Decisión:** el APK lo compila Claude en su entorno y te lo pasa para instalarlo en el móvil. Sin GitHub Actions ni otros servicios.
+- **Cómo:** se añadió `dl.google.com` a la red del entorno, con tu aprobación, para descargar el SDK de Android, que es gratuito. El APK va firmado con la clave de depuración: sirve para instalarlo a mano, no para Google Play.
+- **Estado:** GPS Lab 0.1.0 compilado y comprobado (firma, permisos y Android 7.0 o posterior). Falta instalarlo y probarlo en vuestros móviles.
 
 ---
 

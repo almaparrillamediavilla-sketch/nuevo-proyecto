@@ -2,9 +2,17 @@
 
 Herramienta de campo de la Fase 0.5 A. **No es la app del producto**: no tiene diseño ni contenido. Graba trazas GPS en el móvil y aplica en vivo el motor de activación de [`packages/trigger_engine`](../../packages/trigger_engine), para medir el GPS en las calles de Córdoba y calibrar el motor.
 
-**Estado:** Implementado. Probado solo con pruebas automáticas y GPS simulado (`flutter test`). **Todavía no se ha compilado ni ejecutado en un móvil**: el entorno donde se escribió no puede descargar el SDK de Android.
+**Estado:** Implementado y compilado. Probado con pruebas automáticas y GPS simulado (`flutter test`). El APK de la versión 0.1.0 se compiló el 5 de diciembre de 2026 en el entorno de Claude Code y se comprobaron su firma y sus permisos, pero **todavía no se ha instalado ni ejecutado en un móvil**.
 
 El procedimiento de la prueba (qué rutas, cuántas pasadas, cómo marcar y cómo analizar) está en el [protocolo de campo](../../docs/development/field-test-protocol.md).
+
+## Instalar el APK ya compilado
+
+1. Descarga en el móvil el APK que te pasó Claude: `GPS-Lab-0.1.0-arm64.apk` para cualquier Android de los últimos años, o `GPS-Lab-0.1.0-universal.apk` si ese no se instala.
+2. Ábrelo desde Descargas. Android pedirá permiso para instalar apps de origen desconocido en el navegador o en la app con la que lo abras: concédelo solo para esta instalación.
+3. Google Play Protect puede avisar de que la app no es conocida, porque no viene de la tienda. Elige «Instalar de todas formas».
+
+Requisitos: Android 7.0 o posterior.
 
 ## Compilar e instalar (Android)
 

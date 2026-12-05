@@ -33,7 +33,7 @@ Antes de diseñar pantallas conviene comprobar dos supuestos que podrían cambia
 - **Entregables:** trazas reales (que servirán para las pruebas automáticas), informe de precisión y ajuste de los radios por defecto.
 - **Criterios de aceptación:** al menos el 90 % de las paradas se detectan correctamente, automáticamente o con confirmación; ninguna se activa repetida ni fuera de orden; consumo de batería medido.
 - **Riesgo que reduce:** el más alto del proyecto.
-- **Estado:** motor y app de campo implementados y probados con datos simulados; falta compilar la app, probarla en un móvil y recorrer las rutas. Procedimiento en el [protocolo de campo](../development/field-test-protocol.md).
+- **Estado:** motor y app de campo implementados y probados con datos simulados; APK compilado; falta instalarlo en un móvil y recorrer las rutas (las recorréis tú y tu pareja, D-02). Procedimiento en el [protocolo de campo](../development/field-test-protocol.md).
 
 **B. Prueba de contenido con un prototipo de baja fidelidad**
 - **Objetivo:** comprobar si las historias enganchan antes de programar nada.

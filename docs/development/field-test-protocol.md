@@ -8,7 +8,7 @@
 |---|---|
 | Motor de activación, [`packages/trigger_engine`](../../packages/trigger_engine) | **Implementado y probado** con 27 pruebas automáticas y trazas sintéticas. Sin trazas reales. |
 | CLI de análisis (`replay`): informe y barrido de parámetros | **Implementado y probado** con trazas sintéticas |
-| App de campo [GPS Lab](../../tools/gps_lab/README.md) | **Implementado.** 12 pruebas automáticas con GPS simulado. **No se ha compilado ni ejecutado en un móvil.** |
+| App de campo [GPS Lab](../../tools/gps_lab/README.md) | **Implementado y compilado** (APK 0.1.0). 12 pruebas automáticas con GPS simulado. **No se ha ejecutado en un móvil.** |
 | Grabación con la pantalla apagada, batería real, comportamiento por fabricante | **Sin probar** |
 
 ## 2. Qué queremos averiguar

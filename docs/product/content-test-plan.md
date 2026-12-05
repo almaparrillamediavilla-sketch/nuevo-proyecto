@@ -15,7 +15,7 @@
 
 ## 2. Material (0 €)
 
-- **Audios:** un archivo por parada, grabados a partir de los guiones **una vez cerradas sus comprobaciones pendientes**. La voz depende de la decisión D-03. Para esta prueba recomiendo **voz humana** (opción A: el móvil o un micrófono sencillo más Audacity), porque la voz es parte de lo que se evalúa. Con TTS medimos otra cosa.
+- **Audios:** un archivo por parada, grabados a partir de los guiones **una vez cerradas sus comprobaciones pendientes**. Voz de **ElevenLabs** (decisión D-03, con las condiciones del plan gratuito: uso no comercial y citando a ElevenLabs). Como la voz es parte de lo que se evalúa, la entrevista pregunta también si suena natural.
 - **Reproducción:** los audios en el móvil de cada participante (enviados por el medio que prefieran) o en el de la persona observadora, con auriculares propios. Mejor un solo auricular o auriculares abiertos.
 - **Mapa:** una hoja con las paradas numeradas sobre un mapa de OpenStreetMap, con su atribución.
 - **Fotos de referencia** de las observaciones, por si alguien no encuentra lo que se describe.
