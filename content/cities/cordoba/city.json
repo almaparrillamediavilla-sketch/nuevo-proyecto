@@ -66,12 +66,14 @@
    "id": "cor.exp.tesoros-y-enigmas",
    "title": "Tesoros y enigmas",
    "theme": "misterio",
-   "status": "idea",
-   "pitch": "Inscripciones, tesoros escondidos y piedras con historia que nadie termina de explicar.",
+   "status": "disponible",
+   "scripts": "tesoros-y-enigmas",
+   "minutes": "45 min (estimado)",
+   "pitch": "Un asesino que se esfumó, dos caras de piedra con un recado y una calle con tesoro. Casos raros que Córdoba lleva siglos contando.",
    "places": [
-    {"name": "Inscripción de la Torre de la Malmuerta y su leyenda del tesoro", "check": "contrastado", "note": "Consta que existe la leyenda, no el tesoro"},
-    {"name": "Columna del Cautivo, en la Mezquita-Catedral", "check": "pendiente", "note": "Interior con entrada: solo como recomendación"},
-    {"name": "Otras inscripciones y marcas en la piedra", "check": "por-investigar"}
+    {"name": "Puerta de Gallegos: el duelo fingido", "check": "contrastado", "note": "Leyenda de los «Casos raros de Córdoba»"},
+    {"name": "Torre de San Nicolás de la Villa", "check": "pendiente", "note": "Falta una segunda fuente para el pleito"},
+    {"name": "Calle del Tesoro y plaza de la Trinidad", "check": "contrastado", "note": "Consta la creencia, no el tesoro"}
    ]
   },
   {
