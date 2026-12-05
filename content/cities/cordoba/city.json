@@ -272,11 +272,14 @@
    "id": "cor.exp.navidad",
    "title": "Córdoba en Navidad",
    "theme": "temporada",
-   "status": "idea",
+   "status": "disponible",
+   "scripts": "navidad",
+   "minutes": "25 min (estimado)",
    "cover": "navidad",
-   "pitch": "Paseo nocturno de diciembre: tradiciones, luces y belenes.",
+   "pitch": "Vecinos que hacían de pastores, la Navidad de 1571 con un pelícano que daba vino y una plaza llena de zambombas y turrón.",
    "places": [
-    {"name": "Tradiciones, iluminación y belenes", "check": "por-investigar"}
+    {"name": "Calleja de los Pastores, en la calle Arca del Agua", "check": "contrastado", "note": "Las pastoradas, según Ramírez de Arellano. Falta comprobar que la calleja existe."},
+    {"name": "Plaza de la Corredera", "check": "contrastado", "note": "Las fiestas de 1571 y el mercado de Navidad del siglo XIX, según Ramírez de Arellano."}
    ]
   },
   {
