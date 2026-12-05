@@ -257,13 +257,15 @@
    "id": "cor.exp.mayo",
    "title": "Mayo: cruces, patios y feria",
    "theme": "temporada",
-   "status": "idea",
+   "status": "disponible",
+   "scripts": "mayo",
+   "minutes": "30 min (60 con la feria, estimado)",
    "cover": "mayo",
-   "pitch": "El mes en que la ciudad abre sus casas y sale a la calle.",
+   "pitch": "Tres patios en 1921 y un millón de visitantes hoy, la señora de bronce que riega las macetas y una feria que empezó con ganado.",
    "places": [
-    {"name": "Fiesta de los Patios", "check": "pendiente"},
-    {"name": "Cruces de Mayo", "check": "pendiente"},
-    {"name": "Feria", "check": "pendiente"}
+    {"name": "Calle Empedrada", "check": "pendiente", "note": "Uno de los tres patios del concurso de 1921. Solo en Wikipedia: falta contrastar."},
+    {"name": "La Regaora, en la Puerta del Rincón", "check": "pendiente", "note": "Monumento de 2014 a quienes cuidan los patios."},
+    {"name": "Paseo de la Victoria (opcional)", "check": "pendiente", "note": "Donde estuvo la feria de 1820 a 1994."}
    ]
   },
   {
