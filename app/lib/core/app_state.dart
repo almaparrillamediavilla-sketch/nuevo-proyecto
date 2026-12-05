@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:trigger_engine/trigger_engine.dart';
 
 import 'content/models.dart';
+import 'content/recordings.dart';
 import 'services/storage.dart';
 
 /// Estado compartido por las pestañas: la ruta cargada y lo guardado en el
@@ -12,13 +13,21 @@ class AppState extends ChangeNotifier {
   final AppStorage storage;
 
   RouteContent? route;
+  Recordings recordings = Recordings.empty;
   Object? loadError;
   Map<String, GeoPoint> points = {};
   Map<String, DateTime> stamps = {};
 
-  Future<void> load(Future<RouteContent> Function() loader) async {
+  Future<void> load(
+    Future<RouteContent> Function() loader, {
+    Future<Recordings> Function(RouteContent route)? recordings,
+  }) async {
     try {
-      route = await loader();
+      final r = route = await loader();
+      if (recordings != null) {
+        // Sin grabaciones, la ruta se lee con la voz del móvil.
+        this.recordings = await recordings(r).catchError((_) => Recordings.empty);
+      }
       await refresh();
     } catch (e) {
       loadError = e;

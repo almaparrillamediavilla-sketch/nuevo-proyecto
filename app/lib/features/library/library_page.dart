@@ -91,13 +91,23 @@ class LibraryPage extends StatelessWidget {
               applicationName: 'Rutas a pie (nombre provisional)',
               applicationVersion: 'Versión de prueba 0.1.0',
               applicationLegalese:
-                  'Guiones en borrador. Voz provisional: la síntesis del propio '
-                  'móvil. Sin cuentas, sin anuncios y sin enviar datos.',
+                  'Guiones en borrador. ${_voice(state)} Sin cuentas, sin '
+                  'anuncios y sin enviar datos.',
             ),
           ),
         ],
       ),
     );
+  }
+
+  static String _voice(AppState state) {
+    final r = state.recordings;
+    if (r.isEmpty) return 'Voz provisional: la síntesis del propio móvil.';
+    final credit = r.credit ?? 'Voz grabada';
+    return r.complete
+        ? '$credit. Grabación provisional.'
+        : '$credit. Grabación provisional; lo que no está grabado se lee con la '
+              'voz del móvil.';
   }
 
   Future<void> _confirmClear(BuildContext context, AppState state) async {

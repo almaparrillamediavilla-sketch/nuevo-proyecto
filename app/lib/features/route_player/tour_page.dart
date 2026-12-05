@@ -6,6 +6,7 @@ import '../../core/app_state.dart';
 import '../../core/services/feedback.dart';
 import '../../core/services/location.dart';
 import '../../core/services/narrator.dart';
+import '../../core/services/recorded_narrator.dart';
 import '../../core/ui/theme.dart';
 import 'player_view.dart';
 import 'tour_controller.dart';
@@ -24,6 +25,7 @@ class TourPage extends StatefulWidget {
 
 class _TourPageState extends State<TourPage> {
   TourController? _c;
+  ClipPlayer? _player;
   StreamSubscription<String>? _notices;
 
   @override
@@ -35,7 +37,7 @@ class _TourPageState extends State<TourPage> {
         widget.controller ??
         TourController(
           route: state.route!,
-          narrator: DeviceNarrator(),
+          narrator: _narrator(state),
           location: GeolocatorLocationSource(),
           storage: state.storage,
           feedback: HapticTourFeedback(),
@@ -50,10 +52,20 @@ class _TourPageState extends State<TourPage> {
     unawaited(c.start());
   }
 
+  Narrator _narrator(AppState state) {
+    if (state.recordings.isEmpty) return DeviceNarrator();
+    return RecordedNarrator(
+      recordings: state.recordings,
+      player: _player = JustAudioClipPlayer(),
+      fallback: DeviceNarrator(),
+    );
+  }
+
   @override
   void dispose() {
     _notices?.cancel();
     if (widget.controller == null) _c?.dispose();
+    _player?.dispose();
     super.dispose();
   }
 

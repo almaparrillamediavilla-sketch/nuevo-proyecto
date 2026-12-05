@@ -1,0 +1,206 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ruta_app/core/content/recordings.dart';
+import 'package:ruta_app/core/services/recorded_narrator.dart';
+
+import 'content_test.dart' show loadRealRoute;
+import 'tour_controller_test.dart' show FakeNarrator;
+
+const _dir = 'assets/content/cordoba/r1/audio';
+
+class FakeClipPlayer implements ClipPlayer {
+  final played = <(String, Duration, Duration)>[];
+  void Function(Duration)? position;
+  Completer<bool>? _pending;
+  int stops = 0;
+
+  @override
+  Future<bool> play(
+    String asset,
+    Duration start,
+    Duration end, {
+    void Function(Duration position)? onPosition,
+  }) {
+    played.add((asset, start, end));
+    position = onPosition;
+    _pending?.complete(false);
+    return (_pending = Completer<bool>()).future;
+  }
+
+  void finish() {
+    final p = _pending;
+    _pending = null;
+    p?.complete(true);
+  }
+
+  @override
+  Future<void> stop() async {
+    stops++;
+    final p = _pending;
+    _pending = null;
+    p?.complete(false);
+  }
+
+  @override
+  Future<void> dispose() async {}
+}
+
+Duration _s(num seconds) => Duration(microseconds: (seconds * 1e6).round());
+
+void main() {
+  final route = loadRealRoute();
+  final manifest =
+      jsonDecode(
+            File('../content/cities/cordoba/pilot-r1/audio/manifest.json').readAsStringSync(),
+          )
+          as Map<String, Object?>;
+  final blocks = [for (final b in manifest['blocks'] as List) b as Map<String, Object?>];
+  final allFiles = {for (final b in blocks) '$_dir/${b['file']}'};
+
+  Recordings build({Set<String>? available, Map<String, Object?>? from}) =>
+      Recordings.fromManifest(
+        from ?? manifest,
+        route,
+        assetDir: _dir,
+        available: available ?? allFiles,
+      );
+
+  test('el manifiesto corresponde a los guiones actuales', () {
+    final expected = Recordings.blocksOf(route);
+    expect(blocks.map((b) => b['id']), unorderedEquals(expected.keys));
+    for (final b in blocks) {
+      final paragraphs = expected[b['id']]!;
+      expect(b['paragraphs'], paragraphs.length, reason: '${b['id']}');
+      expect(
+        b['fingerprint'],
+        Recordings.fingerprint(paragraphs),
+        reason: '${b['id']}: el guion ha cambiado; hay que volver a grabarlo',
+      );
+    }
+  });
+
+  test('solo usa los bloques con cortes y archivo', () {
+    final r = build();
+    expect(r.complete, isFalse);
+    expect(r.skipped['01-torre-de-la-malmuerta'], 'faltan los cortes entre párrafos');
+    expect(r.skipped.keys, isNot(contains('00-presentacion')));
+    // Los dos cierres acaban con la misma frase: una sola grabación para ella.
+    expect(r.clipCount, 4 + 2 + 1);
+    expect(r.credit, contains('ElevenLabs'));
+
+    final none = build(available: const {});
+    expect(none.isEmpty, isTrue);
+    expect(none.skipped['00-presentacion'], 'falta el archivo de audio');
+    expect(none.credit, isNull);
+  });
+
+  test('corta a mitad de las pausas entre párrafos', () {
+    final intro = Recordings.blocksOf(route)['00-presentacion']!;
+    final r = build();
+    final first = r.find(intro[0])!.clip;
+    final second = r.find(intro[1])!.clip;
+    final last = r.find(intro[3])!.clip;
+    expect(first.asset, '$_dir/00-presentacion.mp3');
+    expect(first.start, Duration.zero);
+    expect(second.start, _s((11.308 + 11.633) / 2));
+    expect(first.end, second.start);
+    expect(second.speechStart, _s(11.633));
+    expect(last.end, _s(47.601));
+  });
+
+  test('descarta un bloque cuyo guion cambió', () {
+    final changed = jsonDecode(jsonEncode(manifest)) as Map<String, Object?>;
+    final intro = (changed['blocks'] as List).first as Map<String, Object?>;
+    intro['fingerprint'] = '00000000';
+    final r = build(from: changed);
+    expect(r.skipped['00-presentacion'], 'el guion ha cambiado desde la grabación');
+    final text = Recordings.blocksOf(route)['00-presentacion']![0];
+    expect(r.find(text), isNull);
+  });
+
+  test('completa cuando todos los bloques tienen cortes', () {
+    final full = jsonDecode(jsonEncode(manifest)) as Map<String, Object?>;
+    for (final b in (full['blocks'] as List).cast<Map<String, Object?>>()) {
+      final n = b['paragraphs'] as int;
+      final d = b['duration'] as num;
+      b['starts'] ??= [for (var i = 0; i < n; i++) d * i / n];
+      b['ends'] ??= [for (var i = 0; i < n; i++) d * (i + 1) / n - 0.2];
+    }
+    expect(build(from: full).complete, isTrue);
+  });
+
+  group('RecordedNarrator', () {
+    late FakeClipPlayer player;
+    late FakeNarrator fallback;
+    late RecordedNarrator narrator;
+    final intro = Recordings.blocksOf(route)['00-presentacion']!;
+
+    setUp(() async {
+      player = FakeClipPlayer();
+      fallback = FakeNarrator(autoComplete: false);
+      narrator = RecordedNarrator(recordings: build(), player: player, fallback: fallback);
+      await narrator.init();
+    });
+
+    test('suena la grabación del párrafo', () async {
+      final done = narrator.speak(intro[1]);
+      await Future<void>.delayed(Duration.zero);
+      expect(player.played.single.$1, '$_dir/00-presentacion.mp3');
+      expect(player.played.single.$2, _s((11.308 + 11.633) / 2));
+      expect(fallback.spoken, isEmpty);
+      player.finish();
+      expect(await done, isTrue);
+    });
+
+    test('al reanudar a mitad de párrafo empieza en proporción', () async {
+      final text = intro[1];
+      final skip = text.length ~/ 2;
+      unawaited(narrator.speak(text.substring(skip)));
+      await Future<void>.delayed(Duration.zero);
+      final start = player.played.single.$2;
+      final expected = 11.633 + (33.774 - 11.633) * skip / text.length;
+      expect(start.inMilliseconds / 1000, closeTo(expected, 0.002));
+    });
+
+    test('la posición avanza la palabra en curso', () async {
+      final offsets = <int>[];
+      unawaited(narrator.speak(intro[1], onProgress: offsets.add));
+      await Future<void>.delayed(Duration.zero);
+      player.position!(_s(11.633));
+      player.position!(_s((11.633 + 33.774) / 2));
+      player.position!(_s(40));
+      expect(offsets, [0, (intro[1].length / 2).round(), intro[1].length]);
+    });
+
+    test('lo no grabado se lee con la voz del móvil', () async {
+      unawaited(narrator.speak('Has llegado: Torre de la Malmuerta.'));
+      await Future<void>.delayed(Duration.zero);
+      expect(fallback.spoken, ['Has llegado: Torre de la Malmuerta.']);
+      expect(player.played, isEmpty);
+
+      final torre = Recordings.blocksOf(route)['01-torre-de-la-malmuerta']!;
+      unawaited(narrator.speak(torre.first));
+      await Future<void>.delayed(Duration.zero);
+      expect(fallback.spoken.last, torre.first);
+
+      await narrator.stop();
+      expect(fallback.stops, 1);
+      expect(player.stops, greaterThan(0));
+    });
+
+    test('sin voz del móvil, solo hay voz si todo está grabado', () async {
+      final mute = _MuteNarrator();
+      final partial = RecordedNarrator(recordings: build(), player: player, fallback: mute);
+      expect(await partial.init(), isFalse);
+      expect(await partial.speak('Has llegado.'), isFalse);
+    });
+  });
+}
+
+class _MuteNarrator extends FakeNarrator {
+  @override
+  Future<bool> init() async => false;
+}

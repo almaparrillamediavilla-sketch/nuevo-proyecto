@@ -1,4 +1,4 @@
-// Copia los guiones del piloto R1 a los recursos de la app.
+// Copia los guiones del piloto R1 y sus grabaciones a los recursos de la app.
 //
 // Uso, desde app/:  dart run tool/sync_content.dart
 //
@@ -22,5 +22,18 @@ void main() {
     f.copySync('${target.path}/${f.uri.pathSegments.last}');
     n++;
   }
-  stdout.writeln('Copiados $n archivos a ${target.path}');
+  // Grabaciones: el manifiesto siempre (pubspec.yaml declara la carpeta) y los
+  // audios que haya.
+  final audioSource = Directory('${source.path}/audio');
+  final audioTarget = Directory('${target.path}/audio')..createSync();
+  var audios = 0;
+  if (audioSource.existsSync()) {
+    for (final f in audioSource.listSync().whereType<File>()) {
+      final name = f.uri.pathSegments.last;
+      if (name != 'manifest.json' && !name.endsWith('.mp3')) continue;
+      f.copySync('${audioTarget.path}/$name');
+      if (name.endsWith('.mp3')) audios++;
+    }
+  }
+  stdout.writeln('Copiados $n guiones y $audios audios a ${target.path}');
 }

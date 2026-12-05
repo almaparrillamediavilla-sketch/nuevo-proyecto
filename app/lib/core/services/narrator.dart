@@ -4,9 +4,9 @@ import 'package:flutter_tts/flutter_tts.dart';
 
 /// Lee el guion en voz alta.
 ///
-/// En este prototipo la voz es la síntesis del propio móvil, gratuita y sin
-/// conexión. Cuando existan los audios de ElevenLabs (D-03), otra
-/// implementación reproducirá los archivos grabados.
+/// [DeviceNarrator] usa la síntesis del propio móvil, gratuita y sin
+/// conexión. `RecordedNarrator` reproduce las grabaciones de ElevenLabs que
+/// van dentro de la app y recurre a la del móvil para lo que no esté grabado.
 abstract interface class Narrator {
   /// Prepara la voz. Devuelve `false` si el móvil no tiene voz en español.
   Future<bool> init();

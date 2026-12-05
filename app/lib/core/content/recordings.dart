@@ -1,0 +1,158 @@
+import 'dart:convert';
+
+import 'models.dart';
+
+/// Un párrafo grabado: su trozo del archivo de audio de su bloque.
+class RecordedClip {
+  const RecordedClip({
+    required this.text,
+    required this.asset,
+    required this.start,
+    required this.end,
+    required this.speechStart,
+    required this.speechEnd,
+  });
+
+  final String text;
+  final String asset;
+
+  /// Corte del archivo: a mitad de las pausas que rodean el párrafo.
+  final Duration start;
+  final Duration end;
+
+  /// Dónde empieza y acaba la voz, para calcular la palabra en curso.
+  final Duration speechStart;
+  final Duration speechEnd;
+}
+
+/// Grabaciones de la ruta, párrafo a párrafo.
+///
+/// Se leen de `audio/manifest.json`, junto a los guiones. Un bloque solo se
+/// usa si su texto sigue siendo el que se grabó (misma huella), si se conocen
+/// los cortes entre párrafos y si su archivo va dentro de la app. Si no, ese
+/// bloque se lee con la voz del móvil.
+class Recordings {
+  Recordings._(this._byText, {required this.complete, required this.skipped, this.credit});
+
+  static final empty = Recordings._(const {}, complete: false, skipped: const {});
+
+  final Map<String, RecordedClip> _byText;
+
+  /// Todos los bloques de la ruta tienen grabación válida.
+  final bool complete;
+
+  /// Bloques descartados y el motivo.
+  final Map<String, String> skipped;
+
+  /// Atribución que pide el plan gratuito de ElevenLabs.
+  final String? credit;
+
+  bool get isEmpty => _byText.isEmpty;
+  int get clipCount => _byText.length;
+
+  /// Grabación de [text]: el párrafo entero o su final (al reanudar a mitad de
+  /// párrafo). `skip` es el número de caracteres del principio que se saltan.
+  ({RecordedClip clip, int skip})? find(String text) {
+    final exact = _byText[text];
+    if (exact != null) return (clip: exact, skip: 0);
+    if (text.isEmpty) return null;
+    for (final c in _byText.values) {
+      if (c.text.length > text.length && c.text.endsWith(text)) {
+        return (clip: c, skip: c.text.length - text.length);
+      }
+    }
+    return null;
+  }
+
+  /// Bloques grabados de la ruta, en el orden en que se generaron.
+  static Map<String, List<String>> blocksOf(RouteContent route) => {
+    route.intro.id: [for (final s in route.intro.segments) ...s.paragraphs],
+    for (final stop in route.stops)
+      stop.id: [for (final s in stop.segments) ...s.paragraphs],
+    '05-cierre-largo': route.closingFull.paragraphs,
+    '05-cierre-corto': route.closingShort.paragraphs,
+  };
+
+  /// Huella del texto de un bloque: FNV-1a de 32 bits sobre los párrafos en
+  /// UTF-8, separados por una línea en blanco (como se enviaron a ElevenLabs).
+  static String fingerprint(List<String> paragraphs) {
+    var h = 0x811c9dc5;
+    for (final b in utf8.encode(paragraphs.join('\n\n'))) {
+      h ^= b;
+      h = (h * 0x01000193) & 0xffffffff;
+    }
+    return h.toRadixString(16).padLeft(8, '0');
+  }
+
+  /// Valida el manifiesto contra la ruta. [assetDir] es la carpeta de los
+  /// audios dentro de la app y [available], los recursos que existen.
+  static Recordings fromManifest(
+    Map<String, Object?> manifest,
+    RouteContent route, {
+    required String assetDir,
+    required Set<String> available,
+  }) {
+    final expected = blocksOf(route);
+    final byText = <String, RecordedClip>{};
+    final skipped = <String, String>{};
+    final valid = <String>{};
+    for (final raw in (manifest['blocks'] as List? ?? const [])) {
+      final b = raw as Map<String, Object?>;
+      final id = b['id'] as String;
+      final paragraphs = expected[id];
+      final asset = '$assetDir/${b['file']}';
+      final starts = _seconds(b['starts']);
+      final ends = _seconds(b['ends']);
+      final duration = _duration(b['duration'] as num);
+      final problem = switch (paragraphs) {
+        null => 'no es un bloque de la ruta',
+        _ when paragraphs.length != b['paragraphs'] =>
+          'el guion tiene ${paragraphs.length} párrafos y la grabación ${b['paragraphs']}',
+        _ when fingerprint(paragraphs) != b['fingerprint'] =>
+          'el guion ha cambiado desde la grabación',
+        _ when starts == null || ends == null => 'faltan los cortes entre párrafos',
+        _ when starts.length != paragraphs.length || ends.length != paragraphs.length =>
+          'los cortes no cuadran con los párrafos',
+        _ when !available.contains(asset) => 'falta el archivo de audio',
+        _ => null,
+      };
+      if (problem != null) {
+        skipped[id] = problem;
+        continue;
+      }
+      final n = paragraphs!.length;
+      Duration cut(int i) {
+        if (i == 0) return Duration.zero;
+        if (i == n) return duration;
+        return (ends![i - 1] + starts![i]) ~/ 2;
+      }
+
+      for (var i = 0; i < n; i++) {
+        byText[paragraphs[i]] = RecordedClip(
+          text: paragraphs[i],
+          asset: asset,
+          start: cut(i),
+          end: cut(i + 1),
+          speechStart: starts![i],
+          speechEnd: ends![i],
+        );
+      }
+      valid.add(id);
+    }
+    for (final id in expected.keys) {
+      if (!valid.contains(id)) skipped.putIfAbsent(id, () => 'sin grabación');
+    }
+    return Recordings._(
+      byText,
+      complete: valid.length == expected.length,
+      skipped: skipped,
+      credit: byText.isEmpty ? null : manifest['credit'] as String?,
+    );
+  }
+
+  static Duration _duration(num seconds) =>
+      Duration(microseconds: (seconds * Duration.microsecondsPerSecond).round());
+
+  static List<Duration>? _seconds(Object? list) =>
+      list is List ? [for (final s in list) _duration(s as num)] : null;
+}

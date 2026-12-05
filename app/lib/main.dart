@@ -11,7 +11,8 @@ void main() {
   WidgetsFlutterBinding.ensureInitialized();
   _registerFontLicenses();
   final state = AppState(storage: PrefsStorage());
-  state.load(() => ContentRepository().loadPilotRoute());
+  final content = ContentRepository();
+  state.load(content.loadPilotRoute, recordings: content.loadRecordings);
   runApp(RutaApp(state: state));
 }
 

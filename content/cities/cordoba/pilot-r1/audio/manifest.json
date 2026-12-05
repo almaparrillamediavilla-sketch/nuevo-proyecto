@@ -1,0 +1,112 @@
+{
+ "voice": {
+  "provider": "ElevenLabs",
+  "name": "Gloria - Warm Storytelling Narrator",
+  "voice_id": "qRUYV3qHrzHVxeSBlbb5",
+  "model": "eleven_multilingual_v2"
+ },
+ "flow": "SJdPPYcboo18VuvvwzUX",
+ "generated": "2026-12-05",
+ "plan": "Gratuito: uso no comercial y con atribución a ElevenLabs",
+ "credit": "Voz generada con ElevenLabs (elevenlabs.io)",
+ "blocks": [
+  {
+   "id": "00-presentacion",
+   "file": "00-presentacion.mp3",
+   "paragraphs": 4,
+   "fingerprint": "deecf1dd",
+   "duration": 47.601,
+   "starts": [0.0, 11.633, 34.099, 43.271],
+   "ends": [11.308, 33.774, 42.76, 47.602],
+   "elevenlabs": {
+    "session": "V6cEsJ4jM9MFe8VNxW79",
+    "generation": "wr5WSEkFMMTXyyfimpHP",
+    "credits": 612
+   }
+  },
+  {
+   "id": "01-torre-de-la-malmuerta",
+   "file": "01-torre-de-la-malmuerta.mp3",
+   "paragraphs": 15,
+   "fingerprint": "868be6ec",
+   "duration": 199.599,
+   "starts": null,
+   "ends": null,
+   "elevenlabs": {
+    "session": "ReyqHDTLyPETCvN0BaQD",
+    "generation": "B2WCsfd6vX65ehzkcDRv",
+    "credits": 2436
+   }
+  },
+  {
+   "id": "02-plaza-de-capuchinos",
+   "file": "02-plaza-de-capuchinos.mp3",
+   "paragraphs": 11,
+   "fingerprint": "63f7696b",
+   "duration": 188.267,
+   "starts": null,
+   "ends": null,
+   "elevenlabs": {
+    "session": "FCp53ELPmqO1a2x3sM0A",
+    "generation": "NSi44j9a7sxfF0ZF1Cbt",
+    "credits": 2174
+   }
+  },
+  {
+   "id": "03-cuesta-del-bailio",
+   "file": "03-cuesta-del-bailio.mp3",
+   "paragraphs": 5,
+   "fingerprint": "5bb65718",
+   "duration": 96.409,
+   "starts": null,
+   "ends": null,
+   "elevenlabs": {
+    "session": "EHN4lQCcO2K5ilsYeoch",
+    "generation": "UBiXPpNyREEf7myV7noe",
+    "credits": 1084
+   }
+  },
+  {
+   "id": "04-plaza-del-potro",
+   "file": "04-plaza-del-potro.mp3",
+   "paragraphs": 6,
+   "fingerprint": "3429e3e0",
+   "duration": 117.029,
+   "starts": null,
+   "ends": null,
+   "elevenlabs": {
+    "session": "pZN06lEZpW3bY1XEk2Lf",
+    "generation": "TMHenUV7bhE5hAP5aBGM",
+    "credits": 1467
+   }
+  },
+  {
+   "id": "05-cierre-largo",
+   "file": "05-cierre-largo.mp3",
+   "paragraphs": 2,
+   "fingerprint": "e4dc76ac",
+   "duration": 26.703,
+   "starts": [0.0, 19.516],
+   "ends": [19.075, 26.703],
+   "elevenlabs": {
+    "session": "YAXZPryesOzS8cZsHTT2",
+    "generation": "EGCVOZE4B7QIj2hxWunV",
+    "credits": 344
+   }
+  },
+  {
+   "id": "05-cierre-corto",
+   "file": "05-cierre-corto.mp3",
+   "paragraphs": 2,
+   "fingerprint": "99f6135e",
+   "duration": 23.081,
+   "starts": [0.0, 15.65],
+   "ends": [15.209, 23.081],
+   "elevenlabs": {
+    "session": "cs3EzUjW4fYQjnxDA1VM",
+    "generation": "G82KAeimSuX5B0yRMe0h",
+    "credits": 289
+   }
+  }
+ ]
+}

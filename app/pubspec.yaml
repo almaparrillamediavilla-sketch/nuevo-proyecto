@@ -39,6 +39,7 @@ dependencies:
   url_launcher: ^6.3.3
   trigger_engine:
     path: ../packages/trigger_engine
+  just_audio: ^0.10.6
 
 dev_dependencies:
   flutter_test:
@@ -62,6 +63,7 @@ flutter:
     # Copia de content/cities/cordoba/pilot-r1, generada con
     # `dart run tool/sync_content.dart` (no se versiona).
     - assets/content/cordoba/r1/
+    - assets/content/cordoba/r1/audio/
     - assets/fonts/OFL-Fraunces.txt
     - assets/fonts/OFL-AtkinsonHyperlegibleNext.txt
 

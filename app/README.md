@@ -16,20 +16,20 @@ Prototipo en Flutter con el aspecto y el comportamiento de la app final, hecho p
 
 ## Límites de esta versión
 
-- **Voz provisional:** la síntesis de voz del propio móvil (gratuita y sin conexión). Si no tiene voz en español, la app lo dice y se puede leer el texto. Los audios grabados llegarán cuando se confirme el plan de ElevenLabs (D-03).
+- **Voz:** la app usa las grabaciones de ElevenLabs que lleva dentro, párrafo a párrafo, y lee con la voz del móvil lo que no está grabado o cuyo guion cambió desde la grabación ([audio del piloto](../content/cities/cordoba/pilot-r1/README.md#audio)). **Este APK aún no lleva los MP3**, así que todo suena con la voz del móvil. En la parte grabada, la palabra resaltada es aproximada: se calcula por el tiempo, no por la palabra que suena. Si el móvil no tiene voz en español y falta alguna grabación, la app lo dice y se puede leer el texto.
 - **Sin coordenadas de las paradas:** no se han podido consultar fuentes de coordenadas desde el entorno, así que no se inventan. Se marcan con «Ya estoy aquí» en el primer recorrido.
 - **Ilustraciones provisionales:** arcos dibujados en código en lugar de las fotos de cada parada, que están por hacer.
-- **Sin probar en un móvil:** falta comprobar sobre todo que la voz siga encadenando párrafos con la pantalla apagada y que el aviso de llegada funcione con el servicio en primer plano.
+- **Sin probar en un móvil:** falta comprobar sobre todo que la voz (grabada o del móvil) siga encadenando párrafos con la pantalla apagada y que el aviso de llegada funcione con el servicio en primer plano.
 - **Firma de depuración:** sirve para instalar a mano, no para Google Play. Un APK compilado con otra clave no se instala encima: hay que desinstalar antes, y entonces se pierden los puntos marcados y los sellos.
 
 ## Privacidad y coste
 
-Sin cuentas, sin servidor, sin analítica y sin permiso de Internet: la ruta va dentro de la app. La ubicación se pide «mientras se usa la app» y no sale del móvil. Todas las dependencias son gratuitas y de licencia libre; ninguna llama a servicios de pago.
+Sin cuentas, sin servidor, sin analítica y sin permiso de Internet: la ruta y sus audios van dentro de la app (el reproductor pide ver el estado de la red, que no permite conectarse). La ubicación se pide «mientras se usa la app» y no sale del móvil. Todas las dependencias son gratuitas y de licencia libre; ninguna llama a servicios de pago.
 
 ## Desarrollo
 
 ```sh
-dart run tool/sync_content.dart   # copia los guiones a assets/ (no se versiona)
+dart run tool/sync_content.dart   # copia guiones y audios a assets/ (no se versiona)
 flutter analyze
 flutter test
 flutter build apk --release        # APK universal; --split-per-abi para uno por arquitectura

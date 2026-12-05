@@ -1,6 +1,9 @@
+import 'dart:convert';
+
 import 'package:flutter/services.dart';
 
 import 'models.dart';
+import 'recordings.dart';
 import 'script_parser.dart';
 
 /// Carga la ruta del piloto desde los recursos de la app.
@@ -12,6 +15,7 @@ class ContentRepository {
 
   final AssetBundle _bundle;
   static const _base = 'assets/content/cordoba/r1';
+  static const audioDir = '$_base/audio';
 
   static const stopFiles = [
     '01-torre-de-la-malmuerta',
@@ -29,6 +33,24 @@ class ContentRepository {
       intro: await read('00-presentacion'),
       stops: {for (final f in stopFiles) f: await read(f)},
       closing: await read('05-cierre'),
+    );
+  }
+
+  /// Grabaciones de la ruta que van dentro de la app y siguen coincidiendo
+  /// con los guiones. Sin manifiesto, ninguna.
+  Future<Recordings> loadRecordings(RouteContent route) async {
+    final String manifest;
+    try {
+      manifest = await _bundle.loadString('$audioDir/manifest.json');
+    } on Object {
+      return Recordings.empty;
+    }
+    final assets = (await AssetManifest.loadFromAssetBundle(_bundle)).listAssets();
+    return Recordings.fromManifest(
+      jsonDecode(manifest) as Map<String, Object?>,
+      route,
+      assetDir: audioDir,
+      available: assets.toSet(),
     );
   }
 

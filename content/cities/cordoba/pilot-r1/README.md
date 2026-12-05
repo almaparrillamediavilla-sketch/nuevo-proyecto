@@ -2,7 +2,7 @@
 
 Guiones de la **prueba de contenido de la Fase 0.5 B**: tres paradas y una opcional de la ruta R1 (Leyendas y misterios), para grabarlas y recorrerlas con personas reales antes de programar nada. El procedimiento de la prueba está en el [plan de la prueba de contenido](../../../../docs/product/content-test-plan.md).
 
-**Estado:** guiones en `borrador` y `documentado` en parte. **No están revisados ni grabados ni probados.** Cada parada termina con su lista de comprobaciones pendientes, y no se graba hasta cerrarlas o retirar del guion lo que no se confirme.
+**Estado:** guiones en `borrador` y `documentado` en parte. **No están revisados ni probados.** Cada parada termina con su lista de comprobaciones pendientes, y la grabación de la prueba espera a cerrarlas o a retirar del guion lo que no se confirme. Hay una grabación provisional para el prototipo de la app (ver [Audio](#audio)).
 
 ## Recorrido
 
@@ -18,6 +18,12 @@ Guiones de la **prueba de contenido de la Fase 0.5 B**: tres paradas y una opcio
 Casi 10 minutos de audio con la parada opcional y unos 8 sin ella. Las distancias, los puntos de vista y las indicaciones de los tramos se fijarán en la pasada de marcado del [protocolo de campo](../../../../docs/development/field-test-protocol.md). Hasta entonces, los tramos van sin audio.
 
 El orden sigue el terreno según las fuentes: la Cuesta del Bailío desemboca en la plaza de Capuchinos (F3, F6). El tramo de la Malmuerta a Capuchinos y el del Bailío al Potro están por medir.
+
+## Audio
+
+Grabación provisional con ElevenLabs (voz Gloria, modelo Multilingual v2, 5 de diciembre de 2026), hecha antes de cerrar las comprobaciones y solo para el prototipo de la app ([D-03](../../../../docs/development/technical-decisions.md)). Plan gratuito: uso no comercial y citando a ElevenLabs.
+
+[audio/manifest.json](audio/manifest.json) recoge cada bloque: archivo, identificadores de ElevenLabs, créditos, duración, dónde empieza y acaba cada párrafo y una huella del texto grabado. Si cambia el texto de un bloque, la app lo lee con la voz del móvil hasta que se vuelva a grabar, y la prueba `app/test/recordings_test.dart` falla para avisar. Los MP3 van en esa misma carpeta; aún faltan, porque no se pudieron descargar desde el entorno de desarrollo.
 
 ## Convenciones de los guiones
 
