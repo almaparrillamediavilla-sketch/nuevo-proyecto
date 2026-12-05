@@ -211,11 +211,15 @@
    "id": "cor.exp.sabios",
    "title": "Los sabios de Córdoba",
    "theme": "amor-y-palabra",
-   "status": "idea",
+   "status": "disponible",
+   "scripts": "sabios",
+   "minutes": "30 min (estimado)",
    "cover": "sabios",
-   "pitch": "Séneca, Averroes, Maimónides: qué se sabe de su vida en la ciudad y qué es retrato posterior.",
+   "pitch": "Séneca, Averroes y Maimónides, delante de sus estatuas: lo que se sabe de su vida aquí, que es poco, y por qué ninguno murió en Córdoba.",
    "places": [
-    {"name": "Estatuas y lugares de memoria de cada uno", "check": "por-investigar"}
+    {"name": "Estatua de Séneca, en la Puerta de Almodóvar", "check": "pendiente", "note": "Solo en Wikipedia: falta contrastar."},
+    {"name": "Estatua de Averroes, en la calle Cairuán", "check": "pendiente", "note": "Solo en Wikipedia: falta contrastar."},
+    {"name": "Estatua de Maimónides, junto a la Sinagoga", "check": "pendiente", "note": "Solo en Wikipedia: falta contrastar."}
    ]
   },
   {
