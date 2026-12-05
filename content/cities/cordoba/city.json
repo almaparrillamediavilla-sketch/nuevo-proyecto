@@ -180,15 +180,15 @@
    "id": "cor.exp.historias-de-amor",
    "title": "Historias de amor",
    "theme": "amor-y-palabra",
-   "status": "investigacion",
+   "status": "disponible",
+   "scripts": "historias-de-amor",
    "minutes": "45 min (estimado)",
    "cover": "historias-de-amor",
-   "pitch": "Amores documentados, legendarios y literarios, cada uno con su sello.",
+   "pitch": "Dos poetas cuyas manos no llegan a tocarse, una vecina sin sitio para sus macetas y un galán que abrazó a quien no debía.",
    "places": [
-    {"name": "Monumento a los Enamorados", "check": "contrastado"},
-    {"name": "Calleja de las Flores", "check": "pendiente"},
-    {"name": "Plaza del Potro y Julio Romero de Torres", "check": "pendiente"},
-    {"name": "Patios (en mayo)", "check": "pendiente"}
+    {"name": "Monumento a los Enamorados", "check": "contrastado", "note": "Wallada e Ibn Zaydún, siglo XI. Fuentes orientativas para los detalles de su relación."},
+    {"name": "Calleja de las Flores", "check": "pendiente", "note": "Felisa y sus macetas, 1939. Solo en Wikipedia: falta contrastar."},
+    {"name": "Calle Valdés Leal, la antigua Abrazamozas", "check": "contrastado", "note": "Leyenda recogida por Ramírez de Arellano, que la llama «ridícula tradición»."}
    ]
   },
   {
