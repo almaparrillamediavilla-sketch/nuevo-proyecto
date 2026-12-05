@@ -4,8 +4,8 @@
 |---|---|
 | Punto de vista | Por fijar en la pasada de marcado: dentro de la plaza, con el Cristo a la vista |
 | Modo de activación | Con confirmación: es una parada de observación |
-| Duración estimada | ≈ 1 min 40 s (261 palabras a 150 por minuto, sin contar pausas) |
-| Estado editorial | `documentado` en parte, con fuentes divulgativas que citan un estudio académico no consultado (F4); pendiente de revisión |
+| Duración estimada | ≈ 2 min 30 s (371 palabras a 150 por minuto, sin contar pausas) |
+| Estado editorial | `documentado` en parte: F11 (1873-1877) confirma casi todo; la apertura de la plaza hacia 1730 depende de F4, no consultada. Pendiente de revisión |
 
 ## Guion
 
@@ -15,25 +15,31 @@
 >
 > Cuenta los faroles… Son ocho.
 
-### 2.2 · Hecho documentado · F3 (que resume F4)
+### 2.2 · Hecho documentado · F3 (que resume F4), F11
 
-> Esta plaza no nació como plaza. Era el patio de un convento de frailes capuchinos, el del Santo Ángel, que perdió sus propiedades con las desamortizaciones del siglo diecinueve. En la plaza está también el hospital de San Jacinto, fundado en 1596 para enfermos incurables. El espacio se abrió al paso público hacia 1730.
+> Esta plaza no nació como plaza. Era el patio de un convento de frailes capuchinos, el del Santo Ángel, que perdió sus propiedades con las desamortizaciones del siglo diecinueve. En la plaza está también el hospital de San Jacinto, para enfermos incurables: nació en 1596 en otro lugar y se trasladó aquí en 1710. El espacio se abrió al paso público hacia 1730.
 
-### 2.3 · Hecho documentado, con discrepancia · F3
+### 2.3 · Hecho documentado, con discrepancia · F3, F11
 
 > El Cristo llegó en 1794. Su nombre oficial es Cristo de los Desagravios y Misericordia. Pero los cordobeses lo rebautizaron por lo que veían: el Cristo de los Faroles.
 >
-> Lo impulsó un fraile capuchino, fray Diego José de Cádiz. Quién lo talló no está claro: unas fuentes nombran al escultor Juan Navarro León; otras, a Alonso Gómez de Sandoval con el cantero Juan Navarro.
+> Lo impulsaron los capuchinos, en especial fray Diego José de Cádiz, el gran predicador de la época, y lo pagaron con limosnas los marqueses de Ariza y otros devotos. Quién lo talló no está claro: unas fuentes nombran al escultor Juan Navarro León; otras, a Alonso Gómez de Sandoval con el cantero Juan Navarro.
 >
 > Los faroles de hoy tampoco son los de entonces: eran de aceite y en 1984 se cambiaron por eléctricos. La verja llegó en 1929, y no sin polémica.
 
-### 2.4 · Hecho documentado · F3
+### 2.4 · Hecho documentado · F3, F11
 
 > Busca en la plaza una placa antigua. Promete trescientos setenta días de indulgencia a quien rece un credo ante esta imagen. Y lleva la misma fecha: 1794.
 
-### 2.5 · Orientación
+### 2.5 · Leyenda (tradición recogida en el siglo XIX) · F11
 
-> Aquí no hay una leyenda con nombre propio. Lo que se cuenta es una sensación: de día, la plaza es calma; de noche, con los faroles encendidos, se vuelve inquietante. Si puedes, vuelve cuando oscurezca.
+> Y esta imagen tiene su historia con nombre propio. La cuenta el historiador Ramírez de Arellano.
+>
+> A principios del siglo diecinueve, cada noche, a las dos de la madrugada, llegaba por la Cuesta del Bailío un hombre embozado en su capa, rezaba unos minutos ante este Cristo y se marchaba por donde había venido. Era Francisco Carvajal, un militar cordobés. Una noche lo atacaron en una calle cercana; retrocediendo, llegó al pie de esta cruz, se amparó en ella y sus perseguidores huyeron. Prometió volver cada noche, a la misma hora, a rezar un credo. Y lo cumplió mientras vivió en Córdoba.
+
+### 2.6 · Orientación
+
+> De noche, con los faroles encendidos, la plaza cambia. Si puedes, vuelve cuando oscurezca.
 >
 > Ahora, sal de la plaza hacia la escalinata de piedra. Antes de bajar, para arriba, junto a la fuente.
 
@@ -43,7 +49,8 @@
 
 ## Pendiente de verificar antes de grabar
 
-- [ ] **Autoría del Cristo:** consultar F4 (Pérez García, 2014). Hasta entonces se cuentan las dos atribuciones, como exigen las normas.
-- [ ] **Promotor y financiación:** F3 nombra a los marqueses de Ariza como financiadores; no se incluye hasta confirmarlo en F4.
-- [ ] **Fechas del convento, el hospital y la apertura de la plaza:** confirmar en F4.
-- [ ] **In situ:** dónde está la placa y si la escalinata sale de la plaza o junto a ella.
+- [ ] **Autoría del Cristo:** F11 (vol. 3, p. 156) ya recogía la duda en el siglo XIX: «unos á Gómez de Sandoval y otros al cantero Juan Navarro», y se inclinaba por Navarro. Se cuentan las dos atribuciones, como exigen las normas; F4 puede afinarlo.
+- [x] **Promotor y financiación:** F11 (vol. 3, p. 156): «a devoción de los PP. Capuchinos, ayudados con las limosnas de los Marqueses de Hariza y otros devotos». El papel de fray Diego José de Cádiz viene de F3; F11 solo confirma que se alojó en este convento en 1786 y su fama de predicador (vol. 3, pp. 146-147).
+- [ ] **Fechas:** F11 confirma el convento del Santo Ángel (capuchinos desde 1629; exclaustrados en 1836 y el edificio vendido por Hacienda y derribado) y que el hospital de San Jacinto nació en 1596 para pobres incurables, en otro edificio, y compró las casas de esta plaza en 1710 (vol. 3, pp. 140-145). La apertura de la plaza hacia 1730 solo está en F3; confirmarla en F4.
+- [x] **Historia de Francisco Carvajal (2.5):** F11, vol. 3, pp. 156-157. Es una tradición que F11 cuenta como cierta y no documenta: va como leyenda y atribuida. Se omite su muerte en la batalla, que F11 describe con detalle, para evitar el morbo (normas, §7).
+- [ ] **In situ:** dónde está la placa (en 1873 estaba «en la pared de lo que fué huerto de Capuchinos», según F11) y si la escalinata sale de la plaza o junto a ella.

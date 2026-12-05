@@ -9,13 +9,13 @@ Guiones de la **prueba de contenido de la Fase 0.5 B**: tres paradas y una opcio
 | # | Archivo | Parada | Audio | Modo |
 |---|---|---|---|---|
 | 0 | [00-presentacion.md](00-presentacion.md) | Presentación, antes de la torre | ≈ 0:40 | Manual |
-| 1 | [01-torre-de-la-malmuerta.md](01-torre-de-la-malmuerta.md) | Torre de la Malmuerta | ≈ 3:05 | Con confirmación |
-| 2 | [02-plaza-de-capuchinos.md](02-plaza-de-capuchinos.md) | Plaza de Capuchinos y Cristo de los Faroles | ≈ 1:40 | Con confirmación |
-| 3 | [03-cuesta-del-bailio.md](03-cuesta-del-bailio.md) | Cuesta del Bailío | ≈ 1:00 | Automático |
-| 4 | [04-plaza-del-potro.md](04-plaza-del-potro.md) | Plaza del Potro (opcional) | ≈ 1:30 | Automático |
+| 1 | [01-torre-de-la-malmuerta.md](01-torre-de-la-malmuerta.md) | Torre de la Malmuerta | ≈ 3:00 | Con confirmación |
+| 2 | [02-plaza-de-capuchinos.md](02-plaza-de-capuchinos.md) | Plaza de Capuchinos y Cristo de los Faroles | ≈ 2:30 | Con confirmación |
+| 3 | [03-cuesta-del-bailio.md](03-cuesta-del-bailio.md) | Cuesta del Bailío | ≈ 1:15 | Automático |
+| 4 | [04-plaza-del-potro.md](04-plaza-del-potro.md) | Plaza del Potro (opcional) | ≈ 1:45 | Automático |
 | 5 | [05-cierre.md](05-cierre.md) | Cierre (dos versiones) | ≈ 0:30 | — |
 
-Unos 8,5 minutos de audio con la parada opcional y 7 sin ella. Las distancias, los puntos de vista y las indicaciones de los tramos se fijarán en la pasada de marcado del [protocolo de campo](../../../../docs/development/field-test-protocol.md). Hasta entonces, los tramos van sin audio.
+Unos 9,5 minutos de audio con la parada opcional y 8 sin ella. Las distancias, los puntos de vista y las indicaciones de los tramos se fijarán en la pasada de marcado del [protocolo de campo](../../../../docs/development/field-test-protocol.md). Hasta entonces, los tramos van sin audio.
 
 El orden sigue el terreno según las fuentes: la Cuesta del Bailío desemboca en la plaza de Capuchinos (F3, F6). El tramo de la Malmuerta a Capuchinos y el del Bailío al Potro están por medir.
 
@@ -40,16 +40,17 @@ Consultadas el 5 de diciembre de 2026.
 | F7 | Turismo de Córdoba. «Cuesta del Bailío fountain». [Enlace](https://www.turismodecordoba.org/cuesta-del-bailio-fountain) | Institucional divulgativa | Leída |
 | F8 | Turismo de Córdoba. «Fountain of la Plaza del Potro». [Enlace](https://www.turismodecordoba.org/fountain-of-la-plaza-del-potro) | Institucional divulgativa | Leída |
 | F9 | Turismo de Córdoba. «Triumphal statues». [Enlace](https://turismodecordoba.org/triumphal-statues) | Institucional divulgativa | Leída |
-| F10 | Cervantes, M. de. *El ingenioso hidalgo don Quijote de la Mancha*, primera parte, capítulo III | Primaria | **Por cotejar:** el fragmento coincide en varias transcripciones vistas en resultados de búsqueda; la edición de referencia no se pudo abrir desde este entorno |
-| F11 | Ramírez de Arellano, T. *Paseos por Córdoba, o sea apuntes para su historia* (ed. de 1976, Everest-Luque, según F1) | Primaria y recopilación de tradiciones | **No consultada:** se cita a través de F1 |
+| F10 | Cervantes, M. de. *El ingenioso hidalgo don Quijote de la Mancha*, primera parte, capítulo III. Texto de [Project Gutenberg, eBook nº 2000](https://www.gutenberg.org/ebooks/2000) | Primaria | Cotejado el fragmento. Falta repasar la puntuación en una edición crítica |
+| F11 | Ramírez de Arellano, T. *Paseos por Córdoba, ó sean apuntes para su historia*. Córdoba: Imprenta de R. Arroyo, 1873-1877, 3 vols. Digitalizados por la Boston Public Library: [vol. 1](https://archive.org/details/paseosporcrdobas01ramr), [vol. 2](https://archive.org/details/paseosporcrdobas02ramr), [vol. 3](https://archive.org/details/paseosporcrdobas03ramr) | Testimonio del siglo XIX y recopilación de tradiciones; casi nunca cita documentos | Leídos en el texto digitalizado (OCR) los pasajes citados: vol. 1, pp. 185-189; vol. 2, pp. 218-219, 299 y 316; vol. 3, pp. 138-147 y 156-158 |
 | F12 | Guías turísticas que afirman que Cervantes se alojó en la Posada del Potro (por ejemplo, [GPSmyCity](https://gpsmycity.com/attractions/posada-del-potro-(potro-inn)-60693.html)) | Atestigua la tradición, no el hecho | Vista solo en resultados de búsqueda |
 | F13 | López Martín, I. (2017). «*Los comendadores de Córdoba*, de Lope, desde la agnición y el simbolismo». *Anuario de Estudios Filológicos*, XL, 81-97. ISSN 0210-8178. [PDF en Dialnet](https://dialnet.unirioja.es/descarga/articulo/6163119.pdf) | Académica (estudio literario que resume el caso histórico y remite a la edición de Laplana Gil, 1998) | Leída la parte histórica |
 | F14 | Instituto Andaluz del Patrimonio Histórico. «Fuente Cuesta del Bailío en Cuesta del Bailío». Fotografías del proyecto PAMUA, 2015. [hdl:11532/317748](https://hdl.handle.net/11532/317748) | Registro institucional del patrimonio | Leída la ficha; describe la fuente con la materia «Mármol», no granito |
 
-Las fuentes divulgativas sirven para orientarse. Según las normas, un hecho documentado necesita una fuente primaria o académica, así que antes de publicar hay que consultar sobre todo F4, F10 y F11. El crimen de los comendadores ya tiene fuente académica (F13).
+Las fuentes divulgativas sirven para orientarse. Según las normas, un hecho documentado necesita una fuente primaria o académica, así que antes de publicar falta sobre todo F4. El crimen de los comendadores ya tiene fuente académica (F13), la cita del *Quijote* está cotejada (F10) y F11 confirma la mayoría de los datos. Lo que solo cuenta F11 va atribuido en el guion («según Ramírez de Arellano»).
 
 ## Cuestiones editoriales que plantea el piloto
 
 - **E-1. Segmentos sin naturaleza histórica.** Las cinco naturalezas no cubren lo que se ve hoy, las instrucciones ni un comentario del narrador como el 1.6 sobre la víctima de la Malmuerta. Propuesta: una etiqueta **Orientación** sin sello visible para lo que no afirma nada histórico, y decidir si el comentario del narrador se permite y cómo se marca.
-- **E-2. Decir «no lo sabemos».** El 3.3 y el 4.2 reconocen datos sin confirmar. La prueba dirá si eso da confianza o decepciona.
+- **E-2. Decir «no lo sabemos».** El 1.3 (el origen del nombre de la Malmuerta) y el 4.2 (Cervantes en la posada) reconocen lo que no se sabe. La prueba dirá si eso da confianza o decepciona.
 - **E-3. Tono de la violencia contra la mujer** en la Malmuerta: preguntar expresamente en la entrevista si se percibe respetuoso y sin morbo.
+- **E-4. Lo que cuenta un historiador antiguo.** Varias afirmaciones (el origen del nombre del Bailío, la historia de Francisco Carvajal) solo están en F11, que mezcla documentos y tradiciones. El guion las atribuye, pero la presentación solo explica tres señales («cuenta la leyenda», «los documentos dicen», «no está claro»). Decidir si basta con la atribución o si hace falta una cuarta señal.

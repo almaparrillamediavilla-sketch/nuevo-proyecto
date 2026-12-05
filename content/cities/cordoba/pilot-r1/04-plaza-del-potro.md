@@ -5,12 +5,12 @@
 | Punto de vista | Por fijar en la pasada de marcado: dentro de la plaza, con la fuente y la posada a la vista |
 | Tramo previo | Unos 10 minutos a pie desde el final de la Cuesta del Bailío. **Sin audio hasta medirlo**: las indicaciones del camino se escribirán tras la pasada de marcado |
 | Modo de activación | Automático |
-| Duración estimada | ≈ 1 min 30 s (237 palabras a 150 por minuto, sin contar pausas) |
-| Estado editorial | `documentado` en parte; la cita del *Quijote* está pendiente de cotejo con la edición de referencia |
+| Duración estimada | ≈ 1 min 45 s (264 palabras a 150 por minuto, sin contar pausas) |
+| Estado editorial | `documentado` en parte; la cita del *Quijote* está cotejada con un texto completo de la novela (F10) |
 
 ## Guion
 
-### 4.1 · Hecho documentado · F10 · *cita por cotejar*
+### 4.1 · Hecho documentado · F10
 
 > Estás en la plaza del Potro, uno de los rincones de Córdoba que aparecen en el *Quijote*.
 >
@@ -20,13 +20,13 @@
 
 > Muchas guías cuentan que el propio Cervantes se alojó en la Posada del Potro, aquí en la plaza. Es posible, pero no hemos encontrado ningún documento que lo pruebe. Lo seguro es que la nombró en su novela.
 
-### 4.3 · Hecho documentado · F8
+### 4.3 · Hecho documentado · F8, F11
 
-> Ahora mira la fuente: la remata un potrillo al galope. La fuente se construyó en 1577, en tiempos de Felipe Segundo, por orden del corregidor, para llevar agua al barrio. El potro llegó un siglo después. Y la fuente no estaba aquí: ocupaba el lugar donde hoy está el monumento a San Rafael, y se trasladó en 1847.
+> Ahora mira la fuente: la remata un pequeño potro con las patas delanteras en alto, que sujeta el escudo de Córdoba. La fuente se construyó en 1577, en tiempos de Felipe Segundo, por orden del corregidor, para llevar agua al barrio. El potro llegó un siglo después. Y la fuente no estaba aquí: ocupaba el lugar donde hoy está el monumento a San Rafael, y se trasladó en 1847.
 
-### 4.4 · Interpretación · F8
+### 4.4 · Interpretación · F11, F8
 
-> ¿De dónde viene el nombre de la plaza? Lo más probable es que del potrillo de la fuente. Pero hay otra teoría: que tanto la fuente como la plaza deban su nombre a la posada.
+> ¿De dónde viene el nombre de la plaza? Ramírez de Arellano, en el siglo diecinueve, recuerda que aquí estaba el mercado de caballos y mulas, y que todo el barrio se conocía como el Potro. Otros creen que el nombre viene del potrillo de la fuente, o de la posada.
 
 ### 4.5 · Hecho documentado · F9
 
@@ -38,7 +38,11 @@
 
 ## Pendiente de verificar antes de grabar
 
-- [ ] **Cita del *Quijote*:** cotejar con la edición del Instituto Cervantes o la de la RAE. La Biblioteca Virtual Miguel de Cervantes no se pudo leer desde este entorno porque bloquea el acceso automático.
+- [x] **Cita del *Quijote*:** coincide palabra por palabra con el texto de Project Gutenberg (primera parte, capítulo III, el ventero que arma caballero a don Quijote). Antes de publicar conviene repasar la puntuación en una edición crítica (Instituto Cervantes o RAE): Gutenberg no indica de qué edición procede.
+- [ ] *Opcional, para la revisión editorial:* el Potro vuelve a salir en la primera parte, capítulo XVII: entre quienes mantean a Sancho hay «tres agujeros del Potro de Córdoba». Si se usa, hay que explicar «agujeros» con el diccionario.
 - [ ] **Cervantes en la posada:** buscar el estado de la cuestión en una biografía académica. El guion no afirma nada más que la mención en la novela.
+- [x] **Fuente:** F11 (vol. 2, p. 219) confirma 1577 y el traslado en 1847, y describe el potro «con las manos levantadas» sosteniendo el escudo de Córdoba; F8 lo describe al galope. El guion describe lo que se ve. F11 no aclara si el potro es de 1577 o posterior; el guion sigue a F8 (un siglo después).
+- [x] **Nombre de la plaza:** F11 (vol. 2, pp. 218-219) dice que el Potro era el lugar de venta del ganado caballar y mular y que el nombre abarcaba gran parte del barrio. No dice de dónde viene el nombre; el guion presenta las tres explicaciones como interpretación.
 - [ ] **Triunfo de la plaza:** fecha y autor (las fuentes consultadas no coinciden). El guion no los da.
+- *Material para otra versión:* F11 recoge una tradición de la posada en tiempos de Pedro I, que el propio autor llama «fabulosa» (vol. 2, pp. 219 y siguientes). Sirve para la ruta de leyendas, como leyenda.
 - [ ] **Uso actual de la posada:** varias guías la sitúan como centro dedicado al flamenco; confirmarlo antes de mencionarlo.
