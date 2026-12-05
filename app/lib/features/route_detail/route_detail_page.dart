@@ -1,0 +1,367 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../core/app_state.dart';
+import '../../core/content/models.dart';
+import '../../core/ui/cover_art.dart';
+import '../../core/ui/seal.dart';
+import '../../core/ui/theme.dart';
+import '../route_player/tour_page.dart';
+
+/// Ficha de la ruta R1.
+class RouteDetailPage extends StatelessWidget {
+  const RouteDetailPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final state = AppScope.of(context);
+    final route = state.route!;
+    final text = Theme.of(context).textTheme;
+    final scheme = Theme.of(context).colorScheme;
+    return Scaffold(
+      body: CustomScrollView(
+        slivers: [
+          SliverAppBar(
+            expandedHeight: 260,
+            pinned: true,
+            backgroundColor: AppColors.noche,
+            foregroundColor: AppColors.pergamino,
+            flexibleSpace: const FlexibleSpaceBar(
+              background: CoverArt(arches: 2, seed: 1),
+            ),
+          ),
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
+            sliver: SliverList.list(
+              children: [
+                Text(
+                  'MISTERIO · CÓRDOBA',
+                  style: TextStyle(
+                    fontSize: 12,
+                    letterSpacing: 1.6,
+                    fontWeight: FontWeight.w700,
+                    color: scheme.primary,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(route.title, style: text.headlineMedium),
+                const SizedBox(height: 12),
+                Text(
+                  'Leyendas de Córdoba y lo que dicen los documentos sobre '
+                  'ellas. ${route.stops.length} paradas, '
+                  '${formatMinutes(route.totalDuration)} de audio y el móvil '
+                  'en el bolsillo.',
+                  style: text.bodyLarge,
+                ),
+                const SizedBox(height: 16),
+                const _DraftNotice(),
+                const SizedBox(height: 24),
+                Text('Cada parte del audio lleva su sello', style: text.titleMedium),
+                const SizedBox(height: 12),
+                for (final n in route.natures)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: Row(
+                      children: [
+                        Seal(n, size: 30),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Text.rich(
+                            TextSpan(
+                              children: [
+                                TextSpan(
+                                  text: '${n.label}  ',
+                                  style: const TextStyle(fontWeight: FontWeight.w700),
+                                ),
+                                TextSpan(
+                                  text: sealCue(n),
+                                  style: TextStyle(color: scheme.onSurfaceVariant),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                const SizedBox(height: 20),
+                Text('Paradas', style: text.titleLarge),
+                const SizedBox(height: 8),
+                for (final s in route.stops) _StopRow(stop: s, marked: state.points.containsKey(s.id)),
+                const SizedBox(height: 8),
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: const Icon(Icons.menu_book_outlined),
+                  title: const Text('Fuentes'),
+                  subtitle: Text('${route.sources.length} referencias y cómo se consultó cada una'),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => showSources(context, route.sources),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
+          child: FilledButton.icon(
+            onPressed: () => _confirmStart(context),
+            icon: const Icon(Icons.headphones),
+            label: const Text('Empezar el recorrido'),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _confirmStart(BuildContext context) async {
+    final go = await showModalBottomSheet<bool>(
+      context: context,
+      isScrollControlled: true,
+      builder: (context) => const _BeforeStartSheet(),
+    );
+    if (go != true || !context.mounted) return;
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => const TourPage()),
+    );
+    if (context.mounted) await AppScope.of(context).refresh();
+  }
+}
+
+class _DraftNotice extends StatelessWidget {
+  const _DraftNotice();
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: scheme.surfaceContainer,
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(Icons.info_outline, size: 20, color: scheme.onSurfaceVariant),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              'Versión de prueba: los guiones están en borrador y la voz es la '
+              'del propio móvil hasta que se graben los audios.',
+              style: TextStyle(fontSize: 13, color: scheme.onSurfaceVariant),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _StopRow extends StatelessWidget {
+  const _StopRow({required this.stop, required this.marked});
+
+  final StopContent stop;
+  final bool marked;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final parts = [
+      describeNatures(stop.natures),
+      if (stop.observation != null) 'Para mirar',
+    ];
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 10),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          CircleAvatar(
+            radius: 16,
+            backgroundColor: stop.optional ? scheme.surfaceContainer : scheme.primary,
+            foregroundColor: stop.optional ? scheme.onSurface : scheme.onPrimary,
+            child: Text(
+              '${stop.number}',
+              style: const TextStyle(fontWeight: FontWeight.w700),
+            ),
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  stop.optional ? '${stop.title} (opcional)' : stop.title,
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  parts.join(' · '),
+                  style: TextStyle(fontSize: 13, color: scheme.onSurfaceVariant),
+                ),
+                if (marked)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 4),
+                    child: Row(
+                      children: [
+                        Icon(Icons.my_location, size: 14, color: scheme.primary),
+                        const SizedBox(width: 4),
+                        Text(
+                          'Punto marcado: empezará sola',
+                          style: TextStyle(fontSize: 12, color: scheme.primary),
+                        ),
+                      ],
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 12),
+          Text(
+            formatClock(stop.duration),
+            style: TextStyle(color: scheme.onSurfaceVariant, fontFeatures: const [FontFeature.tabularFigures()]),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// «Leyenda, hecho documentado e interpretación».
+String describeNatures(List<Nature> natures) {
+  final labels = [
+    for (final (i, n) in natures.indexed) i == 0 ? n.label : n.label.toLowerCase(),
+  ];
+  if (labels.isEmpty) return 'Orientación';
+  if (labels.length == 1) return labels.single;
+  final last = labels.last;
+  final l = last.toLowerCase();
+  // «e» ante sonido /i/: «e interpretación», pero «y hecho».
+  final iSound = l.startsWith('i') ||
+      l.startsWith('í') ||
+      (l.startsWith('hi') && !l.startsWith('hie') && !l.startsWith('hia'));
+  final joiner = iSound ? ' e ' : ' y ';
+  return '${labels.sublist(0, labels.length - 1).join(', ')}$joiner$last';
+}
+
+class _BeforeStartSheet extends StatelessWidget {
+  const _BeforeStartSheet();
+
+  @override
+  Widget build(BuildContext context) {
+    Widget tip(IconData icon, String title, String body) => Padding(
+      padding: const EdgeInsets.only(bottom: 16),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, size: 26),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title, style: Theme.of(context).textTheme.titleMedium),
+                const SizedBox(height: 2),
+                Text(body),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+    return SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(24, 0, 24, 16),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text('Antes de empezar', style: Theme.of(context).textTheme.headlineSmall),
+            const SizedBox(height: 20),
+            tip(
+              Icons.headphones,
+              'Con auriculares, mejor',
+              'Y el volumen alto: la voz te acompaña entre paradas.',
+            ),
+            tip(
+              Icons.near_me_outlined,
+              'Ubicación mientras dura el recorrido',
+              'Sirve para avisarte al llegar a cada parada. No se envía a '
+                  'ningún sitio; se queda en el móvil.',
+            ),
+            tip(
+              Icons.touch_app_outlined,
+              'La primera vez, «Ya estoy aquí»',
+              'Al llegar a cada parada, púlsalo. La app guarda ese punto y '
+                  'la próxima vez la parada empezará sola.',
+            ),
+            const SizedBox(height: 8),
+            FilledButton(
+              onPressed: () => Navigator.of(context).pop(true),
+              child: const Text('Empezar'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Lista de fuentes con su estado de consulta.
+void showSources(BuildContext context, List<Source> sources) {
+  showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    builder: (context) => DraggableScrollableSheet(
+      expand: false,
+      initialChildSize: 0.75,
+      maxChildSize: 0.95,
+      builder: (context, controller) {
+        final scheme = Theme.of(context).colorScheme;
+        return ListView(
+          controller: controller,
+          padding: const EdgeInsets.fromLTRB(24, 0, 24, 32),
+          children: [
+            Text('Fuentes', style: Theme.of(context).textTheme.headlineSmall),
+            const SizedBox(height: 6),
+            Text(
+              'Lo que se cuenta en la ruta se apoya en estas referencias. '
+              'Cada una dice cómo se consultó.',
+              style: TextStyle(color: scheme.onSurfaceVariant),
+            ),
+            const SizedBox(height: 16),
+            for (final s in sources)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 16),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SizedBox(
+                      width: 40,
+                      child: Text(
+                        s.id,
+                        style: TextStyle(fontWeight: FontWeight.w700, color: scheme.primary),
+                      ),
+                    ),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(s.citation, style: const TextStyle(fontSize: 14, height: 1.35)),
+                          const SizedBox(height: 4),
+                          Text(
+                            '${s.kind} · ${s.status}',
+                            style: TextStyle(fontSize: 12, color: scheme.onSurfaceVariant),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+          ],
+        );
+      },
+    ),
+  );
+}

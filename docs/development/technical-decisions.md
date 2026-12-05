@@ -53,6 +53,7 @@ Son las decisiones que cambian el plan, el coste o el alcance. Solo queda pendie
 ### D-07. Tipo de prototipo de la Fase 1 · `Aceptada` (2026-12-05)
 
 - **Decisión:** opción A para decidir el diseño y B a partir de la Fase 2. Ya hay una primera muestra de estética (cuatro pantallas y la hoja de estilo) publicada como página privada, y te gusta.
+- **Cambio (5 de diciembre de 2026):** pediste el APK «como si fuera la app final», así que se adelantó la opción B: [`app`](../../app/README.md) es un prototipo en Flutter con esa estética y la ruta R1 completa. La muestra HTML sigue sirviendo para decidir cambios de diseño antes de programarlos.
 - **Opciones:**
   - **A.** Prototipo HTML interactivo publicado como página privada, para abrirlo en el móvil: rápido de iterar y sin coste.
   - **B.** Prototipo directamente en Flutter: reutilizable, pero más lento de iterar.
@@ -84,7 +85,7 @@ Las aplico como base de trabajo salvo que las objetes.
 | ADR-003 | Offline-first con paquetes de experiencia y mapa PMTiles incluido | Funciona sin cobertura y sin depender de servidores de mosaicos | Propuesta |
 | ADR-004 | No usar los mosaicos de tile.openstreetmap.org | Su política prohíbe la descarga para uso sin conexión | Propuesta |
 | ADR-005 | Motor de activación propio sobre el flujo de ubicación, sin geovallas del sistema | Límites de regiones en iOS y radios grandes en Android; necesitamos lógica de secuencia | Propuesta |
-| ADR-006 | Servicio de ubicación en primer plano con permiso «mientras se usa», sin ubicación «siempre» | Menos fricción con las tiendas y con los usuarios; suficiente para un recorrido activo | Propuesta (validar en la Fase 0.5) |
+| ADR-006 | Servicio de ubicación en primer plano con permiso «mientras se usa», sin ubicación «siempre» | Menos fricción con las tiendas y con los usuarios; suficiente para un recorrido activo | Aplicada en GPS Lab y en el prototipo (validar en la Fase 0.5) |
 | ADR-007 | No usar flutter_background_geolocation | Licencia de pago para producción | Propuesta |
 | ADR-008 | Motores de activación y de rutas en Dart puro | Se prueban con trazas reales sin salir a la calle | Aplicada al motor de activación (Fase 0.5) |
 | ADR-009 | Matriz de distancias y geometrías precalculadas con un motor de rutas libre local | Sin APIs de rutas en tiempo real ni costes | Propuesta |
@@ -93,5 +94,5 @@ Las aplico como base de trabajo salvo que las objetes.
 | ADR-012 | Sin IA generativa en tiempo de ejecución | Requisito de coste; el motor de rutas es determinista | Aceptada (requisito tuyo) |
 | ADR-013 | AR progresiva (comparador, visor 3D, AR en superficie, AR geolocalizada) | Valor demostrable antes de invertir en la parte más cara e incierta | Propuesta |
 | ADR-014 | Sin analítica ni rastreadores en el MVP | Privacidad y coste; feedback con formularios | Propuesta |
-| ADR-015 | Fuentes tipográficas empaquetadas con licencia OFL | Funciona sin conexión; no envía peticiones a terceros | Propuesta |
+| ADR-015 | Fuentes tipográficas empaquetadas con licencia OFL | Funciona sin conexión; no envía peticiones a terceros | Aplicada en el prototipo |
 | ADR-016 | Prueba de campo con una app desechable (GPS Lab), separada de la app del producto | Mide el GPS antes de diseñar pantallas; reutiliza el motor real sin condicionar la arquitectura de la app | Aplicada (Fase 0.5) |

@@ -1,0 +1,387 @@
+import 'dart:math' as math;
+
+import 'package:geolocator/geolocator.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../core/content/models.dart';
+import '../../core/services/feedback.dart';
+import '../../core/services/location.dart';
+import '../../core/ui/seal.dart';
+import '../../core/ui/theme.dart';
+import 'tour_controller.dart';
+
+/// Tramo: camino de la siguiente parada, con el móvil guardado.
+class WalkView extends StatelessWidget {
+  const WalkView({super.key, required this.controller});
+
+  final TourController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = controller;
+    final stop = c.targetStop;
+    final marked = c.hasPoint(stop.id);
+    final distance = c.distanceToTarget;
+    final access = c.locationAccess;
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
+      children: [
+        const Text(
+          'SIGUIENTE PARADA',
+          style: TextStyle(
+            fontSize: 12,
+            fontWeight: FontWeight.w700,
+            letterSpacing: 1.4,
+            color: AppColors.oro,
+          ),
+        ),
+        const SizedBox(height: 4),
+        Text(stop.title, style: Theme.of(context).textTheme.headlineMedium),
+        const SizedBox(height: 8),
+        Text(
+          _distanceText(distance, marked, stop),
+          style: const TextStyle(fontSize: 15, color: AppColors.pergaminoTenue),
+        ),
+        const SizedBox(height: 24),
+        Center(
+          child: _Compass(
+            number: stop.number,
+            turn: c.turnToTarget,
+            approaching: c.approaching,
+          ),
+        ),
+        const SizedBox(height: 24),
+        if (access != null && access != LocationAccess.granted)
+          _LocationProblem(access: access)
+        else ...[
+          Text(
+            c.approaching ? 'Ya casi estás' : 'Puedes guardar el móvil',
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.titleLarge,
+          ),
+          const SizedBox(height: 6),
+          Text(
+            marked
+                ? 'Al acercarte notarás una vibración, y la parada empezará al llegar.'
+                : 'Cuando llegues, pulsa «Ya estoy aquí». Guardaremos el punto '
+                      'para la próxima vez.',
+            textAlign: TextAlign.center,
+            style: const TextStyle(color: AppColors.pergaminoTenue),
+          ),
+          if (c.gpsAccuracy != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Text(
+                'GPS ±${c.gpsAccuracy!.round()} m',
+                textAlign: TextAlign.center,
+                style: const TextStyle(fontSize: 12, color: AppColors.pergaminoApagado),
+              ),
+            ),
+        ],
+        const SizedBox(height: 24),
+        FilledButton.icon(
+          onPressed: c.iAmHere,
+          icon: const Icon(Icons.where_to_vote_outlined),
+          label: const Text('Ya estoy aquí'),
+        ),
+        const SizedBox(height: 10),
+        Row(
+          children: [
+            Expanded(
+              child: OutlinedButton.icon(
+                onPressed: () => openInMaps(stop.title, point: c.pointOf(stop.id)),
+                icon: const Icon(Icons.map_outlined),
+                label: const Text('Mapa'),
+              ),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: OutlinedButton(
+                onPressed: () => _confirmSkip(context),
+                child: const Text('Saltar parada'),
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  String _distanceText(double? distance, bool marked, StopContent stop) {
+    if (distance != null) {
+      final minutes = (distance / 75).round();
+      final time = minutes <= 1 ? 'a un minuto a pie' : 'unos $minutes min a pie';
+      return 'A ${_meters(distance)} en línea recta · $time';
+    }
+    if (stop.walkNote != null) return stop.walkNote!;
+    return marked
+        ? 'Buscando tu posición…'
+        : 'La distancia se medirá cuando marques el punto de esta parada.';
+  }
+
+  static String _meters(double d) =>
+      d >= 1000 ? '${(d / 1000).toStringAsFixed(1).replaceAll('.', ',')} km' : '${(d / 10).round() * 10} m';
+
+  Future<void> _confirmSkip(BuildContext context) async {
+    final skip = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text('¿Saltar ${controller.targetStop.title}?'),
+        content: const Text('No sonará esta parada y pasarás a la siguiente.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: const Text('Cancelar'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: const Text('Saltar'),
+          ),
+        ],
+      ),
+    );
+    if (skip == true) controller.skipStop();
+  }
+}
+
+class _Compass extends StatelessWidget {
+  const _Compass({required this.number, required this.turn, required this.approaching});
+
+  final int number;
+  final double? turn;
+  final bool approaching;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: 180,
+      height: 180,
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          Container(
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: approaching ? AppColors.granate : AppColors.nocheAlta,
+              border: Border.all(color: AppColors.nocheBorde, width: 1.5),
+            ),
+          ),
+          if (turn != null)
+            Transform.rotate(
+              angle: turn! * math.pi / 180,
+              child: const Align(
+                alignment: Alignment.topCenter,
+                child: Padding(
+                  padding: EdgeInsets.only(top: 6),
+                  child: Icon(Icons.navigation, size: 40, color: AppColors.oro),
+                ),
+              ),
+            ),
+          Container(
+            width: 72,
+            height: 72,
+            alignment: Alignment.center,
+            decoration: const BoxDecoration(shape: BoxShape.circle, color: AppColors.pergamino),
+            child: Text(
+              '$number',
+              style: const TextStyle(
+                fontFamily: AppFonts.display,
+                fontSize: 34,
+                fontWeight: FontWeight.w600,
+                color: AppColors.noche,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _LocationProblem extends StatelessWidget {
+  const _LocationProblem({required this.access});
+
+  final LocationAccess access;
+
+  @override
+  Widget build(BuildContext context) {
+    final (text, action, open) = switch (access) {
+      LocationAccess.serviceDisabled => (
+        'La ubicación del móvil está desactivada. Sin ella no puedo avisarte al llegar.',
+        'Activar ubicación',
+        Geolocator.openLocationSettings,
+      ),
+      _ => (
+        'Sin permiso de ubicación no puedo avisarte al llegar. Puedes seguir '
+            'con «Ya estoy aquí» en cada parada.',
+        'Dar permiso',
+        Geolocator.openAppSettings,
+      ),
+    };
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: AppColors.nocheAlta,
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(text),
+          const SizedBox(height: 8),
+          TextButton(onPressed: open, child: Text(action)),
+        ],
+      ),
+    );
+  }
+}
+
+/// Llegada detectada en una parada que pide confirmación.
+class ArrivedView extends StatelessWidget {
+  const ArrivedView({super.key, required this.controller});
+
+  final TourController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    final stop = controller.targetStop;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(24, 24, 24, 24),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const Spacer(),
+          const Icon(Icons.where_to_vote, size: 56, color: AppColors.oro),
+          const SizedBox(height: 16),
+          const Text('Has llegado', textAlign: TextAlign.center, style: TextStyle(fontSize: 18)),
+          const SizedBox(height: 6),
+          Text(
+            stop.title,
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.headlineMedium,
+          ),
+          if (stop.observation != null) ...[
+            const SizedBox(height: 16),
+            Text(
+              'Busca: ${stop.observation}',
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: AppColors.pergaminoTenue),
+            ),
+          ],
+          const Spacer(),
+          FilledButton(onPressed: controller.confirmArrival, child: const Text('Empezar')),
+          const SizedBox(height: 10),
+          OutlinedButton(onPressed: controller.notYet, child: const Text('Todavía no')),
+        ],
+      ),
+    );
+  }
+}
+
+/// Pregunta por la parada opcional.
+class OptionalView extends StatelessWidget {
+  const OptionalView({super.key, required this.controller});
+
+  final TourController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    final stop = controller.route.stops[controller.targetIndex + 1];
+    return Padding(
+      padding: const EdgeInsets.all(24),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const Spacer(),
+          const Text('¿Una parada más?', style: TextStyle(fontSize: 18)),
+          const SizedBox(height: 6),
+          Text(stop.title, style: Theme.of(context).textTheme.headlineMedium),
+          const SizedBox(height: 12),
+          if (stop.walkNote != null)
+            Text(stop.walkNote!, style: const TextStyle(fontSize: 16)),
+          const SizedBox(height: 8),
+          Text(
+            '${formatClock(stop.duration)} de audio',
+            style: const TextStyle(color: AppColors.pergaminoTenue),
+          ),
+          const SizedBox(height: 12),
+          Wrap(
+            spacing: 6,
+            runSpacing: 6,
+            children: [for (final n in stop.natures) SealChip(n, dense: true)],
+          ),
+          const Spacer(),
+          FilledButton(
+            onPressed: () => controller.chooseOptional(true),
+            child: const Text('Sí, vamos'),
+          ),
+          const SizedBox(height: 10),
+          OutlinedButton(
+            onPressed: () => controller.chooseOptional(false),
+            child: const Text('Terminar aquí'),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Fin del recorrido.
+class FinishedView extends StatelessWidget {
+  const FinishedView({super.key, required this.controller});
+
+  final TourController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = controller;
+    final heard = [
+      for (final s in c.route.stops)
+        if (c.completed.contains(s.id)) s,
+    ];
+    return ListView(
+      padding: const EdgeInsets.all(24),
+      children: [
+        const SizedBox(height: 12),
+        const Center(child: Icon(Icons.approval, size: 72, color: AppColors.oro)),
+        const SizedBox(height: 20),
+        Text(
+          'Recorrido completado',
+          textAlign: TextAlign.center,
+          style: Theme.of(context).textTheme.headlineMedium,
+        ),
+        const SizedBox(height: 8),
+        Text(
+          heard.isEmpty
+              ? 'Esta vez no has escuchado ninguna parada.'
+              : 'Has sumado ${heard.length} '
+                    '${heard.length == 1 ? 'sello' : 'sellos'} a tu pasaporte.',
+          textAlign: TextAlign.center,
+          style: const TextStyle(fontSize: 16, color: AppColors.pergaminoTenue),
+        ),
+        const SizedBox(height: 24),
+        for (final s in heard)
+          ListTile(
+            leading: const Icon(Icons.check_circle, color: AppColors.oro),
+            title: Text(s.title),
+          ),
+        if (c.markedPoints > 0) ...[
+          const SizedBox(height: 12),
+          Text(
+            c.markedPoints == 1
+                ? 'Tienes 1 punto marcado: esa parada empezará sola la próxima vez.'
+                : 'Tienes ${c.markedPoints} puntos marcados: esas paradas '
+                      'empezarán solas la próxima vez.',
+            textAlign: TextAlign.center,
+            style: const TextStyle(color: AppColors.pergaminoTenue),
+          ),
+        ],
+        const SizedBox(height: 32),
+        FilledButton(
+          onPressed: () => Navigator.of(context).maybePop(),
+          child: const Text('Volver al inicio'),
+        ),
+      ],
+    );
+  }
+}

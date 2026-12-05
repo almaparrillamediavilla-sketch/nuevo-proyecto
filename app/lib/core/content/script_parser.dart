@@ -2,7 +2,7 @@ import 'package:trigger_engine/trigger_engine.dart';
 
 import 'models.dart';
 
-/// Lee los guiones en Markdown de content/cities/<ciudad>/<ruta> con las
+/// Lee los guiones en Markdown de `content/cities/<ciudad>/<ruta>` con las
 /// convenciones descritas en su README: el texto locutado va en citas (`>`)
 /// y cada segmento indica su naturaleza en el encabezado `### n.m · …`.
 class ScriptParser {
@@ -52,9 +52,9 @@ class ScriptParser {
       if (id != null && paragraphs.isNotEmpty) {
         segments.add(
           Segment(
-            id: id!,
+            id: id,
             label: label!,
-            natures: naturesOf(label!),
+            natures: naturesOf(label),
             paragraphs: paragraphs,
           ),
         );

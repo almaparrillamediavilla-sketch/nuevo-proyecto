@@ -1,17 +1,38 @@
-# ruta_app
+# Rutas a pie (nombre provisional): prototipo de la app
 
-Prototipo de la app de rutas: pantallas, guiones reales y activación por GPS.
+Prototipo en Flutter con el aspecto y el comportamiento de la app final, hecho para recorrer la ruta piloto R1 («Lo que se cuenta y lo que se sabe») con los guiones reales de [`content/cities/cordoba/pilot-r1`](../content/cities/cordoba/pilot-r1/README.md). No es aún la app del producto: sirve para probar el recorrido completo en la calle.
 
-## Getting Started
+**Estado:** implementado y compilado (APK 0.1.0). Pruebas automáticas del contenido y del recorrido en verde. **Sin ejecutar todavía en un móvil:** en el entorno de compilación no hay emulador de Android.
 
-This project is a starting point for a Flutter application.
+## Qué hace
 
-A few resources to get you started if this is your first Flutter project:
+- **Pestañas:** Explorar, Mapa, Mis rutas y Pasaporte, con el sistema de diseño (paleta cal, tinte Misterio en el modo recorrido, Fraunces y Atkinson Hyperlegible Next).
+- **Ficha de la ruta:** paradas, duración, sellos de naturaleza editorial y fuentes con su estado de consulta, leídos de los guiones.
+- **Modo recorrido:** presentación, tramos, paradas y cierre. El texto se lee en voz alta párrafo a párrafo, con la palabra en curso resaltada, la parte y el sello de cada segmento, «Para mirar», pausa, repetir y siguiente parte, y el texto completo.
+- **Llegadas:** la primera vez, «Ya estoy aquí» empieza la parada y guarda el punto si el GPS da ±25 m o mejor. Las siguientes veces, el motor de activación (`packages/trigger_engine`) avisa al acercarse y activa la parada al llegar, con confirmación en las dos primeras. Si llega una parada mientras suena otra cosa, espera a que termine.
+- **Parada opcional:** al acabar la Cuesta del Bailío pregunta si se sigue hasta la plaza del Potro; el cierre cambia según la respuesta.
+- **Pasaporte:** un sello por parada escuchada entera, guardado en el móvil.
+- **Mapa:** abre cada lugar en la app de mapas del móvil (por su punto, si está marcado, o por su nombre).
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Límites de esta versión
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- **Voz provisional:** la síntesis de voz del propio móvil (gratuita y sin conexión). Si no tiene voz en español, la app lo dice y se puede leer el texto. Los audios grabados llegarán cuando se confirme el plan de ElevenLabs (D-03).
+- **Sin coordenadas de las paradas:** no se han podido consultar fuentes de coordenadas desde el entorno, así que no se inventan. Se marcan con «Ya estoy aquí» en el primer recorrido.
+- **Ilustraciones provisionales:** arcos dibujados en código en lugar de las fotos de cada parada, que están por hacer.
+- **Sin probar en un móvil:** falta comprobar sobre todo que la voz siga encadenando párrafos con la pantalla apagada y que el aviso de llegada funcione con el servicio en primer plano.
+- **Firma de depuración:** sirve para instalar a mano, no para Google Play. Un APK compilado con otra clave no se instala encima: hay que desinstalar antes, y entonces se pierden los puntos marcados y los sellos.
+
+## Privacidad y coste
+
+Sin cuentas, sin servidor, sin analítica y sin permiso de Internet: la ruta va dentro de la app. La ubicación se pide «mientras se usa la app» y no sale del móvil. Todas las dependencias son gratuitas y de licencia libre; ninguna llama a servicios de pago.
+
+## Desarrollo
+
+```sh
+dart run tool/sync_content.dart   # copia los guiones a assets/ (no se versiona)
+flutter analyze
+flutter test
+flutter build apk --release        # APK universal; --split-per-abi para uno por arquitectura
+```
+
+Capturas de todas las pantallas: `SCREENSHOTS_DIR=/ruta flutter test test/screenshots_test.dart`.

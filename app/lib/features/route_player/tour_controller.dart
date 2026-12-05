@@ -99,6 +99,12 @@ class TourController extends ChangeNotifier {
   double? get gpsAccuracy => _last?.fix.accuracy;
   Stream<String> get notices => _notices.stream;
   bool hasPoint(String stopId) => _points.containsKey(stopId);
+
+  /// Paradas escuchadas en este recorrido.
+  Set<String> get completed => Set.unmodifiable(_done);
+
+  /// Puntos de vista marcados en el móvil (de este u otros recorridos).
+  int get markedPoints => _points.length;
   GeoPoint? pointOf(String stopId) => _points[stopId];
 
   /// Paradas de la ruta que se van a hacer: sin la opcional si se descarta.
