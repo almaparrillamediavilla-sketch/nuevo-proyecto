@@ -227,12 +227,15 @@
    "id": "cor.exp.manos",
    "title": "Manos de Córdoba",
    "theme": "oficios-y-sabores",
-   "status": "idea",
+   "status": "disponible",
+   "scripts": "manos",
+   "minutes": "30 min (estimado)",
    "cover": "manos",
-   "pitch": "Platería, cuero labrado y otros oficios que dieron fama a la ciudad, y dónde siguen vivos.",
+   "pitch": "Los oficios que se quedaron en el nombre de las calles: pieles, esparto y plata. Y dos palabras que Córdoba regaló al mundo.",
    "places": [
-    {"name": "Platería cordobesa", "check": "por-investigar"},
-    {"name": "Guadamecí y cordobán", "check": "por-investigar"}
+    {"name": "Calle Lineros y calle de las Badanas", "check": "contrastado", "note": "Plateros, curtidos y guarnicioneros en el siglo XIX, según Ramírez de Arellano."},
+    {"name": "Callejas de San Eloy", "check": "contrastado", "note": "El hospital de los plateros. Falta comprobar que conserven el nombre."},
+    {"name": "La Espartería", "check": "contrastado", "note": "Falta comprobar el nombre actual de la calle."}
    ]
   },
   {
