@@ -47,7 +47,7 @@ Consultadas el 5 de diciembre de 2026.
 | F14 | Instituto Andaluz del Patrimonio Histórico. «Fuente Cuesta del Bailío en Cuesta del Bailío». Fotografías del proyecto PAMUA, 2015. [hdl:11532/317748](https://hdl.handle.net/11532/317748) | Registro institucional del patrimonio | Leída la ficha; describe la fuente con la materia «Mármol», no granito |
 | F15 | Real Academia Española. *Diccionario de la lengua española*, en línea, «bailío». [Enlace](https://dle.rae.es/bail%C3%ADo) | Diccionario normativo | Consultada en un navegador; la web bloquea el acceso automático |
 
-Las fuentes divulgativas sirven para orientarse. Según las normas, un hecho documentado necesita una fuente primaria o académica, así que antes de publicar falta sobre todo F4. El crimen de los comendadores ya tiene fuente académica (F13), la cita del *Quijote* está cotejada (F10) y F11 confirma la mayoría de los datos. Lo que solo cuenta F11 va atribuido en el guion («según Ramírez de Arellano»).
+Las fuentes divulgativas sirven para orientarse. Según las normas, un hecho documentado necesita una fuente primaria o académica. F4 no se ha podido consultar, así que el guion ya no depende de ella: la apertura de la plaza de Capuchinos se data «en la primera mitad del siglo dieciocho» (plan B); cotejar el año en F4 queda como mejora opcional antes de publicar. El crimen de los comendadores ya tiene fuente académica (F13), la cita del *Quijote* está cotejada (F10) y F11 confirma la mayoría de los datos. Lo que solo cuenta F11 va atribuido en el guion («según Ramírez de Arellano»).
 
 ## Cuestiones editoriales que plantea el piloto
 

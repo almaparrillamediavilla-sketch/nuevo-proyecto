@@ -8,9 +8,10 @@
 
 Son las decisiones que cambian el plan, el coste o el alcance. Cada una incluye mi recomendación.
 
-### D-01. Plataformas del piloto
+### D-01. Plataformas del piloto · `Aceptada` para el piloto (2026-12-05): Android
 
-- **Opciones:**
+- **Decisión:** el piloto se hace en Android, porque las pruebas se hacen con vuestros móviles Android. Lo que sigue abierto es cuándo añadir iOS; mi recomendación es la opción C, y no cuesta nada hasta que se decida.
+- **Opciones que se plantearon:**
   - **A.** Solo Android en el piloto: 0 € (APK directo a los testers). El código sigue siendo multiplataforma.
   - **B.** Android e iOS desde el inicio: 99 USD al año para TestFlight o la App Store, más un Mac o el plan gratuito de Codemagic para compilar.
   - **C.** Android en el piloto e iOS en cuanto se valide.
@@ -19,7 +20,7 @@ Son las decisiones que cambian el plan, el coste o el alcance. Cada una incluye 
 ### D-02. Equipo disponible y pruebas de campo · `Aceptada` (2026-12-05)
 
 - **Decisión:** las pruebas de campo en Córdoba las hacéis tú y tu pareja.
-- **Falta saber:** qué móviles usaréis. GPS Lab solo funciona en Android; con un iPhone se puede acompañar la prueba de contenido, pero no grabar trazas.
+- **Móviles:** Android los dos (confirmado el 5 de diciembre de 2026), así que podéis instalar GPS Lab en ambos y grabar dos trazas por recorrido.
 
 ### D-03. Voz de las narraciones · `Aceptada` (2026-12-05): ElevenLabs
 
@@ -28,7 +29,8 @@ Son las decisiones que cambian el plan, el coste o el alcance. Cada una incluye 
   - El plan gratuito da 10.000 créditos al mes, que no se acumulan. Los guiones del piloto suman unos 8.500 caracteres locutados, así que caben en un mes solo si casi no hay que repetir tomas. Por eso se generan cuando los guiones estén cerrados, y antes se prueban las voces con un fragmento corto.
   - Con el plan gratuito el audio solo puede usarse sin fines comerciales y citando a ElevenLabs. Sirve para la prueba de contenido; **para publicar haría falta un plan de pago** (el más barato, unos 6 USD al mes) o volver a locutar. Se decidirá con la D-08 antes de publicar.
   - La cuenta no debe tener activada la facturación por exceso de uso.
-- **Estado:** el conector de ElevenLabs de esta sesión pide que lo vuelvas a conectar con más permisos (desde la configuración de conectores de Claude). Hasta entonces no puedo ver tu plan ni generar audio.
+- **Estado (5 de diciembre de 2026):** el conector ya está conectado: lista voces y calcula costes sin gastar (la presentación costaría 612 créditos con el modelo Multilingual v2). Pero sigue sin permiso para consultar el plan de la cuenta, así que no se genera audio hasta confirmar que es el plan gratuito y que no puede generar cargos.
+- **Voz propuesta:** «Gloria – Warm Storytelling Narrator», de la biblioteca de ElevenLabs: castellano peninsular, mujer de mediana edad, pensada para narración y documentales.
 
 ### D-04. Idiomas del MVP
 

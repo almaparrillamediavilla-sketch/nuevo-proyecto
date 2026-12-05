@@ -4,8 +4,8 @@
 |---|---|
 | Punto de vista | Por fijar en la pasada de marcado: dentro de la plaza, con el Cristo a la vista |
 | Modo de activación | Con confirmación: es una parada de observación |
-| Duración estimada | ≈ 2 min 30 s (371 palabras a 150 por minuto, sin contar pausas) |
-| Estado editorial | `documentado` en parte: F11 (1873-1877) confirma casi todo; la apertura de la plaza hacia 1730 depende de F4, no consultada. Pendiente de revisión |
+| Duración estimada | ≈ 2 min 30 s (376 palabras a 150 por minuto, sin contar pausas) |
+| Estado editorial | `documentado` en parte: F11 (1873-1877) confirma casi todo; la apertura de la plaza se data sin precisar el año (plan B, porque F4 no se ha podido consultar). Pendiente de revisión |
 
 ## Guion
 
@@ -17,7 +17,7 @@
 
 ### 2.2 · Hecho documentado · F3 (que resume F4), F11
 
-> Esta plaza no nació como plaza. Era el patio de un convento de frailes capuchinos, el del Santo Ángel, que perdió sus propiedades con las desamortizaciones del siglo diecinueve. En la plaza está también el hospital de San Jacinto, para enfermos incurables: nació en 1596 en otro lugar y se trasladó aquí en 1710. El espacio se abrió al paso público hacia 1730.
+> Esta plaza no nació como plaza. Era el patio de un convento de frailes capuchinos, el del Santo Ángel, que perdió sus propiedades con las desamortizaciones del siglo diecinueve. En la plaza está también el hospital de San Jacinto, para enfermos incurables: nació en 1596 en otro lugar y se trasladó aquí en 1710. El espacio se abrió al paso público en la primera mitad del siglo dieciocho.
 
 ### 2.3 · Hecho documentado, con discrepancia · F3, F11
 
@@ -51,6 +51,6 @@
 
 - [ ] **Autoría del Cristo:** F11 (vol. 3, p. 156) ya recogía la duda en el siglo XIX: «unos á Gómez de Sandoval y otros al cantero Juan Navarro», y se inclinaba por Navarro. Se cuentan las dos atribuciones, como exigen las normas; F4 puede afinarlo.
 - [x] **Promotor y financiación:** F11 (vol. 3, p. 156): «a devoción de los PP. Capuchinos, ayudados con las limosnas de los Marqueses de Hariza y otros devotos». El papel de fray Diego José de Cádiz viene de F3; F11 solo confirma que se alojó en este convento en 1786 y su fama de predicador (vol. 3, pp. 146-147).
-- [ ] **Fechas:** F11 confirma el convento del Santo Ángel (capuchinos desde 1629; exclaustrados en 1836 y el edificio vendido por Hacienda y derribado) y que el hospital de San Jacinto nació en 1596 para pobres incurables, en otro edificio, y compró las casas de esta plaza en 1710 (vol. 3, pp. 140-145). La apertura de la plaza hacia 1730 solo está en F3; confirmarla en F4.
+- [x] **Fechas:** F11 confirma el convento del Santo Ángel (capuchinos desde 1629; exclaustrados en 1836 y el edificio vendido por Hacienda y derribado) y que el hospital de San Jacinto nació en 1596 para pobres incurables, en otro edificio, y compró las casas de esta plaza en 1710 (vol. 3, pp. 140-145). La apertura «hacia 1730» solo está en F3, que resume F4, y F4 no se ha podido consultar. Plan B (aceptado el 5 de diciembre de 2026): el guion dice «en la primera mitad del siglo dieciocho», que F3 respalda sin depender del año exacto. *Opcional antes de publicar:* cotejar el año en F4.
 - [x] **Historia de Francisco Carvajal (2.5):** F11, vol. 3, pp. 156-157. Es una tradición que F11 cuenta como cierta y no documenta: va como leyenda y atribuida. Se omite su muerte en la batalla, que F11 describe con detalle, para evitar el morbo (normas, §7).
 - [ ] **In situ:** dónde está la placa (en 1873 estaba «en la pared de lo que fué huerto de Capuchinos», según F11) y si la escalinata sale de la plaza o junto a ella.
