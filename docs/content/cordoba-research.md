@@ -100,7 +100,7 @@ Propongo **dos rutas para el MVP**, porque cubren los dos registros del producto
 1. **R1. Leyendas y misterios** (registro Aventura, 60–75 min): más atractiva para un público amplio; enseña la diferencia entre leyenda y documento.
 2. **R2. Capas de Córdoba** (registro Exploración, 75–90 min): muestra la profundidad cultural y prepara la capa temporal (planos y fotos).
 
-**Alternativa:** R3 (Historias de amor) como ruta corta de 45 min para atardeceres y parejas. La elección es tuya (decisión D-05).
+**Alternativa:** R3 (Historias de amor) como ruta corta de 45 min para atardeceres y parejas. Para el piloto se eligieron R1 y R2 (decisión D-05, 5 de diciembre de 2026); R3 queda como candidata para después.
 
 ## 7. Próximos pasos de investigación
 

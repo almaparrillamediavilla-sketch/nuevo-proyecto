@@ -22,6 +22,9 @@ El contenido es el principal diferencial del producto y también su principal ri
 - La interfaz muestra el sello de la naturaleza de cada segmento o tarjeta ([design-system.md](../ux-ui/design-system.md#7-sellos-editoriales-componente-de-marca)).
 - Como el usuario casi siempre **escucha** sin mirar, las marcas verbales son obligatorias en los cambios de naturaleza.
 - Cuando una leyenda contradice los hechos, se cuentan ambos y se explica la diferencia. Esa tensión suele ser la mejor historia.
+- **Orientación** es una etiqueta interna, sin sello visible, para los segmentos que no afirman nada histórico: lo que se ve hoy, las instrucciones de camino u observación y los resúmenes. No necesita fuentes.
+- Se permite un **comentario breve del narrador** que saque una conclusión de lo ya contado (por ejemplo, el final de la Malmuerta). Se clasifica como **interpretación**, lleva su sello y se apoya en las fuentes de los segmentos que comenta.
+- Lo que solo recoge un autor antiguo que mezcla documentos y tradiciones se **atribuye en voz** («según el historiador…»). Basta con esa atribución; no hay una marca verbal propia para ello.
 
 ## 3. Fuentes
 

@@ -23,7 +23,7 @@
 
 - Un ordenador con Flutter y Android Studio para compilar e instalar GPS Lab ([instrucciones](../../tools/gps_lab/README.md)).
 - Un móvil Android cargado al 100 %. Mejor dos, de gamas distintas.
-- Rutas: **R1 y R2** ([investigación](../content/cordoba-research.md)), de forma provisional hasta que se decida la D-05.
+- Rutas: **R1 y R2** ([investigación](../content/cordoba-research.md)), según la decisión D-05.
 
 ## 4. Preparación (una sola vez por ruta)
 

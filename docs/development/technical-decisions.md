@@ -4,9 +4,9 @@
 > **Estados:** `Pendiente` (necesita tu decisión) · `Propuesta` (recomendación mía, se acepta si no la objetas) · `Aceptada` · `Descartada` · `Sustituida`.
 > El detalle técnico está en [architecture.md](../architecture/architecture.md); aquí solo se registra qué se decide y por qué.
 
-## Decisiones pendientes
+## Decisiones de producto
 
-Son las decisiones que cambian el plan, el coste o el alcance. Cada una incluye mi recomendación.
+Son las decisiones que cambian el plan, el coste o el alcance. Solo queda pendiente la D-06 (nombre).
 
 ### D-01. Plataformas del piloto · `Aceptada` para el piloto (2026-12-05): Android
 
@@ -32,33 +32,37 @@ Son las decisiones que cambian el plan, el coste o el alcance. Cada una incluye 
 - **Estado (5 de diciembre de 2026):** el conector ya está conectado: lista voces y calcula costes sin gastar (la presentación costaría 612 créditos con el modelo Multilingual v2). Pero sigue sin permiso para consultar el plan de la cuenta, así que no se genera audio hasta confirmar que es el plan gratuito y que no puede generar cargos.
 - **Voz propuesta:** «Gloria – Warm Storytelling Narrator», de la biblioteca de ElevenLabs: castellano peninsular, mujer de mediana edad, pensada para narración y documentales.
 
-### D-04. Idiomas del MVP
+### D-04. Idiomas del MVP · `Aceptada` (2026-12-05)
 
-- **Opciones:** español solo, o español e inglés.
+- **Decisión:** MVP en español, con la arquitectura preparada para varios idiomas; el inglés, justo después de validar.
+- **Opciones que se plantearon:** español solo, o español e inglés.
 - **Implicaciones:** el inglés duplica el trabajo de guion y locución, pero abre el segmento internacional, que es muy relevante en Córdoba.
 - **Recomendación:** MVP en español con la arquitectura preparada para varios idiomas, e inglés como prioridad inmediatamente después de validar.
 
-### D-05. Rutas del piloto
+### D-05. Rutas del piloto · `Aceptada` (2026-12-05)
 
+- **Decisión:** R1 (Leyendas y misterios), que ya tiene guiones, y después R2 (Capas de Córdoba).
 - **Opciones:** ver [cordoba-research.md §6](../content/cordoba-research.md#6-recomendación-para-el-piloto).
 - **Recomendación:** R1 (Leyendas y misterios) y R2 (Capas de Córdoba).
 
 ### D-06. Nombre y marca
 
-- **Necesito:** tu preferencia sobre el nombre. Propuestas de trabajo alineadas con el concepto de capas: *Capas*, *Palimpsesto*, *Umbral*, *Ecos de ciudad*. Habrá que comprobar la disponibilidad de la marca y del nombre en las tiendas antes de decidir.
+- **Necesito:** tu preferencia sobre el nombre. Las primeras propuestas (*Capas*, *Palimpsesto*, *Umbral*, *Ecos de ciudad*) no te convencieron (5 de diciembre de 2026); hay una segunda tanda en la conversación. Habrá que comprobar la disponibilidad de la marca y del nombre en las tiendas antes de decidir.
 - **Por qué importa ahora:** afecta a la identidad visual de la Fase 1. Se puede trabajar con un nombre provisional.
 
-### D-07. Tipo de prototipo de la Fase 1
+### D-07. Tipo de prototipo de la Fase 1 · `Aceptada` (2026-12-05)
 
+- **Decisión:** opción A para decidir el diseño y B a partir de la Fase 2. Ya hay una primera muestra de estética (cuatro pantallas y la hoja de estilo) publicada como página privada, y te gusta.
 - **Opciones:**
   - **A.** Prototipo HTML interactivo publicado como página privada, para abrirlo en el móvil: rápido de iterar y sin coste.
   - **B.** Prototipo directamente en Flutter: reutilizable, pero más lento de iterar.
   - **C.** Figma: requiere tu cuenta y, en este entorno, la conexión con Figma falla ahora mismo.
 - **Recomendación:** **A** para decidir el diseño y **B** a partir de la Fase 2.
 
-### D-08. Tolerancia a gastos mínimos
+### D-08. Tolerancia a gastos mínimos · `Aceptada` (2026-12-05): 0 € estrictos por ahora
 
-- **Necesito saber:** ¿«sin gastos» significa 0 € estrictos o aceptas gastos únicos pequeños y justificados, como los 25 USD de la cuenta de Google Play cuando toque publicar?
+- **Decisión:** 0 € estrictos. Se volverá a plantear solo cuando toque publicar (Google Play, plan comercial de voz).
+- **Pregunta que se planteó:** ¿«sin gastos» significa 0 € estrictos o aceptas gastos únicos pequeños y justificados, como los 25 USD de la cuenta de Google Play cuando toque publicar?
 - **Por qué importa:** cambia el plan de distribución del piloto (APK directo frente a Google Play con su prueba cerrada obligatoria).
 
 ### D-09. Cómo compilar la app de campo (APK) · `Aceptada` (2026-12-05)

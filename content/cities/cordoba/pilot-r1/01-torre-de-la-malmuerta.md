@@ -48,7 +48,7 @@
 >
 > Pero el crimen ocurrió unos cuarenta años después de terminarse esta torre. La leyenda juntó dos historias que no tienen nada que ver.
 
-### 1.6 · Comentario del narrador (ver la cuestión E-1 del [README](README.md))
+### 1.6 · Interpretación (comentario del narrador, cuestión E-1 del [README](README.md)) · F1, F11, F13
 
 > Una última cosa. La leyenda no le dio a la torre el nombre del caballero, sino el de ella: la mal muerta. La leyenda no es cierta. El crimen de los comendadores, sí.
 

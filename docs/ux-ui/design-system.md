@@ -1,6 +1,6 @@
 # Dirección artística y sistema de diseño
 
-> Estado: **Propuesto** (dirección); los valores concretos se validarán en la Fase 1 · Última actualización: 2026-12-04
+> Estado: **dirección aprobada** el 5 de diciembre de 2026 a partir de la [muestra de estética](https://claude.ai/artifact/L15ocBd1fPwGNRAiAJk4aw) (cuatro pantallas de R1 y la hoja de estilo; página privada); los valores concretos se validarán en la Fase 1 · Última actualización: 2026-12-05
 > Los colores hexadecimales son **valores de partida**: su contraste se comprobará con herramientas antes de fijarlos.
 
 ## 1. Concepto creativo: «una identidad, dos registros, muchos tintes»

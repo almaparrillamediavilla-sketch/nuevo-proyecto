@@ -23,7 +23,7 @@ El orden sigue el terreno según las fuentes: la Cuesta del Bailío desemboca en
 
 - El texto locutado va en citas (`>`). El resto es para el equipo.
 - Cada segmento indica su **naturaleza** ([normas editoriales](../../../../docs/content/editorial-guidelines.md#2-clasificación-editorial-obligatoria)) y sus fuentes (`F1`…).
-- **Orientación** marca los segmentos que no afirman nada histórico: lo que se ve hoy, instrucciones o el resumen final. Es una propuesta (cuestión E-1).
+- **Orientación** marca los segmentos que no afirman nada histórico: lo que se ve hoy, instrucciones o el resumen final. No lleva sello visible (cuestión E-1).
 
 ## Fuentes
 
@@ -51,7 +51,9 @@ Las fuentes divulgativas sirven para orientarse. Según las normas, un hecho doc
 
 ## Cuestiones editoriales que plantea el piloto
 
-- **E-1. Segmentos sin naturaleza histórica.** Las cinco naturalezas no cubren lo que se ve hoy, las instrucciones ni un comentario del narrador como el 1.6 sobre la víctima de la Malmuerta. Propuesta: una etiqueta **Orientación** sin sello visible para lo que no afirma nada histórico, y decidir si el comentario del narrador se permite y cómo se marca.
-- **E-2. Decir «no lo sabemos».** El 1.3 (el origen del nombre de la Malmuerta) y el 4.2 (Cervantes en la posada) reconocen lo que no se sabe. La prueba dirá si eso da confianza o decepciona.
-- **E-3. Tono de la violencia contra la mujer** en la Malmuerta: preguntar expresamente en la entrevista si se percibe respetuoso y sin morbo.
-- **E-4. Lo que cuenta un historiador antiguo.** Varias afirmaciones (el origen del nombre del Bailío, la historia de Francisco Carvajal) solo están en F11, que mezcla documentos y tradiciones. El guion las atribuye, pero la presentación solo explica tres señales («cuenta la leyenda», «los documentos dicen», «no está claro»). Decidir si basta con la atribución o si hace falta una cuarta señal.
+Decididas el 5 de diciembre de 2026 según la recomendación propuesta; las reglas generales están en las [normas editoriales](../../../../docs/content/editorial-guidelines.md#2-clasificación-editorial-obligatoria).
+
+- **E-1. Segmentos sin naturaleza histórica.** Las cinco naturalezas no cubren lo que se ve hoy, las instrucciones ni un comentario del narrador como el 1.6 sobre la víctima de la Malmuerta. **Decisión:** etiqueta **Orientación** sin sello visible para lo que no afirma nada histórico; el comentario del narrador se permite y se marca como interpretación.
+- **E-2. Decir «no lo sabemos».** El 1.3 (el origen del nombre de la Malmuerta) y el 4.2 (Cervantes en la posada) reconocen lo que no se sabe. **Decisión:** se mantiene, y la prueba de contenido pregunta si da confianza o decepciona (pregunta 8).
+- **E-3. Tono de la violencia contra la mujer** en la Malmuerta. **Decisión:** se mantiene el tono actual (sin detalles de la violencia y terminando con el recuerdo de ella), y la entrevista pregunta si se percibe respetuoso y sin morbo (pregunta 7).
+- **E-4. Lo que cuenta un historiador antiguo.** Varias afirmaciones (el origen del nombre del Bailío, la historia de Francisco Carvajal) solo están en F11, que mezcla documentos y tradiciones. El guion las atribuye, pero la presentación solo explica tres señales («cuenta la leyenda», «los documentos dicen», «no está claro»). **Decisión:** basta con la atribución; no se añade una cuarta señal.
