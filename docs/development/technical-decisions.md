@@ -36,6 +36,14 @@ Son las decisiones que cambian el plan, el coste o el alcance. Solo queda pendie
   - **Otras temáticas:** voz por elegir con el mismo muestrario (Lulú, Aitana, Danny, Mario y Rafael están probadas).
   - Las grabaciones del APK 0.2.0 siguen con «Gloria» hasta volver a grabar la ruta.
 - **Créditos (5 de diciembre de 2026):** el muestrario y la escena de prueba gastaron 1.294 créditos. Si el plan da 10.000 al mes, quedan unos 150 hasta la renovación. La regrabación de R1 con Carmelo y escenas espera a la renovación y a que reescriba los guiones con escenas.
+- **Cuánto cuesta grabarlo todo (5 de diciembre de 2026):** las 20 rutas de Córdoba suman unos 85.500 caracteres locutados. La cuenta incluye las indicaciones entre corchetes y las dos versiones de los cierres que las tienen. Una ruta media son unos 4.300 caracteres y la más larga, R1, unos 8.300. A un crédito por carácter, con los 10.000 créditos gratuitos al mes caben **unas dos rutas al mes** si casi no hay que repetir tomas: unos nueve meses para todo, más si hay repeticiones. Mientras tanto, cada ruta sin grabar se oye con la voz del móvil, que suena a lectura: la interpretación con emoción (§8.2 de las normas) solo llega con la grabación.
+- **Orden de grabación propuesto (por confirmar contigo):** primero lo que tiene fecha y lo corto, y R1 cuando sus guiones estén cerrados.
+  1. Con la próxima renovación: elegir con un fragmento corto la voz de **Temporada** y la de **En familia** (unos 1.000 créditos). Después, grabar «Córdoba en Navidad» (unos 3.000) y «Misión Malmuerta» (unos 2.800).
+  2. Al mes siguiente: R1 con Carmelo y sus escenas (unos 8.300).
+  3. Después, dos rutas al mes; «Mayo: cruces, patios y feria» antes de abril.
+- **Alternativas para ir más rápido** (las dos las decides tú):
+  - Un plan de pago, que además permite el uso comercial (ver arriba).
+  - Una voz sintética libre que se genere en el entorno de trabajo, sin coste. No está probada: habría que comprobar su licencia y su calidad en español, y si entiende las indicaciones de interpretación (probablemente no).
 
 ### D-04. Idiomas del MVP · `Aceptada` (2026-12-05)
 
