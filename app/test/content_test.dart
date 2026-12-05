@@ -118,7 +118,9 @@ void main() {
 ### 9.1 · Recreación · F1
 
 > [whispers] Es de noche. [slowly] Nadie ve nada, dice [F1](fuentes.md).
->
+
+🔊 **Efecto:** tres golpes en una puerta de madera.
+
 > **Alcaide:** [deep voice] ¡Abrid la puerta!
 >
 > **Narradora:** Y la puerta no se abre.
@@ -144,6 +146,12 @@ void main() {
       );
       expect(seg.paragraphs[2], 'Y la puerta no se abre.');
     });
+
+    test('las indicaciones de sonido no se leen ni se ven', () {
+      final seg = const ScriptParser().parseStop('x/09-prueba', stop).segments.single;
+      expect(seg.paragraphs, hasLength(4));
+      expect(seg.paragraphs.join(' '), isNot(contains('golpes')));
+    });
   });
 
   group('todas las rutas que se pueden recorrer', () {
@@ -156,6 +164,26 @@ void main() {
     ];
 
     test('hay al menos una', () => expect(keys, contains('pilot-r1')));
+
+    test('cada indicación de sonido va en su propia línea, entre líneas en blanco', () {
+      for (final key in keys) {
+        final dir = Directory('../content/cities/cordoba/$key');
+        for (final f in dir.listSync().whereType<File>().where((f) => f.path.endsWith('.md'))) {
+          final lines = f.readAsLinesSync();
+          for (var i = 0; i < lines.length; i++) {
+            if (!lines[i].startsWith(RegExp('🎵|🔊'))) continue;
+            final where = '${f.path}:${i + 1}';
+            expect(
+              lines[i],
+              matches(RegExp(r'^(🎵 \*\*Música|🔊 \*\*(Ambiente|Efecto)):\*\* ')),
+              reason: where,
+            );
+            expect(lines[i - 1], isEmpty, reason: where);
+            expect(lines[i + 1], isEmpty, reason: where);
+          }
+        }
+      }
+    });
 
     for (final key in keys) {
       test(key, () {
@@ -174,6 +202,7 @@ void main() {
             for (final p in s.paragraphs) {
               expect(p, isNot(contains('[')), reason: '${stop.id} ${s.id}: $p');
               expect(p, isNot(contains('*')), reason: '${stop.id} ${s.id}: $p');
+              expect(p, isNot(contains(RegExp('🎵|🔊'))), reason: '${stop.id} ${s.id}: $p');
             }
           }
         }

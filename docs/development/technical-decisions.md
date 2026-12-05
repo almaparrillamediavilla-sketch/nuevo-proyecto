@@ -94,6 +94,18 @@ Son las decisiones que cambian el plan, el coste o el alcance. Solo queda pendie
 - **Propuesta:** Toledo, Granada y Sevilla, como candidatas de partida: cascos históricos que se recorren a pie y con leyendas conocidas. No están investigadas; la investigación dirá si hay historias con fuentes suficientes. Están en el catálogo como `propuesta` y la app las enseña como «próximas ciudades, por decidir».
 - **Necesito:** que confirmes, cambies o quites ciudades, y cuál iría primero. Antes de añadir rutas de una ciudad hace falta su documento de investigación con fuentes, como el de Córdoba.
 
+### D-11. Producción del sonido: música, ambiente y efectos · `Propuesta`, por decidir
+
+- **Contexto:** pediste contar las rutas de forma teatral, con música, ambiente, efectos y diálogos ([normas, §8.3](../content/editorial-guidelines.md#83-guion-sonoro-música-ambiente-efectos-y-diálogos)). Los guiones ya marcan cada sonido; falta decidir de dónde sale y cómo se mezcla.
+- **Propuesta, sin coste:**
+  - **Voces y diálogos:** ElevenLabs, como en D-03, con una voz por personaje. Los diálogos alargan el texto: las dos paradas de muestra tienen ahora la mitad más de palabras, y gastarían la mitad más de créditos.
+  - **Ambientes y efectos:** de bibliotecas de sonidos de licencia libre (dominio público, o con crédito), como Freesound, o generados con ElevenLabs, que gasta créditos. Antes de usar una biblioteca hay que comprobar su licencia, sus límites y si pide cuenta; desde aquí aún no lo he podido mirar.
+  - **Música:** de licencia libre, con su crédito. El conector de ElevenLabs que tienes no genera música.
+  - **Mezcla:** con ffmpeg, libre y gratuito, en el entorno de trabajo. Sale un audio por parada, con la música y el ambiente por debajo de la voz y los efectos entre frases. La app lo reproduce como las grabaciones de ahora, y los cortes por párrafo se calculan con [`tools/audio`](../../tools/audio/align_paragraphs.py).
+- **Mientras tanto:** la app lee las rutas con la voz del móvil, sin música, sin efectos y sin voces distintas para cada personaje.
+- **Estado (5 de diciembre de 2026):** hay dos paradas de muestra con guion sonoro: la leyenda de la [posada del Potro](../../content/cities/cordoba/tabernas/01-posada-del-potro.md), en tono de tensión, y la [fiesta de 1571 en la Corredera](../../content/cities/cordoba/navidad/02-la-navidad-de-1571.md), en tono de fiesta. La primera mezcla de prueba espera a que se renueven los créditos de ElevenLabs.
+- **Necesito:** que me confirmes el estilo con las dos muestras antes de pasarlo a las 20 rutas, y que me digas si te parecen bien estas fuentes de sonido.
+
 ---
 
 ## Decisiones propuestas

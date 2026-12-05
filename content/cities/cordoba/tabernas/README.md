@@ -20,7 +20,7 @@ Unos 8 minutos a pie del Potro a la Corredera, estimados sobre el mapa; las para
 
 ## Voces
 
-Narra una voz de las que cuentan historias de miedo en voz baja en la parada 01, y más abierta en la plaza (D-03, por decidir). Sin personajes: la leyenda tiene diálogos en F1, pero el guion los cuenta en tercera persona, porque uno de los personajes es un rey real.
+En la parada 01, la leyenda se cuenta como una pieza de radio ([normas, §8.3](../../../../docs/content/editorial-guidelines.md#83-guion-sonoro-música-ambiente-efectos-y-diálogos)): narrador en tono de tensión, voz baja y pausas largas, y tres personajes de la leyenda con su propia voz, el Mesonero, el Capitán y la Muchacha. Sus diálogos están adaptados de los que trae F1. El rey don Pedro no habla, porque es una persona real. En la plaza de la Corredera, el narrador se abre y cambia a un tono de cercanía (D-03, por decidir).
 
 ## Fuentes
 

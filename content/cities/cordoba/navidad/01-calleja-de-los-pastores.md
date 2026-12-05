@@ -5,7 +5,7 @@
 | Punto de vista | Por fijar en la pasada de marcado: a la entrada de la calleja sin salida de la calle Arca del Agua |
 | Tramo previo | Unos 3 minutos a pie desde San Miguel, estimados sobre el mapa. **Sin audio hasta medirlo** |
 | Modo de activación | Con confirmación |
-| Duración estimada | ≈ 0 min 45 s (109 palabras a 150 por minuto, sin contar pausas) |
+| Duración estimada | ≈ 0 min 50 s (124 palabras a 150 por minuto, sin contar pausas) |
 | Estado editorial | `borrador`: F1 |
 
 ## Guion

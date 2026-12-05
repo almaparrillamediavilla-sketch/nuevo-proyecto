@@ -110,6 +110,24 @@ El guion se escribe para que suene como un pódcast narrativo de crimen real y l
 
 **Voces.** El narrador cambia con el tono (en Misterio, Carmelo, D-03) y cada personaje de una escena tiene la suya (§8.1). La cabecera de cada parada con escenas dice qué voz hace cada personaje.
 
+### 8.3 Guion sonoro: música, ambiente, efectos y diálogos
+
+Las rutas se cuentan de forma teatral, como una pieza de radio: narrador, personajes con su voz, música, ambiente y efectos de lo que se va contando (petición tuya del 5 de diciembre de 2026). El sonido se añade al producir el audio (D-11), pero el guion ya lo deja escrito.
+
+- **Formato.** Cada indicación de sonido va en su propia línea, fuera del texto locutado y con una línea en blanco antes y después:
+  - `🎵 **Música:** …`: qué música entra, sube, baja o se corta.
+  - `🔊 **Ambiente:** …`: el fondo que suena por debajo (lluvia, una plaza llena de gente).
+  - `🔊 **Efecto:** …`: un sonido puntual (una puerta, un trueno).
+
+  La app no las lee ni las muestra. [`content_test.dart`](../../app/test/content_test.dart) comprueba que no se cuelan en el texto.
+- **El sonido tampoco inventa.** En un Hecho documentado solo suena lo que cuenta la fuente (los cohetes y los tambores de 1571 están en *Paseos*) o música de fondo. En una Leyenda o una Recreación, el ambiente (la tormenta, los cascos de un caballo) sigue el §8.1: se puede imaginar si no afirma nada histórico.
+- **Diálogos.** Hablan los personajes de leyenda y los testigos anónimos de una Recreación (una vecina, un niño), y solo dicen lo que cuenta la fuente o lo que se ve y se siente. Si la fuente trae el diálogo, como *Paseos* en la leyenda del Potro, se usa, acortado y adaptado para que se entienda bien al oído. Las personas reales, solo con palabras documentadas (§7.2 y §8.1).
+- **Sin violencia sonora:** ni gritos de víctimas ni golpes de una muerte (§7.4). Ahí cuentan más el silencio y la música.
+- **La voz manda.** La música y el ambiente suenan siempre por debajo de la voz. Los efectos van entre frases, nunca encima de un dato.
+- **Seguridad en la calle.** Nada que se pueda confundir con un peligro real (bocinas, sirenas, timbres de bicicleta, frenazos), y nunca tan alto que tape el tráfico.
+- **En familia:** sonidos de aventura y de risa; nada que dé miedo.
+- **Música** sin obras reconocibles ni derechos ajenos: de licencia libre con su crédito, o generada (D-11).
+
 ## 9. Observación del entorno
 
 - Instrucciones concretas y orientadas: «Arriba a tu izquierda, sobre el balcón…».
