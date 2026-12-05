@@ -47,4 +47,4 @@
 - [x] **El caso de Sancho de Herrera:** F1, vol. 2, pp. 349-351, que lo toma de los *Casos raros de Córdoba* «sin fijar época».
 - [ ] **Los *Casos raros de Córdoba*:** identificar autor y fecha. El guion no da ninguno.
 - [ ] **Si Sancho de Herrera existió:** el guion lo presenta como personaje de la leyenda. No darle más datos sin documento.
-- [ ] **La puerta actual:** confirmar si es la original o una reconstrucción antes de decir nada de ella.
+- [ ] **La puerta actual:** F1 (vol. 2, p. 335) cuenta que la puerta se derribó por completo en 1864, así que la actual es posterior. Buscar la fecha de la reconstrucción antes de decir nada de ella.

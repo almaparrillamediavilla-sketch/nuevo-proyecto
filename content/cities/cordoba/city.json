@@ -146,13 +146,17 @@
    "id": "cor.exp.lo-que-ya-no-esta",
    "title": "Lo que ya no está",
    "theme": "capas",
-   "status": "investigacion",
+   "status": "disponible",
+   "scripts": "lo-que-ya-no-esta",
+   "minutes": "60 min (estimado, sin Cercadilla)",
    "cover": "lo-que-ya-no-esta",
-   "pitch": "Murallas, puertas y palacios desaparecidos, buscados sobre el plano de 1811 y en fotos antiguas.",
+   "pitch": "Una puerta derribada para que pasara la feria, otra que no sabemos si es ella misma y un palacio romano bajo la estación del AVE.",
    "places": [
-    {"name": "Cercadilla", "check": "contrastado", "note": "Junto a la estación, lejos del casco: epílogo o visita aparte"},
-    {"name": "Plano de 1811 («Plano de los Franceses»)", "check": "contrastado"},
-    {"name": "Murallas y puertas derribadas", "check": "pendiente"},
+    {"name": "Puerta de Gallegos: la puerta derribada en 1864", "check": "contrastado"},
+    {"name": "Muralla de la calle Cairuán y Puerta de Almodóvar", "check": "pendiente", "note": "Fuentes orientativas"},
+    {"name": "Puerta de Sevilla", "check": "pendiente", "note": "Las fuentes no coinciden en si es original"},
+    {"name": "Cercadilla", "check": "contrastado", "note": "Junto a la estación, lejos del casco: parada opcional"},
+    {"name": "Plano de 1811 («Plano de los Franceses»)", "check": "contrastado", "note": "Para la capa histórica del mapa"},
     {"name": "Fotografías antiguas con derechos claros", "check": "por-investigar"}
    ]
   },
