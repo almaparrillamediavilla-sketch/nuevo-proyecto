@@ -242,11 +242,15 @@
    "id": "cor.exp.tabernas",
    "title": "Tabernas y mercados con historia",
    "theme": "oficios-y-sabores",
-   "status": "idea",
+   "status": "disponible",
+   "scripts": "tabernas",
+   "minutes": "30 min (estimado)",
    "cover": "tabernas",
-   "pitch": "De dónde vienen los platos y los locales que se dan por eternos.",
+   "pitch": "Una posada con una leyenda de las que no dejan dormir, la plaza que fue mercado, coso y patíbulo, y un mercado que fue cárcel.",
    "places": [
-    {"name": "Lugares por elegir", "check": "por-investigar"}
+    {"name": "La posada del Potro", "check": "contrastado", "note": "Leyenda recogida por Ramírez de Arellano, que la tiene por fabulosa."},
+    {"name": "Plaza de la Corredera", "check": "pendiente", "note": "Solo en Wikipedia: falta contrastar."},
+    {"name": "Mercado de la Corredera", "check": "pendiente", "note": "Solo en Wikipedia: falta contrastar."}
    ]
   },
   {
