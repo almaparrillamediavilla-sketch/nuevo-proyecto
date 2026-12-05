@@ -22,13 +22,15 @@ Aplicación móvil que convierte los paseos por una ciudad en experiencias narra
 | [Investigación de Córdoba](docs/content/cordoba-research.md) | Rutas candidatas y estado de verificación |
 | [Registro de decisiones](docs/development/technical-decisions.md) | Decisiones pendientes y propuestas |
 | [Protocolo de campo](docs/development/field-test-protocol.md) | Prueba del GPS en Córdoba: preparación, recorridos, análisis y hallazgos previos |
+| [Plan de la prueba de contenido](docs/product/content-test-plan.md) | Prueba de los guiones con 5–8 personas: procedimiento, entrevista y criterios |
 
-## Código
+## Código y contenido
 
 | Carpeta | Qué es | Estado |
 |---|---|---|
 | [`packages/trigger_engine`](packages/trigger_engine) | Motor de activación en Dart puro, formato de trazas y CLI `replay` para analizarlas | Implementado; probado con trazas sintéticas |
 | [`tools/gps_lab`](tools/gps_lab/README.md) | App Android mínima para grabar trazas en la calle | Implementado; probado con GPS simulado; sin compilar ni ejecutar en un móvil |
+| [`content/cities/cordoba/pilot-r1`](content/cities/cordoba/pilot-r1/README.md) | Guiones de 4 paradas de la ruta R1 para la prueba de contenido | Borrador con fuentes; sin revisar ni grabar |
 
 ## Estados de las funcionalidades
 

@@ -40,6 +40,7 @@ Antes de diseñar pantallas conviene comprobar dos supuestos que podrían cambia
 - **Tareas:** escribir y locutar 3 o 4 paradas de una ruta piloto; recorrerlas con 5 a 8 personas usando solo los audios en el móvil y un mapa sencillo; entrevista breve al final.
 - **Entregables:** informe de hallazgos y ajustes al estilo editorial.
 - **Criterios de aceptación:** la mayoría de participantes recordaría y recomendaría la experiencia; identificamos qué funciona: duración, tono, voz, observación.
+- **Estado:** guiones de 4 paradas de R1 en borrador, con fuentes y comprobaciones pendientes ([piloto R1](../../content/cities/cordoba/pilot-r1/README.md)); [plan de la prueba](content-test-plan.md) propuesto. Falta cerrar las comprobaciones, decidir la voz (D-03), grabar y recorrer.
 
 ## Fase 1. Diseño UX/UI y prototipo
 
