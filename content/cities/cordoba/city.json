@@ -52,12 +52,14 @@
    "id": "cor.exp.angel-custodio",
    "title": "Tras el ángel custodio",
    "theme": "misterio",
-   "status": "investigacion",
-   "pitch": "La tradición de san Rafael como custodio de la ciudad y los «triunfos» que lo recuerdan en las plazas.",
+   "status": "disponible",
+   "scripts": "angel-custodio",
+   "minutes": "60 min (estimado)",
+   "pitch": "Un cura enfermo, cinco jinetes y un juramento escrito en piedra: por qué Córdoba tiene a un ángel por guarda.",
    "places": [
-    {"name": "La tradición de san Rafael y sus triunfos", "check": "contrastado"},
-    {"name": "Triunfo junto a la Puerta del Puente", "check": "pendiente"},
-    {"name": "Situación de cada triunfo", "check": "por-investigar"}
+    {"name": "Iglesia del Juramento: la tradición del padre Roelas", "check": "contrastado", "note": "Tradición religiosa, contada como tal"},
+    {"name": "San Pedro: los huesos de los mártires", "check": "contrastado"},
+    {"name": "Triunfo junto a la Puerta del Puente", "check": "pendiente", "note": "Fechas solo en una fuente orientativa"}
    ]
   },
   {

@@ -18,7 +18,7 @@
 
 ### 4.2 · Leyenda · F1
 
-> [mysterious] Y tiene su misterio.
+> [slowly] Y tiene su misterio.
 >
 > Un cronista cordobés, Juan del Pino, contó que en su tiempo, durante seis u ocho meses, de una alcantarilla de aquí salió un olor tan agradable que llamó la atención de toda Córdoba. Vinieron los boticarios a ver si sabían qué era. [pause] No lo consiguieron. Dijeron que superaba a todos los aromas conocidos.
 >
