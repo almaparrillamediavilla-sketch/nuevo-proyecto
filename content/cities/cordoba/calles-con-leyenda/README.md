@@ -2,7 +2,7 @@
 
 Cuatro calles de Córdoba y la historia que esconde su nombre: una que se mide con un pañuelo, otra que recuerda siete cabezas, un arco con escritura de compraventa y un laberinto que olía a perfume. Misterio, tono de **tensión con guiño** ([normas, §8.2](../../../../docs/content/editorial-guidelines.md#82-contar-no-leer)).
 
-**Estado:** guiones en `borrador`, sin revisar ni probar sobre el terreno. Sin grabar: hasta que se grabe, la app la lee con la voz del móvil.
+**Estado:** guiones en `borrador`, sin revisar ni probar sobre el terreno. Grabada con ElevenLabs ([manifiesto de audio](audio/manifest.json)), con ambiente de día, la cuerda grave del Potro en las leyendas, un pergamino, un carro bajo el arco y la noche al final de las Siete Revueltas. En la calle Cabezas, Gonzalo Gustioz habla con voz propia.
 
 ## Recorrido
 
