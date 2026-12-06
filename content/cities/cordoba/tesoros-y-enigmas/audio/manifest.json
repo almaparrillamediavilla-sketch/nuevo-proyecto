@@ -1,0 +1,252 @@
+{
+ "voices": [
+  {
+   "provider": "ElevenLabs",
+   "model": "eleven_v4",
+   "role": "Narrador",
+   "name": "Carmelo - Mature, Mysterious and Clear",
+   "voice_id": "5egO01tkUjEzu7xSSE8M"
+  }
+ ],
+ "flow": "FrwvZgad6yupE4K8aaBC",
+ "generated": "2026-12-06",
+ "plan": "Creator (de pago)",
+ "credit": "Voz, música y efectos generados con ElevenLabs (elevenlabs.io)",
+ "mixer": "tools/audio/escena/ruta.py (plan: tools/audio/escena/planes/tesoros-y-enigmas.json)",
+ "sound": [
+  {
+   "piece": "Ambiente · día en el casco antiguo (20 s, en bucle)",
+   "id": "ulgur9l30iE38Atms6kw",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "el de «Tras el ángel custodio», reutilizado",
+   "blocks": [
+    "00-presentacion",
+    "01-puerta-de-gallegos",
+    "02-san-nicolas-de-la-villa",
+    "03-calle-del-tesoro",
+    "04-cierre"
+   ]
+  },
+  {
+   "piece": "Ambiente · noche en una calle estrecha (12 s, en bucle)",
+   "id": "HG4Sex4sGDHpAJS6ocPw",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "la de «A la luz de los faroles», reutilizada",
+   "blocks": [
+    "01-puerta-de-gallegos"
+   ]
+  },
+  {
+   "piece": "Música · cuerda grave de la leyenda del Potro",
+   "id": "hgYKSggYESMLxdRIiSvR",
+   "model": "eleven_music_v2_5",
+   "credits": 0,
+   "note": "la de «Tabernas y mercados», reutilizada",
+   "blocks": [
+    "01-puerta-de-gallegos",
+    "02-san-nicolas-de-la-villa"
+   ]
+  },
+  {
+   "piece": "Efecto · libro viejo que se abre y pasa páginas",
+   "id": "K73Zlz0duDrn41Tdtlco",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 13.3,
+   "blocks": [
+    "00-presentacion"
+   ]
+  },
+  {
+   "piece": "Efecto · choque de dagas, seco y lejano",
+   "id": "6XvNPcqv1Stg6q1AAjA6",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 5.0,
+   "note": "suena tres veces",
+   "blocks": [
+    "01-puerta-de-gallegos"
+   ]
+  },
+  {
+   "piece": "Efecto · campanada lejana",
+   "id": "Psy4CF0ch93713s1J9Yk",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 23.3,
+   "note": "un solo toque; en la mezcla se repite tres veces (a 0, 1,8 y 3,6 s) y se apaga a los 5,5 s",
+   "blocks": [
+    "03-calle-del-tesoro"
+   ]
+  },
+  {
+   "piece": "Efecto · libro viejo que se cierra",
+   "id": "oJcmgXGjDjL9ZI9bJhxs",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 6.7,
+   "blocks": [
+    "04-cierre"
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "id": "00-presentacion",
+   "file": "00-presentacion.mp3",
+   "paragraphs": 4,
+   "fingerprint": "bdc64bdf",
+   "duration": 41.273,
+   "starts": [
+    4.88,
+    7.937,
+    22.127,
+    34.68
+   ],
+   "ends": [
+    7.429,
+    21.415,
+    33.627,
+    39.52
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "un libro viejo que se abre y pasa páginas antes de la primera palabra; ambiente de día del casco antiguo debajo. Voz a -19 LUFS, ambiente y música atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "ja1Z4JjizcGuulgQs2jw",
+    "generation": "yytD70IaP6fNdmS1VQJh",
+    "credits": 496
+   }
+  },
+  {
+   "id": "01-puerta-de-gallegos",
+   "file": "01-puerta-de-gallegos.mp3",
+   "paragraphs": 10,
+   "fingerprint": "c01aab02",
+   "duration": 118.857,
+   "starts": [
+    1.5,
+    6.78,
+    23.26,
+    28.56,
+    38.7,
+    60.12,
+    66.36,
+    87.664,
+    99.112,
+    108.24
+   ],
+   "ends": [
+    5.895,
+    22.48,
+    27.589,
+    37.718,
+    57.888,
+    65.381,
+    85.074,
+    96.586,
+    107.258,
+    117.1
+   ],
+   "timing": "palabras de ElevenLabs Scribe, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "la cuerda grave del Potro y el ambiente de día debajo de la historia de Herrera, que dejan paso, en un silencio abierto tras «asunto zanjado», a la noche de «A la luz de los faroles»; un choque de dagas seco y lejano en un silencio abierto tras «Oyes el metal», «Un golpe» y «Otro»; la noche se corta tras «Ya ha acabado» y el final de la escena va en silencio; vuelve el día tras «hacia delante». Voz a -19 LUFS, ambiente y música atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "xuruPmLqejGouZwvxsoV",
+    "generation": "z0y6DCSSEgv0Fd3UhGgs",
+    "credits": 1367
+   }
+  },
+  {
+   "id": "02-san-nicolas-de-la-villa",
+   "file": "02-san-nicolas-de-la-villa.mp3",
+   "paragraphs": 9,
+   "fingerprint": "1abce276",
+   "duration": 108.042,
+   "starts": [
+    1.5,
+    14.06,
+    18.54,
+    27.34,
+    40.94,
+    57.42,
+    67.591,
+    76.22,
+    97.1
+   ],
+   "ends": [
+    13.476,
+    17.98,
+    26.7,
+    40.38,
+    56.973,
+    66.731,
+    75.684,
+    96.52,
+    105.58
+   ],
+   "timing": "palabras de ElevenLabs Scribe, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "ambiente de día; la cuerda grave entra con «Una más, y esta da escalofríos» y se corta en seco tras «estaba vacío». Voz a -19 LUFS, ambiente y música atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "FWBJaJPXIT6ttWwza5JP",
+    "generation": "Mk5r6wLbhwrPBTMht1nx",
+    "credits": 1400
+   }
+  },
+  {
+   "id": "03-calle-del-tesoro",
+   "file": "03-calle-del-tesoro.mp3",
+   "paragraphs": 7,
+   "fingerprint": "3f6a1c23",
+   "duration": 79.308,
+   "starts": [
+    1.5,
+    5.34,
+    25.482,
+    31.162,
+    38.509,
+    54.1,
+    72.42
+   ],
+   "ends": [
+    4.7,
+    24.798,
+    30.216,
+    37.681,
+    53.344,
+    71.794,
+    77.54
+   ],
+   "timing": "palabras de ElevenLabs Scribe, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "ambiente de día; tres campanadas lejanas en un silencio abierto tras «el campanario de una parroquia». Voz a -19 LUFS, ambiente y música atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "zZPOqkY13NFVplAIQwsH",
+    "generation": "jt9dtxWoC3zzL8vI28Lv",
+    "credits": 974
+   }
+  },
+  {
+   "id": "04-cierre",
+   "file": "04-cierre.mp3",
+   "paragraphs": 2,
+   "fingerprint": "a60ff3a1",
+   "duration": 34.508,
+   "starts": [
+    1.5,
+    21.88
+   ],
+   "ends": [
+    21.299,
+    32.04
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "ambiente de día; el libro que se cierra en un silencio abierto tras «Aquí se cierra el libro de casos raros». Voz a -19 LUFS, ambiente y música atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "RjOzycNVnBuv7ikADIzH",
+    "generation": "j9OFhtBnvfJLQsrR9g29",
+    "credits": 373
+   }
+  }
+ ]
+}

@@ -4,7 +4,7 @@ Casos raros del oeste del casco antiguo: un duelo fingido en el que el asesino s
 
 Casi todo son tradiciones que Ramírez de Arellano recogió en el siglo XIX, muchas de un libro anterior, los *Casos raros de Córdoba*, y que él mismo llama inverosímiles. El guion las cuenta como leyendas y dice qué hay de documento al lado de cada una.
 
-**Estado:** guiones en `borrador`, sin revisar ni probar sobre el terreno. Sin grabar: hasta que se grabe, la app la lee con la voz del móvil.
+**Estado:** guiones en `borrador`, sin revisar ni probar sobre el terreno. Grabada con ElevenLabs ([manifiesto de audio](audio/manifest.json)), con ambiente de día, el libro que se abre y se cierra, las dagas y la noche del duelo, la cuerda grave del Potro y unas campanadas.
 
 ## Recorrido
 
@@ -22,7 +22,7 @@ Las tres paradas están en el oeste del casco, a unos diez minutos a pie entre s
 
 Narra Carmelo (D-03). En la Puerta de Gallegos hay una escena recreada en segunda persona, sin diálogo: la leyenda no pone palabras a nadie que haya que dramatizar.
 
-Debajo suena el ambiente de día de las rutas de misterio. Un libro viejo se abre al empezar y se cierra al acabar. La cuerda grave del Potro entra en las leyendas más oscuras, y la noche de «A la luz de los faroles» en la escena del duelo, que termina en silencio.
+Debajo suena el ambiente de día de las rutas de misterio. Un libro viejo se abre al empezar y se cierra al acabar. La cuerda grave del Potro entra en las leyendas más oscuras, y la noche de «A la luz de los faroles» en la escena del duelo, que termina en silencio. En la calle del Tesoro suenan unas campanadas lejanas: es un solo toque generado, repetido tres veces en la mezcla.
 
 ## Fuentes
 

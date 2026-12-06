@@ -289,6 +289,7 @@ void main() {
     ('faroles', 'A la luz de los faroles'),
     ('cronica-negra', 'Crónica negra'),
     ('angel-custodio', 'Tras el ángel custodio'),
+    ('tesoros-y-enigmas', 'Tesoros y enigmas'),
   ]) {
     test('«$name» está grabada entera y cuadra con sus guiones', () {
       final route = loadRealRoute(key);

@@ -19,9 +19,12 @@ El plan:
   "sources": {nombre: {"file", "level" (LUFS), "loop" (bool)}}
   "blocks": {bloque: {
       "beds": [{"src", "from", "to", "fade_in", "fade_out", "cut"}],
-      "fx":   [{"after": [palabra, n], "src", "gap"}],
+      "fx":   [{"after": [palabra, n], "src", "gap"} o {"at": segundos, "src"}],
       "gaps": [{"after": [palabra, n], "gap"}],
+      "lead": segundos de ambiente antes de la voz (si no, LEAD),
       "tail": segundos de ambiente tras la voz (si no, TAIL)}}
+  Un efecto con "at" suena en ese segundo de la mezcla, sin abrir silencio:
+  sirve para uno que va antes de la voz, dentro de "lead".
   Un punto ("from", "to") es "start", "end", {"before": [palabra, n]} o
   {"after": [palabra, n]}: la n-ésima palabra hablada que, sin signos,
   coincide (con mayúsculas) con la dada. "before" es el comienzo de la palabra;
@@ -144,7 +147,11 @@ def mix_block(bid, plan, sources, paragraphs):
 
     inserts = []                          # (instante en la toma, segundos que se abren)
     effects = []                          # (instante en la toma, fuente)
+    fixed = []                            # (instante en la mezcla, fuente)
     for f in plan.get('fx', []):
+        if 'at' in f:
+            fixed.append((f['at'], f['src']))
+            continue
         t = pause_after(f['after'])
         if f.get('gap', 0):
             inserts.append((t, f['gap']))
@@ -155,9 +162,9 @@ def mix_block(bid, plan, sources, paragraphs):
 
     def at(t, after_gap=True):
         """Instante de la mezcla que corresponde al instante `t` de la toma."""
-        return LEAD + t + sum(g for p, g in inserts if p < t or (after_gap and p == t))
+        return lead + t + sum(g for p, g in inserts if p < t or (after_gap and p == t))
 
-    tail = plan.get('tail', TAIL)
+    lead, tail = plan.get('lead', LEAD), plan.get('tail', TAIL)
     voice_end = at(raw)
     total = voice_end + tail
 
@@ -178,7 +185,7 @@ def mix_block(bid, plan, sources, paragraphs):
     # Voz: trozos entre los silencios abiertos, empalmados con silencio exacto.
     vg = VOICE - loudness(take)
     cuts = [0.0] + [p for p, _ in inserts] + [raw]
-    gaps = [LEAD] + [g for _, g in inserts] + [tail]
+    gaps = [lead] + [g for _, g in inserts] + [tail]
     n = len(cuts) - 1
     filters = [f'[0:a]volume={vg:.2f}dB,aformat=sample_rates=44100:channel_layouts=mono,'
                f'asplit={n}' + ''.join(f'[vs{k}]' for k in range(n))]
@@ -202,7 +209,7 @@ def mix_block(bid, plan, sources, paragraphs):
         path = f'sonido/{src["file"]}'
         a, b = point(bed['from'], 'in'), point(bed['to'], 'out')
         assert b > a + 1, f'{bid}: {bed} dura {b - a:.2f} s'
-        fi = bed.get('fade_in', LEAD if bed['from'] == 'start' else 2.0)
+        fi = bed.get('fade_in', min(lead, LEAD) if bed['from'] == 'start' else 2.0)
         fo = 0.04 if bed.get('cut') else bed.get('fade_out', tail if bed['to'] == 'end' else 2.0)
         if bed['to'] == 'end':
             fo, b = tail, total
@@ -243,10 +250,10 @@ def mix_block(bid, plan, sources, paragraphs):
         filters.append('[sc]anullsink')
         mixed = ['[voice]']
     fx_placed = []
-    for k, (t, name) in enumerate(effects):
+    placements = [(at(t, after_gap=False) + 0.05, name) for t, name in effects] + fixed
+    for k, (start, name) in enumerate(placements):
         src = sources[name]
         path = f'sonido/{src["file"]}'
-        start = at(t, after_gap=False) + 0.05
         fx_placed.append(dict(src=name, at=round(start, 3)))
         inputs.append(path)
         filters.append(f'[{len(inputs) - 1}:a]aformat=sample_rates=44100:channel_layouts=stereo,'
@@ -287,7 +294,7 @@ def mix_block(bid, plan, sources, paragraphs):
         for path in [pre, voice] + tracks:
             os.remove(path)
 
-    print(f'{bid}: {dur(final):.1f} s, {len(placed)} fondos, {len(effects)} efectos, '
+    print(f'{bid}: {dur(final):.1f} s, {len(placed)} fondos, {len(placements)} efectos, '
           f'{gain:+.2f} dB, techo {ceiling} dBFS, pico real {tp} dBTP')
     return dict(duration=round(dur(final), 3), starts=starts, ends=ends,
                 inserts=[[round(p, 3), g] for p, g in inserts], beds=placed, effects=fx_placed,
