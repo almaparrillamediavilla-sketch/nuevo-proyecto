@@ -2,7 +2,7 @@
 
 Un paseo para hacer de noche. Antes del alumbrado público, lo que alumbraba muchas calles de Córdoba eran los faroles de las imágenes de santos colgadas en las fachadas. Desaparecieron casi todas en 1841. Esta ruta busca esa ciudad a oscuras: un farol puesto demasiado alto, una calle de la que salía cada noche un fantasma y una plaza que todavía se ilumina como entonces. Misterio, tono de **tensión** a media voz ([normas, §8.2](../../../../docs/content/editorial-guidelines.md#82-contar-no-leer)).
 
-**Estado:** guiones en `borrador`, sin revisar ni probar sobre el terreno. **No se ha comprobado de noche** la luz ni la tranquilidad de ningún punto: hay que hacerlo antes de ofrecerla como ruta nocturna. Sin grabar: hasta que se grabe, la app la lee con la voz del móvil.
+**Estado:** guiones en `borrador`, sin revisar ni probar sobre el terreno. **No se ha comprobado de noche** la luz ni la tranquilidad de ningún punto: hay que hacerlo antes de ofrecerla como ruta nocturna. Grabada con ElevenLabs ([manifiesto de audio](audio/manifest.json)), con ambiente de noche y, en la leyenda del Osario, música y efectos.
 
 ## Recorrido
 
@@ -18,7 +18,7 @@ De Don Gome a la calle Osario y de allí a Capuchinos hay unos diez minutos a pi
 
 ## Voces
 
-Narra Carmelo (D-03), más bajo y más lento que de día: es una ruta para oír en calles dormidas. Sin personajes.
+Narra Carmelo (D-03), más bajo y más lento que de día: es una ruta para oír en calles dormidas. Sin personajes. Debajo suena un ambiente de noche muy bajo, que se apaga en Capuchinos para dejar oír la plaza.
 
 ## Fuentes
 

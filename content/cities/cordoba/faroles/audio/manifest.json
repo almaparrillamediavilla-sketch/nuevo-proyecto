@@ -1,0 +1,231 @@
+{
+ "voices": [
+  {
+   "provider": "ElevenLabs",
+   "model": "eleven_v4",
+   "role": "Narrador",
+   "name": "Carmelo - Mature, Mysterious and Clear",
+   "voice_id": "5egO01tkUjEzu7xSSE8M"
+  }
+ ],
+ "flow": "FrwvZgad6yupE4K8aaBC",
+ "generated": "2026-12-06",
+ "plan": "Gratuito: uso no comercial y con atribución a ElevenLabs",
+ "credit": "Voz, música y efectos generados con ElevenLabs (elevenlabs.io)",
+ "mixer": "tools/audio/escena/faroles.py",
+ "sound": [
+  {
+   "piece": "Ambiente · noche en una calle estrecha (12 s, en bucle)",
+   "id": "HG4Sex4sGDHpAJS6ocPw",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 40,
+   "blocks": [
+    "00-presentacion",
+    "01-plaza-de-don-gome",
+    "02-calle-osario",
+    "03-capuchinos-de-noche",
+    "04-cierre"
+   ]
+  },
+  {
+   "piece": "Efecto · bramido lejano",
+   "id": "BK1wT1Yv6xxYbeeKpdtP",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 10,
+   "blocks": [
+    "02-calle-osario"
+   ]
+  },
+  {
+   "piece": "Efecto · aullido de perro",
+   "id": "tgFkMFFo6gmh4PvHUiKv",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 13.3,
+   "blocks": [
+    "02-calle-osario"
+   ]
+  },
+  {
+   "piece": "Música · cuerda grave de la leyenda del Potro",
+   "id": "hgYKSggYESMLxdRIiSvR",
+   "model": "eleven_music_v2_5",
+   "credits": 0,
+   "note": "la de «Tabernas y mercados», reutilizada",
+   "blocks": [
+    "02-calle-osario"
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "id": "00-presentacion",
+   "file": "00-presentacion.mp3",
+   "paragraphs": 4,
+   "fingerprint": "5cfcfdd5",
+   "duration": 40.15,
+   "starts": [
+    1.58,
+    6.62,
+    21.5,
+    30.7
+   ],
+   "ends": [
+    6.14,
+    21.14,
+    30.06,
+    38.38
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "voz con ambiente de noche debajo. Voz a -19 LUFS, ambiente y música atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "DSteBuhcj57U0Gb5OQ46",
+    "generation": "cEAIVGScYyT74zmVgdib",
+    "credits": 488
+   }
+  },
+  {
+   "id": "01-plaza-de-don-gome",
+   "file": "01-plaza-de-don-gome.mp3",
+   "paragraphs": 5,
+   "fingerprint": "0c82d88b",
+   "duration": 53.734,
+   "starts": [
+    1.58,
+    10.3,
+    21.948,
+    31.34,
+    43.74
+   ],
+   "ends": [
+    9.66,
+    20.86,
+    30.86,
+    43.42,
+    51.98
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "voz con ambiente de noche debajo. Voz a -19 LUFS, ambiente y música atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "9OiUs8CP4RGCNTnpCyWE",
+    "generation": "732GBioCyEVdFVJ4s0nT",
+    "credits": 715
+   }
+  },
+  {
+   "id": "02-calle-osario",
+   "file": "02-calle-osario.mp3",
+   "paragraphs": 7,
+   "fingerprint": "9c1ba51e",
+   "duration": 97.28,
+   "starts": [
+    1.58,
+    11.98,
+    29.58,
+    39.42,
+    52.7,
+    60.7,
+    87.68
+   ],
+   "ends": [
+    11.26,
+    28.7,
+    38.98,
+    51.66,
+    60.34,
+    86.22,
+    95.52
+   ],
+   "timing": "palabras de ElevenLabs Scribe, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "voz con ambiente de noche; música de la leyenda del Potro bajo la leyenda, cortada en seco antes del final; bramido y dos aullidos en silencios abiertos para ellos. Voz a -19 LUFS, ambiente y música atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "Ztt7jtrrKofxSuIZabPT",
+    "generation": "rxCkJkGee9Ip3yHt8WcW",
+    "credits": 1195,
+    "timing": {
+     "model": "eleven_scribe_v1",
+     "generation": "Je4AvVhL3RpXUKTqZJni",
+     "credits": 0
+    }
+   },
+   "silences": [
+    [
+     40.505,
+     2.0
+    ],
+    [
+     67.093,
+     2.3
+    ],
+    [
+     74.571,
+     2.1
+    ],
+    [
+     78.527,
+     0.9
+    ]
+   ]
+  },
+  {
+   "id": "03-capuchinos-de-noche",
+   "file": "03-capuchinos-de-noche.mp3",
+   "paragraphs": 5,
+   "fingerprint": "b7275bf5",
+   "duration": 51.278,
+   "starts": [
+    1.58,
+    3.98,
+    14.54,
+    31.42,
+    40.8
+   ],
+   "ends": [
+    3.34,
+    13.58,
+    30.7,
+    37.34,
+    49.52
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "voz con ambiente de noche, que se apaga desde «escucha el silencio de la plaza». Voz a -19 LUFS, ambiente y música atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "DjC6agIRhMSczYQiAt9L",
+    "generation": "qvNl6yUHMIZF16vzEJCx",
+    "credits": 655
+   },
+   "silences": [
+    [
+     36.317,
+     2.5
+    ]
+   ]
+  },
+  {
+   "id": "04-cierre",
+   "file": "04-cierre.mp3",
+   "paragraphs": 2,
+   "fingerprint": "bff89bc2",
+   "duration": 25.104,
+   "starts": [
+    1.66,
+    14.78
+   ],
+   "ends": [
+    14.46,
+    23.34
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "voz con ambiente de noche, que se apaga con la última frase. Voz a -19 LUFS, ambiente y música atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "UHF1spNjHNzDh1STc78u",
+    "generation": "nfNpiWrKrPspj2ZTX7Ze",
+    "credits": 303
+   }
+  }
+ ]
+}

@@ -12,7 +12,9 @@
 
 ### 3.1 · Hecho documentado · F1
 
-> Y ahora sí. Mira.
+🔊 **Ambiente:** noche en una calle estrecha del casco antiguo: brisa suave y la ciudad muy lejos. Muy bajo, debajo de toda la parada.
+
+> [softly] Y ahora sí. Mira.
 >
 > Esto es lo más parecido que queda a aquella Córdoba: una imagen en la calle y sus faroles encendidos en la oscuridad. Aquí no se los llevaron.
 >
@@ -23,6 +25,8 @@
 > Quédate un momento. [pause] Cuenta los faroles, si quieres. Y escucha el silencio de la plaza.
 >
 > Si has hecho la ruta «Lo que se cuenta y lo que se sabe», ya conoces la historia de este Cristo. Si no, es buena excusa para volver de día.
+
+🔊 **Ambiente:** se va apagando desde «escucha el silencio de la plaza», para que se oiga la plaza de verdad.
 
 ## Observación y alternativa
 

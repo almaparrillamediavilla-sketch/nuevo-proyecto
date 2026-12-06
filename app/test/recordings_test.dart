@@ -269,6 +269,36 @@ void main() {
       expect(clips[i].speechStart, greaterThan(clips[i - 1].speechEnd));
     }
   });
+
+  test('«A la luz de los faroles» está grabada entera y cuadra con sus guiones', () {
+    final faroles = loadRealRoute('faroles');
+    const dir = '../content/cities/cordoba/faroles/audio';
+    final m = jsonDecode(File('$dir/manifest.json').readAsStringSync()) as Map<String, Object?>;
+    const prefix = 'assets/content/audio/faroles--';
+    final r = Recordings.fromManifest(
+      m,
+      faroles,
+      asset: (file) => '$prefix$file',
+      available: {
+        for (final f in Directory(dir).listSync().whereType<File>())
+          '$prefix${f.uri.pathSegments.last}',
+      },
+    );
+    expect(r.skipped, isEmpty, reason: 'toda la ruta está grabada');
+    expect(r.complete, isTrue);
+    for (final paragraphs in Recordings.blocksOf(faroles).values) {
+      final clips = [for (final p in paragraphs) r.find(p)!.clip];
+      expect(clips.first.start, Duration.zero);
+      for (var i = 1; i < clips.length; i++) {
+        expect(clips[i].start, clips[i - 1].end);
+        expect(clips[i].start, greaterThan(clips[i - 1].speechEnd));
+        expect(clips[i].start, lessThan(clips[i].speechStart));
+      }
+      // El ambiente empieza antes que la voz y acaba después.
+      expect(clips.first.speechStart, greaterThan(const Duration(seconds: 1)));
+      expect(clips.last.end - clips.last.speechEnd, greaterThan(const Duration(seconds: 1)));
+    }
+  });
 }
 
 class _MuteNarrator extends FakeNarrator {

@@ -10,6 +10,8 @@
 
 ### 4.1 · Orientación
 
-> Aquí se apaga el paseo. Un farol demasiado alto. Una alcantarilla sin final y un fantasma que resultó ser un perro. Y una plaza que sigue encendiendo sus faroles cada noche.
+🔊 **Ambiente:** el de noche, muy bajo, que se apaga con la última frase.
+
+> [softly] Aquí se apaga el paseo. Un farol demasiado alto. Una alcantarilla sin final y un fantasma que resultó ser un perro. Y una plaza que sigue encendiendo sus faroles cada noche.
 >
 > Vuelve por calles iluminadas. [pause] Y si en alguna esquina oscura ves una hornacina vacía, ya sabes lo que hubo allí.

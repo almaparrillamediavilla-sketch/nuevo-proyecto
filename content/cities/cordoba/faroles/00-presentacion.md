@@ -10,6 +10,8 @@
 
 ### 0.1 · Orientación
 
+🔊 **Ambiente:** noche en una calle estrecha del casco antiguo: brisa suave y la ciudad muy lejos. Muy bajo, debajo de toda la parada.
+
 > [whispers] Baja un poco el volumen del mundo. Esta ruta es para la noche.
 >
 > Imagina Córdoba sin farolas. Ni una. Calles estrechas, negras, y de vez en cuando, en una esquina, una lucecita: un farol de aceite delante de la imagen de un santo, colgada en la pared.

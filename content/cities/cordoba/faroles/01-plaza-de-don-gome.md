@@ -12,7 +12,9 @@
 
 ### 1.1 · Hecho documentado · F1
 
-> Esta plaza, cuenta Ramírez de Arellano, era de noche uno de los sitios más tristes de Córdoba. Sin una luz.
+🔊 **Ambiente:** noche en una calle estrecha del casco antiguo: brisa suave y la ciudad muy lejos. Muy bajo, debajo de toda la parada.
+
+> [softly] Esta plaza, cuenta Ramírez de Arellano, era de noche uno de los sitios más tristes de Córdoba. Sin una luz.
 >
 > Así que un vecino importante, el marqués de Villaseca, quiso remediarlo a su manera: mandó poner en la fachada de su casa una imagen de san Rafael, con su farol.
 >
