@@ -13,13 +13,17 @@
 ### 1.1 · Hecho documentado · F1
 
 > Ramírez de Arellano conoció aquí una puerta con muchas vidas. Según él, ya la hubo en tiempos de los romanos. Los árabes la rehicieron en piedra, con dos columnas enormes a los lados y capiteles romanos reaprovechados. Tras la conquista castellana le pusieron arriba las armas de Castilla y los escudos de Córdoba.
->
+
+🔊 **Efecto:** tras «una puerta con muchas vidas», un libro viejo que se abre.
+
 > En el terremoto de 1755 quedó muy dañada, y la rehicieron, dice él, con una forma «raquítica».
 
 ### 1.2 · Hecho documentado · F1
 
 > Y en 1864 la derribaron por completo. ¿El motivo? [pause] Ensanchar la salida, porque por aquí pasaba muchísima gente, sobre todo en feria.
->
+
+🔊 **Efecto:** tras «la derribaron por completo», un derribo lejano: piedras y cascotes que caen.
+
 > No fue lo único. A la derecha, saliendo, había un torreón parecido al de la Malmuerta, unido a la muralla por un arco. Lo tiraron en 1821. Ramírez de Arellano lo resume con una frase que vale para todo este paseo: [slowly] «uno de los muchos monumentos que se han derribado en Córdoba en daño de las artes y la historia».
 >
 > La puerta que ves hoy no es aquella.

@@ -4,7 +4,7 @@ Una visita a Medina Azahara, la ciudad que mandó levantar el primer califa de C
 
 No se hace a pie desde el centro: se escucha dentro del conjunto arqueológico. La Mezquita, el puente y la Puerta del Puente están en [«De Corduba a Qurtuba»](../corduba-qurtuba/README.md); aquí no se repiten.
 
-**Estado:** guiones en `borrador`, sin revisar ni probar sobre el terreno. Sin grabar: hasta que se grabe, la app la lee con la voz del móvil. **Falta comprobar el recorrido de la visita**: qué partes están abiertas, en qué orden se pasa por ellas y si se puede usar el GPS dentro del recinto.
+**Estado:** guiones en `borrador`, sin revisar ni probar sobre el terreno. Grabada con ElevenLabs ([manifiesto de audio](audio/manifest.json)), con una ladera de olivos de fondo, el toque de capa, la excavación, un cincel, una fuente y música de asombro. Falta escucharla en un móvil y en el recinto. **Falta comprobar el recorrido de la visita**: qué partes están abiertas, en qué orden se pasa por ellas y si se puede usar el GPS dentro del recinto.
 
 ## Recorrido
 
@@ -21,7 +21,9 @@ Los tramos dependen del recorrido que marque el conjunto; se miden en la pasada 
 
 ## Voces
 
-Narra una voz con asombro contenido, que baja el tono en el final (D-03, por decidir). Sin personajes.
+Narra Mario, la voz provisional de Capas de la historia ([D-03](../../../../docs/development/technical-decisions.md#d-03-voz-de-las-narraciones--aceptada-2026-12-05-elevenlabs)), con asombro contenido, que baja el tono en el final. Sin personajes.
+
+Debajo suena, muy bajo, el campo abierto de la ladera. El paso de una capa a otra lo marca un toque grave y cálido, siempre el mismo en las rutas de Capas de la historia. Suenan una excavación y un cincel; una fuente acompaña a los embajadores, y la música de asombro, el nombre de la ciudad, la leyenda del mercurio y el final. En la parte del campo de concentración no suena nada más que el campo ([normas, §8.3](../../../../docs/content/editorial-guidelines.md#83-guion-sonoro-música-ambiente-efectos-y-diálogos)).
 
 ## Fuentes
 

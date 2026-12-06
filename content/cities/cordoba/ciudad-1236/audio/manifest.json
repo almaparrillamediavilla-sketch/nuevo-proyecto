@@ -1,0 +1,201 @@
+{
+ "voices": [
+  {
+   "provider": "ElevenLabs",
+   "model": "eleven_v4",
+   "role": "Narrador",
+   "name": "Mario - Warm and Deep Storyteller",
+   "voice_id": "8lbMAldPdNgaVy6tKwSs"
+  }
+ ],
+ "flow": "FrwvZgad6yupE4K8aaBC",
+ "generated": "2026-12-06",
+ "plan": "Creator (de pago)",
+ "credit": "Voz, música y efectos generados con ElevenLabs (elevenlabs.io)",
+ "mixer": "tools/audio/escena/ruta.py (plan: tools/audio/escena/planes/ciudad-1236.json)",
+ "sound": [
+  {
+   "piece": "Ambiente · día en el casco antiguo (20 s, en bucle)",
+   "id": "ulgur9l30iE38Atms6kw",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "el de las rutas de misterio, reutilizado",
+   "blocks": [
+    "00-presentacion",
+    "01-santa-marina",
+    "02-san-lorenzo",
+    "03-sinagoga",
+    "04-cierre"
+   ]
+  },
+  {
+   "piece": "Música · toque de capa",
+   "id": "yJ7bJDf4VyRrbDGESB85",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "el de «De Corduba a Qurtuba», reutilizado",
+   "blocks": [
+    "00-presentacion",
+    "02-san-lorenzo",
+    "03-sinagoga"
+   ]
+  },
+  {
+   "piece": "Efecto · campanada lejana",
+   "id": "Psy4CF0ch93713s1J9Yk",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "la de «Tesoros y enigmas», reutilizada",
+   "blocks": [
+    "01-santa-marina"
+   ]
+  },
+  {
+   "piece": "Música · asombro luminoso (60 s)",
+   "id": "wz2K4XyOKfFDoF8vBGoJ",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "la de «Tras el ángel custodio», reutilizada",
+   "blocks": [
+    "04-cierre"
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "id": "00-presentacion",
+   "file": "00-presentacion.mp3",
+   "paragraphs": 3,
+   "fingerprint": "3a9ab468",
+   "duration": 41.77,
+   "starts": [
+    2.5,
+    13.986,
+    30.1
+   ],
+   "ends": [
+    13.327,
+    29.506,
+    37.3
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "ambiente de día del casco antiguo de principio a fin; el toque de capa tras «Empezamos aquí», mientras el ambiente se va. Voz a -19 LUFS, ambiente y música atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "gatKGtwaNJyQICA90g0m",
+    "generation": "ieEM5NuMwjnpmh3NCs9m",
+    "credits": 480
+   }
+  },
+  {
+   "id": "01-santa-marina",
+   "file": "01-santa-marina.mp3",
+   "paragraphs": 5,
+   "fingerprint": "28b63d1c",
+   "duration": 64.47,
+   "starts": [
+    2.5,
+    21.74,
+    34.3,
+    42.908,
+    50.62
+   ],
+   "ends": [
+    17.94,
+    33.467,
+    41.308,
+    49.727,
+    62.7
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "ambiente de día de principio a fin; una campanada lejana tras «hacia 1241», en un silencio abierto. Voz a -19 LUFS, ambiente y efectos atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "lE3n7QqqHfb5p7xZrqwr",
+    "generation": "2r8SXwXQl72ErSsJCpp5",
+    "credits": 781
+   }
+  },
+  {
+   "id": "02-san-lorenzo",
+   "file": "02-san-lorenzo.mp3",
+   "paragraphs": 5,
+   "fingerprint": "a9cdd67a",
+   "duration": 69.93,
+   "starts": [
+    2.5,
+    10.82,
+    27.22,
+    33.491,
+    60.34
+   ],
+   "ends": [
+    10.013,
+    26.247,
+    32.793,
+    56.265,
+    68.18
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "ambiente de día de principio a fin; el toque de capa tras «pinturas del siglo catorce», en un silencio abierto. Voz a -19 LUFS, ambiente y música atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "CJAmF949wqb13ynPxCV1",
+    "generation": "yPYc89NIm52efQGxyLTd",
+    "credits": 854
+   }
+  },
+  {
+   "id": "03-sinagoga",
+   "file": "03-sinagoga.mp3",
+   "paragraphs": 5,
+   "fingerprint": "b9c1c262",
+   "duration": 58.88,
+   "starts": [
+    2.5,
+    9.256,
+    22.903,
+    35.063,
+    49.163
+   ],
+   "ends": [
+    8.279,
+    21.957,
+    34.469,
+    48.437,
+    54.42
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "ambiente de día de principio a fin; el toque de capa tras «Escondida detrás de un altar», mientras el ambiente se va. Voz a -19 LUFS, ambiente y música atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "HeYb69GRXMFXcqWCrRkH",
+    "generation": "0crggw7Hmps2Ejxq4zRu",
+    "credits": 723
+   }
+  },
+  {
+   "id": "04-cierre",
+   "file": "04-cierre.mp3",
+   "paragraphs": 2,
+   "fingerprint": "621cc071",
+   "duration": 29.309,
+   "starts": [
+    2.5,
+    14.18
+   ],
+   "ends": [
+    13.554,
+    24.34
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "ambiente de día de principio a fin y la música de asombro desde «1236 no borró la ciudad anterior» hasta el final. Voz a -19 LUFS, ambiente y música atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "lpmiKfpQAbgkoveo88Si",
+    "generation": "CDsC5PeHRk9CvcN7y2t7",
+    "credits": 301
+   }
+  }
+ ]
+}

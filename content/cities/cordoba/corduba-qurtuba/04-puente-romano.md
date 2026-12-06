@@ -12,8 +12,12 @@
 
 ### 4.1 · Recreación · F4
 
+🔊 **Ambiente:** el río, en todo el puente, en lugar del día de la ciudad.
+
 > [slowly] Imagina que llegas a Córdoba desde el sur, hace dos mil años. Por la vía que venía de Cádiz. Delante, el río. Y sobre el río, el único paso sin barca: este puente.
->
+
+🔊 **Efecto:** tras «la vía que venía de Cádiz», ruedas de carro y cascos de mulas, lejanos.
+
 > Durante veinte siglos fue el único puente de la ciudad. Hasta mediados del siglo veinte.
 
 ### 4.2 · Hecho documentado · F4
@@ -29,7 +33,9 @@
 > Mira ahora río abajo, hacia el Alcázar. Esa gran rueda es la noria del Molino de la Albolafia. Desde el siglo catorce aparece en el escudo de Córdoba.
 >
 > Y tiene su anécdota, con papeles. En 1492, la reina Isabel la Católica estaba enferma en el Alcázar, ahí al lado. El chirrido de la noria no la dejaba descansar. [whispers] Y mandó desmontarla. Hay un documento de 1508 en el Archivo Municipal que lo cuenta.
->
+
+🔊 **Efecto:** tras «no la dejaba descansar», el chirrido lento de una gran noria de madera.
+
 > La rueda que ves es una reconstrucción. Como casi todo en este paseo, es una capa más.
 
 ## Observación y alternativa

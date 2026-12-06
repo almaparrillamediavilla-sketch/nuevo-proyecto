@@ -19,7 +19,9 @@
 ### 1.2 · Hecho documentado · F2, F1
 
 > Y en 1559 cambió de oficio: se convirtió en batán. Ya no molía grano: unos mazos enormes de madera, movidos por el agua, golpeaban los paños para darles cuerpo. Imagina el ruido.
->
+
+🔊 **Efecto:** tras «Imagina el ruido», los mazos de un batán golpeando paños mojados.
+
 > Un molino depende del río para todo. Ramírez de Arellano cuenta que en 1683 no llovió durante un año entero. [pause] Los molinos se pararon, el pan empezó a faltar y el corregidor tuvo que mandar hacer molinos movidos por animales para que la ciudad no se quedara sin harina.
 >
 > Hoy el molino es un museo del agua.

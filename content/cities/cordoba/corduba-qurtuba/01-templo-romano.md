@@ -13,7 +13,9 @@
 ### 1.1 · Hecho documentado · F1
 
 > Mira hacia abajo. Esas columnas estuvieron enterradas hasta 1951. Las encontraron al ampliar el ayuntamiento, que tienes justo al lado.
->
+
+🔊 **Efecto:** tras «que tienes justo al lado», una excavación: paleta y pico sobre tierra y piedra.
+
 > Es un templo romano. Se empezó con el emperador Claudio, a mediados del siglo primero, y se terminó unos cuarenta años después, con Domiciano. Medía treinta y dos metros de largo y dieciséis de ancho.
 
 ### 1.2 · Hecho documentado · F1
@@ -21,6 +23,8 @@
 > Imagínatelo en lo alto de una gran plaza, de setenta y siete metros de ancho, en el borde de la ciudad. Para hacerle sitio derribaron casas y hasta un trozo de muralla. Era Corduba, Colonia Patricia: la capital de una provincia romana.
 >
 > [pause] Y luego, siglo a siglo, la ciudad lo fue tapando. Hasta que se olvidó de que estaba aquí.
+
+🎵 **Música:** tras «Hasta que se olvidó de que estaba aquí», el toque de capa.
 
 ### 1.3 · Interpretación · F1
 

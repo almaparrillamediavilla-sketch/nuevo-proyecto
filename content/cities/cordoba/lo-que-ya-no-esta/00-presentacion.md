@@ -10,6 +10,8 @@
 
 ### 0.1 · Orientación
 
+🔊 **Ambiente:** el día en el casco antiguo, muy bajo, en todo el paseo.
+
 > Este paseo va de huecos.
 >
 > Las ciudades no solo se construyen: también se derriban. Puertas que estorbaban, torres que nadie cuidó, murallas que se tiraron para que entrara el aire, o el tráfico.

@@ -17,7 +17,9 @@
 ### 2.2 · Hecho documentado · F1
 
 > Y aquí viene lo importante. La portada que ves no estaba así cuando la excavaron, en los años setenta. Se empezó a reconstruir en 1996, con su decoración. Se abrió al público en 2004.
->
+
+🔊 **Efecto:** tras «con su decoración», un cincel que labra piedra.
+
 > [pause] Así que lo que ves es dos cosas a la vez: una casa del siglo diez y una reconstrucción de finales del veinte.
 
 ## Observación y alternativa

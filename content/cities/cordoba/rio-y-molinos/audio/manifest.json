@@ -1,0 +1,269 @@
+{
+ "voices": [
+  {
+   "provider": "ElevenLabs",
+   "model": "eleven_v4",
+   "role": "Narrador",
+   "name": "Mario - Warm and Deep Storyteller",
+   "voice_id": "8lbMAldPdNgaVy6tKwSs"
+  }
+ ],
+ "flow": "FrwvZgad6yupE4K8aaBC",
+ "generated": "2026-12-06",
+ "plan": "Creator (de pago)",
+ "credit": "Voz, música y efectos generados con ElevenLabs (elevenlabs.io)",
+ "mixer": "tools/audio/escena/ruta.py (plan: tools/audio/escena/planes/rio-y-molinos.json)",
+ "sound": [
+  {
+   "piece": "Efecto · mazos de un batán",
+   "id": "YwwhOeIhkoUc4Gu1Hw6b",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 13.0,
+   "note": "generado al grabar la voz, con el plan Creator",
+   "blocks": [
+    "01-molino-de-martos"
+   ]
+  },
+  {
+   "piece": "Efecto · remos en el agua",
+   "id": "hZ1Yv49bElCMrXKsDzge",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 10.0,
+   "note": "generado al grabar la voz, con el plan Creator",
+   "blocks": [
+    "02-las-riadas"
+   ]
+  },
+  {
+   "piece": "Ambiente · lluvia de invierno sobre el río (12 s, en bucle)",
+   "id": "FEPozA0VDB9qD94O3tKf",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 40.0,
+   "note": "generado al grabar la voz, con el plan Creator",
+   "blocks": [
+    "02-las-riadas"
+   ]
+  },
+  {
+   "piece": "Efecto · arco de piedra que se hunde en el río",
+   "id": "RwLz93dl7XySFzMZyj1x",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 10.0,
+   "note": "generado al grabar la voz, con el plan Creator",
+   "blocks": [
+    "02-las-riadas"
+   ]
+  },
+  {
+   "piece": "Efecto · chapuzón",
+   "id": "Ayo5G6LCs9PczgriPWIB",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 7.0,
+   "note": "generado al grabar la voz, con el plan Creator",
+   "blocks": [
+    "03-el-puente"
+   ]
+  },
+  {
+   "piece": "Ambiente · río tranquilo (12 s, en bucle)",
+   "id": "LXRUjn64rNAfbq3CI4Yq",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "el de «Crónica negra», reutilizado",
+   "blocks": [
+    "00-presentacion",
+    "01-molino-de-martos",
+    "02-las-riadas",
+    "03-el-puente",
+    "04-albolafia",
+    "05-cierre"
+   ]
+  },
+  {
+   "piece": "Efecto · noria de madera",
+   "id": "q8TGHBOKXvDOLrNC1YAg",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "la de «De Corduba a Qurtuba», reutilizada",
+   "blocks": [
+    "04-albolafia"
+   ]
+  },
+  {
+   "piece": "Música · asombro luminoso (60 s)",
+   "id": "wz2K4XyOKfFDoF8vBGoJ",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "la de «Tras el ángel custodio», reutilizada",
+   "blocks": [
+    "05-cierre"
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "id": "00-presentacion",
+   "file": "00-presentacion.mp3",
+   "paragraphs": 3,
+   "fingerprint": "4b1311b5",
+   "duration": 30.433,
+   "starts": [
+    3.0,
+    7.08,
+    22.6
+   ],
+   "ends": [
+    6.185,
+    21.782,
+    28.68
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "el río de principio a fin. Voz a -19 LUFS, ambiente atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "kCbWMeaAAn3Qvvm9Gq1l",
+    "generation": "ecQmDMsxRutDPe6VgKtR",
+    "credits": 354
+   }
+  },
+  {
+   "id": "01-molino-de-martos",
+   "file": "01-molino-de-martos.mp3",
+   "paragraphs": 5,
+   "fingerprint": "5624986b",
+   "duration": 67.03,
+   "starts": [
+    2.5,
+    10.18,
+    24.74,
+    42.897,
+    62.62
+   ],
+   "ends": [
+    9.448,
+    24.072,
+    38.355,
+    61.785,
+    65.26
+   ],
+   "timing": "palabras de ElevenLabs Scribe, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "el río de principio a fin; los mazos del batán tras «Imagina el ruido», en un silencio abierto. Voz a -19 LUFS, ambiente y efectos atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "qQauOtFQxsNOcHpqVY41",
+    "generation": "KPhRT9hYjfGZI7cDs7nO",
+    "credits": 812
+   }
+  },
+  {
+   "id": "02-las-riadas",
+   "file": "02-las-riadas.mp3",
+   "paragraphs": 8,
+   "fingerprint": "77cf9673",
+   "duration": 94.589,
+   "starts": [
+    2.5,
+    6.441,
+    24.54,
+    37.313,
+    47.1,
+    61.804,
+    74.99,
+    82.14
+   ],
+   "ends": [
+    5.854,
+    23.579,
+    36.608,
+    46.134,
+    60.79,
+    73.927,
+    81.214,
+    92.82
+   ],
+   "timing": "palabras de ElevenLabs Scribe, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "el río de principio a fin; los remos tras «por esta calle anduvieron barcas», en un silencio abierto; lluvia de invierno desde «Imagina el invierno de 1683» hasta «El único puente de la ciudad», y el arco que se hunde tras «oyes un estruendo», en un silencio abierto. Voz a -19 LUFS, ambientes y efectos atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "WR6lmxkEsuxoA2fm9gc9",
+    "generation": "oV58PaBOJ8op7FXMNxwM",
+    "credits": 1079
+   }
+  },
+  {
+   "id": "03-el-puente",
+   "file": "03-el-puente.mp3",
+   "paragraphs": 3,
+   "fingerprint": "ebd3dc22",
+   "duration": 48.614,
+   "starts": [
+    2.5,
+    21.744,
+    32.443
+   ],
+   "ends": [
+    21.186,
+    31.619,
+    44.66
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "el río de principio a fin; un chapuzón tras «un baño que no esperaba», mientras el ambiente se va. Voz a -19 LUFS, ambiente y efectos atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "66ZuByZ4S02FH4gIeLZd",
+    "generation": "UsEa6kxYNzwshOad4LWF",
+    "credits": 609
+   }
+  },
+  {
+   "id": "04-albolafia",
+   "file": "04-albolafia.mp3",
+   "paragraphs": 4,
+   "fingerprint": "898b6805",
+   "duration": 44.931,
+   "starts": [
+    2.5,
+    10.54,
+    24.62,
+    37.1
+   ],
+   "ends": [
+    6.5,
+    23.943,
+    35.931,
+    43.18
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "el río de principio a fin; el chirrido de la noria tras «la de la Albolafia», en un silencio abierto. Voz a -19 LUFS, ambiente y efectos atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "iv3sMK2VZoS7lljhfwg6",
+    "generation": "u2SyKyqXk1FUE2k0vTLx",
+    "credits": 554
+   }
+  },
+  {
+   "id": "05-cierre",
+   "file": "05-cierre.mp3",
+   "paragraphs": 2,
+   "fingerprint": "69ead58a",
+   "duration": 27.141,
+   "starts": [
+    2.5,
+    16.212
+   ],
+   "ends": [
+    14.832,
+    22.18
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "el río de principio a fin y la música de asombro desde «Escucha el río otra vez» hasta el final. Voz a -19 LUFS, ambiente y música atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "QFuOQ3n9U4ZU33rJpVi9",
+    "generation": "Ru0miHOhlDbNqOqF2UTB",
+    "credits": 279
+   }
+  }
+ ]
+}

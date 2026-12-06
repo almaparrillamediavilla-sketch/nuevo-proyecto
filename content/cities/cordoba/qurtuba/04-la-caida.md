@@ -22,6 +22,8 @@
 >
 > Las excavaciones oficiales no empezaron hasta 1911.
 
+🔊 **Efecto:** tras «hasta 1911», la excavación.
+
 ### 4.3 · Hecho documentado · F1
 
 > [slowly] Y una cosa más, que también es historia de este sitio. En 1939, en una parte de estos terrenos, funcionó un campo de concentración franquista. Llegó a tener unos cuatro mil prisioneros. Desde entonces, la gente de aquí llama a esa zona la Suerte de los Prisioneros.

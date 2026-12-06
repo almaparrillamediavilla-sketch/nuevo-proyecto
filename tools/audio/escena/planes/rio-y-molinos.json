@@ -1,0 +1,179 @@
+{
+ "route": "rio-y-molinos",
+ "sources": {
+  "rio": {
+   "file": "amb_rio.mp3",
+   "level": -33,
+   "loop": true
+  },
+  "lluvia": {
+   "file": "lluvia.mp3",
+   "level": -31,
+   "loop": true
+  },
+  "asombro": {
+   "file": "musica_asombro.mp3",
+   "level": -34
+  },
+  "batan": {
+   "file": "batan.mp3",
+   "level": -27
+  },
+  "remos": {
+   "file": "remos.mp3",
+   "level": -27
+  },
+  "estruendo": {
+   "file": "estruendo.mp3",
+   "level": -25
+  },
+  "chapuzon": {
+   "file": "chapuzon.mp3",
+   "level": -26
+  },
+  "noria": {
+   "file": "noria.mp3",
+   "level": -27
+  }
+ },
+ "blocks": {
+  "00-presentacion": {
+   "lead": 3.0,
+   "beds": [
+    {
+     "src": "rio",
+     "from": "start",
+     "to": "end"
+    }
+   ]
+  },
+  "01-molino-de-martos": {
+   "lead": 2.5,
+   "beds": [
+    {
+     "src": "rio",
+     "from": "start",
+     "to": "end"
+    }
+   ],
+   "fx": [
+    {
+     "after": [
+      "ruido",
+      1
+     ],
+     "src": "batan",
+     "gap": 3.4
+    }
+   ]
+  },
+  "02-las-riadas": {
+   "lead": 2.5,
+   "beds": [
+    {
+     "src": "rio",
+     "from": "start",
+     "to": "end"
+    },
+    {
+     "src": "lluvia",
+     "from": {
+      "before": [
+       "Imagina",
+       1
+      ]
+     },
+     "to": {
+      "after": [
+       "ciudad",
+       2
+      ]
+     },
+     "fade_in": 2.5,
+     "fade_out": 3.0
+    }
+   ],
+   "fx": [
+    {
+     "after": [
+      "barcas",
+      1
+     ],
+     "src": "remos",
+     "gap": 2.6
+    },
+    {
+     "after": [
+      "estruendo",
+      1
+     ],
+     "src": "estruendo",
+     "gap": 2.6
+    }
+   ]
+  },
+  "03-el-puente": {
+   "lead": 2.5,
+   "tail": 4.0,
+   "beds": [
+    {
+     "src": "rio",
+     "from": "start",
+     "to": "end"
+    }
+   ],
+   "fx": [
+    {
+     "after": [
+      "esperaba",
+      1
+     ],
+     "src": "chapuzon",
+     "gap": 0
+    }
+   ]
+  },
+  "04-albolafia": {
+   "lead": 2.5,
+   "beds": [
+    {
+     "src": "rio",
+     "from": "start",
+     "to": "end"
+    }
+   ],
+   "fx": [
+    {
+     "after": [
+      "Albolafia",
+      1
+     ],
+     "src": "noria",
+     "gap": 3.4
+    }
+   ]
+  },
+  "05-cierre": {
+   "lead": 2.5,
+   "tail": 5.0,
+   "beds": [
+    {
+     "src": "rio",
+     "from": "start",
+     "to": "end"
+    },
+    {
+     "src": "asombro",
+     "from": {
+      "before": [
+       "Escucha",
+       1
+      ]
+     },
+     "to": "end",
+     "fade_in": 2.5
+    }
+   ]
+  }
+ }
+}

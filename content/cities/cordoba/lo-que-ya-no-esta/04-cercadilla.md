@@ -16,6 +16,8 @@
 >
 > En 1991, las obras de la nueva estación de tren sacaron a la luz algo que nadie esperaba encontrar así: un enorme complejo romano de finales del siglo tercero. Una galería en semicírculo de unos ciento cincuenta metros, salas, mosaicos.
 
+🔊 **Efecto:** tras «salas, mosaicos», una excavación: paleta y pico sobre tierra y piedra.
+
 ### 4.2 · Interpretación · F5, F6
 
 > ¿Qué era? La hipótesis más conocida dice que fue el palacio del emperador Maximiano, que estuvo en Hispania a finales de aquel siglo. Otros investigadores lo discuten. Lo que sí parece claro es que después se convirtió en un gran centro cristiano.

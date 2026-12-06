@@ -10,6 +10,8 @@
 
 ### 0.1 · Orientación
 
+🔊 **Ambiente:** el río, en todo el paseo, en lugar del día de la ciudad.
+
 > Escucha el río. [pause] Hoy parece tranquilo.
 >
 > Durante siglos, este río fue el motor de Córdoba: movía molinos que molían el trigo y golpeaban las telas. Fue su camino: por él bajaba madera hasta Sevilla. Y fue su amenaza: más de una vez se metió en la ciudad.

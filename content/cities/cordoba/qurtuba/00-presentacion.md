@@ -10,9 +10,13 @@
 
 ### 0.1 · Hecho documentado · F1
 
+🔊 **Ambiente:** campo abierto en la ladera: brisa entre olivos y pájaros, muy bajo, en toda la visita.
+
 > En el año 929, el emir de Córdoba, Abderramán Tercero, se proclamó califa. Y un califa, en el siglo diez, necesitaba algo más que un título. Necesitaba una ciudad nueva.
 >
 > Mandó levantarla aquí, a los pies de la sierra. Duró menos de ochenta años. Después pasó casi mil bajo tierra, y la gente la llamaba Córdoba la Vieja, sin saber muy bien qué era.
+
+🎵 **Música:** tras «sin saber muy bien qué era», el toque de capa: una nota grave y cálida que se abre y se apaga.
 
 ### 0.2 · Orientación
 

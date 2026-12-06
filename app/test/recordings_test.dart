@@ -297,6 +297,11 @@ void main() {
     ('navidad', 'Córdoba en Navidad'),
     ('guardianes-del-puente', 'Guardianes del puente'),
     ('manos', 'Manos de Córdoba'),
+    ('corduba-qurtuba', 'De Corduba a Qurtuba'),
+    ('qurtuba', 'Qurtuba, capital omeya'),
+    ('ciudad-1236', 'La ciudad después de 1236'),
+    ('lo-que-ya-no-esta', 'Lo que ya no está'),
+    ('rio-y-molinos', 'El río y sus molinos'),
   ]) {
     test('«$name» está grabada entera y cuadra con sus guiones', () {
       final route = loadRealRoute(key);

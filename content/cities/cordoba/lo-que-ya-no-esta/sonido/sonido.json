@@ -1,0 +1,23 @@
+{
+ "flow": "FrwvZgad6yupE4K8aaBC",
+ "generated": "2026-12-06",
+ "plan": "Creator (de pago)",
+ "credit": "Efectos generados con ElevenLabs (elevenlabs.io)",
+ "note": "El sonido nuevo de la ruta, generado al grabar la voz. El ambiente de día, el libro que se abre, el toque de capa, la excavación y la guitarra son los de otras rutas (sus fichas están en sus manifiestos y en sus sonido.json), reutilizados.",
+ "sound": [
+  {
+   "file": "derribo.mp3",
+   "piece": "Efecto · derribo lejano",
+   "id": "7Qg8DZuDT5Q64MCgaqcP",
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Distant demolition of an old stone gate: stones and rubble tumbling down and settling, dust, muffled and far away, no machinery, no voices, no music",
+   "duration": 3.48,
+   "loop": false,
+   "prompt_influence": 0.3,
+   "credits": 12.0,
+   "blocks": [
+    "01-puerta-de-gallegos"
+   ]
+  }
+ ]
+}

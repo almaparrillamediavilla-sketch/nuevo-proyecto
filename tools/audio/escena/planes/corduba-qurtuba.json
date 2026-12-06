@@ -1,0 +1,190 @@
+{
+ "route": "corduba-qurtuba",
+ "sources": {
+  "dia": {
+   "file": "amb_dia.mp3",
+   "level": -36,
+   "loop": true
+  },
+  "rio": {
+   "file": "amb_rio.mp3",
+   "level": -33,
+   "loop": true
+  },
+  "asombro": {
+   "file": "musica_asombro.mp3",
+   "level": -34
+  },
+  "capa": {
+   "file": "capa.mp3",
+   "level": -26
+  },
+  "excavacion": {
+   "file": "excavacion.mp3",
+   "level": -27
+  },
+  "campana": {
+   "file": "fx_campanas.mp3",
+   "level": -30
+  },
+  "carro": {
+   "file": "fx_carro.mp3",
+   "level": -30
+  },
+  "noria": {
+   "file": "noria.mp3",
+   "level": -27
+  }
+ },
+ "blocks": {
+  "00-presentacion": {
+   "lead": 2.5,
+   "tail": 4.5,
+   "beds": [
+    {
+     "src": "dia",
+     "from": "start",
+     "to": "end"
+    }
+   ],
+   "fx": [
+    {
+     "after": [
+      "calle",
+      1
+     ],
+     "src": "capa",
+     "gap": 0
+    }
+   ]
+  },
+  "01-templo-romano": {
+   "lead": 2.5,
+   "beds": [
+    {
+     "src": "dia",
+     "from": "start",
+     "to": "end"
+    }
+   ],
+   "fx": [
+    {
+     "after": [
+      "lado",
+      1
+     ],
+     "src": "excavacion",
+     "gap": 2.6
+    },
+    {
+     "after": [
+      "aquí",
+      1
+     ],
+     "src": "capa",
+     "gap": 3.2
+    }
+   ]
+  },
+  "02-mezquita-catedral": {
+   "lead": 2.5,
+   "tail": 6.0,
+   "beds": [
+    {
+     "src": "dia",
+     "from": "start",
+     "to": "end"
+    }
+   ],
+   "fx": [
+    {
+     "after": [
+      "capa",
+      1
+     ],
+     "src": "capa",
+     "gap": 3.2
+    },
+    {
+     "after": [
+      "torre",
+      2
+     ],
+     "src": "campana",
+     "gap": 0
+    }
+   ]
+  },
+  "03-puerta-del-puente": {
+   "lead": 2.5,
+   "tail": 4.5,
+   "beds": [
+    {
+     "src": "dia",
+     "from": "start",
+     "to": "end"
+    }
+   ],
+   "fx": [
+    {
+     "after": [
+      "capas",
+      2
+     ],
+     "src": "capa",
+     "gap": 0
+    }
+   ]
+  },
+  "04-puente-romano": {
+   "lead": 2.5,
+   "beds": [
+    {
+     "src": "rio",
+     "from": "start",
+     "to": "end"
+    }
+   ],
+   "fx": [
+    {
+     "after": [
+      "Cádiz",
+      1
+     ],
+     "src": "carro",
+     "gap": 3.0
+    },
+    {
+     "after": [
+      "descansar",
+      1
+     ],
+     "src": "noria",
+     "gap": 3.2
+    }
+   ]
+  },
+  "05-cierre": {
+   "lead": 2.5,
+   "tail": 5.0,
+   "beds": [
+    {
+     "src": "rio",
+     "from": "start",
+     "to": "end"
+    },
+    {
+     "src": "asombro",
+     "from": {
+      "before": [
+       "Ninguna",
+       1
+      ]
+     },
+     "to": "end",
+     "fade_in": 2.5
+    }
+   ]
+  }
+ }
+}

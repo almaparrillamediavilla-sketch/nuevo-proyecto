@@ -13,7 +13,9 @@
 ### 2.1 · Hecho documentado · F2
 
 > Segunda capa. Esta es la mezquita que convirtió a Qurtuba en una de las grandes ciudades de su tiempo.
->
+
+🎵 **Música:** tras «Segunda capa», el toque de capa.
+
 > La empezó Abderramán primero, un príncipe omeya que había escapado de la matanza de su familia en Damasco. Llegó aquí, fundó su propio emirato y, al final de su vida, en 785, mandó levantar la mezquita. Se hizo en menos de dos años.
 
 ### 2.2 · Interpretación · F2
@@ -24,9 +26,11 @@
 
 ### 2.3 · Hecho documentado · F2
 
-> La mezquita creció durante dos siglos y medio, ampliación tras ampliación. En 1236, cuando Fernando III tomó la ciudad, se consagró como iglesia. Y entre 1523 y 1607 se levantó en el centro una catedral renacentista.
+> La mezquita creció durante dos siglos y medio, ampliación tras ampliación. En 1236, cuando Fernando Tercero tomó la ciudad, se consagró como iglesia. Y entre 1523 y 1607 se levantó en el centro una catedral renacentista.
 >
-> Mira el campanario. Según se cree, dentro de él siguen los restos del alminar que mandó hacer Abderramán III. [whispers] Una torre dentro de otra torre.
+> Mira el campanario. Según se cree, dentro de él siguen los restos del alminar que mandó hacer Abderramán Tercero. [whispers] Una torre dentro de otra torre.
+
+🔊 **Efecto:** tras «Una torre dentro de otra torre», una campanada lejana.
 
 ## Observación y alternativa
 

@@ -1,0 +1,56 @@
+{
+ "flow": "FrwvZgad6yupE4K8aaBC",
+ "generated": "2026-12-06",
+ "plan": "Creator (de pago)",
+ "credit": "Efectos generados con ElevenLabs (elevenlabs.io)",
+ "note": "Los tres sonidos nuevos de la ruta, generados al grabar la voz. El toque de capa y la excavación son los de «De Corduba a Qurtuba» (sus fichas están en su sonido.json) y la música de asombro, la de las rutas de misterio, reutilizados.",
+ "sound": [
+  {
+   "file": "ladera.mp3",
+   "piece": "Ambiente · ladera de olivos (20 s, en bucle)",
+   "id": "CrvBTaNgIhQjsEKadX3d",
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Open hillside countryside in southern Spain on a calm sunny day: a gentle breeze through olive trees, distant birdsong, wide open space, no traffic, no insects, no voices, no music, seamless loop",
+   "duration": 20,
+   "loop": true,
+   "prompt_influence": 0.3,
+   "credits": 67.0,
+   "blocks": [
+    "00-presentacion",
+    "01-la-ciudad-brillante",
+    "02-casa-de-yafar",
+    "03-salon-rico",
+    "04-la-caida",
+    "05-cierre"
+   ]
+  },
+  {
+   "file": "cincel.mp3",
+   "piece": "Efecto · cincel sobre piedra",
+   "id": "bJYvYAVR4dD5JBmV1EO6",
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "A stonemason carving decorative limestone with a chisel and a wooden mallet: steady, careful, bright taps and small chips falling, outdoors, no voices, no music",
+   "duration": 3,
+   "loop": false,
+   "prompt_influence": 0.3,
+   "credits": 10.0,
+   "blocks": [
+    "02-casa-de-yafar"
+   ]
+  },
+  {
+   "file": "fuente.mp3",
+   "piece": "Ambiente · fuente de jardín (10 s, en bucle)",
+   "id": "HNSTyAVMcIhWUQ3Fwfcs",
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Gentle garden fountain: a soft stream of water falling into a still stone pool, calm quiet palace garden with faint birds, no voices, no music, seamless loop",
+   "duration": 10,
+   "loop": true,
+   "prompt_influence": 0.3,
+   "credits": 33.0,
+   "blocks": [
+    "03-salon-rico"
+   ]
+  }
+ ]
+}

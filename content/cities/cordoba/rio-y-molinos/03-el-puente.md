@@ -20,6 +20,8 @@
 >
 > En 1651, cuando se colocó la imagen de san Rafael que tienes en el puente, hubo fiesta en el agua. [pause] Y, dice el cronista, más de un mozo se dio un baño que no esperaba.
 
+🔊 **Efecto:** tras «un baño que no esperaba», un chapuzón.
+
 ## Observación y alternativa
 
 - **Qué mirar:** el río aguas abajo, la presa y los molinos. Quédate en la zona peatonal.

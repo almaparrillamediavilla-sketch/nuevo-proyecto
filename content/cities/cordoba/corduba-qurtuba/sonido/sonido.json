@@ -1,0 +1,54 @@
+{
+ "flow": "FrwvZgad6yupE4K8aaBC",
+ "generated": "2026-12-06",
+ "plan": "Creator (de pago)",
+ "credit": "Efectos generados con ElevenLabs (elevenlabs.io)",
+ "note": "Los tres sonidos nuevos de la ruta, generados al grabar la voz; el toque de capa, la excavación y la noria se reutilizan en las otras rutas de Capas de la historia. El ambiente de día, el río, la música de asombro, el carro y la campanada son los de las rutas de misterio (sus fichas están en sus manifiestos de audio), reutilizados.",
+ "sound": [
+  {
+   "file": "capa.mp3",
+   "piece": "Música · toque de capa",
+   "id": "yJ7bJDf4VyRrbDGESB85",
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "A deep, soft, resonant low tone that swells slowly like uncovering an ancient layer of stone, a warm low drone with a gentle airy shimmer on top, then fading out, calm and cinematic, no percussion, no voices",
+   "duration": 4,
+   "loop": false,
+   "prompt_influence": 0.3,
+   "credits": 13.0,
+   "blocks": [
+    "00-presentacion",
+    "01-templo-romano",
+    "02-mezquita-catedral",
+    "03-puerta-del-puente"
+   ]
+  },
+  {
+   "file": "excavacion.mp3",
+   "piece": "Efecto · excavación",
+   "id": "DAd76PAhK2fyHSA9UAHB",
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Archaeological dig outdoors: a small trowel and a hand pick scraping and tapping dry earth and stones, a few pebbles falling, calm and careful, no voices, no music",
+   "duration": 3,
+   "loop": false,
+   "prompt_influence": 0.3,
+   "credits": 10.0,
+   "blocks": [
+    "01-templo-romano"
+   ]
+  },
+  {
+   "file": "noria.mp3",
+   "piece": "Efecto · noria de madera",
+   "id": "q8TGHBOKXvDOLrNC1YAg",
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Large old wooden water wheel turning slowly on a river: deep wooden creaking and groaning of the axle, water pouring from its buckets, no voices, no music",
+   "duration": 4,
+   "loop": false,
+   "prompt_influence": 0.3,
+   "credits": 13.0,
+   "blocks": [
+    "04-puente-romano"
+   ]
+  }
+ ]
+}

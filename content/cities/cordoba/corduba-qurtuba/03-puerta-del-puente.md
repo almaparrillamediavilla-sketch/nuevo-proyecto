@@ -14,13 +14,15 @@
 
 > Esta puerta parece un arco de triunfo. Pero es una puerta de la muralla, y en realidad es tres puertas en el mismo sitio.
 >
-> Aquí hubo una romana, de tres vanos, a mediados del siglo primero. Luego, una andalusí: Bab al-Qantara, la puerta del Puente. Y la que ves se empezó en 1572, cuando la ciudad quiso estrenar una entrada a la altura de la visita de Felipe II, que había celebrado Cortes aquí dos años antes.
+> Aquí hubo una romana, de tres vanos, a mediados del siglo primero. Luego, una andalusí: Bab al-Qantara, la puerta del Puente. Y la que ves se empezó en 1572, cuando la ciudad quiso estrenar una entrada a la altura de la visita de Felipe Segundo, que había celebrado Cortes aquí dos años antes.
 
 ### 3.2 · Hecho documentado · F3
 
 > Un detalle para que te fijes. Rodéala. [pause] La cara que mira al río tiene su decoración y su inscripción. La que mira a la ciudad es una copia sin adornos, de 1928, cuando ya habían derribado las murallas de alrededor y la puerta se quedó sola.
 >
 > Hasta las capas tienen capas.
+
+🎵 **Música:** tras «Hasta las capas tienen capas», el toque de capa.
 
 ## Observación y alternativa
 

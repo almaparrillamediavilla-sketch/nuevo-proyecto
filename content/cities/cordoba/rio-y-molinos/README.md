@@ -2,7 +2,7 @@
 
 El Guadalquivir como motor, como amenaza y como camino, siguiendo la orilla desde el Molino de Martos hasta la noria de la Albolafia: molinos que cambiaron de oficio, riadas que llenaron de barcas las calles y un río por el que bajaba madera hasta Sevilla. Capas, tono de **asombro**, con tensión en las riadas ([normas, §8.2](../../../../docs/content/editorial-guidelines.md#82-contar-no-leer)).
 
-**Estado:** guiones en `borrador`, sin revisar ni probar sobre el terreno. Sin grabar: hasta que se grabe, la app la lee con la voz del móvil.
+**Estado:** guiones en `borrador`, sin revisar ni probar sobre el terreno. Grabada con ElevenLabs ([manifiesto de audio](audio/manifest.json)), con el río de fondo, el batán, remos, lluvia de invierno, el arco del puente que se hunde, un chapuzón, la noria y música de asombro al cierre. Falta escucharla en un móvil y en la orilla.
 
 ## Recorrido
 
@@ -19,7 +19,9 @@ Se camina por la orilla derecha, de este a oeste, unos veinte minutos del Molino
 
 ## Voces
 
-Narra una voz cálida (D-03, por decidir). En las riadas hay una escena recreada en segunda persona, sin personas reales.
+Narra Mario, la voz provisional de Capas de la historia ([D-03](../../../../docs/development/technical-decisions.md#d-03-voz-de-las-narraciones--aceptada-2026-12-05-elevenlabs)). En las riadas hay una escena recreada en segunda persona, sin personas reales.
+
+Debajo suena el río en todo el paseo. Suenan los mazos del batán, unos remos, la lluvia del invierno de 1683 y el estruendo lejano del arco del puente, un chapuzón en la fiesta y la noria de la Albolafia; la música de asombro acompaña el final ([normas, §8.3](../../../../docs/content/editorial-guidelines.md#83-guion-sonoro-música-ambiente-efectos-y-diálogos)).
 
 ## Fuentes
 

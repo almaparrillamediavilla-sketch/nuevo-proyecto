@@ -15,16 +15,22 @@
 > Mira la calle que sube desde aquí. Es la calle Lineros.
 >
 > En 1481, según los manuscritos que copió Ramírez de Arellano, por esta calle anduvieron barcas. Por Lineros, por la Curtiduría, por la Fuensanta y hasta la Puerta del Puente. El río se había metido en la ciudad.
->
+
+🔊 **Efecto:** tras «por esta calle anduvieron barcas», remos en el agua.
+
 > No fue la única vez. En 1618, otra vez barcas en Lineros. En 1626, el agua cubrió la plaza de las Cinco Calles, y sacaban los muebles de las casas en barca.
 
 ### 2.2 · Recreación · F1
+
+🔊 **Ambiente:** desde «Imagina el invierno de 1683» hasta «El único puente de la ciudad», lluvia de invierno sobre el río.
 
 > [slowly] Imagina el invierno de 1683. Llueve. Y llueve. Tres meses sin parar.
 >
 > El río sube hasta lo alto de los molinos de en medio. Baja. Vuelve a subir. Ves pasar por la corriente maderas, cruces arrancadas de un calvario, hasta una barca que el agua se ha llevado de algún sitio.
 >
 > [pause] Y el 22 de enero de 1684 oyes un estruendo: el río ha hundido un arco del puente. [whispers] El único puente de la ciudad.
+
+🔊 **Efecto:** tras «oyes un estruendo», el de un arco de piedra que se hunde en el río, lejano y apagado por la lluvia.
 
 ### 2.3 · Hecho documentado · F1
 

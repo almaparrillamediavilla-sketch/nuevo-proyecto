@@ -2,7 +2,7 @@
 
 Un paseo por el borde oeste de la ciudad buscando lo que se derribó: una puerta romana, árabe y castellana que se tiró en 1864 para que pasara más gente a la feria, una muralla que sí sigue en pie, otra puerta de la que ni las fuentes saben si es original y, como epílogo, el palacio romano que se destruyó en 1991 para hacer la estación del AVE. Capas, tono de **asombro con nostalgia** ([normas, §8.2](../../../../docs/content/editorial-guidelines.md#82-contar-no-leer)).
 
-**Estado:** guiones en `borrador`, sin revisar ni probar sobre el terreno. Sin grabar: hasta que se grabe, la app la lee con la voz del móvil.
+**Estado:** guiones en `borrador`, sin revisar ni probar sobre el terreno. Grabada con ElevenLabs ([manifiesto de audio](audio/manifest.json)), los dos cierres incluidos, con el ambiente de día del casco antiguo, un libro que se abre, un derribo lejano, el toque de capa, la excavación y una frase de guitarra. Falta escucharla en un móvil y en la calle.
 
 ## Recorrido
 
@@ -19,7 +19,9 @@ Las tres primeras paradas siguen la muralla oeste, de norte a sur, con unos diez
 
 ## Voces
 
-Narra una voz cálida (D-03, por decidir), con un punto de nostalgia. Sin personajes.
+Narra Mario, la voz provisional de Capas de la historia ([D-03](../../../../docs/development/technical-decisions.md#d-03-voz-de-las-narraciones--aceptada-2026-12-05-elevenlabs)), con un punto de nostalgia. Sin personajes.
+
+Debajo suena, muy bajo, el ambiente de día de las rutas de misterio. Un libro viejo se abre cuando habla el cronista; suenan un derribo lejano y una excavación; el toque de capa de estas rutas marca el enigma de la Puerta de Sevilla, y la frase de guitarra de «Manos de Córdoba» cierra el paseo ([normas, §8.3](../../../../docs/content/editorial-guidelines.md#83-guion-sonoro-música-ambiente-efectos-y-diálogos)).
 
 ## Fuentes
 

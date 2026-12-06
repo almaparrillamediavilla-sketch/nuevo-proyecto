@@ -13,7 +13,9 @@
 ### 1.1 · Hecho documentado · F1
 
 > Esta es una de las iglesias que en Córdoba llaman «fernandinas», por el rey que las mandó levantar. Y es, con la de la Magdalena, la más antigua. La consagró el primer obispo de la Córdoba castellana, Lope de Fitero, hacia 1241.
->
+
+🔊 **Efecto:** tras «hacia 1241», una campanada lejana.
+
 > Fíjate en la fachada: muros macizos, contrafuertes, una gran ventana redonda. Es un estilo de transición: ya gótico, con detalles mudéjares y todavía algo románico.
 
 ### 1.2 · Interpretación · F1

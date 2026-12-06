@@ -13,7 +13,9 @@
 ### 4.1 · Interpretación · F3
 
 > Y aquí está la noria más famosa del río, la de la Albolafia.
->
+
+🔊 **Efecto:** tras «la de la Albolafia», el chirrido lento de una gran noria de madera.
+
 > Su nombre es un pequeño misterio. Un arabista lo tradujo como «la de la buena suerte», o «la de la buena salud». Otro historiador pensó que venía de un nombre de persona, Abu-l-Afia: quizá quien la construyó.
 
 ### 4.2 · Hecho documentado · F3

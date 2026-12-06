@@ -21,8 +21,10 @@
 > En 1884 apareció además una lápida que recordaba la fundación de aquella mezquita.
 >
 > Y la iglesia guarda su propia sorpresa. En 1687 hubo un gran incendio, y para protegerlas se taparon las pinturas murales. Las cubrieron con bóvedas y yeso barroco. Así pasaron casi trescientos años. En 1963 una restauración quitó todo eso y aparecieron, debajo, pinturas del siglo catorce.
->
-> La torre es de 1555, obra de Hernán Ruiz II, el mismo arquitecto que trabajó en la catedral de la Mezquita.
+
+🎵 **Música:** tras «pinturas del siglo catorce», el toque de capa.
+
+> La torre es de 1555, obra de Hernán Ruiz Segundo, el mismo arquitecto que trabajó en la catedral de la Mezquita.
 
 ## Observación y alternativa
 

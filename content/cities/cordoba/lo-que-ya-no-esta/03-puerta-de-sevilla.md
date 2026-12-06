@@ -19,7 +19,9 @@
 ### 3.2 · Interpretación · F2, F4
 
 > Y aquí viene el enigma de hoy. [pause] ¿Es la puerta original?
->
+
+🎵 **Música:** tras «¿Es la puerta original?», el toque de capa: una nota grave y cálida que se abre y se apaga.
+
 > Una fuente la cuenta entre las tres puertas que conserva la ciudad. Otra dice que la original se demolió en 1865 y que lo que ves es una reconstrucción.
 >
 > No te vamos a dar una respuesta que no tenemos. Pero mírala con esa pregunta en la cabeza. [slowly] En un paseo sobre lo que ya no está, a lo mejor esta puerta está… solo a medias.

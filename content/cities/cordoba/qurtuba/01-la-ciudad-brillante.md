@@ -20,7 +20,11 @@
 
 > Mira a tu alrededor. Lo que ves excavado son unas diez hectáreas. La ciudad tenía ciento doce. [pause] Casi todo sigue enterrado, ahí delante.
 
+🔊 **Efecto:** tras «Casi todo sigue enterrado, ahí delante», una excavación: paleta y pico sobre tierra y piedra.
+
 ### 1.3 · Leyenda · F1
+
+🎵 **Música:** desde «Madinat al-Zahra», una música de asombro, muy baja, hasta el final de la parada.
 
 > ¿Y el nombre? Madinat al-Zahra. Una leyenda, que recoge un historiador árabe siglos después, dice que el califa la llamó así por su favorita, Azahara, y que a la entrada había una estatua de ella.
 >

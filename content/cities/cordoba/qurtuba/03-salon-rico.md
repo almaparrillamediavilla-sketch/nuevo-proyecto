@@ -16,9 +16,13 @@
 
 ### 3.2 · Interpretación · F1
 
+🔊 **Ambiente:** el agua de una fuente en un jardín, bajo la voz, hasta «se sintieran pequeños».
+
 > Los embajadores llegaban por un camino pensado para ellos, entre jardines y fuentes, con el valle a sus pies. Entraban. Y al fondo de la sala, sentado, rodeado de su corte, estaba el califa. [slowly] Todo, la luz, la piedra, la distancia, estaba hecho para que se sintieran pequeños.
 
 ### 3.3 · Leyenda · F1
+
+🎵 **Música:** desde «se sintieran pequeños» hasta «Solo existe en el texto», la música de asombro, muy baja.
 
 > Un historiador árabe cuenta que en uno de los palacios había una sala con un estanque de mercurio. El mercurio reflejaba la luz del sol, y la sala entera parecía moverse.
 >

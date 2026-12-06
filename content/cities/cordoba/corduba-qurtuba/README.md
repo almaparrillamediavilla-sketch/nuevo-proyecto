@@ -2,7 +2,7 @@
 
 Leer Córdoba por capas, de abajo arriba: un templo romano que apareció al ampliar el ayuntamiento, una mezquita levantada sobre una iglesia de la que casi no queda rastro, una puerta que es tres puertas, un puente romano que casi no es romano y una noria que una reina mandó parar. Capas, tono de **asombro** ([normas, §8.2](../../../../docs/content/editorial-guidelines.md#82-contar-no-leer)).
 
-**Estado:** guiones en `borrador`, sin revisar ni probar sobre el terreno. Todas las fuentes son orientativas: antes de pasar de `borrador` hay que contrastar cada fecha con la Guía Digital del Patrimonio Cultural de Andalucía (IAPH) o con estudios académicos. Sin grabar: hasta que se grabe, la app la lee con la voz del móvil.
+**Estado:** guiones en `borrador`, sin revisar ni probar sobre el terreno. Todas las fuentes son orientativas: antes de pasar de `borrador` hay que contrastar cada fecha con la Guía Digital del Patrimonio Cultural de Andalucía (IAPH) o con estudios académicos. Grabada con ElevenLabs ([manifiesto de audio](audio/manifest.json)), con el ambiente de día del casco antiguo, el río, la excavación, el toque de capa, una campanada, un carro con mulas, la noria y música de asombro al cierre. Falta escucharla en un móvil y en la calle.
 
 ## Recorrido
 
@@ -19,7 +19,9 @@ Del templo a la Mezquita-Catedral hay unos quince minutos a pie; el resto de par
 
 ## Voces
 
-Narra una voz cálida de asombro (D-03, por decidir). Sin personajes. En el puente hay una escena recreada en segunda persona, sin personas reales.
+Narra Mario, la voz provisional de Capas de la historia ([D-03](../../../../docs/development/technical-decisions.md#d-03-voz-de-las-narraciones--aceptada-2026-12-05-elevenlabs)), con asombro. Sin personajes. En el puente hay una escena recreada en segunda persona, sin personas reales.
+
+Debajo suena, muy bajo, el ambiente de día de las rutas de misterio, y en el puente, el río. El paso de una capa a otra lo marca un toque grave y cálido, siempre el mismo en las rutas de Capas de la historia. Suenan también una excavación, una campanada, un carro con mulas en la vía romana y la noria de la Albolafia, cuyo chirrido no dejaba descansar a la reina; la música de asombro acompaña el final ([normas, §8.3](../../../../docs/content/editorial-guidelines.md#83-guion-sonoro-música-ambiente-efectos-y-diálogos)).
 
 ## Fuentes
 

@@ -24,6 +24,8 @@
 >
 > La sinagoga había estado ahí todo el tiempo. [whispers] Escondida detrás de un altar.
 
+🎵 **Música:** tras «Escondida detrás de un altar», el toque de capa.
+
 ## Observación y alternativa
 
 - **Qué mirar:** la fachada y la calle Judíos. El interior se visita con horario; la ruta lo recomienda.
