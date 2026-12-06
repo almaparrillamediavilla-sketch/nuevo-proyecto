@@ -34,6 +34,10 @@ class RecordedNarrator implements Narrator {
   bool _fallbackReady = false;
   bool _fallbackActive = false;
 
+  /// Último trozo grabado que sonó: decide cuál suena si un texto está
+  /// grabado en más de un bloque.
+  RecordedClip? _last;
+
   @override
   Future<bool> init() async {
     _fallbackReady = await fallback.init();
@@ -42,7 +46,7 @@ class RecordedNarrator implements Narrator {
 
   @override
   Future<bool> speak(String text, {void Function(int offset)? onProgress}) async {
-    final hit = recordings.find(text);
+    final hit = recordings.find(text, after: _last);
     if (hit == null) {
       await player.stop();
       if (!_fallbackReady) return false;
@@ -53,7 +57,7 @@ class RecordedNarrator implements Narrator {
       _fallbackActive = false;
       await fallback.stop();
     }
-    final clip = hit.clip;
+    final clip = _last = hit.clip;
     final length = clip.text.length;
     final speech = clip.speechEnd - clip.speechStart;
     final from = hit.skip == 0 ? clip.start : clip.speechStart + speech * (hit.skip / length);

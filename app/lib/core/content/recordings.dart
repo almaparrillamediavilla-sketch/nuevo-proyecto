@@ -36,7 +36,9 @@ class Recordings {
 
   static const empty = Recordings._({}, complete: false, skipped: {});
 
-  final Map<String, RecordedClip> _byText;
+  /// Grabaciones de cada texto: más de una si el mismo párrafo está en varios
+  /// bloques (como «Hasta aquí, la escena.»).
+  final Map<String, List<RecordedClip>> _byText;
 
   /// Todos los bloques de la ruta tienen grabación válida.
   final bool complete;
@@ -48,20 +50,38 @@ class Recordings {
   final String? credit;
 
   bool get isEmpty => _byText.isEmpty;
+
+  /// Párrafos distintos que tienen grabación.
   int get clipCount => _byText.length;
 
   /// Grabación de [text]: el párrafo entero o su final (al reanudar a mitad de
   /// párrafo). `skip` es el número de caracteres del principio que se saltan.
-  ({RecordedClip clip, int skip})? find(String text) {
+  /// Si el texto está grabado en más de un bloque, se elige la que sigue a
+  /// [after], el último trozo que sonó: la que empieza donde acabó o, si no,
+  /// una del mismo archivo.
+  ({RecordedClip clip, int skip})? find(String text, {RecordedClip? after}) {
     final exact = _byText[text];
-    if (exact != null) return (clip: exact, skip: 0);
+    if (exact != null) return (clip: _pick(exact, after), skip: 0);
     if (text.isEmpty) return null;
-    for (final c in _byText.values) {
-      if (c.text.length > text.length && c.text.endsWith(text)) {
-        return (clip: c, skip: c.text.length - text.length);
-      }
+    final partial = [
+      for (final clips in _byText.values)
+        for (final c in clips)
+          if (c.text.length > text.length && c.text.endsWith(text)) c,
+    ];
+    if (partial.isEmpty) return null;
+    final clip = _pick(partial, after);
+    return (clip: clip, skip: clip.text.length - text.length);
+  }
+
+  static RecordedClip _pick(List<RecordedClip> clips, RecordedClip? after) {
+    if (clips.length == 1 || after == null) return clips.first;
+    RecordedClip? sameFile;
+    for (final c in clips) {
+      if (c.asset != after.asset) continue;
+      if (c.start == after.end) return c;
+      sameFile ??= c;
     }
-    return null;
+    return sameFile ?? clips.first;
   }
 
   /// Bloques grabados de la ruta, en el orden en que se generaron.
@@ -99,7 +119,7 @@ class Recordings {
     required Set<String> available,
   }) {
     final expected = blocksOf(route);
-    final byText = <String, RecordedClip>{};
+    final byText = <String, List<RecordedClip>>{};
     final skipped = <String, String>{};
     final valid = <String>{};
     for (final raw in (manifest['blocks'] as List? ?? const [])) {
@@ -134,13 +154,15 @@ class Recordings {
       }
 
       for (var i = 0; i < n; i++) {
-        byText[paragraphs[i]] = RecordedClip(
-          text: paragraphs[i],
-          asset: path,
-          start: cut(i),
-          end: cut(i + 1),
-          speechStart: starts![i],
-          speechEnd: ends![i],
+        (byText[paragraphs[i]] ??= []).add(
+          RecordedClip(
+            text: paragraphs[i],
+            asset: path,
+            start: cut(i),
+            end: cut(i + 1),
+            speechStart: starts![i],
+            speechEnd: ends![i],
+          ),
         );
       }
       valid.add(id);

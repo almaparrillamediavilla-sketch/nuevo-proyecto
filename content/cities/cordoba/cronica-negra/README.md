@@ -2,7 +2,7 @@
 
 Dos casos reales de Córdoba, con nombre y apellidos: el crimen de los comendadores (hacia 1448) y el inquisidor Lucero (1500-1508). Misterio, tono de **tensión** ([normas, §8.2](../../../../docs/content/editorial-guidelines.md#82-contar-no-leer)).
 
-**Estado:** guiones en `borrador`, sin revisar ni probar sobre el terreno. Cada parada termina con sus comprobaciones pendientes. Sin grabar: hasta que se grabe, la app la lee con la voz del móvil.
+**Estado:** guiones en `borrador`, sin revisar ni probar sobre el terreno. Cada parada termina con sus comprobaciones pendientes. Grabada con ElevenLabs ([manifiesto de audio](audio/manifest.json)), con la cuerda grave de la leyenda del Potro y, en el Alcázar y la Puerta del Río, ambientes y efectos.
 
 **Aviso de contenido:** violencia contra una mujer, persecución religiosa y condenas a la hoguera. Recomendada a partir de 14 años ([normas, §7](../../../../docs/content/editorial-guidelines.md#7-crónica-negra-y-temas-sensibles)).
 
