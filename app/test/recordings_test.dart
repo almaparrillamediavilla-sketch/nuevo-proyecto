@@ -296,6 +296,7 @@ void main() {
     ('mayo', 'Mayo: cruces, patios y feria'),
     ('navidad', 'Córdoba en Navidad'),
     ('guardianes-del-puente', 'Guardianes del puente'),
+    ('manos', 'Manos de Córdoba'),
   ]) {
     test('«$name» está grabada entera y cuadra con sus guiones', () {
       final route = loadRealRoute(key);

@@ -13,7 +13,9 @@
 ### 1.1 · Hecho documentado · F1
 
 > Hace siglo y medio, este barrio era de gente que trabajaba con las manos. Lo cuenta Ramírez de Arellano: aquí vivían casi todos los plateros de Córdoba, había fábricas de curtidos, talleres de guarnicioneros.
->
+
+🔊 **Efecto:** tras «talleres de guarnicioneros», un taller de cuero: un mazo de madera sobre la piel y una cuchilla que corta.
+
 > Y esa calle que desemboca aquí se llama de las Badanas. Por las badanas, pieles curtidas de oveja o carnero, que se vendían en ella.
 
 ### 1.2 · Hecho documentado · F2

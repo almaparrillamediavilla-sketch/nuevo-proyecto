@@ -109,8 +109,10 @@ class ContentRepository {
     stops.sort((a, b) => a.key.compareTo(b.key));
     final closingStop = parser.parseStop('$key/${closing.key}', closing.value);
     final segments = closingStop.segments;
+    // Un cierre con dos versiones trae la corta rotulada «sin …». Lo demás
+    // es el cierre entero, aunque sean varios apartados (el de «Manos»).
     final short = segments.where((s) => s.label.toLowerCase().contains('sin ')).firstOrNull;
-    final full = segments.firstWhere((s) => s != short);
+    final full = _joined([for (final s in segments) if (s != short) s]);
     return RouteContent(
       key: key,
       title: parser.parseRouteTitle(readme),
@@ -123,3 +125,20 @@ class ContentRepository {
     );
   }
 }
+
+/// Varios apartados seguidos como uno solo: sus párrafos en orden y sus
+/// naturalezas.
+Segment _joined(List<Segment> parts) => parts.length == 1
+    ? parts.first
+    : Segment(
+        id: parts.first.id,
+        label: parts.map((s) => s.label).join(' + '),
+        natures: {for (final s in parts) ...s.natures}.toList(),
+        paragraphs: [for (final s in parts) ...s.paragraphs],
+        speakers: parts.every((s) => s.speakers.isEmpty)
+            ? const []
+            : [
+                for (final s in parts)
+                  for (var i = 0; i < s.paragraphs.length; i++) s.speakerOf(i),
+              ],
+      );

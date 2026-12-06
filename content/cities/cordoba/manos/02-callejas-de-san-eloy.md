@@ -19,10 +19,14 @@
 ### 2.2 · Hecho documentado · F1
 
 > A finales del siglo dieciocho, los plateros de Córdoba tenían doscientos setenta talleres. [pause] Doscientos setenta.
->
+
+🔊 **Efecto:** tras el segundo «Doscientos setenta», el martilleo fino de un platero sobre la plata.
+
 > Había también fábricas de botones, de papel, de cuchillos, de espadas, seis talleres de guitarras. Y cerca de trescientos telares de seda.
 
 ### 2.3 · Interpretación · F1
+
+🎵 **Música:** tras «Muchos otros, no», una frase corta de guitarra española, nostálgica, que se apaga.
 
 > Un siglo después, Ramírez de Arellano hacía balance, y no le salía bien: decía que, quitando alguna novedad como las cerillas, no había un oficio que no hubiera decaído. [slowly] La plata aguantó. Muchos otros, no.
 

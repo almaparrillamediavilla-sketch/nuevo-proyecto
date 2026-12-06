@@ -102,6 +102,15 @@ void main() {
     expect(f4.citation, isNot(contains('](')));
   });
 
+  test('un cierre de varios apartados se dice entero', () {
+    final manos = loadRealRoute('manos');
+    expect(identical(manos.closingFull, manos.closingShort), isTrue);
+    expect(manos.closingFull.paragraphs, hasLength(3));
+    expect(manos.closingFull.paragraphs.first, startsWith('Una última palabra'));
+    expect(manos.closingFull.paragraphs.last, startsWith('Aquí termina el paseo'));
+    expect(manos.closingFull.seals, [Nature.documented]);
+  });
+
   test('la duración total ronda los 10 minutos', () {
     expect(route.totalDuration.inMinutes, inInclusiveRange(9, 10));
   });

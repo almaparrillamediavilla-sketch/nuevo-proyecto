@@ -4,7 +4,7 @@ Un paseo por la Ajerquía, la parte baja y artesana de la ciudad, siguiendo los 
 
 La calle del Hilete, donde se hacía el hilo para la filigrana, está en [«Poetas en la calle»](../poetas/02-calle-juan-de-mena.md); aquí no se repite.
 
-**Estado:** guiones en `borrador`, sin revisar ni probar sobre el terreno. Sin grabar: hasta que se grabe, la app la lee con la voz del móvil.
+**Estado:** guiones en `borrador`, sin revisar ni probar sobre el terreno. Grabada con ElevenLabs ([manifiesto de audio](audio/manifest.json)), con el ambiente de día del casco antiguo, el taller de cuero, el martillo de platero, el esparto, la máquina de tundir y una frase de guitarra. Falta escucharla en un móvil y en la calle.
 
 ## Recorrido
 
@@ -20,7 +20,9 @@ Tramos de unos 5 a 8 minutos, estimados sobre el mapa. Se miden en la pasada de 
 
 ## Voces
 
-Narra una voz cercana, de barrio (D-03, por decidir). Sin personajes.
+Narra Carmelo, como en «Tabernas y mercados» ([D-03](../../../../docs/development/technical-decisions.md#d-03-voz-de-las-narraciones--aceptada-2026-12-05-elevenlabs)). Sin personajes.
+
+Debajo suena, muy bajo, el ambiente de día de las rutas de misterio. Cada oficio tiene su sonido: el taller de cuero, el martilleo del platero, el esparto que se trenza y la máquina de tundir. Una frase corta de guitarra, nostálgica, cierra San Eloy y el paseo ([normas, §8.3](../../../../docs/content/editorial-guidelines.md#83-guion-sonoro-música-ambiente-efectos-y-diálogos)).
 
 ## Fuentes
 

@@ -14,11 +14,15 @@
 
 > Esta calle, empinada y con curvas, lleva al mercado de la Corredera, y siempre ha sido de comercio, sobre todo de telas. En su parte más estrecha se vendían objetos de esparto: cestas, esteras, sogas. Por eso la llamaron la Espartería.
 
+🔊 **Efecto:** tras «la llamaron la Espartería», unas manos que trenzan esparto seco.
+
 ### 3.2 · Hecho documentado · F1
 
 > En 1868, con la revolución, el ayuntamiento le cambió el nombre y se la dedicó a un marino, Juan Topete. ¿Y qué pasó? Ramírez de Arellano lo cuenta pocos años después: [pause] casi todos los cordobeses le seguían diciendo la Espartería.
 
 ### 3.3 · Hecho documentado · F1
+
+🔊 **Efecto:** tras «más rápido y más barato», el traqueteo de una máquina de tundir del siglo XIX.
 
 > Muy cerca había otra calle con nombre de oficio: la de los tundidores, que recortaban el pelo de los paños para dejarlos lisos. Ya en el siglo diecinueve, dice el cronista, eso lo hacían las máquinas, más rápido y más barato.
 

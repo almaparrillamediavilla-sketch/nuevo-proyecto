@@ -16,6 +16,8 @@
 
 ### 4.2 · Orientación
 
+🎵 **Música:** tras «esconde unas manos», la frase de guitarra de San Eloy.
+
 > Aquí termina el paseo. [pause] La próxima vez que leas el nombre de una calle, mira si esconde unas manos.
 
 ## Pendiente de verificar antes de grabar

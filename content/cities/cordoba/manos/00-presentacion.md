@@ -10,6 +10,8 @@
 
 ### 0.1 · Orientación
 
+🔊 **Ambiente:** el de día del casco antiguo, el de las rutas de misterio. Muy bajo, debajo de todas las paradas.
+
 > Las calles de Córdoba guardan oficios en sus nombres. Algunos siguen vivos. Otros ya solo están en el rótulo, o en la memoria de quien lo dice.
 >
 > Este paseo va de manos: de las que curtían pieles, tejían esparto o labraban plata. Y de dos palabras que nacieron aquí y que hoy se dicen en medio mundo.
