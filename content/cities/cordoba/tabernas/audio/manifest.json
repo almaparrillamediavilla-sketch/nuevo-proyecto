@@ -35,6 +35,29 @@
  "credit": "Voz, música y efectos generados con ElevenLabs (elevenlabs.io)",
  "blocks": [
   {
+   "id": "00-presentacion",
+   "file": "00-presentacion.mp3",
+   "paragraphs": 2,
+   "fingerprint": "3ebb73bb",
+   "duration": 21.159,
+   "starts": [
+    0,
+    11.2
+   ],
+   "ends": [
+    10.56,
+    21.2
+   ],
+   "timing": "palabras de ElevenLabs",
+   "voice": "Narrador",
+   "mix": "solo voz, normalizada a -17 LUFS",
+   "elevenlabs": {
+    "session": "g7LzTM6R0zx5nBNeZKBX",
+    "generation": "agx9GuSyQatNMs3UYIsN",
+    "credits": 296
+   }
+  },
+  {
    "id": "01-posada-del-potro",
    "file": "01-posada-del-potro.mp3",
    "paragraphs": 24,
@@ -256,6 +279,85 @@
       "credits": 26.7
      }
     ]
+   }
+  },
+  {
+   "id": "02-la-corredera",
+   "file": "02-la-corredera.mp3",
+   "paragraphs": 5,
+   "fingerprint": "4e0926b9",
+   "duration": 98.273,
+   "starts": [
+    0,
+    24.64,
+    43.44,
+    62,
+    76.32
+   ],
+   "ends": [
+    23.6,
+    42.48,
+    60.72,
+    75.44,
+    98.32
+   ],
+   "timing": "palabras de ElevenLabs (Scribe)",
+   "voice": "Narrador",
+   "mix": "solo voz, normalizada a -17 LUFS",
+   "elevenlabs": {
+    "session": "P0jpGrENQFXB3FhdfCBB",
+    "generation": "fmYT8uVsXS31ocbxKXPH",
+    "credits": 1135
+   }
+  },
+  {
+   "id": "03-mercado-sanchez-pena",
+   "file": "03-mercado-sanchez-pena.mp3",
+   "paragraphs": 4,
+   "fingerprint": "185f10ac",
+   "duration": 48.588,
+   "starts": [
+    0,
+    14.16,
+    28.72,
+    34.56
+   ],
+   "ends": [
+    13.52,
+    28.4,
+    34,
+    48.64
+   ],
+   "timing": "palabras de ElevenLabs",
+   "voice": "Narrador",
+   "mix": "solo voz, normalizada a -17 LUFS",
+   "elevenlabs": {
+    "session": "He6CjTNX7bjPGXlhLHvi",
+    "generation": "oGq7xpgcW5YxWlPeAJ1r",
+    "credits": 572
+   }
+  },
+  {
+   "id": "04-cierre",
+   "file": "04-cierre.mp3",
+   "paragraphs": 2,
+   "fingerprint": "f0295973",
+   "duration": 22.439,
+   "starts": [
+    0,
+    13.6
+   ],
+   "ends": [
+    12.507,
+    22.48
+   ],
+   "timing": "palabras de ElevenLabs",
+   "voice": "Narrador",
+   "mix": "solo voz, normalizada a -17 LUFS",
+   "elevenlabs": {
+    "session": "VWkMCr2w1jdHiKtKQ4ca",
+    "generation": "wVrDpobRnjlrWkMb05TD",
+    "credits": 288
    }
   }
  ]

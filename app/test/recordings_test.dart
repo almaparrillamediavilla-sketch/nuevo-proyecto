@@ -6,6 +6,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ruta_app/core/content/recordings.dart';
 import 'package:ruta_app/core/services/recorded_narrator.dart';
 
+import 'package:ruta_app/core/app_state.dart';
+
+import 'catalog_test.dart' show loadRealCatalog;
 import 'content_test.dart' show loadRealRoute;
 import 'tour_controller_test.dart' show FakeNarrator;
 
@@ -221,7 +224,7 @@ void main() {
     });
   });
 
-  test('la muestra teatral de la posada del Potro cuadra con su guion', () {
+  test('«Tabernas y mercados» está grabada entera y cuadra con sus guiones', () {
     final tabernas = loadRealRoute('tabernas');
     final m = jsonDecode(
       File('../content/cities/cordoba/tabernas/audio/manifest.json').readAsStringSync(),
@@ -231,12 +234,32 @@ void main() {
       m,
       tabernas,
       asset: (file) => '$prefix$file',
-      available: {'${prefix}01-posada-del-potro.mp3'},
+      available: {
+        for (final b in m['blocks'] as List) '$prefix${(b as Map<String, Object?>)['file']}',
+      },
     );
     final potro = Recordings.blocksOf(tabernas)['01-posada-del-potro']!;
-    expect(r.skipped.containsKey('01-posada-del-potro'), isFalse, reason: '${r.skipped}');
-    expect(r.clipCount, potro.length);
-    expect(r.complete, isFalse);
+    final tabernasEntry = loadRealCatalog().playable.firstWhere((e) => e.scripts == 'tabernas');
+    expect(r.skipped, isEmpty, reason: 'toda la ruta está grabada');
+    expect(r.complete, isTrue);
+    expect(
+      LoadedRoute(entry: tabernasEntry, content: tabernas, recordings: r).voiceNote,
+      contains('toda la ruta'),
+    );
+    final partial = Recordings.fromManifest(
+      m,
+      tabernas,
+      asset: (file) => '$prefix$file',
+      available: {'${prefix}01-posada-del-potro.mp3'},
+    );
+    expect(
+      LoadedRoute(entry: tabernasEntry, content: tabernas, recordings: partial).voiceNote,
+      startsWith('hay voz grabada en 1 de 5 partes'),
+    );
+    expect(
+      LoadedRoute(entry: tabernasEntry, content: tabernas).voiceNote,
+      contains('todavía no hay voz grabada'),
+    );
     expect(r.credit, contains('ElevenLabs'));
     // Los cortes van seguidos: el audio entero, sin huecos ni solapes.
     final clips = [for (final p in potro) r.find(p)!.clip];

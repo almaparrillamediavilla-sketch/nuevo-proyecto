@@ -314,7 +314,8 @@ class _FeaturedCard extends StatelessWidget {
               const SizedBox(height: 12),
               Text(
                 '${content.stops.length} PARADAS · '
-                '${formatMinutes(content.totalDuration).toUpperCase()} DE AUDIO · A PIE',
+                '${formatMinutes(content.totalDuration).toUpperCase()} DE AUDIO · A PIE'
+                '${route.recordings.complete ? ' · VOZ GRABADA' : ''}',
                 style: Theme.of(context).textTheme.labelSmall,
               ),
               const SizedBox(height: 10),

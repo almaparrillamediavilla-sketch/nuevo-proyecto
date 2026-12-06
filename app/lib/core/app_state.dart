@@ -18,6 +18,15 @@ class LoadedRoute {
   final RouteEntry entry;
   final RouteContent content;
   final Recordings recordings;
+
+  /// Cuánta voz grabada tiene la ruta, para decirlo en su ficha.
+  String get voiceNote {
+    if (recordings.isEmpty) return 'todavía no hay voz grabada; la lee la voz del propio móvil.';
+    if (recordings.complete) return 'toda la ruta tiene voz grabada, provisional.';
+    final total = Recordings.blocksOf(content).length;
+    final done = total - recordings.skipped.length;
+    return 'hay voz grabada en $done de $total partes; el resto lo lee la voz del propio móvil.';
+  }
 }
 
 /// Estado compartido por las pestañas: el catálogo, las rutas cargadas y lo

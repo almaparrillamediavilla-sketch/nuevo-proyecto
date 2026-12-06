@@ -87,13 +87,7 @@ class RouteDetailPage extends StatelessWidget {
                 _Notice(
                   icon: Icons.science_outlined,
                   color: AppColors.papel,
-                  text: route.recordings.isEmpty
-                      ? 'Versión de prueba: los guiones están en borrador y '
-                            'todavía no hay voz grabada; la lee la voz del '
-                            'propio móvil.'
-                      : 'Versión de prueba: los guiones están en borrador. La '
-                            'voz grabada es provisional y lo que todavía no '
-                            'está grabado lo lee la voz del propio móvil.',
+                  text: 'Versión de prueba: los guiones están en borrador; ${route.voiceNote}',
                 ),
                 const SizedBox(height: 24),
                 Text('Cada parte del audio lleva su sello', style: text.titleMedium),
