@@ -38,6 +38,6 @@ flutter test
 flutter build apk --release --split-per-abi   # el que se instala es app-arm64-v8a-release.apk
 ```
 
-Compila siempre con `--split-per-abi`: los APK repartidos desde la 0.3.1 son por arquitectura y su número de versión interno lleva sumado 2000 en arm64 (0.5.0 = 2006). Un APK universal queda por debajo (0.5.1 = 7) y Android no lo instala encima: se queda en «Preparando la aplicación».
+Compila siempre con `--split-per-abi`: los APK que se reparten son por arquitectura y su número de versión interno lleva sumado 2000 en arm64 (0.5.0 = 2006). Un APK universal queda por debajo (0.5.1 = 7) y Android no lo instala encima: se queda en «Preparando la aplicación».
 
 Capturas de todas las pantallas: `SCREENSHOTS_DIR=/ruta flutter test test/screenshots_test.dart`.
