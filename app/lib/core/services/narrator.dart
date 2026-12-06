@@ -15,6 +15,11 @@ abstract interface class Narrator {
   /// falló. [onProgress] recibe la posición del carácter que se está leyendo.
   Future<bool> speak(String text, {void Function(int offset)? onProgress});
 
+  /// [text] suena de una grabación que ya trae sus pausas, su música y su
+  /// ambiente: entre dos párrafos así no se añade silencio, para que el
+  /// sonido siga sin cortes.
+  bool hasOwnPauses(String text);
+
   Future<void> stop();
 }
 
@@ -71,6 +76,9 @@ class DeviceNarrator implements Narrator {
     if (result != 1) _finish(false);
     return completer.future;
   }
+
+  @override
+  bool hasOwnPauses(String text) => false;
 
   @override
   Future<void> stop() async {

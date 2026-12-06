@@ -11,9 +11,12 @@ import 'package:trigger_engine/trigger_engine.dart';
 import 'content_test.dart' show loadRealRoute;
 
 class FakeNarrator implements Narrator {
-  FakeNarrator({this.autoComplete = true});
+  FakeNarrator({this.autoComplete = true, this.ownPauses = false});
 
   bool autoComplete;
+
+  /// Simula una grabación que ya trae sus pausas.
+  bool ownPauses;
   final spoken = <String>[];
   Completer<bool>? _pending;
   void Function(int)? progress;
@@ -36,6 +39,9 @@ class FakeNarrator implements Narrator {
     _pending = null;
     p?.complete(true);
   }
+
+  @override
+  bool hasOwnPauses(String text) => ownPauses;
 
   @override
   Future<void> stop() async {
@@ -98,6 +104,37 @@ void main() {
     location = FakeLocation();
     storage = MemoryStorage();
     feedback = FakeFeedback();
+  });
+
+  test('entre párrafos grabados no se añade silencio; con la voz del móvil, sí', () async {
+    TourController withGaps() => TourController(
+      route: route,
+      narrator: narrator,
+      location: location,
+      storage: storage,
+      feedback: feedback,
+      clock: () => now,
+      paragraphGap: const Duration(seconds: 30),
+      segmentGap: const Duration(seconds: 30),
+    );
+    final intro = [for (final s in route.intro.segments) ...s.paragraphs];
+    expect(intro.length, greaterThan(1));
+
+    // Grabación: la presentación entera suena seguida.
+    narrator = FakeNarrator(ownPauses: true);
+    final recorded = withGaps();
+    await recorded.start();
+    await settle();
+    expect(narrator.spoken, intro);
+    recorded.dispose();
+
+    // Voz del móvil: tras el primer párrafo espera el silencio.
+    narrator = FakeNarrator();
+    final device = withGaps();
+    await device.start();
+    await settle();
+    expect(narrator.spoken, [intro.first]);
+    device.dispose();
   });
 
   test('recorrido a mano: presentación, paradas, sin la opcional y cierre', () async {

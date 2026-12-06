@@ -75,6 +75,9 @@ class RecordedNarrator implements Narrator {
   }
 
   @override
+  bool hasOwnPauses(String text) => recordings.find(text) != null;
+
+  @override
   Future<void> stop() async {
     await player.stop();
     if (_fallbackActive) {
@@ -86,20 +89,67 @@ class RecordedNarrator implements Narrator {
 
 /// [ClipPlayer] con just_audio (licencia MIT, sin servicios externos: los
 /// archivos van dentro de la app).
+///
+/// Deja el archivo cargado y, si el trozo que se pide empieza donde acabó el
+/// anterior, sigue sonando sin parar ni volver a cargarlo: así la música y el
+/// ambiente de una grabación no se cortan entre párrafos ni al cambiar de
+/// parte. Si al acabar un trozo nadie pide el siguiente, se para.
 class JustAudioClipPlayer implements ClipPlayer {
-  final AudioPlayer _player = AudioPlayer();
-  Completer<bool>? _current;
-  StreamSubscription<PlayerState>? _state;
-  StreamSubscription<Duration>? _position;
+  JustAudioClipPlayer() {
+    _ticks = _player
+        .createPositionStream(
+          minPeriod: const Duration(milliseconds: 40),
+          maxPeriod: const Duration(milliseconds: 80),
+        )
+        .listen(_onTick);
+    _states = _player.playerStateStream.listen((s) {
+      if (s.processingState == ProcessingState.completed) {
+        _complete(true);
+        unawaited(_player.pause());
+      }
+    }, onError: (Object _) => _complete(false));
+  }
 
-  void _finish(bool completed) {
-    _state?.cancel();
-    _position?.cancel();
-    _state = null;
-    _position = null;
+  /// Distancia máxima entre donde va el audio y donde empieza el trozo pedido
+  /// para seguir sin saltar (la posición se avisa cada 40-80 ms).
+  static const _tolerance = Duration(milliseconds: 250);
+
+  /// Si al acabar un trozo no llega el siguiente en este tiempo, se para.
+  static const _idleStop = Duration(milliseconds: 500);
+
+  /// Búsqueda exacta en MP3: los archivos son locales y pequeños.
+  static const _options = ProgressiveAudioSourceOptions(
+    androidExtractorOptions: AndroidExtractorOptions(
+      mp3Flags: AndroidExtractorOptions.flagMp3EnableIndexSeeking,
+    ),
+  );
+
+  final AudioPlayer _player = AudioPlayer();
+  late final StreamSubscription<Duration> _ticks;
+  late final StreamSubscription<PlayerState> _states;
+  String? _asset;
+  Completer<bool>? _current;
+  bool _watching = false;
+  Duration _end = Duration.zero;
+  void Function(Duration position)? _onPosition;
+  Timer? _idle;
+
+  void _complete(bool completed) {
     final c = _current;
     _current = null;
+    _watching = false;
+    _onPosition = null;
     if (c != null && !c.isCompleted) c.complete(completed);
+  }
+
+  void _onTick(Duration position) {
+    if (!_watching) return;
+    _onPosition?.call(position);
+    if (position >= _end) {
+      _complete(true);
+      _idle?.cancel();
+      _idle = Timer(_idleStop, () => unawaited(_player.pause()));
+    }
   }
 
   @override
@@ -109,45 +159,56 @@ class JustAudioClipPlayer implements ClipPlayer {
     Duration end, {
     void Function(Duration position)? onPosition,
   }) async {
-    _finish(false);
+    _complete(false);
+    _idle?.cancel();
     final completer = _current = Completer<bool>();
     try {
-      await _player.setAudioSource(
-        ClippingAudioSource(child: AudioSource.asset(asset), start: start, end: end),
-      );
+      if (_asset != asset) {
+        _asset = null;
+        await _player.setAudioSource(
+          ProgressiveAudioSource(Uri.parse('asset:///$asset'), options: _options),
+          initialPosition: start,
+        );
+        _asset = asset;
+      } else {
+        final continuing =
+            _player.playing &&
+            _player.processingState != ProcessingState.completed &&
+            (_player.position - start).abs() <= _tolerance;
+        if (!continuing) await _player.seek(start);
+      }
     } on Object {
-      if (identical(_current, completer)) _finish(false);
+      _asset = null;
+      if (identical(_current, completer)) _complete(false);
       return completer.future;
     }
     if (!identical(_current, completer)) return completer.future;
-    _state = _player.playerStateStream.listen((s) {
-      if (s.processingState == ProcessingState.completed) {
-        unawaited(_player.pause());
-        _finish(true);
-      }
-    }, onError: (Object _) => _finish(false));
-    if (onPosition != null) {
-      // Dentro del recorte, la posición cuenta desde su inicio.
-      _position = _player
-          .createPositionStream(
-            minPeriod: const Duration(milliseconds: 100),
-            maxPeriod: const Duration(milliseconds: 200),
-          )
-          .listen((p) => onPosition(start + p));
+    _end = end;
+    _onPosition = onPosition;
+    _watching = true;
+    if (!_player.playing) {
+      unawaited(
+        _player.play().catchError((Object _) {
+          if (identical(_current, completer)) _complete(false);
+        }),
+      );
     }
-    unawaited(_player.play().catchError((Object _) => _finish(false)));
     return completer.future;
   }
 
   @override
   Future<void> stop() async {
-    _finish(false);
-    await _player.stop();
+    _complete(false);
+    _idle?.cancel();
+    await _player.pause();
   }
 
   @override
   Future<void> dispose() async {
-    _finish(false);
+    _complete(false);
+    _idle?.cancel();
+    await _ticks.cancel();
+    await _states.cancel();
     await _player.dispose();
   }
 }

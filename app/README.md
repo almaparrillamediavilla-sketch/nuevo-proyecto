@@ -2,7 +2,7 @@
 
 Prototipo en Flutter con el aspecto y el comportamiento de la app final, hecho para recorrer las 20 rutas de Córdoba con sus guiones reales ([`content/cities/cordoba`](../content/README.md#rutas-que-se-pueden-recorrer)). No es aún la app del producto: sirve para probar los recorridos completos en la calle.
 
-**Estado:** implementado y compilado (APK 0.5.2). Pruebas automáticas del contenido y del recorrido en verde. **Sin ejecutar todavía en un móvil:** en el entorno de compilación no hay emulador de Android.
+**Estado:** implementado y compilado (APK 0.5.3). Pruebas automáticas del contenido y del recorrido en verde. **Sin ejecutar todavía en un móvil:** en el entorno de compilación no hay emulador de Android.
 
 ## Qué hace
 

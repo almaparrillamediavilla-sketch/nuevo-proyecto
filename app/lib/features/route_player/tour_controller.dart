@@ -331,12 +331,12 @@ class TourController extends ChangeNotifier {
       if (_para + 1 < seg.paragraphs.length) {
         _para++;
         _notify();
-        await _delay(paragraphGap);
+        await _gap(para, seg.paragraphs[_para], paragraphGap);
       } else if (_seg + 1 < _content.length) {
         _seg++;
         _para = 0;
         _notify();
-        await _delay(segmentGap);
+        await _gap(para, _content[_seg].paragraphs.first, segmentGap);
       } else {
         _token++;
         _playing = false;
@@ -346,6 +346,13 @@ class TourController extends ChangeNotifier {
       }
     }
   }
+
+  /// Silencio entre dos párrafos, salvo si los dos vienen de una grabación
+  /// que ya trae sus pausas: así la música y el ambiente siguen sin cortes.
+  Future<void> _gap(String before, String after, Duration d) =>
+      narrator.hasOwnPauses(before) && narrator.hasOwnPauses(after)
+      ? Future<void>.value()
+      : _delay(d);
 
   Future<void> _delay(Duration d) =>
       d == Duration.zero ? Future<void>.value() : Future<void>.delayed(d);
