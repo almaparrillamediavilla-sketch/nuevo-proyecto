@@ -4,7 +4,7 @@ La ruta del mes en que Córdoba abre sus casas. Empieza en una calle de Santa Ma
 
 Pensada para mayo, pero se puede hacer todo el año: el guion avisa de que fuera de temporada los patios están cerrados. No se entra en casas particulares ni se dan direcciones de patios de hoy.
 
-**Estado:** guiones en `borrador`, sin revisar ni probar sobre el terreno. Sin grabar: hasta que se grabe, la app la lee con la voz del móvil.
+**Estado:** guiones en `borrador`, sin revisar ni probar sobre el terreno. Grabada con ElevenLabs ([manifiesto de audio](audio/manifest.json)), con el ambiente de mayo, el riego de la Regaora, la feria de ganado, el pozo de la leyenda, la feria de hoy y un remate de palmas. Falta escucharla en un móvil y en la calle.
 
 ## Recorrido
 
@@ -20,7 +20,7 @@ Tramos estimados sobre el mapa, sin medir: unos 8 minutos de la calle Empedrada 
 
 ## Voces
 
-Narra una voz alegre y con ritmo (D-03, por decidir). Sin personajes. Debajo suena un ambiente de mayo muy bajo; en el paseo de la Victoria entra una feria de hoy. El ambiente y los efectos ya están generados, a falta de la voz ([sonido](sonido/sonido.json)).
+Narra Alexis, una voz alegre y con ritmo. Es la voz provisional de Temporada ([D-03](../../../../docs/development/technical-decisions.md#d-03-voz-de-las-narraciones--aceptada-2026-12-05-elevenlabs)). Sin personajes. Debajo suena un ambiente de mayo muy bajo; en el paseo de la Victoria entra una feria de hoy. El ambiente y los efectos se generaron antes que la voz, con el plan gratuito ([sonido](sonido/sonido.json)).
 
 ## Fuentes
 
