@@ -5,7 +5,7 @@
 | Punto de vista | Por fijar en la pasada de marcado: frente a la estatua, junto a la Puerta de Almodóvar |
 | Tramo previo | Ninguno: suena tras la presentación |
 | Modo de activación | Con confirmación |
-| Duración estimada | ≈ 1 min 20 s (199 palabras a 150 por minuto, sin contar pausas) |
+| Duración estimada | ≈ 1 min 20 s (200 palabras a 150 por minuto, sin contar pausas) |
 | Estado editorial | `borrador`: F1 y F2 son orientativas |
 
 ## Guion

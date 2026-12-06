@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Cuándo suena | Antes de la primera parada, ya cerca de la torre |
-| Duración estimada | ≈ 0 min 40 s (111 palabras a 150 por minuto, sin contar pausas) |
+| Duración estimada | ≈ 0 min 45 s (111 palabras a 150 por minuto, sin contar pausas) |
 | Estado editorial | `borrador`: no contiene afirmaciones históricas |
 
 ## Guion

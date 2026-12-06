@@ -5,7 +5,7 @@
 | Punto de vista | Por fijar en la pasada de marcado: a la entrada de las callejas, cerca de la plaza de San Pedro |
 | Tramo previo | Unos 5 minutos a pie desde la calle Lineros, estimados sobre el mapa. **Sin audio hasta medirlo** |
 | Modo de activación | Con confirmación |
-| Duración estimada | ≈ 1 min 00 s (147 palabras a 150 por minuto, sin contar pausas) |
+| Duración estimada | ≈ 0 min 55 s (135 palabras a 150 por minuto, sin contar pausas) |
 | Estado editorial | `borrador`: F1 |
 
 ## Guion

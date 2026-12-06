@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Cuándo suena | Al terminar la última parada: la 04 o, en la versión corta, la 03 |
-| Duración estimada | ≈ 0 min 40 s (100 palabras a 150 por minuto, sin contar pausas) |
+| Duración estimada | ≈ 0 min 20 s (53 palabras a 150 por minuto, sin contar pausas) |
 | Estado editorial | Resume lo ya contado; sin datos nuevos |
 
 ## Guion

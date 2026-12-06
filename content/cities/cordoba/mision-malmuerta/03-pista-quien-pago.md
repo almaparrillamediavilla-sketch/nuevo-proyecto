@@ -5,7 +5,7 @@
 | Punto de vista | Delante de la torre |
 | Tramo previo | Ninguno |
 | Modo de activación | Manual |
-| Duración estimada | ≈ 0 min 55 s (143 palabras a 150 por minuto, sin contar pausas) |
+| Duración estimada | ≈ 0 min 50 s (129 palabras a 150 por minuto, sin contar pausas) |
 | Estado editorial | `borrador`: datos ya contrastados en la ruta piloto (F11, F1) |
 
 ## Guion

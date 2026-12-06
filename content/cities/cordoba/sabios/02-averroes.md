@@ -5,7 +5,7 @@
 | Punto de vista | Por fijar en la pasada de marcado: frente a la estatua, en la parte baja de la calle Cairuán |
 | Tramo previo | Unos 3 minutos a pie desde Séneca, junto a la muralla, estimados sobre el mapa. **Sin audio hasta medirlo** |
 | Modo de activación | Con confirmación |
-| Duración estimada | ≈ 1 min 10 s (172 palabras a 150 por minuto, sin contar pausas) |
+| Duración estimada | ≈ 1 min 10 s (174 palabras a 150 por minuto, sin contar pausas) |
 | Estado editorial | `borrador`: F1 y F3 son orientativas |
 
 ## Guion

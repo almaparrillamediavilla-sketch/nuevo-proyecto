@@ -5,7 +5,7 @@
 | Punto de vista | Por fijar en la pasada de marcado: frente a la portada de la casa |
 | Tramo previo | Según el recorrido del recinto. **Sin audio hasta medirlo** |
 | Modo de activación | Con confirmación |
-| Duración estimada | ≈ 0 min 40 s (99 palabras a 150 por minuto, sin contar pausas) |
+| Duración estimada | ≈ 0 min 35 s (85 palabras a 150 por minuto, sin contar pausas) |
 | Estado editorial | `borrador`: F1 es orientativa |
 
 ## Guion

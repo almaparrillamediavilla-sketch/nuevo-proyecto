@@ -5,7 +5,7 @@
 | Punto de vista | Por fijar en la pasada de marcado: a la entrada de la calle, cerca de la plaza de las Tendillas |
 | Tramo previo | Unos 12 minutos a pie desde la calle Lucano, estimados sobre el mapa. **Sin audio hasta medirlo** |
 | Modo de activación | Con confirmación |
-| Duración estimada | ≈ 1 min 10 s (173 palabras a 150 por minuto, sin contar pausas) |
+| Duración estimada | ≈ 1 min 10 s (178 palabras a 150 por minuto, sin contar pausas) |
 | Estado editorial | `borrador`: F1 para la calle; F3 orientativa |
 
 ## Guion

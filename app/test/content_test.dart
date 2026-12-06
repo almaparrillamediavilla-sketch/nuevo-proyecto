@@ -43,7 +43,7 @@ void main() {
       ActivationMode.automatic,
     ]);
     expect(route.stops.map((s) => s.duration.inSeconds), [180, 150, 80, 105]);
-    expect(route.intro.duration.inSeconds, 40);
+    expect(route.intro.duration.inSeconds, 45);
   });
 
   test('segmentos y naturalezas', () {

@@ -5,7 +5,7 @@
 | Punto de vista | Por fijar en la pasada de marcado: en la calle que sube a la plaza de la Corredera y que se llamó la Espartería |
 | Tramo previo | Unos 5 minutos a pie desde las callejas de San Eloy, estimados sobre el mapa. **Sin audio hasta medirlo** |
 | Modo de activación | Con confirmación |
-| Duración estimada | ≈ 0 min 45 s (117 palabras a 150 por minuto, sin contar pausas) |
+| Duración estimada | ≈ 0 min 50 s (122 palabras a 150 por minuto, sin contar pausas) |
 | Estado editorial | `borrador`: F1 |
 
 ## Guion

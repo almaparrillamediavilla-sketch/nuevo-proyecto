@@ -5,7 +5,7 @@
 | Punto de vista | Por fijar en la pasada de marcado: frente a la casa de la esquina con la calle de las Campanas |
 | Tramo previo | Unos 10 minutos a pie desde la calle Juan de Mena, estimados sobre el mapa. **Sin audio hasta medirlo** |
 | Modo de activación | Con confirmación |
-| Duración estimada | ≈ 1 min 45 s (257 palabras a 150 por minuto, sin contar pausas) |
+| Duración estimada | ≈ 1 min 45 s (259 palabras a 150 por minuto, sin contar pausas) |
 | Estado editorial | `borrador`: F1 para la casa, el entierro y la anécdota; F4 orientativa |
 
 ## Guion

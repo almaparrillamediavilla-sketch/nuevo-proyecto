@@ -5,7 +5,7 @@
 | Punto de vista | Por fijar en la pasada de marcado: el primer punto del recorrido desde donde se vea la ladera y el valle |
 | Tramo previo | Desde la entrada del recinto. **Sin audio hasta medirlo** |
 | Modo de activación | Con confirmación |
-| Duración estimada | ≈ 0 min 55 s (143 palabras a 150 por minuto, sin contar pausas) |
+| Duración estimada | ≈ 1 min 00 s (145 palabras a 150 por minuto, sin contar pausas) |
 | Estado editorial | `borrador`: F1 es orientativa |
 
 ## Guion

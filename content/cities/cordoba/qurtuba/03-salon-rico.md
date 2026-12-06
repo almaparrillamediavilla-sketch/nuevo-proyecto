@@ -5,7 +5,7 @@
 | Punto de vista | Por fijar en la pasada de marcado: frente al salón o en su interior, si está abierto |
 | Tramo previo | Según el recorrido del recinto. **Sin audio hasta medirlo** |
 | Modo de activación | Con confirmación |
-| Duración estimada | ≈ 1 min 05 s (162 palabras a 150 por minuto, sin contar pausas) |
+| Duración estimada | ≈ 0 min 55 s (139 palabras a 150 por minuto, sin contar pausas) |
 | Estado editorial | `borrador`: F1 es orientativa |
 
 ## Guion

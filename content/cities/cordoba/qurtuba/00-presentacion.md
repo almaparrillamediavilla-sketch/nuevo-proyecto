@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Cuándo suena | Antes de entrar al recinto: en el camino o en el museo |
-| Duración estimada | ≈ 0 min 40 s (103 palabras a 150 por minuto, sin contar pausas) |
+| Duración estimada | ≈ 0 min 40 s (104 palabras a 150 por minuto, sin contar pausas) |
 | Estado editorial | `borrador` |
 
 ## Guion

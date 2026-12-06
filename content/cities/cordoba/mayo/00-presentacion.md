@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Cuándo suena | Antes de la primera parada, en el barrio de Santa Marina |
-| Duración estimada | ≈ 0 min 20 s (46 palabras a 150 por minuto, sin contar pausas) |
+| Duración estimada | ≈ 0 min 20 s (48 palabras a 150 por minuto, sin contar pausas) |
 | Estado editorial | `borrador` |
 
 ## Guion

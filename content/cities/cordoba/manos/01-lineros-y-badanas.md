@@ -5,7 +5,7 @@
 | Punto de vista | Por fijar en la pasada de marcado: en la calle Lineros, donde desemboca la calle de las Badanas |
 | Tramo previo | Unos 2 minutos a pie desde la plaza del Potro, estimados sobre el mapa. **Sin audio hasta medirlo** |
 | Modo de activación | Con confirmación |
-| Duración estimada | ≈ 0 min 55 s (136 palabras a 150 por minuto, sin contar pausas) |
+| Duración estimada | ≈ 0 min 55 s (133 palabras a 150 por minuto, sin contar pausas) |
 | Estado editorial | `borrador`: F1 para el barrio; F2 orientativa |
 
 ## Guion

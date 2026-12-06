@@ -5,7 +5,9 @@ Uso: python3 tools/content/durations.py content/cities/cordoba/<ruta> [...]
 Cuenta las palabras del texto locutado (las citas `>`), sin las indicaciones
 de locución entre corchetes ni el marcado, y estima la duración a 150
 palabras por minuto, sin contar pausas. Reescribe la fila «Duración
-estimada» de cada archivo y muestra el total de la ruta.
+estimada» de cada archivo y muestra el total de la ruta. Si un guion tiene
+versiones (apartados `###` con «versión» en el título, como el cierre largo y
+el corto), solo cuenta la más larga: suena una u otra.
 """
 import pathlib
 import re
@@ -16,6 +18,15 @@ ROW = re.compile(r'^\| Duración estimada \|.*\|$', re.M)
 
 
 def spoken_words(markdown: str) -> int:
+    parts = re.split(r'^(?=### )', markdown, flags=re.M)
+    versions = [p for p in parts if re.match(r'### .*versi[oó]n', p, re.I)]
+    if len(versions) > 1:
+        rest = [p for p in parts if p not in versions]
+        return sum(map(_words, rest)) + max(map(_words, versions))
+    return _words(markdown)
+
+
+def _words(markdown: str) -> int:
     words = 0
     for line in markdown.splitlines():
         if not line.startswith('>'):

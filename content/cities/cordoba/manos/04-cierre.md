@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Cuándo suena | Al terminar la parada 03 |
-| Duración estimada | ≈ 0 min 30 s (79 palabras a 150 por minuto, sin contar pausas) |
+| Duración estimada | ≈ 0 min 35 s (83 palabras a 150 por minuto, sin contar pausas) |
 | Estado editorial | `borrador`: F3 orientativa |
 
 ## Guion
