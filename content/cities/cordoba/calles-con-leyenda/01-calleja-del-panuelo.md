@@ -27,6 +27,8 @@
 >
 > Ahora entra. Al fondo hay una placita minúscula, con su fuente y su naranjo. Escucha el agua. Y cuando vuelvas, seguimos.
 
+🔊 **Ambiente:** se apaga tras «Escucha el agua», para que se oiga la fuente de verdad.
+
 ## Observación y alternativa
 
 - **Qué mirar:** la anchura de la entrada y, al fondo, la placita con la fuente. En horas de mucha gente, mejor mirar desde la plaza de la Concha.
@@ -36,3 +38,4 @@
 - [ ] **Origen del nombre:** F2 habla de un pañuelo de señora; F3, del pañuelo de los caballeros. El guion da las dos como tradición. Buscar el nombre en el callejero histórico municipal o en Ramírez de Arellano.
 - [ ] **Pedro Jiménez:** F3 lo da sin fuente. El guion lo cuenta como leyenda y dice que no hay documento.
 - [ ] **Reforma de 1953:** F3 la atribuye a la alcaldía de Antonio Cruz-Conde, con cita a prensa. Cotejar con la fuente que cita antes de mantener el año.
+- [ ] **Sonido:** el ambiente se apaga para que se oiga la fuente real. Comprobar sobre el terreno que se oye.

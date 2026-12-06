@@ -21,6 +21,8 @@ Las tres primeras paradas están a pocos minutos entre sí, al este de la Mezqui
 
 Narra Carmelo (D-03). En la calle Cabezas habla un personaje de la leyenda, Gonzalo Gustioz: una voz mayor, rota y pausada. Como es un personaje legendario, puede hablar dentro de lo que cuenta la leyenda ([normas, §8.1](../../../../docs/content/editorial-guidelines.md#81-escenas-narradas-y-diálogos)).
 
+Debajo suena un ambiente de día del casco antiguo, el mismo en todas las rutas de misterio de día. La música, la del Potro reutilizada, solo entra en las leyendas, y la noche de «A la luz de los faroles» cierra las Siete Revueltas.
+
 ## Fuentes
 
 Consultadas el 5 de diciembre de 2026.

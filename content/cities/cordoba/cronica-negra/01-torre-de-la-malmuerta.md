@@ -16,10 +16,14 @@
 
 ### 1.2 · Hecho documentado · F1
 
+🎵 **Música:** vuelve la cuerda grave, muy baja.
+
 > [slowly] Córdoba. Hacia el año 1448. Reina en Castilla Juan Segundo.
 >
 > Fernando Alfonso de Córdoba es veinticuatro: uno de los caballeros que gobiernan la ciudad. Está casado con doña Beatriz de Hinestrosa.
->
+
+🎵 **Música:** se corta. El crimen se cuenta sin nada debajo (§8.3).
+
 > [tense] Y un día, en su casa, Fernando Alfonso la mata. Mata también a dos comendadores, los hermanos Jorge y Fernando Fernández de Córdoba y Solier. Y a criados de la casa. [pause] Gente que servía allí.
 >
 > ¿Por qué? Los estudios lo explican con una sola palabra: honra. La que él creía haber perdido. De ella, de Beatriz, no sabemos nada más.

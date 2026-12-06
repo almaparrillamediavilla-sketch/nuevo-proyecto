@@ -22,6 +22,8 @@ Las tres paradas están en el oeste del casco, a unos diez minutos a pie entre s
 
 Narra Carmelo (D-03). En la Puerta de Gallegos hay una escena recreada en segunda persona, sin diálogo: la leyenda no pone palabras a nadie que haya que dramatizar.
 
+Debajo suena el ambiente de día de las rutas de misterio. Un libro viejo se abre al empezar y se cierra al acabar. La cuerda grave del Potro entra en las leyendas más oscuras, y la noche de «A la luz de los faroles» en la escena del duelo, que termina en silencio.
+
 ## Fuentes
 
 Consultadas el 5 de diciembre de 2026.

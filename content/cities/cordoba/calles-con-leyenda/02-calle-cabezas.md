@@ -19,8 +19,12 @@
 
 ### 2.2 · Leyenda · F4
 
+🎵 **Música:** entra la cuerda grave de la leyenda del Potro, muy baja; el ambiente de la calle se apaga. La música se queda debajo de toda la leyenda.
+
 > Cuenta la leyenda que, a finales del siglo diez, dos familias nobles castellanas se odiaban a muerte. Para vengarse, Ruy Velázquez envía a su cuñado, Gonzalo Gustioz, a Córdoba, a la corte de Almanzor. Lleva una carta escrita en árabe, que él no sabe leer. [whispers] Y la carta pide que maten a quien la lleve.
->
+
+🔊 **Efecto:** tras «que él no sabe leer», un pergamino que se desenrolla.
+
 > Almanzor la lee. Y se apiada. No lo mata: lo deja preso.
 >
 > Mientras tanto, en Castilla, los siete hijos de Gonzalo caen en una emboscada que su propio tío ha preparado. Mueren todos.
@@ -34,10 +38,14 @@
 > Y el viejo empieza a hablarles. Como si estuvieran vivos.
 >
 > **Gonzalo Gustioz:** [trembling voice] Hijos míos… ¿Quién os ha hecho esto? [pause] Yo os enseñé a montar. Yo os enseñé a no tener miedo…
->
+
+🎵 **Música:** se corta antes de «Hasta aquí, la leyenda».
+
 > Hasta aquí, la leyenda.
 
 ### 2.4 · Leyenda e interpretación · F5, F1, F4
+
+🔊 **Ambiente:** vuelve el de la calle.
 
 > La tradición dice que aquella prisión estaba aquí, en lo que hoy es la Casa de las Cabezas. Y que por esta calle pasearon las cabezas para que el padre las viera. De ahí el nombre.
 >
@@ -53,3 +61,4 @@
 - [ ] **La escena:** F4 resume la versión de la *Estoria de España*: el manto, las ocho cabezas en fila, el padre que habla con ellas como si vivieran. Las palabras de Gonzalo son del guion, dentro de lo que cuenta la leyenda; si se prefiere, se pueden sustituir por versos del romancero con una edición fiable.
 - [ ] **Datación del cantar:** F4 da la hipótesis de Menéndez Pidal (hacia el año 1000) y dice que no toda la crítica la acepta. El guion dice «los estudiosos creen»; matizar si la revisión lo pide.
 - [ ] **Uso actual de la casa:** F5 dice que es un hotel y que cambiará de dueño en 2027. Revisar antes de publicar.
+- [ ] **Sonido:** la música y el pergamino son de la leyenda. Ni la emboscada ni las cabezas suenan (§8.3).

@@ -22,6 +22,8 @@ El tramo de la Malmuerta al Alcázar cruza el centro (unos 2 km, por medir): se 
 
 Narra Carmelo (D-03). No hablan personajes: de las personas reales de estos casos casi no quedan palabras propias, y las que hay se citan como tales ([normas, §8.1](../../../../docs/content/editorial-guidelines.md#81-escenas-narradas-y-diálogos)).
 
+Debajo suena, muy baja, la cuerda grave de la leyenda del Potro, reutilizada, y se corta donde la historia duele: la violencia no suena, se calla. Ambiente imaginado solo en las dos escenas recreadas.
+
 ## Fuentes
 
 Consultadas el 5 de diciembre de 2026.

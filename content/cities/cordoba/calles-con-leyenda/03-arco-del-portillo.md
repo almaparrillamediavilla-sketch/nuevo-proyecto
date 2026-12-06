@@ -26,6 +26,8 @@
 >
 > En 1703 se acordó ensanchar la parte baja del arco, para que pasaran los carruajes. [pause] Fíjate al pasar: el arco ha visto entrar carros, procesiones y gente de compras durante más de cinco siglos.
 
+🔊 **Efecto:** tras «para que pasaran los carruajes», las ruedas de un carro y los cascos de las mulas bajo el arco, cortos y bajos.
+
 ## Observación y alternativa
 
 - **Qué mirar:** el arco y la muralla en la que se abrió. Cuidado con el tráfico de la calle San Fernando.
@@ -36,3 +38,4 @@
 - [ ] **«En 1874»:** F1 cuenta desde 1490 «trescientos ochenta y cuatro años contando el presente», es decir, escribe en 1874. Confirmar con la fecha del volumen.
 - [ ] **Si la cordonería sigue:** el guion no dice que exista hoy. Comprobarlo sobre el terreno por si se puede añadir.
 - [ ] **Qué murallas separaba:** F1 habla de la comunicación entre la Villa (parte alta) y la Ajerquía (parte baja). Confirmar con una fuente sobre las murallas.
+- [ ] **Sonido:** el carro sigue al ensanche de 1703 para los carruajes (F1). Que no se confunda con un vehículo de verdad.

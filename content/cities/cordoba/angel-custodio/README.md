@@ -22,6 +22,8 @@ Del Juramento a San Pedro hay unos diez minutos a pie; de San Pedro al Triunfo, 
 
 Narra Carmelo (D-03), con voz de asombro contenido más que de miedo. No hay personajes: las palabras que la tradición pone en boca del ángel se leen como cita, no se dramatizan.
 
+Debajo suena el ambiente de día de las rutas de misterio; la noche de «A la luz de los faroles» y unos caballos en la leyenda de Roelas; y una música de asombro, luminosa, que vuelve en el juramento escrito en piedra. Esa música está por generar: se hace una vez y sirve para otras leyendas de milagros.
+
 ## Fuentes
 
 Consultadas el 5 de diciembre de 2026.

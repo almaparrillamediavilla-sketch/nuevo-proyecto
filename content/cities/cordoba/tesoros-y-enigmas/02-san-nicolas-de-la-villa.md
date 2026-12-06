@@ -28,11 +28,15 @@
 
 ### 2.3 · Leyenda · F1
 
+🎵 **Música:** la cuerda grave, muy baja, debajo de la leyenda del Condenado.
+
 > Una más, y esta da escalofríos. Muy cerca de aquí hay una calleja que desde siempre se llama del Condenado.
 >
 > Cuenta la tradición que en el siglo quince vivió allí un sobrino malvado. Juró ante un crucifijo portarse bien a cambio de una herencia, y aceptó, dijo, el castigo que Dios quisiera mandarle si faltaba a su palabra. Faltó. Su tía le advirtió que Dios no le dejaría un instante de reposo.
 >
 > Murió en su noche de bodas. Y cuando aquí, en San Nicolás, abrieron el ataúd para el entierro, [whispers] estaba vacío.
+
+🎵 **Música:** se corta en seco tras «estaba vacío».
 
 ## Observación y alternativa
 

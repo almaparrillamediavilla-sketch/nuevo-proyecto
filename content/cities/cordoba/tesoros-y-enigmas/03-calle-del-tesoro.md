@@ -15,7 +15,9 @@
 > Mira el letrero de esa calle: del Tesoro.
 >
 > Antes se llamaba de las Campanas, porque hacía esquina con el campanario de una parroquia. Pero corrió una creencia, muy antigua, de que en una de sus casas había un tesoro escondido. Y la calle acabó llamándose así.
->
+
+🔊 **Efecto:** tras «con el campanario de una parroquia», unas campanadas lejanas.
+
 > ¿Lo encontró alguien? [pause] Si alguien lo encontró, no lo contó.
 
 ### 3.2 · Leyenda · F1

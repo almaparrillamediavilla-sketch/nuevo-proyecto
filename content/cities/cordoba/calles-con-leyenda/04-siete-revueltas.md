@@ -18,6 +18,8 @@
 
 ### 4.2 · Leyenda · F1
 
+🎵 **Música:** la cuerda grave, muy baja, debajo del misterio del olor.
+
 > [slowly] Y tiene su misterio.
 >
 > Un cronista cordobés, Juan del Pino, contó que en su tiempo, durante seis u ocho meses, de una alcantarilla de aquí salió un olor tan agradable que llamó la atención de toda Córdoba. Vinieron los boticarios a ver si sabían qué era. [pause] No lo consiguieron. Dijeron que superaba a todos los aromas conocidos.
@@ -29,6 +31,8 @@
 > Una última cosa. En el último rincón de las revueltas hubo hasta 1841 una imagen con un farol. Era la única luz de todo el barrio.
 >
 > Imagina recorrer estas siete curvas de noche, sin más luz que esa. [whispers] Y con ese olor que nadie sabía explicar.
+
+🔊 **Ambiente:** en «Imagina recorrer estas siete curvas de noche», el de día deja paso al de noche de «A la luz de los faroles», hasta el final de la parada.
 
 ## Observación y alternativa
 

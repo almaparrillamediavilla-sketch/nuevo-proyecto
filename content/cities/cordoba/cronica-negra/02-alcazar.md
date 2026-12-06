@@ -14,10 +14,14 @@
 ### 2.1 · Hecho documentado · F2, F3
 
 > [whispers] Escucha. Detrás de estos muros hubo celdas.
->
+
+🔊 **Efecto:** a lo lejos, una puerta pesada que se cierra en un pasillo de piedra, con eco.
+
 > Este es el Alcázar de los Reyes Cristianos. Durante siglos fue la sede del tribunal de la Inquisición en Córdoba, y su cárcel.
 
 ### 2.2 · Hecho documentado · F2
+
+🎵 **Música:** entra la cuerda grave, muy baja, debajo de la historia de Lucero.
 
 > En el año 1500 empieza a actuar aquí un inquisidor: Diego Rodríguez Lucero. Viene de Moguer, en Huelva. Es bachiller en Leyes y licenciado en Teología.
 >
@@ -33,14 +37,20 @@
 >
 > Y a Lucero se le atribuye una frase que lo resume todo. [whispers] «Que le diesen conversos, que él le daría quemadero».
 
+🎵 **Música:** se corta en seco tras «quemadero». Un silencio.
+
 ### 2.4 · Recreación · F2
+
+🔊 **Ambiente:** una cárcel de piedra en invierno: viento que se cuela, gotas, eco. Ni quejas ni gritos.
 
 > [slowly] Imaginemos la escena. Es diciembre de 1504. Imagina que eres uno de los presos de este Alcázar.
 >
 > Hay más gente que sitio. Hace frío. Llevas meses sin saber de qué te acusan exactamente.
 >
 > [tense] El 22 de diciembre os sacan. Se leen doscientas sesenta y siete sentencias. Ciento siete personas, a la hoguera, en el quemadero del Marrubial. [pause] Y muchos, por el camino, gritan que son cristianos. Que jamás cometieron herejía.
->
+
+🔊 **Ambiente:** se apaga antes de «Hasta aquí, la escena».
+
 > Hasta aquí, la escena.
 
 ## Observación y alternativa
@@ -54,3 +64,4 @@
 - [x] **Autos de fe:** F2 da el de 13 de febrero de 1501 (80 condenados a la hoguera y 50 días después) y el de 22 de diciembre de 1504 (267 sentencias, 107 a la hoguera, en el quemadero del Marrubial, y los gritos de inocencia por el camino).
 - [x] **Apodo y frase:** F2 cita a Pedro Mártir de Anglería en 1507 («Tenebroso o Tenebrario») y dice que a Lucero «se le atribuye» la frase. El guion mantiene el «se le atribuye».
 - [ ] **«Llevas meses sin saber de qué te acusan»:** es ambiente de la escena; confirmar en F2 o en Cuadro (2003) que el secreto de las acusaciones era la norma del procedimiento, o quitar la frase.
+- [ ] **Sonido:** la puerta ilustra la cárcel que cuentan F2 y F3; la cárcel de la escena es ambiente imaginado de la Recreación. Sin hoguera ni gritos (§7.4 y §8.3).

@@ -10,6 +10,10 @@
 
 ### 0.1 · Orientación
 
+🔊 **Ambiente:** el de día del casco antiguo, el de «Calles con nombre de leyenda». Muy bajo, debajo de todas las paradas salvo donde se diga.
+
+🔊 **Efecto:** antes de la primera palabra, un libro grueso y viejo que se abre y unas páginas que pasan.
+
 > [whispers] Córdoba tiene un libro de casos raros.
 >
 > Así se llamaba: *Casos raros de Córdoba*. Un cronista del siglo diecinueve, Ramírez de Arellano, lo leyó y fue copiando sus historias por las calles donde pasaron. Él mismo dice que algunas no se las cree.

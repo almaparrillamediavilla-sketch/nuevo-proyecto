@@ -10,6 +10,8 @@
 
 ### 0.1 · Orientación
 
+🔊 **Ambiente:** callejas del casco antiguo de día: gorriones, algún paso lejano sobre piedra, sin tráfico. Muy bajo, debajo de todas las paradas salvo donde se diga.
+
 > [mysterious] En Córdoba, las calles hablan. Solo hay que saber escucharlas.
 >
 > Algunas te dicen quién vivió en ellas. Otras, lo que alguien juró que pasó allí. Y hay nombres que nadie sabe explicar del todo.

@@ -10,6 +10,8 @@
 
 ### 0.1 · Orientación
 
+🎵 **Música:** la cuerda grave de la leyenda del Potro, muy baja, debajo de toda la presentación.
+
 > [slowly] Esta ruta no va de fantasmas. Va de personas reales, con nombre y apellidos. Y de lo que otras personas les hicieron.
 >
 > Vas a oír dos casos de Córdoba. Un crimen de honra que la ciudad convirtió en canción. Y un inquisidor al que la gente de su tiempo llamó «el Tenebroso».

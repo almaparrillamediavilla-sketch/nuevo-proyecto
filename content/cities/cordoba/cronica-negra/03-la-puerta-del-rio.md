@@ -21,14 +21,20 @@
 
 ### 3.2 · Recreación · F2
 
+🔊 **Ambiente:** el rumor de mucha gente que se acerca por calles estrechas, cada vez más cerca. Sin palabras claras ni golpes.
+
 > [tense] Imaginemos la escena. 6 de noviembre de 1506.
 >
 > Por las calles de Córdoba corre la voz. Caballeros principales se ponen al frente. Dicen que algunos eclesiásticos los animan por lo bajo.
 >
 > Al día siguiente, la multitud llega a estos muros. [quickly] Quieren sacar a los presos. Y quieren a los inquisidores.
->
+
+🔊 **Ambiente:** la multitud se corta de golpe antes de «Pero Lucero no está».
+
 > [whispers] Pero Lucero no está. [pause] Horas antes ha salido por la puerta de atrás. La que daba al río.
->
+
+🔊 **Efecto:** una puerta de madera que se cierra despacio y, detrás, el agua del río.
+
 > Hasta aquí, la escena.
 
 ### 3.3 · Hecho documentado · F2
@@ -43,6 +49,8 @@
 
 ### 3.4 · Interpretación · F2
 
+🎵 **Música:** vuelve la cuerda grave, muy baja, y se apaga tras «El miedo».
+
 > El historiador Manuel Peña lo resume así: Lucero no pudo hacer carrera, pero consiguió aquello que la Inquisición supo administrar tan bien. [pause] El miedo.
 
 ## Observación y alternativa
@@ -55,3 +63,4 @@
 - [x] **Sentencia de 1508:** F2: veintidós miembros, la «Católica congregación»; reedificar las casas derribadas, destruir los libros de registro, sin retractarse de los condenados a la hoguera («los muertos, muertos estaban justamente ejecutados»); Lucero conservó una canonjía en Sevilla.
 - [ ] **Encubridores:** F2 dice que los inquisidores «señalaron como encubridores» al marqués de Priego y al conde de Cabra. El papel del marqués en el motín (F6, y el destierro que da F4) queda fuera del guion hasta leer F6.
 - [ ] **Punto de vista:** confirmar que hay un sitio seguro en la acera, con la muralla a la vista.
+- [ ] **Sonido:** la multitud y la puerta del río son de la Recreación, imaginados; no afirman nada que no diga F2.

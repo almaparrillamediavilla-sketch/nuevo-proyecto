@@ -25,7 +25,9 @@
 ### 3.3 · Hecho documentado · F2
 
 > Ahora busca en las rocas un águila. Lleva en el pico una cartela. Es lo que te prometí al principio: las palabras que, según la tradición, el ángel juró a Roelas aquella noche de mayo.
->
+
+🎵 **Música:** la música de asombro de la primera parada entra justo antes del juramento, muy baja, y se queda hasta el final.
+
 > [slowly] «Yo te juro por Cristo crucificado que soy Rafael, ángel a quien Dios tiene puesto por guarda de esta ciudad».
 
 ## Observación y alternativa
