@@ -6,7 +6,7 @@
 | Tramo previo | Ninguno: suena tras la presentación |
 | Modo de activación | Con confirmación |
 | Duración estimada | ≈ 3 min 20 s (506 palabras a 150 por minuto, sin contar pausas) |
-| Voces | Narrador en tono de tensión (D-03). Personajes de la leyenda, sin nombre en F1: el **Mesonero** (amable a la fuerza; F1 le da «voz de hiena»), el **Capitán** (joven, seco, cansado) y la **Muchacha** (susurro urgente). El rey don Pedro no habla: es una persona real |
+| Voces | Narrador en tono de tensión (D-03). Personajes de la leyenda, sin nombre en F1: el **Mesonero** (amable a la fuerza; F1 le da «voz de hiena»), el **Capitán** (joven, seco, cansado) y la **Muchacha** (susurro urgente). El rey don Pedro no habla: es una persona real. Muestra grabada el 6-12-2026 con ElevenLabs (plan gratuito): Carmelo (narrador), Toribio (mesonero), Fernando (capitán) y Candela (muchacha); música, ambientes y efectos también de ElevenLabs. Dura 4 min 18 s con las pausas y los efectos |
 | Estado editorial | `borrador`: leyenda contada según F1, que la llama «fabulosa» y «novelesca». Diálogos adaptados de los de F1 |
 
 ## Guion
@@ -71,7 +71,7 @@
 
 > El capitán lanza un tajo y salta por la ventana. Y en la oscuridad, una mano lo agarra.
 >
-> **Muchacha:** Por aquí, caballero, por aquí. Idos y contad al rey lo que pasa en el mesón del Potro.
+> **Muchacha:** [whispers] Por aquí, caballero, por aquí. Idos y contad al rey lo que pasa en el mesón del Potro.
 
 ### 1.4 · Leyenda · F1
 
@@ -105,5 +105,5 @@
 - [ ] **Qué edificio es hoy la antigua posada y si se puede ver la puerta:** comprobarlo sobre el terreno. La ruta piloto la llama Posada del Potro.
 - [ ] **El castigo:** el guion lo resume sin el detalle de F1, sin poner palabras al rey y sin ningún efecto de sonido. Revisar en la pasada editorial si el tono es adecuado para todos los públicos.
 - [x] **Los diálogos:** adaptados de los de F1 (vol. 2, pp. 220-223), acortados. El orden cambia en un punto: en F1 el capitán pregunta por la muchacha después de que el mesonero se ofrezca a servirle él mismo.
-- [ ] **Sonido:** la escalera, el corral encharcado y los arrieros con mulas son ambiente imaginado (§8.3). La trampilla, los relámpagos, la ventana que abre el viento, la lámpara que se apaga y el tajo están en F1; el trueno acompaña a los relámpagos.
+- [ ] **Sonido:** la escalera, el corral encharcado y los arrieros con mulas son ambiente imaginado (§8.3). La muestra usa la tormenta, el amanecer y nueve efectos; el castigo va sin efectos, como pide el guion. Falta escucharla en un móvil y en la calle. La trampilla, los relámpagos, la ventana que abre el viento, la lámpara que se apaga y el tajo están en F1; el trueno acompaña a los relámpagos.
 - [ ] **El nombre de la plaza:** F1 lo atribuye al potro de la fuente, no a la leyenda. El guion no los relaciona; vigilar que la grabación no lo sugiera.

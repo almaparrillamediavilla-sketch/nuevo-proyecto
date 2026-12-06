@@ -1,0 +1,262 @@
+{
+ "voices": [
+  {
+   "provider": "ElevenLabs",
+   "model": "eleven_v4",
+   "role": "Narrador",
+   "name": "Carmelo - Mysterious & Deep",
+   "voice_id": "5egO01tkUjEzu7xSSE8M"
+  },
+  {
+   "provider": "ElevenLabs",
+   "model": "eleven_v4",
+   "role": "Mesonero",
+   "name": "Toribio - Crafty and Playful",
+   "voice_id": "iQXWnPwmu2KxbSS9c8R6"
+  },
+  {
+   "provider": "ElevenLabs",
+   "model": "eleven_v4",
+   "role": "Capitán",
+   "name": "Fernando",
+   "voice_id": "qCpeKeRp8nkdJgckZbTo"
+  },
+  {
+   "provider": "ElevenLabs",
+   "model": "eleven_v4",
+   "role": "Muchacha",
+   "name": "Candela - Just me",
+   "voice_id": "2utNeJvKaTOYbyCrKTZk"
+  }
+ ],
+ "flow": "FrwvZgad6yupE4K8aaBC",
+ "generated": "2026-12-06",
+ "plan": "Gratuito: uso no comercial y con atribución a ElevenLabs",
+ "credit": "Voz, música y efectos generados con ElevenLabs (elevenlabs.io)",
+ "blocks": [
+  {
+   "id": "01-posada-del-potro",
+   "file": "01-posada-del-potro.mp3",
+   "paragraphs": 24,
+   "fingerprint": "ed2b2463",
+   "duration": 257.881,
+   "speakers": [
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Mesonero",
+    "Capitán",
+    "Mesonero",
+    "Capitán",
+    "Mesonero",
+    "Narrador",
+    "Muchacha",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Muchacha",
+    "Narrador",
+    "Mesonero",
+    "Capitán",
+    "Narrador",
+    "Narrador",
+    "Narrador"
+   ],
+   "starts": [
+    2.0,
+    18.98,
+    23.24,
+    38.08,
+    54.41,
+    68.35,
+    82.35,
+    85.208,
+    92.48,
+    95.756,
+    103.107,
+    110.828,
+    128.608,
+    131.291,
+    140.074,
+    151.217,
+    166.785,
+    173.425,
+    182.199,
+    188.359,
+    190.825,
+    205.709,
+    229.449,
+    245.619
+   ],
+   "ends": [
+    18.12,
+    20.18,
+    34.04,
+    49.2,
+    67.49,
+    81.55,
+    84.808,
+    92.08,
+    95.356,
+    102.707,
+    106.218,
+    124.628,
+    130.831,
+    136.091,
+    148.007,
+    162.897,
+    172.625,
+    178.939,
+    187.559,
+    190.425,
+    198.899,
+    228.589,
+    242.809,
+    256.099
+   ],
+   "timing": "mezcla (cada pieza colocada en su sitio; el narrador cortado con las palabras de ElevenLabs Scribe)",
+   "mix": "voces a -19 LUFS, música y ambiente atenuados bajo la voz, normalizado a -16 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "credits": 3941,
+    "generations": [
+     {
+      "piece": "Narrador",
+      "id": "uJFyCDbHmM7KbaswIK1t",
+      "model": "eleven_v4",
+      "credits": 2222
+     },
+     {
+      "piece": "Mesonero 1",
+      "id": "ws7wegGJ0xfsOJStUfRU",
+      "model": "eleven_v4",
+      "credits": 38
+     },
+     {
+      "piece": "Mesonero 2",
+      "id": "tquusA14PVT0NKvO9skl",
+      "model": "eleven_v4",
+      "credits": 40
+     },
+     {
+      "piece": "Mesonero 3",
+      "id": "zpOctJnzCDybCXP4bHPr",
+      "model": "eleven_v4",
+      "credits": 40
+     },
+     {
+      "piece": "Mesonero 4",
+      "id": "J1snD2WnYZDvEAoWw6R7",
+      "model": "eleven_v4",
+      "credits": 33
+     },
+     {
+      "piece": "Capitán 1",
+      "id": "tljNQwDxhSJ3zzGq6lgm",
+      "model": "eleven_v4",
+      "credits": 94
+     },
+     {
+      "piece": "Capitán 2",
+      "id": "UNxfymybaPd8CFfHtG2W",
+      "model": "eleven_v4",
+      "credits": 94
+     },
+     {
+      "piece": "Capitán 3",
+      "id": "KIVxL0Wp8Hja8FpEK4VA",
+      "model": "eleven_v4",
+      "credits": 108
+     },
+     {
+      "piece": "Muchacha 1",
+      "id": "WYpq8orliBjdqns3kezR",
+      "model": "eleven_v4",
+      "credits": 33
+     },
+     {
+      "piece": "Muchacha 2",
+      "id": "7M5Dy3B7dRfevJ33rnRX",
+      "model": "eleven_v4",
+      "credits": 97
+     },
+     {
+      "piece": "Música · cuerda grave (60 s, en bucle)",
+      "id": "hgYKSggYESMLxdRIiSvR",
+      "model": "eleven_music_v2_5",
+      "credits": 900
+     },
+     {
+      "piece": "Ambiente · tormenta",
+      "id": "op2Ty37ie4Xv0H682KHw",
+      "model": "eleven_text_to_sound_v3",
+      "credits": 66.7
+     },
+     {
+      "piece": "Ambiente · amanecer en el patio",
+      "id": "pqTMj4TvKqd0g6GtKbWb",
+      "model": "eleven_text_to_sound_v3",
+      "credits": 50
+     },
+     {
+      "piece": "Efecto · tres golpes",
+      "id": "v8MytzLMv8GbVCaZgo4q",
+      "model": "eleven_text_to_sound_v3",
+      "credits": 10
+     },
+     {
+      "piece": "Efecto · puerta y caballo que entra",
+      "id": "WarQmPpr0pwcHLkB7VeU",
+      "model": "eleven_text_to_sound_v3",
+      "credits": 20
+     },
+     {
+      "piece": "Efecto · escalera",
+      "id": "X1nuzVEsqg40yEnSreqU",
+      "model": "eleven_text_to_sound_v3",
+      "credits": 16.7
+     },
+     {
+      "piece": "Efecto · puerta entreabierta",
+      "id": "MRnMaUp3Hlm1rck4jHEX",
+      "model": "eleven_text_to_sound_v3",
+      "credits": 10
+     },
+     {
+      "piece": "Efecto · contraventanas",
+      "id": "61k5AKg1yXHWNNqjYX1f",
+      "model": "eleven_text_to_sound_v3",
+      "credits": 10
+     },
+     {
+      "piece": "Efecto · trueno",
+      "id": "VSiOKS5WIjs883BDNKnF",
+      "model": "eleven_text_to_sound_v3",
+      "credits": 20
+     },
+     {
+      "piece": "Efecto · tajo de espada",
+      "id": "aFURJJbbW4qO094Sya0g",
+      "model": "eleven_text_to_sound_v3",
+      "credits": 5
+     },
+     {
+      "piece": "Efecto · salto al corral",
+      "id": "g5MJgfY1w4g1XCeFvXR2",
+      "model": "eleven_text_to_sound_v3",
+      "credits": 6.7
+     },
+     {
+      "piece": "Efecto · portones y caballo que se va",
+      "id": "QheHesEMqu4JQVGLReN9",
+      "model": "eleven_text_to_sound_v3",
+      "credits": 26.7
+     }
+    ]
+   }
+  }
+ ]
+}

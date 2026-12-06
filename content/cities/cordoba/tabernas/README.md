@@ -4,7 +4,7 @@ Comer, beber y dormir en la Córdoba de antes. Una posada con una leyenda de las
 
 No se nombran bares ni tabernas de hoy: la ruta no recomienda locales ni repite fechas de fundación que no se han podido comprobar. Cervantes y el *Quijote* en la plaza del Potro están en la [ruta piloto](../pilot-r1/04-plaza-del-potro.md); aquí no se repiten.
 
-**Estado:** guiones en `borrador`, sin revisar ni probar sobre el terreno. Sin grabar: hasta que se grabe, la app la lee con la voz del móvil.
+**Estado:** guiones en `borrador`, sin revisar ni probar sobre el terreno. Solo la parada 01 está grabada, como muestra del estilo teatral ([manifiesto de audio](audio/manifest.json)); el resto lo lee la app con la voz del móvil.
 
 ## Recorrido
 
@@ -20,7 +20,7 @@ Unos 8 minutos a pie del Potro a la Corredera, estimados sobre el mapa; las para
 
 ## Voces
 
-En la parada 01, la leyenda se cuenta como una pieza de radio ([normas, §8.3](../../../../docs/content/editorial-guidelines.md#83-guion-sonoro-música-ambiente-efectos-y-diálogos)): narrador en tono de tensión, voz baja y pausas largas, y tres personajes de la leyenda con su propia voz, el Mesonero, el Capitán y la Muchacha. Sus diálogos están adaptados de los que trae F1. El rey don Pedro no habla, porque es una persona real. En la plaza de la Corredera, el narrador se abre y cambia a un tono de cercanía (D-03, por decidir).
+En la parada 01, la leyenda se cuenta como una pieza de radio ([normas, §8.3](../../../../docs/content/editorial-guidelines.md#83-guion-sonoro-música-ambiente-efectos-y-diálogos)): narrador en tono de tensión, voz baja y pausas largas, y tres personajes de la leyenda con su propia voz, el Mesonero, el Capitán y la Muchacha. Sus diálogos están adaptados de los que trae F1. El rey don Pedro no habla, porque es una persona real. En la muestra grabada narra Carmelo y los personajes son Toribio, Fernando y Candela (D-03). En la plaza de la Corredera, el narrador se abre y cambia a un tono de cercanía (D-03, por decidir).
 
 ## Fuentes
 

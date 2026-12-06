@@ -220,6 +220,32 @@ void main() {
       expect(await partial.speak('Has llegado.'), isFalse);
     });
   });
+
+  test('la muestra teatral de la posada del Potro cuadra con su guion', () {
+    final tabernas = loadRealRoute('tabernas');
+    final m = jsonDecode(
+      File('../content/cities/cordoba/tabernas/audio/manifest.json').readAsStringSync(),
+    ) as Map<String, Object?>;
+    const prefix = 'assets/content/audio/tabernas--';
+    final r = Recordings.fromManifest(
+      m,
+      tabernas,
+      asset: (file) => '$prefix$file',
+      available: {'${prefix}01-posada-del-potro.mp3'},
+    );
+    final potro = Recordings.blocksOf(tabernas)['01-posada-del-potro']!;
+    expect(r.skipped.containsKey('01-posada-del-potro'), isFalse, reason: '${r.skipped}');
+    expect(r.clipCount, potro.length);
+    expect(r.complete, isFalse);
+    expect(r.credit, contains('ElevenLabs'));
+    // Los cortes van seguidos: el audio entero, sin huecos ni solapes.
+    final clips = [for (final p in potro) r.find(p)!.clip];
+    expect(clips.first.start, Duration.zero);
+    for (var i = 1; i < clips.length; i++) {
+      expect(clips[i].start, clips[i - 1].end);
+      expect(clips[i].speechStart, greaterThan(clips[i - 1].speechEnd));
+    }
+  });
 }
 
 class _MuteNarrator extends FakeNarrator {
