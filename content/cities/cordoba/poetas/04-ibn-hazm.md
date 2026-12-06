@@ -21,7 +21,11 @@
 ### 4.3 · Hecho documentado · F5
 
 > Después volvió. Fue visir durante mes y medio, hasta que mataron al califa y lo metieron otra vez en la cárcel. Enseñó en la Mezquita mayor, hasta que lo denunciaron. Y en Sevilla, un rey con el que discutía mandó quemar sus libros.
->
+
+🔊 **Efecto:** tras «mandó quemar sus libros», unos libros que arden.
+
+🎵 **Música:** tras «El de amor sobrevivió», la frase de laúd, mientras el ambiente se va.
+
 > [slowly] El de amor sobrevivió.
 
 ## Observación y alternativa

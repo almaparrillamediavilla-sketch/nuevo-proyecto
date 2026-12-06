@@ -10,6 +10,8 @@
 
 ### 0.1 · Orientación
 
+🔊 **Ambiente:** el día en el casco antiguo, muy bajo, en todo el paseo, salvo en la leyenda de la parada 3.
+
 > Esta ruta va de amor. Pero no de uno solo.
 >
 > Vas a oír uno que está en los libros de historia. Otro que está en una calle llena de macetas. Y otro que solo está en una leyenda, y que más vale no repetir.

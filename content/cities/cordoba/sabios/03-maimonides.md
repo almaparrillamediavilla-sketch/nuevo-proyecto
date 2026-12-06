@@ -19,7 +19,9 @@
 ### 3.2 · Hecho documentado · F4
 
 > Tenía unos trece años cuando los almohades tomaron Córdoba. Los judíos y los cristianos perdieron la protección que tenían: convertirse, marcharse o morir. La familia se fue.
->
+
+🎵 **Música:** tras «La familia se fue», la frase de laúd, muy baja.
+
 > Vagaron por el sur. Luego, Fez. Luego, Egipto. Allí fue médico, escribió tratados para la familia del sultán Saladino y llegó a ser el jefe de la comunidad judía. [pause] Fue en 1171. El mismo año en que Averroes era nombrado juez de Córdoba.
 
 ### 3.3 · Hecho documentado · F4

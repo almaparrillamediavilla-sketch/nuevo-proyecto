@@ -21,7 +21,9 @@
 > A su vecino, Rafael Bernier, le gustó tanto que la imitó.
 >
 > A mediados de los años cincuenta, el ayuntamiento quiso convertirla en un rincón de postal. El arquitecto Víctor Escribano Ucelay le puso los arquillos y el empedrado de cantos rodados, y mandó decorarla con macetas floridas. [pause] El mismo arquitecto al que se atribuye el templete de los enamorados que acabas de ver.
->
+
+🔊 **Ambiente:** desde «Faltaba la fuente» hasta el final de la parada, el agua de una fuente, bajo la voz.
+
 > Faltaba la fuente. La hizo en 1960 Rafael Bernier. El vecino.
 
 ### 2.3 · Interpretación · F5

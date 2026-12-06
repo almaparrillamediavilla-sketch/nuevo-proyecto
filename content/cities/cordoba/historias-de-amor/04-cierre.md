@@ -10,6 +10,8 @@
 
 ### 4.1 · Orientación
 
+🎵 **Música:** tras «si sabes dónde mirar», la frase de laúd, mientras el ambiente se va.
+
 > Aquí termina el paseo. Dos poetas cuyas manos no llegan a tocarse. Una vecina que no tenía sitio para sus macetas. Y un galán que aprendió por las malas, en una calle que ya no se llama como él.
 >
 > Tres amores muy distintos. [pause] Y los tres siguen en la ciudad, si sabes dónde mirar.

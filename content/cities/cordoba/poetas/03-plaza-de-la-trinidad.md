@@ -24,7 +24,13 @@
 >
 > [pause] Ahí sigue.
 
+🎵 **Música:** tras «Ahí sigue», una frase corta de guitarra española, que se apaga.
+
 ### 3.3 · Leyenda · F1
+
+🔊 **Ambiente:** desde «Ramírez de Arellano cuenta también» hasta «con una cuchillada en la cabeza», la noche en una calle estrecha en lugar del día.
+
+🔊 **Efecto:** tras «le cantaba de noche bajo la reja», una serenata de guitarra, lejana.
 
 > Ramírez de Arellano cuenta también una historia de su juventud. Que se enamoró de una dama casada, que nunca le hizo caso. Que le cantaba de noche bajo la reja. Que una noche ella abrió la ventana solo para pedirle que no volviera. Y que todo acabó en un escándalo y en un duelo al amanecer junto a la torre de la Malmuerta, del que Góngora salió con una cuchillada en la cabeza.
 >

@@ -18,6 +18,8 @@
 >
 > Iba por la calle sin velo. [pause] Y llevaba versos suyos bordados en los hombros de sus vestidos.
 
+🎵 **Música:** tras «versos suyos bordados en los hombros de sus vestidos», una frase corta de laúd, cálida, que se apaga: la de toda la temática Amor y palabra.
+
 ### 1.2 · Leyenda · F1
 
 > De cómo se enamoraron hay versiones. Una dice que se conocieron en una fiesta, contestándose versos toda la noche, y que la rivalidad se volvió amor. Otra, que él le mandaba poemas sin firmar, y que ella no les hizo caso hasta que le llegó uno con su nombre.

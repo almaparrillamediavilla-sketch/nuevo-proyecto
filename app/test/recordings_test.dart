@@ -302,6 +302,9 @@ void main() {
     ('ciudad-1236', 'La ciudad después de 1236'),
     ('lo-que-ya-no-esta', 'Lo que ya no está'),
     ('rio-y-molinos', 'El río y sus molinos'),
+    ('historias-de-amor', 'Historias de amor'),
+    ('poetas', 'Poetas en la calle'),
+    ('sabios', 'Los sabios de Córdoba'),
   ]) {
     test('«$name» está grabada entera y cuadra con sus guiones', () {
       final route = loadRealRoute(key);

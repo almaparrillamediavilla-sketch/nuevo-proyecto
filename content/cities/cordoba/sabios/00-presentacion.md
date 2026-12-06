@@ -10,6 +10,8 @@
 
 ### 0.1 · Orientación
 
+🔊 **Ambiente:** el día en el casco antiguo, muy bajo, en todo el paseo.
+
 > En pocos metros vas a ver tres estatuas de bronce. Un filósofo romano, un juez musulmán y un médico judío. Los tres nacieron en Córdoba, y los tres son de los más grandes pensadores de su tiempo.
 >
 > Las estatuas son de los años sesenta del siglo veinte. Delante de cada una vamos a hacer lo mismo: separar lo que se sabe de lo que imaginamos. [pause] Ya te aviso: de su vida aquí se sabe muy poco.

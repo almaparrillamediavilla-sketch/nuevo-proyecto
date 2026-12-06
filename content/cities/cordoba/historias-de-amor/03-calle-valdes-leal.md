@@ -24,6 +24,10 @@
 
 ### 3.3 · Leyenda · F6
 
+🔊 **Ambiente:** desde «Había un joven» hasta «Lo encontraron por la mañana, desmayado», la noche en una calle estrecha en lugar del día.
+
+🔊 **Efecto:** tras «no sabía cuándo parar», una serenata de guitarra, lejana.
+
 > Había un joven que rondaba a las damas con serenatas, y que no sabía cuándo parar. Una noche, al despedirse de sus amigos, vio a una mujer con el rostro tapado por un manto, que iba deprisa por la calle de los Leones, aquí al lado. Empezó a seguirla. Ella le hizo señas para que la dejara en paz. Él siguió.
 >
 > Llegaron a esta calle, frente a una imagen iluminada por un farol. La mujer se paró y le pidió otra vez que se marchara. Él insistió. [pause] Y ella, al fin, le dejó abrazarla. Avisándole antes del peligro.

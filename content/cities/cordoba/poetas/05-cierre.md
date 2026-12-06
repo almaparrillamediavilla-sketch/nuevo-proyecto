@@ -10,6 +10,8 @@
 
 ### 5.1 · Orientación (versión con Ibn Hazm)
 
+🎵 **Música:** en las dos versiones, tras «pregúntate quién decidió ponerlo», la frase de laúd, mientras el ambiente se va.
+
 > Aquí termina el paseo. Un romano que se fue con ocho meses. Un poeta de corte que nunca volvió. Góngora, que volvió para morir. Y un sabio que escribió sobre el amor en mitad de una guerra.
 >
 > La próxima vez que leas el nombre de una calle, [pause] pregúntate quién decidió ponerlo.

@@ -1,0 +1,230 @@
+{
+ "voices": [
+  {
+   "provider": "ElevenLabs",
+   "model": "eleven_v4",
+   "role": "Narrador",
+   "name": "Martin Osborne - Intimate and Warm",
+   "voice_id": "W5JElH3dK1UYYAiHH7uh"
+  }
+ ],
+ "flow": "FrwvZgad6yupE4K8aaBC",
+ "generated": "2026-12-06",
+ "plan": "Creator (de pago)",
+ "credit": "Voz, música y efectos generados con ElevenLabs (elevenlabs.io)",
+ "mixer": "tools/audio/escena/ruta.py (plan: tools/audio/escena/planes/historias-de-amor.json)",
+ "sound": [
+  {
+   "piece": "Música · frase de laúd",
+   "id": "QDh6yU3gOtFXaqr9xHWr",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 23.0,
+   "note": "generado al grabar la voz, con el plan Creator",
+   "blocks": [
+    "01-monumento-a-los-enamorados",
+    "04-cierre"
+   ]
+  },
+  {
+   "piece": "Ambiente · noche en una calleja (12 s, en bucle)",
+   "id": "y8jXlnuITlJNpsGXLHl9",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 40.0,
+   "note": "generado al grabar la voz, con el plan Creator",
+   "blocks": [
+    "03-calle-valdes-leal"
+   ]
+  },
+  {
+   "piece": "Música · serenata lejana de guitarra",
+   "id": "StUfs15CtZng2zyIrw4P",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 20.0,
+   "note": "generado al grabar la voz, con el plan Creator",
+   "blocks": [
+    "03-calle-valdes-leal"
+   ]
+  },
+  {
+   "piece": "Ambiente · día en el casco antiguo (20 s, en bucle)",
+   "id": "ulgur9l30iE38Atms6kw",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "el de las rutas de misterio, reutilizado",
+   "blocks": [
+    "00-presentacion",
+    "01-monumento-a-los-enamorados",
+    "02-calleja-de-las-flores",
+    "03-calle-valdes-leal",
+    "04-cierre"
+   ]
+  },
+  {
+   "piece": "Ambiente · fuente de jardín (10 s, en bucle)",
+   "id": "HNSTyAVMcIhWUQ3Fwfcs",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "la de «Qurtuba, capital omeya», reutilizada",
+   "blocks": [
+    "02-calleja-de-las-flores"
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "id": "00-presentacion",
+   "file": "00-presentacion.mp3",
+   "paragraphs": 4,
+   "fingerprint": "dd31bb46",
+   "duration": 30.746,
+   "starts": [
+    2.5,
+    6.529,
+    17.818,
+    26.18
+   ],
+   "ends": [
+    5.933,
+    17.208,
+    24.927,
+    28.98
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "el ambiente de día de principio a fin. Voz a -19 LUFS, ambiente atenuado bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "Z67GxlfGjwtWnWxT67mN",
+    "generation": "fbqmQMAI6PfaJ6cChcWQ",
+    "credits": 357
+   }
+  },
+  {
+   "id": "01-monumento-a-los-enamorados",
+   "file": "01-monumento-a-los-enamorados.mp3",
+   "paragraphs": 9,
+   "fingerprint": "24dbb5f8",
+   "duration": 131.213,
+   "starts": [
+    2.5,
+    15.78,
+    39.46,
+    49.941,
+    67.46,
+    79.998,
+    100.82,
+    111.46,
+    120.028
+   ],
+   "ends": [
+    15.026,
+    38.915,
+    45.815,
+    66.926,
+    79.367,
+    100.285,
+    110.626,
+    119.444,
+    129.46
+   ],
+   "timing": "palabras de ElevenLabs Scribe, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "el ambiente de día de principio a fin; una frase de laúd tras «bordados en los hombros de sus vestidos», en un silencio abierto. Voz a -19 LUFS, ambiente y música atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "MMdzwPFYrFfpCDRSPt3c",
+    "generation": "A4hNaGYKJJVtLoUSM4Ig",
+    "credits": 1623
+   }
+  },
+  {
+   "id": "02-calleja-de-las-flores",
+   "file": "02-calleja-de-las-flores.mp3",
+   "paragraphs": 6,
+   "fingerprint": "51c835d3",
+   "duration": 70.008,
+   "starts": [
+    2.5,
+    9.94,
+    27.14,
+    31.941,
+    53.86,
+    60.42
+   ],
+   "ends": [
+    9.001,
+    26.55,
+    31.22,
+    53.129,
+    59.873,
+    68.26
+   ],
+   "timing": "palabras de ElevenLabs Scribe, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "el ambiente de día de principio a fin y la fuente desde «Faltaba la fuente» hasta el final. Voz a -19 LUFS, ambientes atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "QMIiPHuKIiJN2pZJkHt8",
+    "generation": "r30Y4x2NYGtaBNcC9jpX",
+    "credits": 856
+   }
+  },
+  {
+   "id": "03-calle-valdes-leal",
+   "file": "03-calle-valdes-leal.mp3",
+   "paragraphs": 9,
+   "fingerprint": "769707db",
+   "duration": 119.667,
+   "starts": [
+    2.5,
+    8.527,
+    20.42,
+    32.923,
+    41.03,
+    66.22,
+    84.273,
+    90.78,
+    107.34
+   ],
+   "ends": [
+    7.939,
+    19.809,
+    32.42,
+    40.304,
+    65.605,
+    83.478,
+    89.968,
+    106.713,
+    117.9
+   ],
+   "timing": "palabras de ElevenLabs Scribe, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "el ambiente de día hasta «Había un joven», la noche desde ahí hasta «Lo encontraron por la mañana, desmayado» y otra vez el día hasta el final; una serenata lejana tras «no sabía cuándo parar», en un silencio abierto. Voz a -19 LUFS, ambientes y música atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "0d8Ns28SyHbnyqPIN61M",
+    "generation": "1vL2T62xJR7moN4pkMq6",
+    "credits": 1418
+   }
+  },
+  {
+   "id": "04-cierre",
+   "file": "04-cierre.mp3",
+   "paragraphs": 2,
+   "fingerprint": "8f440caa",
+   "duration": 32.131,
+   "starts": [
+    2.5,
+    17.38
+   ],
+   "ends": [
+    16.74,
+    24.66
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "el ambiente de día de principio a fin; una frase de laúd tras «si sabes dónde mirar», mientras el ambiente se va. Voz a -19 LUFS, ambiente y música atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "UnKG7dENhXkGLWN3GjRC",
+    "generation": "hdFPqmN3mv1KDF2mXlOs",
+    "credits": 284
+   }
+  }
+ ]
+}

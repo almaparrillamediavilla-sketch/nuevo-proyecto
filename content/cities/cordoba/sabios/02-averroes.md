@@ -23,7 +23,9 @@
 ### 2.3 · Hecho documentado · F3
 
 > Y entonces, en 1195, todo se dio la vuelta. Un tribunal aquí, en Córdoba, condenó sus obras. Las quemaron. Y a él lo desterraron a Lucena.
->
+
+🔊 **Efecto:** tras «Las quemaron», unos libros que arden.
+
 > Meses antes de morir lo perdonaron y lo llamaron a Marruecos. Murió en Marrakech en 1198. [pause] Mucho de lo que escribió solo se salvó porque ya lo habían traducido al hebreo y al latín.
 
 ## Observación y alternativa

@@ -4,7 +4,7 @@ En 1862, cuenta Ramírez de Arellano, a Córdoba le entró «una verdadera maní
 
 Wallada e Ibn Zaydún tienen su sitio en la ruta [«Historias de amor»](../historias-de-amor/README.md), y Séneca en «Los sabios de Córdoba»: aquí no se repiten. Ningún guion pone palabras a los poetas; tampoco se leen versos de traducciones con derechos.
 
-**Estado:** guiones en `borrador`, sin revisar ni probar sobre el terreno. Sin grabar: hasta que se grabe, la app la lee con la voz del móvil.
+**Estado:** guiones en `borrador`, sin revisar ni probar sobre el terreno. Grabada con ElevenLabs ([manifiesto de audio](audio/manifest.json)), con ambiente de día, una frase de guitarra tras Góngora, la noche de su historia de juventud con una serenata lejana, los libros de Ibn Hazm que arden y el laúd al cierre. Falta escucharla en un móvil y en la calle.
 
 ## Recorrido
 
@@ -21,7 +21,9 @@ Tramos estimados sobre el mapa, sin medir: unos 12 minutos del Potro a la calle 
 
 ## Voces
 
-Narra una voz cercana, con complicidad (D-03, por decidir). Sin personajes.
+Narra Martin Osborne, la voz provisional de Amor y palabra ([D-03](../../../../docs/development/technical-decisions.md#d-03-voz-de-las-narraciones--aceptada-2026-12-05-elevenlabs)), cercano, con complicidad. Sin personajes.
+
+Debajo suena, muy bajo, el ambiente de día del casco antiguo. Una frase de guitarra sigue a la tumba de Góngora, y la noche y una serenata lejana acompañan la historia de su juventud. Los libros de Ibn Hazm arden, y la frase de laúd de la temática cierra su parada y el paseo ([normas, §8.3](../../../../docs/content/editorial-guidelines.md#83-guion-sonoro-música-ambiente-efectos-y-diálogos)).
 
 ## Fuentes
 

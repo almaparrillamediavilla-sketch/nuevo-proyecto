@@ -4,7 +4,7 @@ Tres estatuas de los años sesenta, a pocos pasos unas de otras: Séneca, Averro
 
 Son personas reales: el guion no les pone palabras. La ruta [«Lo que ya no está»](../lo-que-ya-no-esta/README.md) pasa por la misma muralla y cuenta la Puerta de Almodóvar y el nombre de la calle Cairuán; aquí no se repite.
 
-**Estado:** guiones en `borrador`, sin revisar ni probar sobre el terreno. Sin grabar: hasta que se grabe, la app la lee con la voz del móvil.
+**Estado:** guiones en `borrador`, sin revisar ni probar sobre el terreno. Grabada con ElevenLabs ([manifiesto de audio](audio/manifest.json)), con ambiente de día, las obras de Averroes que arden, una frase de laúd muy baja cuando la familia de Maimónides se va y el laúd al cierre. Falta escucharla en un móvil y en la calle.
 
 ## Recorrido
 
@@ -20,7 +20,9 @@ Tramos cortos, de unos 3 a 5 minutos, estimados sobre el mapa. Se miden en la pa
 
 ## Voces
 
-Narra una voz cercana y tranquila (D-03, por decidir). Sin personajes.
+Narra Martin Osborne, la voz provisional de Amor y palabra ([D-03](../../../../docs/development/technical-decisions.md#d-03-voz-de-las-narraciones--aceptada-2026-12-05-elevenlabs)), cercano y tranquilo. Sin personajes.
+
+Debajo suena, muy bajo, el ambiente de día del casco antiguo. Los libros de Averroes arden; la frase de laúd de la temática acompaña la huida de la familia de Maimónides y cierra el paseo ([normas, §8.3](../../../../docs/content/editorial-guidelines.md#83-guion-sonoro-música-ambiente-efectos-y-diálogos)).
 
 ## Fuentes
 

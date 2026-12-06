@@ -1,0 +1,285 @@
+{
+ "voices": [
+  {
+   "provider": "ElevenLabs",
+   "model": "eleven_v4",
+   "role": "Narrador",
+   "name": "Martin Osborne - Intimate and Warm",
+   "voice_id": "W5JElH3dK1UYYAiHH7uh"
+  }
+ ],
+ "flow": "FrwvZgad6yupE4K8aaBC",
+ "generated": "2026-12-06",
+ "plan": "Creator (de pago)",
+ "credit": "Voz, música y efectos generados con ElevenLabs (elevenlabs.io)",
+ "mixer": "tools/audio/escena/ruta.py (plan: tools/audio/escena/planes/poetas.json)",
+ "sound": [
+  {
+   "piece": "Efecto · libros que arden",
+   "id": "a7PnJs66ncwT5fadsz9d",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 13.0,
+   "note": "generado al grabar la voz, con el plan Creator",
+   "blocks": [
+    "04-ibn-hazm"
+   ]
+  },
+  {
+   "piece": "Ambiente · día en el casco antiguo (20 s, en bucle)",
+   "id": "ulgur9l30iE38Atms6kw",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "el de las rutas de misterio, reutilizado",
+   "blocks": [
+    "00-presentacion",
+    "01-calle-lucano",
+    "02-calle-juan-de-mena",
+    "03-plaza-de-la-trinidad",
+    "04-ibn-hazm",
+    "05-cierre-largo",
+    "05-cierre-corto"
+   ]
+  },
+  {
+   "piece": "Ambiente · noche en una calleja (12 s, en bucle)",
+   "id": "y8jXlnuITlJNpsGXLHl9",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "la de «Historias de amor», reutilizada",
+   "blocks": [
+    "03-plaza-de-la-trinidad"
+   ]
+  },
+  {
+   "piece": "Música · serenata lejana de guitarra",
+   "id": "StUfs15CtZng2zyIrw4P",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "la de «Historias de amor», reutilizada",
+   "blocks": [
+    "03-plaza-de-la-trinidad"
+   ]
+  },
+  {
+   "piece": "Música · frase de guitarra española",
+   "id": "9o6Vabsr6JXNp2iv0GBR",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "la de «Manos de Córdoba», reutilizada",
+   "blocks": [
+    "03-plaza-de-la-trinidad"
+   ]
+  },
+  {
+   "piece": "Música · frase de laúd",
+   "id": "QDh6yU3gOtFXaqr9xHWr",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "el de «Historias de amor», reutilizado",
+   "blocks": [
+    "04-ibn-hazm",
+    "05-cierre-largo",
+    "05-cierre-corto"
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "id": "00-presentacion",
+   "file": "00-presentacion.mp3",
+   "paragraphs": 4,
+   "fingerprint": "dd76b61e",
+   "duration": 42.58,
+   "starts": [
+    2.5,
+    17.272,
+    23.953,
+    35.62
+   ],
+   "ends": [
+    16.66,
+    23.366,
+    34.998,
+    40.82
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "el ambiente de día de principio a fin. Voz a -19 LUFS, ambiente atenuado bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "fEPlbG2L0zmvdCC8hy5h",
+    "generation": "IoAEBdWFJ3e8iAE9yWjw",
+    "credits": 504
+   }
+  },
+  {
+   "id": "01-calle-lucano",
+   "file": "01-calle-lucano.mp3",
+   "paragraphs": 6,
+   "fingerprint": "fdc8692d",
+   "duration": 79.7,
+   "starts": [
+    2.5,
+    17.654,
+    21.62,
+    34.598,
+    51.148,
+    68.5
+   ],
+   "ends": [
+    16.98,
+    20.98,
+    34.049,
+    50.454,
+    67.666,
+    77.94
+   ],
+   "timing": "palabras de ElevenLabs Scribe, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "el ambiente de día de principio a fin. Voz a -19 LUFS, ambiente atenuado bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "BlaFw7VXDi8NmrYxEH1A",
+    "generation": "N7jeVy5CHdX3l6UqB0eJ",
+    "credits": 984
+   }
+  },
+  {
+   "id": "02-calle-juan-de-mena",
+   "file": "02-calle-juan-de-mena.mp3",
+   "paragraphs": 6,
+   "fingerprint": "252bf384",
+   "duration": 75.311,
+   "starts": [
+    2.5,
+    13.969,
+    20.9,
+    36.26,
+    44.985,
+    57.86
+   ],
+   "ends": [
+    13.331,
+    19.934,
+    35.62,
+    44.34,
+    57.234,
+    73.54
+   ],
+   "timing": "palabras de ElevenLabs Scribe, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "el ambiente de día de principio a fin. Voz a -19 LUFS, ambiente atenuado bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "v2Jb1jUASt4GNcaZKx4j",
+    "generation": "l6NSDtM1eHne7pKySTfQ",
+    "credits": 954
+   }
+  },
+  {
+   "id": "03-plaza-de-la-trinidad",
+   "file": "03-plaza-de-la-trinidad.mp3",
+   "paragraphs": 8,
+   "fingerprint": "d3b6a47e",
+   "duration": 116.767,
+   "starts": [
+    2.5,
+    11.466,
+    29.716,
+    38.1,
+    57.7,
+    62.42,
+    91.18,
+    99.426
+   ],
+   "ends": [
+    10.895,
+    29.06,
+    37.46,
+    56.609,
+    58.398,
+    90.419,
+    98.709,
+    115.02
+   ],
+   "timing": "palabras de ElevenLabs Scribe, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "el ambiente de día hasta «Ramírez de Arellano cuenta también», la noche desde ahí hasta «con una cuchillada en la cabeza» y otra vez el día hasta el final; una frase de guitarra tras «Ahí sigue» y una serenata lejana tras «le cantaba de noche bajo la reja», cada una en un silencio abierto. Voz a -19 LUFS, ambientes y música atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "KwSHCUbfKQWLrY61sncI",
+    "generation": "Eg8Tjy32GHP1nN3O1sLE",
+    "credits": 1425
+   }
+  },
+  {
+   "id": "04-ibn-hazm",
+   "file": "04-ibn-hazm.mp3",
+   "paragraphs": 4,
+   "fingerprint": "b3ad843a",
+   "duration": 71.053,
+   "starts": [
+    2.5,
+    20.26,
+    43.62,
+    62.7
+   ],
+   "ends": [
+    19.7,
+    43.045,
+    59.426,
+    65.1
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "el ambiente de día de principio a fin; libros que arden tras «mandó quemar sus libros», en un silencio abierto, y una frase de laúd tras «El de amor sobrevivió», mientras el ambiente se va. Voz a -19 LUFS, ambiente, efecto y música atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "SrOxVBCunfVLckkOa1UC",
+    "generation": "vS7qBIGw6Xh7hRJDQUT0",
+    "credits": 772
+   }
+  },
+  {
+   "id": "05-cierre-largo",
+   "file": "05-cierre-largo.mp3",
+   "paragraphs": 2,
+   "fingerprint": "3eca0c51",
+   "duration": 32.026,
+   "starts": [
+    2.5,
+    18.1
+   ],
+   "ends": [
+    17.257,
+    24.58
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "el ambiente de día de principio a fin; una frase de laúd tras «pregúntate quién decidió ponerlo», mientras el ambiente se va. Voz a -19 LUFS, ambiente y música atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "sNxevVtyAO2L1A3dHg8z",
+    "generation": "4op7PyHxAiqcm25XlDiT",
+    "credits": 280
+   }
+  },
+  {
+   "id": "05-cierre-corto",
+   "file": "05-cierre-corto.mp3",
+   "paragraphs": 2,
+   "fingerprint": "96571754",
+   "duration": 27.324,
+   "starts": [
+    2.5,
+    13.461
+   ],
+   "ends": [
+    12.802,
+    19.86
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "el ambiente de día de principio a fin; una frase de laúd tras «pregúntate quién decidió ponerlo», mientras el ambiente se va. Voz a -19 LUFS, ambiente y música atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "trL3PRPCZb7ZAhRQjf6e",
+    "generation": "38d3qK6ywqUw5VwyRGZC",
+    "credits": 220
+   }
+  }
+ ]
+}

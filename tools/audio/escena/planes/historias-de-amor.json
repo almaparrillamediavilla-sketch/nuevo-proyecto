@@ -1,0 +1,156 @@
+{
+ "route": "historias-de-amor",
+ "sources": {
+  "dia": {
+   "file": "amb_dia.mp3",
+   "level": -36,
+   "loop": true
+  },
+  "noche": {
+   "file": "noche.mp3",
+   "level": -34,
+   "loop": true
+  },
+  "laud": {
+   "file": "laud.mp3",
+   "level": -26
+  },
+  "serenata": {
+   "file": "serenata.mp3",
+   "level": -28
+  },
+  "fuente": {
+   "file": "fuente.mp3",
+   "level": -33,
+   "loop": true
+  }
+ },
+ "blocks": {
+  "00-presentacion": {
+   "lead": 2.5,
+   "beds": [
+    {
+     "src": "dia",
+     "from": "start",
+     "to": "end"
+    }
+   ]
+  },
+  "01-monumento-a-los-enamorados": {
+   "lead": 2.5,
+   "beds": [
+    {
+     "src": "dia",
+     "from": "start",
+     "to": "end"
+    }
+   ],
+   "fx": [
+    {
+     "after": [
+      "vestidos",
+      1
+     ],
+     "src": "laud",
+     "gap": 3.2
+    }
+   ]
+  },
+  "02-calleja-de-las-flores": {
+   "lead": 2.5,
+   "beds": [
+    {
+     "src": "dia",
+     "from": "start",
+     "to": "end"
+    },
+    {
+     "src": "fuente",
+     "from": {
+      "before": [
+       "Faltaba",
+       1
+      ]
+     },
+     "to": "end",
+     "fade_in": 2.5
+    }
+   ]
+  },
+  "03-calle-valdes-leal": {
+   "lead": 2.5,
+   "beds": [
+    {
+     "src": "dia",
+     "from": "start",
+     "to": {
+      "before": [
+       "Había",
+       2
+      ]
+     },
+     "fade_out": 3.0
+    },
+    {
+     "src": "noche",
+     "from": {
+      "before": [
+       "Había",
+       2
+      ]
+     },
+     "to": {
+      "after": [
+       "desmayado",
+       1
+      ]
+     },
+     "fade_in": 3.0,
+     "fade_out": 3.0
+    },
+    {
+     "src": "dia",
+     "from": {
+      "after": [
+       "desmayado",
+       1
+      ]
+     },
+     "to": "end",
+     "fade_in": 3.0
+    }
+   ],
+   "fx": [
+    {
+     "after": [
+      "parar",
+      1
+     ],
+     "src": "serenata",
+     "gap": 3.0
+    }
+   ]
+  },
+  "04-cierre": {
+   "lead": 2.5,
+   "beds": [
+    {
+     "src": "dia",
+     "from": "start",
+     "to": "end"
+    }
+   ],
+   "fx": [
+    {
+     "after": [
+      "mirar",
+      1
+     ],
+     "src": "laud",
+     "gap": 0
+    }
+   ],
+   "tail": 7.5
+  }
+ }
+}

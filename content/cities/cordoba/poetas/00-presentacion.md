@@ -10,6 +10,8 @@
 
 ### 0.1 · Hecho documentado · F1
 
+🔊 **Ambiente:** el día en el casco antiguo, muy bajo, en todo el paseo, salvo en la historia del duelo de Góngora.
+
 > En 1862, el ayuntamiento de Córdoba se puso a cambiar nombres de calles. Muchos. Tantos que un cronista de la época, Teodomiro Ramírez de Arellano, lo llamó «una verdadera manía».
 >
 > Algunas calles perdieron nombres que llevaban siglos. A cambio, la ciudad se llenó de poetas.

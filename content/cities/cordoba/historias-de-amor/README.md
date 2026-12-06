@@ -4,7 +4,7 @@ Tres amores de Córdoba, cada uno con su sello: el documentado de dos poetas del
 
 Wallada e Ibn Zaydún son personas reales: el guion no les pone palabras. Sus versos se leen en el propio monumento; aquí solo se cuentan.
 
-**Estado:** guiones en `borrador`, sin revisar ni probar sobre el terreno. Sin grabar: hasta que se grabe, la app la lee con la voz del móvil.
+**Estado:** guiones en `borrador`, sin revisar ni probar sobre el terreno. Grabada con ElevenLabs ([manifiesto de audio](audio/manifest.json)), con ambiente de día, una frase de laúd, la fuente de la calleja, la noche de la leyenda con una serenata lejana y el laúd al cierre. Falta escucharla en un móvil y en la calle.
 
 ## Recorrido
 
@@ -20,7 +20,9 @@ Entre diez y quince minutos a pie entre parada y parada, estimados sobre el mapa
 
 ## Voces
 
-Narra una voz cercana y cálida, casi en confidencia (D-03, por decidir). Sin personajes.
+Narra Martin Osborne, la voz provisional de Amor y palabra ([D-03](../../../../docs/development/technical-decisions.md#d-03-voz-de-las-narraciones--aceptada-2026-12-05-elevenlabs)), cercano y cálido, casi en confidencia. Sin personajes.
+
+Debajo suena, muy bajo, el ambiente de día del casco antiguo. Una frase corta de laúd, la de toda la temática, sigue a Wallada y cierra el paseo. En la Calleja de las Flores suena su fuente; en la leyenda de Abrazamozas, la noche y una serenata lejana ([normas, §8.3](../../../../docs/content/editorial-guidelines.md#83-guion-sonoro-música-ambiente-efectos-y-diálogos)).
 
 ## Fuentes
 

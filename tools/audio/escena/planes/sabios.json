@@ -1,0 +1,105 @@
+{
+ "route": "sabios",
+ "sources": {
+  "dia": {
+   "file": "amb_dia.mp3",
+   "level": -36,
+   "loop": true
+  },
+  "laud": {
+   "file": "laud.mp3",
+   "level": -26
+  },
+  "laud_bajo": {
+   "file": "laud.mp3",
+   "level": -30
+  },
+  "hoguera": {
+   "file": "hoguera.mp3",
+   "level": -27
+  }
+ },
+ "blocks": {
+  "00-presentacion": {
+   "lead": 2.5,
+   "beds": [
+    {
+     "src": "dia",
+     "from": "start",
+     "to": "end"
+    }
+   ]
+  },
+  "01-seneca": {
+   "lead": 2.5,
+   "beds": [
+    {
+     "src": "dia",
+     "from": "start",
+     "to": "end"
+    }
+   ]
+  },
+  "02-averroes": {
+   "lead": 2.5,
+   "beds": [
+    {
+     "src": "dia",
+     "from": "start",
+     "to": "end"
+    }
+   ],
+   "fx": [
+    {
+     "after": [
+      "quemaron",
+      1
+     ],
+     "src": "hoguera",
+     "gap": 2.6
+    }
+   ]
+  },
+  "03-maimonides": {
+   "lead": 2.5,
+   "beds": [
+    {
+     "src": "dia",
+     "from": "start",
+     "to": "end"
+    }
+   ],
+   "fx": [
+    {
+     "after": [
+      "fue",
+      1
+     ],
+     "src": "laud_bajo",
+     "gap": 3.2
+    }
+   ]
+  },
+  "04-cierre": {
+   "lead": 2.5,
+   "beds": [
+    {
+     "src": "dia",
+     "from": "start",
+     "to": "end"
+    }
+   ],
+   "fx": [
+    {
+     "after": [
+      "aquí",
+      1
+     ],
+     "src": "laud",
+     "gap": 0
+    }
+   ],
+   "tail": 7.5
+  }
+ }
+}
