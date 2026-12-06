@@ -1,0 +1,51 @@
+{
+ "route": "angel-custodio",
+ "sources": {
+  "dia": {"file": "amb_dia.mp3", "level": -36, "loop": true},
+  "noche": {"file": "amb_noche.mp3", "level": -34, "loop": true},
+  "asombro": {"file": "musica_asombro.mp3", "level": -34},
+  "caballos": {"file": "fx_caballos.mp3", "level": -27},
+  "pozo": {"file": "fx_pozo.mp3", "level": -28}
+ },
+ "blocks": {
+  "00-presentacion": {
+   "beds": [{"src": "dia", "from": "start", "to": "end"}]
+  },
+  "01-iglesia-del-juramento": {
+   "beds": [
+    {"src": "dia", "from": "start", "to": {"before": ["La", 1]}, "fade_out": 2.5},
+    {"src": "noche", "from": {"after": ["grave", 1]}, "to": {"after": ["desaparecieron", 1]}, "fade_in": 2.5, "cut": true},
+    {"src": "noche", "from": {"before": ["Las", 1]}, "to": {"before": ["Por", 1]}, "fade_in": 1.0, "fade_out": 2.5},
+    {"src": "asombro", "from": {"before": ["Las", 1]}, "to": {"before": ["Por", 1]}, "fade_in": 3.0, "fade_out": 3.0},
+    {"src": "dia", "from": {"after": ["disparó", 1]}, "to": "end", "fade_in": 2.5}
+   ],
+   "gaps": [
+    {"after": ["grave", 1], "gap": 1.5},
+    {"after": ["desaparecieron", 1], "gap": 1.5},
+    {"after": ["disparó", 1], "gap": 1.5}
+   ],
+   "fx": [
+    {"after": ["caballos", 1], "src": "caballos", "gap": 5.0},
+    {"after": ["pozo", 1], "src": "pozo", "gap": 3.5}
+   ]
+  },
+  "02-san-pedro": {
+   "beds": [{"src": "dia", "from": "start", "to": "end"}]
+  },
+  "03-triunfo-puerta-del-puente": {
+   "beds": [
+    {"src": "dia", "from": "start", "to": "end"},
+    {"src": "asombro", "from": {"after": ["mayo", 1]}, "to": "end", "fade_in": 2.5}
+   ],
+   "gaps": [{"after": ["mayo", 1], "gap": 1.5}],
+   "tail": 3.0
+  },
+  "04-cierre": {
+   "beds": [
+    {"src": "dia", "from": "start", "to": "end"},
+    {"src": "asombro", "from": "start", "to": "end"}
+   ],
+   "tail": 3.0
+  }
+ }
+}

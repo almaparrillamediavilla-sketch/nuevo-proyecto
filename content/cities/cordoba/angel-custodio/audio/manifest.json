@@ -1,0 +1,228 @@
+{
+ "voices": [
+  {
+   "provider": "ElevenLabs",
+   "model": "eleven_v4",
+   "role": "Narrador",
+   "name": "Carmelo - Mature, Mysterious and Clear",
+   "voice_id": "5egO01tkUjEzu7xSSE8M"
+  }
+ ],
+ "flow": "FrwvZgad6yupE4K8aaBC",
+ "generated": "2026-12-06",
+ "plan": "Creator (de pago)",
+ "credit": "Voz, música y efectos generados con ElevenLabs (elevenlabs.io)",
+ "mixer": "tools/audio/escena/ruta.py (plan: tools/audio/escena/planes/angel-custodio.json)",
+ "sound": [
+  {
+   "piece": "Ambiente · día en el casco antiguo (20 s, en bucle)",
+   "id": "ulgur9l30iE38Atms6kw",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 66.7,
+   "note": "común a las rutas de misterio de día",
+   "blocks": [
+    "00-presentacion",
+    "01-iglesia-del-juramento",
+    "02-san-pedro",
+    "03-triunfo-puerta-del-puente",
+    "04-cierre"
+   ]
+  },
+  {
+   "piece": "Ambiente · noche en una calle estrecha (12 s, en bucle)",
+   "id": "HG4Sex4sGDHpAJS6ocPw",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "la de «A la luz de los faroles», reutilizada",
+   "blocks": [
+    "01-iglesia-del-juramento"
+   ]
+  },
+  {
+   "piece": "Efecto · caballos que se acercan al paso",
+   "id": "eenth4XCLTK3lZGTQ1pL",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 26.7,
+   "blocks": [
+    "01-iglesia-del-juramento"
+   ]
+  },
+  {
+   "piece": "Efecto · cubo que sube del pozo",
+   "id": "YNid9b3yv02WOfzjG545",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "el de «Mayo», reutilizado",
+   "blocks": [
+    "01-iglesia-del-juramento"
+   ]
+  },
+  {
+   "piece": "Música · asombro luminoso (60 s)",
+   "id": "wz2K4XyOKfFDoF8vBGoJ",
+   "model": "eleven_music_v2_5",
+   "credits": 900,
+   "note": "para las leyendas de milagros; se reutiliza",
+   "blocks": [
+    "01-iglesia-del-juramento",
+    "03-triunfo-puerta-del-puente",
+    "04-cierre"
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "id": "00-presentacion",
+   "file": "00-presentacion.mp3",
+   "paragraphs": 4,
+   "fingerprint": "33d37fbf",
+   "duration": 41.012,
+   "starts": [
+    1.5,
+    19.1,
+    26.665,
+    36.54
+   ],
+   "ends": [
+    18.22,
+    25.821,
+    35.853,
+    39.26
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "voz con el ambiente de día del casco antiguo debajo. Voz a -19 LUFS, ambiente y música atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "FFvMJU6ahUjfogpYOnoc",
+    "generation": "Vj421nONbi6P6YBUpcOE",
+    "credits": 459
+   }
+  },
+  {
+   "id": "01-iglesia-del-juramento",
+   "file": "01-iglesia-del-juramento.mp3",
+   "paragraphs": 11,
+   "fingerprint": "35284c51",
+   "duration": 161.541,
+   "starts": [
+    1.5,
+    13.8,
+    20.44,
+    35.76,
+    56.88,
+    66.925,
+    70.54,
+    83.76,
+    100.86,
+    112.2,
+    136.715
+   ],
+   "ends": [
+    11.398,
+    19.875,
+    30.072,
+    55.901,
+    65.93,
+    67.995,
+    82.969,
+    99.801,
+    109.778,
+    135.833,
+    159.78
+   ],
+   "timing": "palabras de ElevenLabs Scribe, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "el ambiente de día deja paso, en un silencio abierto tras «grave», a la noche de «A la luz de los faroles»; caballos que se acercan en un silencio abierto tras «oyó caballos»; tras «Y desaparecieron», silencio total y vuelve la noche con la música de asombro hasta «se disparó»; vuelve el día, y un cubo que sube del pozo en un silencio abierto tras «había un pozo». Voz a -19 LUFS, ambiente y música atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "afg0Rvkmaini6JQJtzv1",
+    "generation": "O1UC1WlOEKhDJI08AfJ9",
+    "credits": 1723
+   }
+  },
+  {
+   "id": "02-san-pedro",
+   "file": "02-san-pedro.mp3",
+   "paragraphs": 6,
+   "fingerprint": "e9110c5c",
+   "duration": 80.536,
+   "starts": [
+    1.5,
+    6.499,
+    21.023,
+    29.74,
+    45.58,
+    62.738
+   ],
+   "ends": [
+    5.614,
+    20.008,
+    28.843,
+    44.54,
+    61.746,
+    78.78
+   ],
+   "timing": "palabras de ElevenLabs Scribe, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "voz con el ambiente de día del casco antiguo debajo. Voz a -19 LUFS, ambiente y música atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "xH2CmxTRjxnuUlsKeVzy",
+    "generation": "YwnkJ5ltx059kcljkRXX",
+    "credits": 917
+   }
+  },
+  {
+   "id": "03-triunfo-puerta-del-puente",
+   "file": "03-triunfo-puerta-del-puente.mp3",
+   "paragraphs": 6,
+   "fingerprint": "909982fe",
+   "duration": 98.273,
+   "starts": [
+    1.5,
+    13.9,
+    30.162,
+    49.18,
+    70.06,
+    86.347
+   ],
+   "ends": [
+    13.267,
+    29.415,
+    48.474,
+    69.139,
+    83.79,
+    95.32
+   ],
+   "timing": "palabras de ElevenLabs Scribe, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "ambiente de día; la música de asombro entra en un silencio abierto antes del juramento y se queda hasta el final. Voz a -19 LUFS, ambiente y música atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "GZOfdjU8IcxLSjKsg6Mv",
+    "generation": "xOCODrgIl2dFk7QxIwlN",
+    "credits": 1139
+   }
+  },
+  {
+   "id": "04-cierre",
+   "file": "04-cierre.mp3",
+   "paragraphs": 2,
+   "fingerprint": "84e371b9",
+   "duration": 31.007,
+   "starts": [
+    1.5,
+    17.02
+   ],
+   "ends": [
+    16.002,
+    28.06
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "ambiente de día y la música de asombro debajo de todo el cierre. Voz a -19 LUFS, ambiente y música atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "ra1qZMAzInRfbUdOPx0m",
+    "generation": "40J9hsTNhSYwNaw66eCn",
+    "credits": 346
+   }
+  }
+ ]
+}

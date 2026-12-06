@@ -288,6 +288,7 @@ void main() {
   for (final (key, name) in [
     ('faroles', 'A la luz de los faroles'),
     ('cronica-negra', 'Crónica negra'),
+    ('angel-custodio', 'Tras el ángel custodio'),
   ]) {
     test('«$name» está grabada entera y cuadra con sus guiones', () {
       final route = loadRealRoute(key);
