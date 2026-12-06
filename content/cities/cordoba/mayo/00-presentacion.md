@@ -10,6 +10,8 @@
 
 ### 0.1 · Orientación
 
+🔊 **Ambiente:** mayo en un barrio de patios: vencejos que chillan en lo alto, gorriones y, de fondo, el agua de una fuente pequeña. Muy bajo.
+
 > [excited] Mayo en Córdoba no es un mes: es una carrera. Primero, las cruces de flores. Luego, los patios. Y para terminar, la feria.
 >
 > Vamos a ver de dónde sale cada cosa. Y un aviso: si no estás en mayo, casi todos los patios estarán cerrados. [laughs] La historia, no.

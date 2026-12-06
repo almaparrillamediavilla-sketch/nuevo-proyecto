@@ -12,9 +12,13 @@
 
 ### 1.1 · Orientación
 
+🎵 **Música:** el toque de misión de la presentación.
+
 > Primera pista. Mira la torre con atención y cuenta sus lados. ¿Cuántas caras tiene? Si necesitas tiempo, pulsa pausa.
 >
 > [pause] ¿Ya? [excited] ¡Ocho! Es una torre octogonal. Muy rara para una torre de muralla.
+
+🔊 **Efecto:** tras «¡Ocho!», el acierto: unas notas de xilófono que suben.
 
 ### 1.2 · Hecho documentado · F1, F5
 

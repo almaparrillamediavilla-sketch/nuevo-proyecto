@@ -10,6 +10,8 @@
 
 ### 0.1 · Orientación
 
+🎵 **Música:** un toque corto de misión, juguetón (cuerdas en pizzicato y xilófono), antes de la primera palabra.
+
 > [excited] ¡Atención, agente! Tienes delante una torre muy rara, con un nombre todavía más raro: la Malmuerta.
 >
 > Sobre esta torre se cuentan muchas cosas. Algunas son verdad y otras son leyendas. Tu misión es averiguar cuál es cuál. Para eso tienes tres pistas.

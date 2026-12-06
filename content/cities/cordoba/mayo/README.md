@@ -20,7 +20,7 @@ Tramos estimados sobre el mapa, sin medir: unos 8 minutos de la calle Empedrada 
 
 ## Voces
 
-Narra una voz alegre y con ritmo (D-03, por decidir). Sin personajes.
+Narra una voz alegre y con ritmo (D-03, por decidir). Sin personajes. Debajo suena un ambiente de mayo muy bajo; en el paseo de la Victoria entra una feria de hoy. El ambiente y los efectos ya están generados, a falta de la voz ([sonido](sonido/sonido.json)).
 
 ## Fuentes
 

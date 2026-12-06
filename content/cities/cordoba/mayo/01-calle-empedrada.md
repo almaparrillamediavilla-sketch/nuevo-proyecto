@@ -12,6 +12,8 @@
 
 ### 1.1 · Hecho documentado · F1
 
+🔊 **Ambiente:** el de mayo de la presentación, muy bajo, debajo de toda la parada.
+
 > 1921. El alcalde convoca un concurso de patios, balcones y escaparates. Premios de cien, setenta y cinco y cincuenta pesetas.
 >
 > ¿Cuántos patios se presentaron? [pause] Tres. Y uno estaba aquí, en esta calle, en el número ocho. Los otros dos, en la Judería.
@@ -33,3 +35,4 @@
 - [ ] **1921, los premios, los tres patios y sus direcciones, 1925-1929, 1933 y los dieciséis patios:** F1. Contrastar con la web municipal del Festival o la prensa de la época.
 - [ ] **2012 y el millón de visitantes:** F1, que da la cifra para 2018.
 - [ ] **Que la calle Empedrada esté en Santa Marina y el número 8 siga existiendo:** comprobarlo sobre el terreno. No dar el número en la grabación si los dueños actuales no quieren.
+- [ ] **Sonido:** el ambiente de mayo es imaginado (§8.3) y no afirma nada de 1921.

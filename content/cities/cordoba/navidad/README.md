@@ -20,7 +20,7 @@ Unos 12 minutos a pie de la calle Arca del Agua a la Corredera, estimados sobre 
 
 ## Voces
 
-Narra una voz alegre y con ritmo (D-03, por decidir). En la parada 02, la fiesta de 1571 se cuenta como una pieza de radio ([normas, §8.3](../../../../docs/content/editorial-guidelines.md#83-guion-sonoro-música-ambiente-efectos-y-diálogos)), con música, efectos y dos testigos inventados con su propia voz, una abuela y su nieto, que solo cuentan lo que dice F1.
+Narra una voz alegre y con ritmo (D-03, por decidir). En la parada 02, la fiesta de 1571 se cuenta como una pieza de radio ([normas, §8.3](../../../../docs/content/editorial-guidelines.md#83-guion-sonoro-música-ambiente-efectos-y-diálogos)), con música, efectos y dos testigos inventados con su propia voz, una abuela y su nieto, que solo cuentan lo que dice F1. La plaza y los efectos ya están generados ([sonido](sonido/sonido.json)); faltan la fanfarria y las voces.
 
 ## Fuentes
 

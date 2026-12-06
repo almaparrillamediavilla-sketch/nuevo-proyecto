@@ -1,0 +1,97 @@
+{
+ "flow": "FrwvZgad6yupE4K8aaBC",
+ "generated": "2026-12-06",
+ "plan": "Gratuito: uso no comercial y con atribución a ElevenLabs",
+ "credit": "Efectos generados con ElevenLabs (elevenlabs.io)",
+ "note": "Sonido generado antes que la voz. Se mezcla al grabar la ruta (D-11); los niveles se ajustan en la mezcla.",
+ "sound": [
+  {
+   "file": "patios.mp3",
+   "piece": "Ambiente · mayo en un barrio de patios (20 s, en bucle)",
+   "id": "O3e06pUj52LbbH5Zqg3y",
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Spring afternoon in a quiet whitewashed old quarter of a southern Spanish town, swifts screeching high overhead, sparrows chirping, a small stone fountain trickling in a courtyard, calm, no voices, no traffic, no music",
+   "duration": 20.04,
+   "loop": true,
+   "prompt_influence": 0.3,
+   "credits": 66.67,
+   "blocks": [
+    "00-presentacion",
+    "01-calle-empedrada",
+    "02-la-regaora",
+    "04-cierre"
+   ]
+  },
+  {
+   "file": "riego.mp3",
+   "piece": "Efecto · riego con la lata",
+   "id": "k7H7Z7YLGUdDFM51vDx6",
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Water poured from a small tin can into a clay flowerpot, splashing into soil, then a few drips falling on stone, close-up",
+   "duration": 3.03,
+   "loop": false,
+   "prompt_influence": 0.3,
+   "credits": 10,
+   "blocks": [
+    "02-la-regaora"
+   ]
+  },
+  {
+   "file": "ganado.mp3",
+   "piece": "Efecto · feria de ganado a lo lejos",
+   "id": "fFlJkQYPeebL0FaEjCkC",
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Distant open-air livestock fair in the countryside, cows mooing, cowbells clanking, a few sheep bleating, no voices, no music",
+   "duration": 5.04,
+   "loop": false,
+   "prompt_influence": 0.3,
+   "credits": 16.67,
+   "blocks": [
+    "03-paseo-de-la-victoria"
+   ]
+  },
+  {
+   "file": "pozo.mp3",
+   "piece": "Efecto · cubo que sube del pozo",
+   "id": "YNid9b3yv02WOfzjG545",
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "A wooden bucket being pulled up from an old stone well, rope creaking over a wooden pulley, water sloshing and spilling over the edge",
+   "duration": 4.05,
+   "loop": false,
+   "prompt_influence": 0.3,
+   "credits": 13.33,
+   "blocks": [
+    "03-paseo-de-la-victoria"
+   ]
+  },
+  {
+   "file": "feria.mp3",
+   "piece": "Ambiente · feria de hoy (15 s, en bucle)",
+   "id": "sfB69bckRbgHRNLYxrR2",
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Lively Andalusian fair at night, distant cheerful crowd chatter and laughter, rhythmic flamenco hand clapping and a Spanish guitar strumming in the distance, glasses clinking, festive, no singing, no clear words",
+   "duration": 15.05,
+   "loop": true,
+   "prompt_influence": 0.3,
+   "credits": 50,
+   "blocks": [
+    "03-paseo-de-la-victoria",
+    "04-cierre"
+   ]
+  },
+  {
+   "file": "palmas.mp3",
+   "piece": "Efecto · remate de palmas",
+   "id": "cbMV3Vs2QyUBNgS3Va1L",
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short flamenco hand-clapping flourish by a small group, rhythmic palmas ending with one strong final clap, no voices, no guitar",
+   "duration": 3.03,
+   "loop": false,
+   "prompt_influence": 0.3,
+   "credits": 10,
+   "blocks": [
+    "04-cierre"
+   ]
+  }
+ ]
+}

@@ -24,6 +24,8 @@ Todas las pistas se escuchan delante de la torre: no hay tramos. Todas son manua
 
 Narra una voz de jefa o jefe de misión, divertida y cómplice (D-03, por decidir). Sin personajes.
 
+Suenan un toque de misión al empezar cada pista, un acierto, un toque de misterio, una fanfarria final y los efectos de la leyenda. Sin ambiente: la plaza ya suena. Nada que dé miedo (§8.3). Los sonidos ya están generados, a falta de la voz ([sonido](sonido/sonido.json)).
+
 ## Fuentes
 
 Las mismas de la parada de la torre en la ruta piloto, con sus mismos identificadores (ver la [tabla completa](../pilot-r1/README.md#fuentes)). Consultadas el 5 de diciembre de 2026.

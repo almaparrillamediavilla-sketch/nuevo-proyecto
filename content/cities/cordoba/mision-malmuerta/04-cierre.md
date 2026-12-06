@@ -10,6 +10,10 @@
 
 ### 4.1 · Orientación
 
+🎵 **Música:** una fanfarria corta y alegre de misión cumplida, antes de la primera palabra.
+
+🎵 **Música:** tras «¿Y el nombre?», el toque de misterio de la tercera pista.
+
 > [excited] ¡Misión cumplida, agente! Repasemos. Ocho lados y un arco que se podía tirar: verdad. Una lápida que dice que se hizo en dos años: verdad. Pagada en parte con multas del juego: verdad.
 >
 > El tesoro bajo el arco: leyenda. El caballero de la leyenda: leyenda.

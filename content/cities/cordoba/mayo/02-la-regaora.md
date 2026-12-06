@@ -12,9 +12,13 @@
 
 ### 2.1 · Hecho documentado · F1
 
+🔊 **Ambiente:** el de mayo de la presentación, muy bajo, debajo de toda la parada.
+
 > Esta señora de bronce es la Regaora. Se puso aquí en 2014, dos años después de lo de la Unesco, en homenaje a quienes cuidan los patios.
 >
 > Fíjate en lo que tiene en la mano: una caña larga con una lata en la punta. Así se riegan las macetas que cuelgan altas en las paredes. Y las macetas que la rodean son de verdad.
+
+🔊 **Efecto:** tras «cuelgan altas en las paredes», agua que cae de una lata en una maceta y gotea.
 
 ### 2.2 · Interpretación · F1
 
@@ -33,3 +37,4 @@
 - [ ] **La Regaora, 2014, la Puerta del Rincón, la caña y la lata y las macetas reales:** F1. Comprobar sobre el terreno.
 - [ ] **El segmento 2.2:** es interpretación del guion. Contrastar con la Asociación de Amigos de los Patios Cordobeses, que F1 enlaza.
 - [ ] **El 3 de mayo y las cruces de flores en Andalucía:** F3. **El concurso de los años veinte:** F1 (1925-1929).
+- [ ] **Sonido:** el ambiente de mayo es imaginado; el riego sigue lo que F1 cuenta de la caña y la lata.
