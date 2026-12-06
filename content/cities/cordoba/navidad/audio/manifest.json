@@ -1,0 +1,340 @@
+{
+ "voices": [
+  {
+   "provider": "ElevenLabs",
+   "model": "eleven_v4",
+   "role": "Narrador",
+   "name": "Alexis - Friendly, Clear and Confident",
+   "voice_id": "8UbiFq3k6A8UHMAoH2qK"
+  },
+  {
+   "provider": "ElevenLabs",
+   "model": "eleven_v4",
+   "role": "Nieto",
+   "name": "Maite - Bubbly and Impish",
+   "voice_id": "xIAbv0BYZ5cojoDC3CXk"
+  },
+  {
+   "provider": "ElevenLabs",
+   "model": "eleven_v4",
+   "role": "Abuela",
+   "name": "Grandmother Española · Cuentos y audiolibros",
+   "voice_id": "M9RTtrzRACmbUzsEMq8p"
+  }
+ ],
+ "flow": "FrwvZgad6yupE4K8aaBC",
+ "generated": "2026-12-06",
+ "plan": "Creator (de pago)",
+ "credit": "Voz, música y efectos generados con ElevenLabs (elevenlabs.io)",
+ "mixer": "tools/audio/escena/ruta.py (plan: tools/audio/escena/planes/navidad.json)",
+ "sound": [
+  {
+   "piece": "Ambiente · plaza llena de gente (12 s, en bucle)",
+   "id": "gFmDBec22G5HXh5jSY4o",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 40,
+   "note": "generado antes, con el plan gratuito (uso no comercial y con atribución); niveles ajustados en la mezcla",
+   "blocks": [
+    "02-la-navidad-de-1571"
+   ]
+  },
+  {
+   "piece": "Efecto · tambores de marcha que se acercan",
+   "id": "ppKlzRy8mOnOkzeDnmt4",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 16.67,
+   "note": "generado antes, con el plan gratuito (uso no comercial y con atribución); niveles ajustados en la mezcla",
+   "blocks": [
+    "02-la-navidad-de-1571"
+   ]
+  },
+  {
+   "piece": "Efecto · dos descargas de arcabuces",
+   "id": "v436uLogYI45U8SQHeah",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 16.67,
+   "note": "generado antes, con el plan gratuito (uso no comercial y con atribución); niveles ajustados en la mezcla",
+   "blocks": [
+    "02-la-navidad-de-1571"
+   ]
+  },
+  {
+   "piece": "Efecto · ristra de cohetes",
+   "id": "67Zf8rWZMjM9DydePdJF",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 16.67,
+   "note": "generado antes, con el plan gratuito (uso no comercial y con atribución); niveles ajustados en la mezcla",
+   "blocks": [
+    "02-la-navidad-de-1571"
+   ]
+  },
+  {
+   "piece": "Efecto · cohetes cada vez más seguidos y aplausos",
+   "id": "j6j2yy7PstWNHoZIPrsA",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 20,
+   "note": "generado antes, con el plan gratuito (uso no comercial y con atribución); niveles ajustados en la mezcla",
+   "blocks": [
+    "02-la-navidad-de-1571"
+   ]
+  },
+  {
+   "piece": "Efecto · fanfarria de trompetas y tambores (8 s)",
+   "id": "oEQRaJE2gB4n24IC6RLS",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 26.67,
+   "blocks": [
+    "02-la-navidad-de-1571"
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "id": "00-presentacion",
+   "file": "00-presentacion.mp3",
+   "paragraphs": 2,
+   "fingerprint": "1b23c66f",
+   "duration": 20.454,
+   "starts": [
+    1.569,
+    8.7
+   ],
+   "ends": [
+    8.323,
+    18.7
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "sin ambiente ni efectos: el guion no los pide. Voz a -19 LUFS, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "Tr2Ht4nTQMlrMlcGMb0L",
+    "generation": "xpze96TmTLB68beEr273",
+    "credits": 267
+   }
+  },
+  {
+   "id": "01-calleja-de-los-pastores",
+   "file": "01-calleja-de-los-pastores.mp3",
+   "paragraphs": 5,
+   "fingerprint": "914658c2",
+   "duration": 50.86,
+   "starts": [
+    1.5,
+    15.075,
+    21.954,
+    27.291,
+    37.08
+   ],
+   "ends": [
+    14.486,
+    21.372,
+    26.733,
+    35.602,
+    49.1
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "sin ambiente ni efectos: el guion no los pide. Voz a -19 LUFS, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "hvGihifp8UUdSL1yVSlM",
+    "generation": "R5lUK5M1GWTxQSY66PGq",
+    "credits": 734
+   }
+  },
+  {
+   "id": "02-la-navidad-de-1571",
+   "file": "02-la-navidad-de-1571.mp3",
+   "paragraphs": 16,
+   "fingerprint": "10eb11ce",
+   "duration": 135.471,
+   "speakers": [
+    "Narrador",
+    "Narrador",
+    "Nieto",
+    "Abuela",
+    "Nieto",
+    "Abuela",
+    "Nieto",
+    "Abuela",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Nieto",
+    "Abuela",
+    "Narrador"
+   ],
+   "starts": [
+    4.16,
+    16.96,
+    23.929,
+    28.41,
+    37.972,
+    40.863,
+    48.308,
+    50.95,
+    59.97,
+    78.463,
+    87.25,
+    94.25,
+    102.49,
+    105.571,
+    110.214,
+    122.78
+   ],
+   "ends": [
+    16.36,
+    22.811,
+    27.655,
+    37.24,
+    40.245,
+    47.654,
+    50.337,
+    55.854,
+    74.39,
+    83.157,
+    93.693,
+    101.825,
+    104.467,
+    109.625,
+    117.235,
+    127.02
+   ],
+   "timing": "palabras de ElevenLabs de cada toma, desplazadas en la mezcla",
+   "mix": "una fanfarria abre la escena y queda debajo de la voz hasta «la batalla de Lepanto»; la plaza llena de gente entra con «Imaginemos la escena»; tras «que esto va a sonar», en un silencio abierto, tambores de marcha que se acercan, y la plaza sigue más baja; dos descargas de arcabuces tras «Íñigo López de Mendoza» y una ristra de cohetes tras «muchísimo ruido de verdad», cada una en un silencio abierto; la plaza vuelve llena con «El último día»; cohetes silbadores y aplausos tras «de una barca a otra», y la fanfarria vuelve tras «Hasta aquí, la escena» y cierra. El narrador, el nieto y la abuela son once tomas unidas con 0,45 y 0,9 s de silencio, cada una igualada a -20 LUFS. Voz a -19 LUFS, ambiente y música atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "credits": 1467,
+    "generations": [
+     {
+      "piece": "Narrador 1",
+      "session": "uv9DOe2r0ICHp4pWMYLk",
+      "id": "bOAbbeiyFaAAX85FAXYr",
+      "model": "eleven_v4",
+      "credits": 280
+     },
+     {
+      "piece": "Nieto 1",
+      "session": "eJRi9cvHe016vWuFlw4u",
+      "id": "zHtxBQLfOrLeWnTqA7Ip",
+      "model": "eleven_v4",
+      "credits": 71
+     },
+     {
+      "piece": "Abuela 1",
+      "session": "W7cDsgppcGyKEhn9D4eu",
+      "id": "ICtY60w4zVnnoKajdP9E",
+      "model": "eleven_v4",
+      "credits": 102
+     },
+     {
+      "piece": "Nieto 2",
+      "session": "v94xoyVJhvkNcruNuytB",
+      "id": "CIjklfPjGQseGg3AkfLX",
+      "model": "eleven_v4",
+      "credits": 37
+     },
+     {
+      "piece": "Abuela 2",
+      "session": "cnFW5jiWUG7NLjkI2ODF",
+      "id": "xlbBY8ZD0Vrrq6pz0VSE",
+      "model": "eleven_v4",
+      "credits": 84
+     },
+     {
+      "piece": "Nieto 3",
+      "session": "TEFwlAvtKhF2DvGfSAdr",
+      "id": "VUB2wkuNLzX6fuqRxrqf",
+      "model": "eleven_v4",
+      "credits": 23
+     },
+     {
+      "piece": "Abuela 3",
+      "session": "w5QlIQoFoTuNYOGCjidS",
+      "id": "brqtlNpTMJ0NVMPxdNfr",
+      "model": "eleven_v4",
+      "credits": 67
+     },
+     {
+      "piece": "Narrador 2",
+      "session": "pYORfcaImRy5ZbNTgExH",
+      "id": "wzKvoML4HmIkRApoABfM",
+      "model": "eleven_v4",
+      "credits": 604
+     },
+     {
+      "piece": "Nieto 4",
+      "session": "TUCFxRzNMJnx4Bo6Q7c6",
+      "id": "LxwGg1bbtnZoRDKU6y46",
+      "model": "eleven_v4",
+      "credits": 46
+     },
+     {
+      "piece": "Abuela 4",
+      "session": "s1wDRgj0pRkZRo9we4yC",
+      "id": "HyWXp4GVHNLNPRpavC5d",
+      "model": "eleven_v4",
+      "credits": 98
+     },
+     {
+      "piece": "Narrador 3",
+      "session": "C8OWbAfr2SmnyPt8osUh",
+      "id": "FM2EtQVVszUbjVLgMuXn",
+      "model": "eleven_v4",
+      "credits": 55
+     }
+    ]
+   }
+  },
+  {
+   "id": "03-zambombas-y-turron",
+   "file": "03-zambombas-y-turron.mp3",
+   "paragraphs": 4,
+   "fingerprint": "ef3af366",
+   "duration": 46.55,
+   "starts": [
+    1.5,
+    11.5,
+    19.58,
+    33.46
+   ],
+   "ends": [
+    11.048,
+    18.969,
+    32.79,
+    44.78
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "sin ambiente ni efectos: el guion no los pide. Voz a -19 LUFS, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "fnyo9c9ZwrJb3NaD6w1e",
+    "generation": "MEJyjTab4cWixuBrk0ku",
+    "credits": 681
+   }
+  },
+  {
+   "id": "04-cierre",
+   "file": "04-cierre.mp3",
+   "paragraphs": 2,
+   "fingerprint": "4701bb94",
+   "duration": 18.469,
+   "starts": [
+    1.5,
+    11.587
+   ],
+   "ends": [
+    10.537,
+    16.72
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "sin ambiente ni efectos: el guion no los pide; medio segundo de pausa abierto tras «zambombas», donde el narrador toma aire. Voz a -19 LUFS, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "yP0cxwaVDbPr0HXvjGlH",
+    "generation": "8tlHpradNe5TaeRoXiRi",
+    "credits": 236
+   }
+  }
+ ]
+}

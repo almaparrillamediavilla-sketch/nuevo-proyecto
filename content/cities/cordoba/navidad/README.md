@@ -4,7 +4,7 @@ Un paseo corto para una noche de diciembre. Una calleja donde los vecinos repres
 
 Las luces y los belenes de cada año cambian: la ruta no promete lo que habrá, cuenta lo que hubo. La plaza de la Corredera sale también en [«Tabernas y mercados con historia»](../tabernas/README.md), con otras historias.
 
-**Estado:** guiones en `borrador`, sin revisar ni probar sobre el terreno. Sin grabar: hasta que se grabe, la app la lee con la voz del móvil.
+**Estado:** guiones en `borrador`, sin revisar ni probar sobre el terreno. Grabada con ElevenLabs ([manifiesto de audio](audio/manifest.json)): la escena de 1571 con fanfarria, plaza, tambores, arcabuces, cohetes y aplausos; el resto, voz sola, como pide el guion. Falta escucharla en un móvil y en la calle.
 
 ## Recorrido
 
@@ -20,7 +20,7 @@ Unos 12 minutos a pie de la calle Arca del Agua a la Corredera, estimados sobre 
 
 ## Voces
 
-Narra una voz alegre y con ritmo (D-03, por decidir). En la parada 02, la fiesta de 1571 se cuenta como una pieza de radio ([normas, §8.3](../../../../docs/content/editorial-guidelines.md#83-guion-sonoro-música-ambiente-efectos-y-diálogos)), con música, efectos y dos testigos inventados con su propia voz, una abuela y su nieto, que solo cuentan lo que dice F1. La plaza y los efectos ya están generados ([sonido](sonido/sonido.json)); faltan la fanfarria y las voces.
+Narra Alexis, una voz alegre y con ritmo. Es la voz provisional de Temporada ([D-03](../../../../docs/development/technical-decisions.md#d-03-voz-de-las-narraciones--aceptada-2026-12-05-elevenlabs)). En la parada 02, la fiesta de 1571 se cuenta como una pieza de radio ([normas, §8.3](../../../../docs/content/editorial-guidelines.md#83-guion-sonoro-música-ambiente-efectos-y-diálogos)), con música, efectos y dos testigos inventados con su propia voz, una abuela y su nieto, que solo cuentan lo que dice F1. La abuela es «Grandmother Española», una voz de abuela castellana. El nieto es «Maite», una voz joven de mujer: la biblioteca no tiene voces de niño en castellano de España. La plaza y los efectos se generaron antes que la voz, con el plan gratuito; la fanfarria, al grabar, con el de pago ([sonido](sonido/sonido.json)).
 
 ## Fuentes
 

@@ -6,6 +6,22 @@
  "note": "Sonido generado antes que la voz. Se mezcla al grabar la ruta (D-11); los niveles se ajustan en la mezcla.",
  "sound": [
   {
+   "file": "fanfarria.mp3",
+   "piece": "Efecto · fanfarria de trompetas y tambores (8 s)",
+   "id": "oEQRaJE2gB4n24IC6RLS",
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short joyful Renaissance festival fanfare, bright brass trumpets with snare and kettle drums, triumphant celebration of a victory, ends on a strong held final chord, no voices",
+   "duration": 8,
+   "loop": false,
+   "prompt_influence": 0.3,
+   "credits": 26.67,
+   "plan": "Creator (de pago)",
+   "note": "generada al grabar la voz, no antes como las demás",
+   "blocks": [
+    "02-la-navidad-de-1571"
+   ]
+  },
+  {
    "file": "plaza.mp3",
    "piece": "Ambiente · plaza llena de gente (12 s, en bucle)",
    "id": "gFmDBec22G5HXh5jSY4o",

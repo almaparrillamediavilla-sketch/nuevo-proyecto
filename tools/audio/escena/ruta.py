@@ -22,7 +22,11 @@ El plan:
       "fx":   [{"after": [palabra, n], "src", "gap"} o {"at": segundos, "src"}],
       "gaps": [{"after": [palabra, n], "gap"}],
       "lead": segundos de ambiente antes de la voz (si no, LEAD),
-      "tail": segundos de ambiente tras la voz (si no, TAIL)}}
+      "tail": segundos de ambiente tras la voz (si no, TAIL),
+      "quiet": umbral de silencio de la toma (si no, "-45dB"),
+      "cut_noise": umbral con que se comprueba que los cortes entre párrafos
+               caen en silencio de la voz (si no, "-40dB")}}
+  Los dos se suben en un bloque cuyo narrador respira en las pausas.
   Un efecto con "at" suena en ese segundo de la mezcla, sin abrir silencio:
   sirve para uno que va antes de la voz, dentro de "lead".
   Un punto ("from", "to") es "start", "end", {"before": [palabra, n]} o
@@ -147,7 +151,7 @@ def mix_block(bid, plan, sources, paragraphs):
     words = json.load(open(f'voz/{bid}.json'))['words']
     toks = spoken(words)
     starts, ends = paragraph_times(paragraphs, toks, vocal_leads(words))
-    quiet = silences(take)
+    quiet = silences(take, noise=plan.get('quiet', '-45dB'))
     raw = decoded(take)
     # Los tiempos de palabra a veces alargan la última palabra de un párrafo
     # sobre la pausa: el final se lleva al comienzo real del silencio.
@@ -314,7 +318,7 @@ def mix_block(bid, plan, sources, paragraphs):
     ends = [round(at(e), 3) for e in ends]
     # La app corta cada párrafo a mitad de la pausa entre dos: tiene que caer
     # en silencio de la voz.
-    voice_quiet = silences(voice, noise='-40dB', d=0.15)
+    voice_quiet = silences(voice, noise=plan.get('cut_noise', '-40dB'), d=0.15)
     for k in range(1, len(starts)):
         x = (ends[k - 1] + starts[k]) / 2
         assert any(a + 0.03 <= x <= b - 0.03 for a, b in voice_quiet), f'{bid}: corte {x:.2f} con voz'

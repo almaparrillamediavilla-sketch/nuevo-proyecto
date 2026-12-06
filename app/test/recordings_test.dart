@@ -294,6 +294,7 @@ void main() {
     ('pilot-r1', 'Lo que se cuenta y lo que se sabe'),
     ('mision-malmuerta', 'Misión Malmuerta'),
     ('mayo', 'Mayo: cruces, patios y feria'),
+    ('navidad', 'Córdoba en Navidad'),
   ]) {
     test('«$name» está grabada entera y cuadra con sus guiones', () {
       final route = loadRealRoute(key);
