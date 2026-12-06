@@ -12,6 +12,8 @@
 
 ### 4.1 · Hecho documentado · F4, F6
 
+🎵 **Música:** el toque de misión de «Misión Malmuerta».
+
 > Cuarta pista. ¡Aquí está! Esto es un triunfo: así llaman en Córdoba a los monumentos a san Rafael. Es el mismo ángel que viste en el puente, pero mucho más alto: más de veintisiete metros. Se empezó en 1765 y se terminó en 1781.
 >
 > Ahora, un juego de buscar. Alrededor de la montaña de piedra hay escondidos un león, un caballo, un cañón y un águila. ¿Los encuentras? Pulsa pausa y busca.
@@ -20,6 +22,8 @@
 
 ### 4.2 · Leyenda · F5
 
+🎵 **Música:** el toque de misterio de «Misión Malmuerta», antes de «Hace más de cuatrocientos años».
+
 > [slowly] Hace más de cuatrocientos años vivía en Córdoba un cura llamado Andrés de las Roelas. Había estado muy enfermo.
 >
 > Cuenta la tradición que, por las noches, se le aparecía un joven vestido de blanco. Le hablaba, y Roelas escuchaba, pero no terminaba de fiarse.
@@ -27,6 +31,10 @@
 > Hasta que una noche de mayo de 1578, el joven se lo juró. [whispers] Y esas palabras son las que lleva el águila en el pico.
 
 ### 4.3 · Hecho documentado · F4
+
+🔊 **Efecto:** tras la frase del cartel («guarda de esta ciudad»), el brillo del ángel de la segunda pista.
+
+🔊 **Efecto:** al final, el acierto.
 
 > Escucha lo que dice el cartel. [slowly] «Yo te juro por Cristo crucificado que soy Rafael, ángel a quien Dios tiene puesto por guarda de esta ciudad».
 >

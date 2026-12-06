@@ -6,7 +6,7 @@ La historia completa del ángel custodio se cuenta en la ruta [«Tras el ángel 
 
 **Seguridad:** el puente es peatonal, pero junto a la puerta y al triunfo pasan coches. El guion pide dar la mano para cruzar y no subirse al pretil del puente.
 
-**Estado:** guiones en `borrador`, sin revisar ni probar sobre el terreno ni con niños. Casi todo se apoya en fuentes orientativas (Wikipedia) y está marcado como pendiente de contrastar. Sin grabar: hasta que se grabe, la app la lee con la voz del móvil.
+**Estado:** guiones en `borrador`, sin revisar ni probar sobre el terreno ni con niños. Casi todo se apoya en fuentes orientativas (Wikipedia) y está marcado como pendiente de contrastar. Grabada con ElevenLabs ([manifiesto de audio](audio/manifest.json)), con los toques de misión, el acierto, el brillo del ángel, el puente levadizo y la fanfarria final. Falta escucharla en un móvil, en la calle y con niños.
 
 ## Recorrido
 
@@ -23,7 +23,9 @@ Todas las pistas son manuales, para que cada familia avance a su ritmo. El paseo
 
 ## Voces
 
-Narra una voz de jefa o jefe de misión, divertida y cómplice, la misma que en «Misión Malmuerta» (D-03, por decidir). Sin personajes.
+Narra Elena, una voz de jefa de misión, divertida y cómplice, la misma que en «Misión Malmuerta». Es la voz provisional de En familia ([D-03](../../../../docs/development/technical-decisions.md#d-03-voz-de-las-narraciones--aceptada-2026-12-05-elevenlabs)). Sin personajes.
+
+Como en «Misión Malmuerta», y con sus mismos sonidos: un toque de misión al empezar cada pista, el acierto, el toque de misterio antes de la leyenda y una fanfarria final. Solo dos efectos nuevos, generados al grabar con el plan de pago: el brillo del ángel y el puente levadizo de la torre ([sonido](sonido/sonido.json)). Sin ambiente: el puente y el río ya suenan. Nada que dé miedo ([normas, §8.3](../../../../docs/content/editorial-guidelines.md#83-guion-sonoro-música-ambiente-efectos-y-diálogos)).
 
 ## Fuentes
 

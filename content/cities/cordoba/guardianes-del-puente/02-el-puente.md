@@ -12,9 +12,13 @@
 
 ### 2.1 · Orientación
 
+🎵 **Música:** el toque de misión de «Misión Malmuerta».
+
 > Segunda pista. Antes de seguir, una adivinanza. ¿Cuántos arcos crees que tiene este puente? Piénsalo y di un número en voz alta.
 >
 > [pause] ¿Ya? Son dieciséis. Y al principio tuvo diecisiete.
+
+🔊 **Efecto:** el acierto.
 
 ### 2.2 · Hecho documentado · F2
 
@@ -23,6 +27,8 @@
 > Lo llaman puente romano. Pero [whispers] te cuento un secreto: casi no es romano. Lo han reconstruido tantas veces que, según quien lo ha estudiado, de lo romano solo se ven cuatro filas de piedras. Están en la otra punta, debajo de la torre.
 
 ### 2.3 · Hecho documentado · F2
+
+🔊 **Efecto:** tras «hay un ángel», un brillo suave y luminoso, como de campanillas: el del ángel. Sin monedas, que no es un tesoro.
 
 > Y ahora mira a tu lado. [pause] Aquí, en el centro del puente, hay un ángel. Es san Rafael, y está aquí desde 1651. ¡Apúntalo! Es la segunda pista, y la más importante. Ya verás por qué.
 >

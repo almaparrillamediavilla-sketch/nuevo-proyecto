@@ -10,6 +10,8 @@
 
 ### 0.1 · Orientación
 
+🎵 **Música:** el toque corto de misión de «Misión Malmuerta», antes de la primera palabra.
+
 > [excited] ¡Atención, agente! Hoy tienes una misión importante: descubrir quién vigila esta ciudad.
 >
 > Por el camino vas a conocer a varios guardianes. Algunos son de piedra. Y uno… [whispers] uno tiene alas. Para encontrarlos tienes cuatro pistas.

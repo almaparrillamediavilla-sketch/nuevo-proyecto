@@ -1,0 +1,260 @@
+{
+ "voices": [
+  {
+   "provider": "ElevenLabs",
+   "model": "eleven_v4",
+   "role": "Narrador",
+   "name": "Elena - Resolute, Engaging and Lively",
+   "voice_id": "tXgbXPnsMpKXkuTgvE3h"
+  }
+ ],
+ "flow": "FrwvZgad6yupE4K8aaBC",
+ "generated": "2026-12-06",
+ "plan": "Creator (de pago)",
+ "credit": "Voz, música y efectos generados con ElevenLabs (elevenlabs.io)",
+ "mixer": "tools/audio/escena/ruta.py (plan: tools/audio/escena/planes/guardianes-del-puente.json)",
+ "sound": [
+  {
+   "piece": "Efecto · brillo del ángel",
+   "id": "nIZHV4P4AjwzfS94irty",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 8.33,
+   "note": "generado al grabar la voz, con el plan Creator",
+   "blocks": [
+    "02-el-puente",
+    "04-el-gran-angel"
+   ]
+  },
+  {
+   "piece": "Efecto · puente levadizo que sube",
+   "id": "d3T6SasmkXW3Exs709nP",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 13.33,
+   "note": "generado al grabar la voz, con el plan Creator",
+   "blocks": [
+    "03-la-torre"
+   ]
+  },
+  {
+   "piece": "Música · toque de misión",
+   "id": "8SfP7ppbBowGs9dpWs59",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "el de «Misión Malmuerta», reutilizado (generado con el plan gratuito)",
+   "blocks": [
+    "00-presentacion",
+    "01-la-puerta",
+    "02-el-puente",
+    "03-la-torre",
+    "04-el-gran-angel"
+   ]
+  },
+  {
+   "piece": "Efecto · acierto",
+   "id": "ifP4jPJYhXcH2vQpnPvo",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "el de «Misión Malmuerta», reutilizado (generado con el plan gratuito)",
+   "blocks": [
+    "01-la-puerta",
+    "02-el-puente",
+    "04-el-gran-angel"
+   ]
+  },
+  {
+   "piece": "Música · toque de misterio",
+   "id": "jfVt18yjwKRP4qnZbWJa",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "el de «Misión Malmuerta», reutilizado (generado con el plan gratuito)",
+   "blocks": [
+    "04-el-gran-angel",
+    "05-cierre"
+   ]
+  },
+  {
+   "piece": "Música · fanfarria de misión cumplida",
+   "id": "3TuJePHZUm6YnAvxQYz1",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "la de «Misión Malmuerta», reutilizada (generada con el plan gratuito)",
+   "blocks": [
+    "05-cierre"
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "id": "00-presentacion",
+   "file": "00-presentacion.mp3",
+   "paragraphs": 3,
+   "fingerprint": "cd351fca",
+   "duration": 33.123,
+   "starts": [
+    3.72,
+    9.92,
+    20.036
+   ],
+   "ends": [
+    9.541,
+    19.552,
+    31.36
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "el toque de misión antes de la primera palabra; sin ambiente. Voz a -19 LUFS, efectos atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "1D8g8VaXZJJdsfuzKdkM",
+    "generation": "aKpbNfMkHCwPH3SFpziL",
+    "credits": 417
+   }
+  },
+  {
+   "id": "01-la-puerta",
+   "file": "01-la-puerta.mp3",
+   "paragraphs": 5,
+   "fingerprint": "01eebe7b",
+   "duration": 73.195,
+   "starts": [
+    3.6,
+    14.4,
+    28.0,
+    40.406,
+    62.566
+   ],
+   "ends": [
+    13.757,
+    27.213,
+    39.402,
+    59.516,
+    71.44
+   ],
+   "timing": "palabras de ElevenLabs Scribe, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "el toque de misión antes de la primera palabra y el acierto en un silencio abierto tras «las murallas de alrededor»; sin ambiente. Voz a -19 LUFS, efectos atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "bAjtoo2o3cSb6M9CXOaF",
+    "generation": "DVxn5gUuNVFf8CScvgzY",
+    "credits": 882
+   }
+  },
+  {
+   "id": "02-el-puente",
+   "file": "02-el-puente.mp3",
+   "paragraphs": 6,
+   "fingerprint": "99311423",
+   "duration": 80.953,
+   "starts": [
+    3.6,
+    14.784,
+    22.0,
+    37.2,
+    54.04,
+    74.0
+   ],
+   "ends": [
+    12.8,
+    19.326,
+    36.577,
+    53.35,
+    73.326,
+    79.2
+   ],
+   "timing": "palabras de ElevenLabs Scribe, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "el toque de misión antes de la primera palabra; el acierto tras «tuvo diecisiete» y el brillo del ángel tras «hay un ángel», cada uno en un silencio abierto; sin ambiente. Voz a -19 LUFS, efectos atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "vAGc1Z9sLjD8lG0Pwbxh",
+    "generation": "NDnsVr2hpiwDzOBnH7e3",
+    "credits": 917
+   }
+  },
+  {
+   "id": "03-la-torre",
+   "file": "03-la-torre.mp3",
+   "paragraphs": 5,
+   "fingerprint": "7da3a71b",
+   "duration": 68.441,
+   "starts": [
+    3.66,
+    8.4,
+    26.165,
+    46.523,
+    54.566
+   ],
+   "ends": [
+    8.273,
+    25.95,
+    42.067,
+    53.972,
+    66.68
+   ],
+   "timing": "palabras de ElevenLabs Scribe, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "el toque de misión antes de la primera palabra y el puente levadizo en un silencio abierto tras «para que nadie pasara»; sin ambiente. La respiración entre párrafos va con el párrafo siguiente. Voz a -19 LUFS, efectos atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "IYx1SvTcvnwhrOA7GV2T",
+    "generation": "F3YQtEtKiIyIv9fSZdVW",
+    "credits": 859
+   }
+  },
+  {
+   "id": "04-el-gran-angel",
+   "file": "04-el-gran-angel.mp3",
+   "paragraphs": 8,
+   "fingerprint": "90c5dc35",
+   "duration": 102.792,
+   "starts": [
+    3.6,
+    23.96,
+    38.633,
+    51.84,
+    60.408,
+    71.133,
+    80.1,
+    92.857
+   ],
+   "ends": [
+    23.146,
+    35.989,
+    47.921,
+    59.664,
+    70.364,
+    79.555,
+    89.85,
+    100.96
+   ],
+   "timing": "palabras de ElevenLabs Scribe, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "el toque de misión antes de la primera palabra; el toque de misterio tras «una historia», el brillo del ángel tras la frase del cartel y el acierto al final, cada uno en un silencio abierto; sin ambiente. Voz a -19 LUFS, efectos atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "fLIDCcm5jCjuYZQQS4sk",
+    "generation": "6hHFyaxoptDzNBSl8DTB",
+    "credits": 1184
+   }
+  },
+  {
+   "id": "05-cierre",
+   "file": "05-cierre.mp3",
+   "paragraphs": 2,
+   "fingerprint": "8eca2429",
+   "duration": 32.209,
+   "starts": [
+    4.669,
+    18.56
+   ],
+   "ends": [
+    17.981,
+    30.44
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "la fanfarria de misión cumplida antes de la primera palabra y el toque de misterio en un silencio abierto tras «eres capaz de encontrar»; sin ambiente. Voz a -19 LUFS, efectos atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "rflWf0o7QbVNETR2Gu7F",
+    "generation": "bELRXXsi3YzV6G6lYOE7",
+    "credits": 333
+   }
+  }
+ ]
+}

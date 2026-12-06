@@ -12,11 +12,15 @@
 
 ### 3.1 · Hecho documentado · F3
 
+🎵 **Música:** el toque de misión de «Misión Malmuerta».
+
 > [excited] ¡Tercera pista! ¿Cuántos pasos te han salido? Seguro que muchos.
 >
 > Esta es la torre de la Calahorra. Es otra guardiana: se hizo para proteger la entrada del puente por este lado del río. La primera vez que alguien la menciona por escrito es en 1236, cuando el rey Fernando Tercero vino a conquistar Córdoba. Y se lo puso difícil.
 
 ### 3.2 · Hecho documentado · F3
+
+🔊 **Efecto:** tras «para que nadie pasara», cadenas y madera: un puente levadizo que sube. Corto, de cuento.
 
 > Más de cien años después, otro rey, Enrique Segundo, le puso un foso y una segunda torre. Y las unió con [slowly] un puente levadizo. Sí, como en los castillos de los cuentos: un puente que se subía para que nadie pasara.
 >
