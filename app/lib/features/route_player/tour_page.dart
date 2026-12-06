@@ -184,6 +184,12 @@ class TourHeader extends StatelessWidget {
                   style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
                 ),
               ),
+              if (c.canGoBack)
+                IconButton(
+                  tooltip: 'Parada anterior',
+                  onPressed: () => confirmGoBack(context, c),
+                  icon: const Icon(Icons.skip_previous),
+                ),
               if (c.phase == TourPhase.intro ||
                   c.phase == TourPhase.atStop ||
                   c.phase == TourPhase.closing)

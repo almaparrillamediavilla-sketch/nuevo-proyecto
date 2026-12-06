@@ -125,6 +125,25 @@ class TourController extends ChangeNotifier {
     _ => null,
   };
 
+  /// Parada a la que lleva «Parada anterior»: `route.intro` es la
+  /// presentación; `null` si no hay nada antes.
+  StopContent? get previousStop {
+    final i = _previousIndex;
+    if (i == null) return null;
+    return i < 0 ? route.intro : route.stops[i];
+  }
+
+  bool get canGoBack => _previousIndex != null;
+
+  /// Índice de la parada anterior (-1 = presentación). Mientras suena una
+  /// parada o se camina hacia ella, es la de antes; en la pregunta de la
+  /// opcional, en el cierre y al terminar, la última que se ha hecho.
+  int? get _previousIndex => switch (_phase) {
+    TourPhase.intro => null,
+    TourPhase.walking || TourPhase.arrived || TourPhase.atStop => _target - 1,
+    TourPhase.askOptional || TourPhase.closing || TourPhase.finished => _target,
+  };
+
   int get totalWords => _content.fold(0, (n, s) => n + s.wordCount);
 
   int get elapsedWords {
@@ -267,6 +286,29 @@ class TourController extends ChangeNotifier {
     final id = targetStop.id;
     if (_engineHas(id)) _engine!.skip(id, _clock());
     _afterStop();
+  }
+
+  /// Vuelve a la parada anterior y la escucha desde el principio, sin
+  /// terminar el recorrido. Al acabar, sigue el camino desde ella. También
+  /// sirve para recuperar una parada saltada.
+  void goToPreviousStop() {
+    final i = _previousIndex;
+    if (i == null) return;
+    unawaited(narrator.stop());
+    _approaching = false;
+    if (_sub == null && _access == LocationAccess.granted) {
+      unawaited(_startLocation());
+    }
+    if (i < 0) {
+      _target = 0;
+      _phase = TourPhase.intro;
+      _startContent(route.intro.segments);
+      return;
+    }
+    _target = i;
+    final id = targetStop.id;
+    if (_engineHas(id)) _engine!.manualArrival(id, _clock());
+    _beginStop();
   }
 
   /// Respuesta a «¿Seguís hasta la parada opcional?».

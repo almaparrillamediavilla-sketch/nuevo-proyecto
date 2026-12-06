@@ -99,6 +99,18 @@ class WalkView extends StatelessWidget {
             ),
           ],
         ),
+        if (c.canGoBack) ...[
+          const SizedBox(height: 4),
+          TextButton.icon(
+            onPressed: () => confirmGoBack(context, c),
+            icon: const Icon(Icons.skip_previous),
+            label: Text(
+              c.previousStop == c.route.intro
+                  ? 'Volver a la presentación'
+                  : 'Volver a la parada anterior',
+            ),
+          ),
+        ],
       ],
     );
   }
@@ -136,6 +148,33 @@ class WalkView extends StatelessWidget {
     );
     if (skip == true) controller.skipStop();
   }
+}
+
+/// Pregunta antes de volver a la parada anterior: lo que suena ahora se corta.
+Future<void> confirmGoBack(BuildContext context, TourController c) async {
+  final stop = c.previousStop;
+  if (stop == null) return;
+  final name = stop == c.route.intro ? 'la presentación' : '«${stop.title}»';
+  final go = await showDialog<bool>(
+    context: context,
+    builder: (context) => AlertDialog(
+      title: Text('¿Volver a $name?'),
+      content: const Text(
+        'Sonará otra vez desde el principio. Después, el recorrido sigue desde ahí.',
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(false),
+          child: const Text('Cancelar'),
+        ),
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(true),
+          child: const Text('Volver'),
+        ),
+      ],
+    ),
+  );
+  if (go == true) c.goToPreviousStop();
 }
 
 class _Compass extends StatelessWidget {

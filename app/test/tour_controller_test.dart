@@ -273,6 +273,70 @@ void main() {
     c.dispose();
   });
 
+  test('parada anterior: vuelve sin terminar la ruta y sigue desde ahí', () async {
+    final c = make();
+    await c.start();
+    await settle();
+    // Camino de la primera parada: lo anterior es la presentación.
+    expect(c.phase, TourPhase.walking);
+    expect(c.previousStop, same(route.intro));
+    // Primera parada escuchada; camino de la segunda.
+    await c.iAmHere();
+    await settle();
+    expect(c.targetStop.title, startsWith('Plaza de Capuchinos'));
+    expect(c.previousStop!.title, 'Torre de la Malmuerta');
+
+    // Se salta la segunda y se vuelve a ella desde el camino de la tercera.
+    c.skipStop();
+    expect(c.targetStop.title, startsWith('Cuesta del Bail'));
+    expect(c.previousStop!.title, startsWith('Plaza de Capuchinos'));
+    final before = narrator.spoken.length;
+    c.goToPreviousStop();
+    await settle();
+    expect(narrator.spoken.skip(before).join(' '), isNot(isEmpty));
+    expect(c.completed, contains('pilot-r1/02-plaza-de-capuchinos'));
+    // Al acabarla, sigue el camino hacia la tercera.
+    expect(c.phase, TourPhase.walking);
+    expect(c.targetStop.title, startsWith('Cuesta del Bail'));
+
+    // En la pregunta de la opcional, «anterior» es la última hecha.
+    await c.iAmHere();
+    await settle();
+    expect(c.phase, TourPhase.askOptional);
+    expect(c.previousStop!.title, startsWith('Cuesta del Bail'));
+
+    // Al terminar también se puede volver; luego se cierra otra vez.
+    c.chooseOptional(false);
+    await settle();
+    expect(c.phase, TourPhase.finished);
+    expect(c.canGoBack, isTrue);
+    c.goToPreviousStop();
+    await settle();
+    expect(c.phase, TourPhase.askOptional);
+    expect(storage.stamps, hasLength(3));
+    c.dispose();
+  });
+
+  test('parada anterior a mitad de una parada y vuelta a la presentación', () async {
+    narrator.autoComplete = false;
+    final c = make();
+    await c.start();
+    await settle();
+    expect(c.canGoBack, isFalse);
+    c.nextPart();
+    await c.iAmHere();
+    await settle();
+    expect(c.phase, TourPhase.atStop);
+    expect(c.previousStop, same(route.intro));
+    c.goToPreviousStop();
+    await settle();
+    expect(c.phase, TourPhase.intro);
+    expect(c.segmentIndex, 0);
+    expect(narrator.spoken.last, startsWith('Hay en Córdoba una torre'));
+    expect(storage.stamps, isEmpty);
+    c.dispose();
+  });
+
   test('siguiente parte y parte anterior', () async {
     narrator.autoComplete = false;
     final c = make();
