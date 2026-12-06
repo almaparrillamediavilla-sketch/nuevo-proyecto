@@ -1,102 +1,403 @@
 {
- "voice": {
-  "provider": "ElevenLabs",
-  "name": "Gloria - Warm Storytelling Narrator",
-  "voice_id": "qRUYV3qHrzHVxeSBlbb5",
-  "model": "eleven_multilingual_v2"
- },
- "flow": "SJdPPYcboo18VuvvwzUX",
- "generated": "2026-12-05",
- "plan": "Gratuito: uso no comercial y con atribución a ElevenLabs",
- "credit": "Voz generada con ElevenLabs (elevenlabs.io)",
+ "voices": [
+  {
+   "provider": "ElevenLabs",
+   "model": "eleven_v4",
+   "role": "Narrador",
+   "name": "Carmelo - Mature, Mysterious and Clear",
+   "voice_id": "5egO01tkUjEzu7xSSE8M"
+  },
+  {
+   "provider": "ElevenLabs",
+   "model": "eleven_v4",
+   "role": "Caballero",
+   "name": "Danny - Relatable, Expressive and Warm",
+   "voice_id": "wnKyx1zkUEUnfURKiuaP"
+  },
+  {
+   "provider": "ElevenLabs",
+   "model": "eleven_v4",
+   "role": "Rey",
+   "name": "Juanjo Relatos",
+   "voice_id": "DdKbXdRlBmj7Ty7N0FVr"
+  }
+ ],
+ "flow": "FrwvZgad6yupE4K8aaBC",
+ "generated": "2026-12-06",
+ "plan": "Creator (de pago)",
+ "credit": "Voz, música y efectos generados con ElevenLabs (elevenlabs.io)",
+ "mixer": "tools/audio/escena/ruta.py (plan: tools/audio/escena/planes/pilot-r1.json)",
+ "sound": [
+  {
+   "piece": "Ambiente · día en el casco antiguo (20 s, en bucle)",
+   "id": "ulgur9l30iE38Atms6kw",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "el de «Tras el ángel custodio», reutilizado",
+   "blocks": [
+    "00-presentacion",
+    "01-torre-de-la-malmuerta",
+    "02-plaza-de-capuchinos",
+    "03-cuesta-del-bailio",
+    "04-plaza-del-potro",
+    "05-cierre-largo",
+    "05-cierre-corto"
+   ]
+  },
+  {
+   "piece": "Ambiente · noche en una calle estrecha (12 s, en bucle)",
+   "id": "HG4Sex4sGDHpAJS6ocPw",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "la de «A la luz de los faroles», reutilizada",
+   "blocks": [
+    "02-plaza-de-capuchinos"
+   ]
+  },
+  {
+   "piece": "Música · cuerda grave de la leyenda del Potro",
+   "id": "hgYKSggYESMLxdRIiSvR",
+   "model": "eleven_music_v2_5",
+   "credits": 0,
+   "note": "la de «Tabernas y mercados», reutilizada",
+   "blocks": [
+    "01-torre-de-la-malmuerta",
+    "02-plaza-de-capuchinos"
+   ]
+  },
+  {
+   "piece": "Ambiente · sala de piedra con eco y antorchas (10 s, en bucle)",
+   "id": "9T7FKm58UkM7wLPpkt6E",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 33,
+   "blocks": [
+    "01-torre-de-la-malmuerta"
+   ]
+  },
+  {
+   "piece": "Efecto · caballo al galope, lejano",
+   "id": "pzmNqkSbl2qTms5GZeAY",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 13,
+   "blocks": [
+    "01-torre-de-la-malmuerta"
+   ]
+  },
+  {
+   "piece": "Efecto · dos campanadas lejanas",
+   "id": "Psy4CF0ch93713s1J9Yk",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "la campanada de «Tesoros y enigmas», repetida dos veces (0 y 1,8 s) con ffmpeg",
+   "blocks": [
+    "02-plaza-de-capuchinos"
+   ]
+  },
+  {
+   "piece": "Efecto · pasos que se alejan corriendo sobre el empedrado",
+   "id": "wmCosMDW315Sd0xQthra",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 10,
+   "blocks": [
+    "02-plaza-de-capuchinos"
+   ]
+  },
+  {
+   "piece": "Efecto · cascos y relinchos de un mercado de ganado, lejanos",
+   "id": "bPqp7HYhVyCNZqI9nc6U",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 17,
+   "blocks": [
+    "04-plaza-del-potro"
+   ]
+  }
+ ],
  "blocks": [
   {
    "id": "00-presentacion",
    "file": "00-presentacion.mp3",
-   "paragraphs": 4,
-   "fingerprint": "deecf1dd",
-   "duration": 47.647,
-   "starts": [0.0, 11.633, 34.099, 43.271],
-   "ends": [11.308, 33.774, 42.76, 47.602],
-   "timing": "palabras de ElevenLabs",
+   "paragraphs": 5,
+   "fingerprint": "1577d157",
+   "duration": 51.017,
+   "starts": [
+    1.58,
+    7.26,
+    20.28,
+    40.14,
+    47.98
+   ],
+   "ends": [
+    6.676,
+    19.74,
+    39.532,
+    47.414,
+    49.26
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "ambiente de día en el casco antiguo debajo de toda la presentación. Voz a -19 LUFS, ambiente y música atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
    "elevenlabs": {
-    "session": "V6cEsJ4jM9MFe8VNxW79",
-    "generation": "wr5WSEkFMMTXyyfimpHP",
-    "credits": 612
+    "session": "6oruFeLGCbxb80yaNJQ0",
+    "generation": "fOIzWLuXcdds0pXAXe7X",
+    "credits": 684
    }
   },
   {
    "id": "01-torre-de-la-malmuerta",
    "file": "01-torre-de-la-malmuerta.mp3",
-   "paragraphs": 15,
-   "fingerprint": "868be6ec",
-   "duration": 199.628,
-   "starts": [0.0, 10.437, 25.425, 28.059, 45.985, 64.802, 66.957, 94.227, 106.259, 123.6, 128.096, 144.338, 150.493, 175.453, 185.19],
-   "ends": [9.886, 24.521, 27.39, 45.231, 64.005, 66.184, 93.409, 105.618, 122.759, 127.337, 143.632, 149.665, 174.698, 184.379, 199.259],
+   "paragraphs": 22,
+   "fingerprint": "59e1e717",
+   "duration": 248.007,
+   "speakers": [
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Caballero",
+    "Narrador",
+    "Rey",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador"
+   ],
+   "starts": [
+    1.5,
+    12.54,
+    26.46,
+    32.18,
+    42.461,
+    53.953,
+    58.3,
+    74.34,
+    80.645,
+    88.2,
+    100.48,
+    108.857,
+    111.32,
+    137.278,
+    149.144,
+    166.76,
+    170.446,
+    184.68,
+    188.856,
+    194.758,
+    216.561,
+    231.44
+   ],
+   "ends": [
+    11.82,
+    25.86,
+    31.5,
+    41.6,
+    51.652,
+    57.34,
+    72.848,
+    79.32,
+    86.848,
+    98.382,
+    107.28,
+    110.574,
+    136.502,
+    148.504,
+    166.114,
+    169.926,
+    180.864,
+    187.979,
+    194.218,
+    215.997,
+    230.56,
+    246.24
+   ],
+   "timing": "palabras de ElevenLabs Scribe (primera y última toma del narrador) y de ElevenLabs (caballero, rey y segunda toma del narrador), desplazadas en la mezcla",
+   "mix": "ambiente de día hasta «Imaginemos la escena», donde entran la cuerda grave del Potro y una sala de piedra con antorchas; las dos se cortan en seco tras «morirás en ella» y «Hasta aquí, la leyenda» va en silencio; vuelve el día con «Ahora, los documentos»; un galope lejano en un silencio abierto tras «un tesoro escondido». El narrador, el caballero y el rey son cinco tomas unidas con 1,0 s, 1,1 s, 1,0 s y 1,4 s de silencio. Voz a -19 LUFS, ambiente y música atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
    "elevenlabs": {
-    "session": "ReyqHDTLyPETCvN0BaQD",
-    "generation": "B2WCsfd6vX65ehzkcDRv",
-    "credits": 2436
-   },
-   "timing": "alineación (tools/audio/align_paragraphs.py)"
+    "credits": 2895,
+    "generations": [
+     {
+      "piece": "Narrador 1",
+      "session": "Gkb166mt3XNGEfakP9Wu",
+      "id": "EBYfBZ8n3BS3Bpapi4ww",
+      "model": "eleven_v4",
+      "credits": 851
+     },
+     {
+      "piece": "Caballero",
+      "session": "6XXvIXBGWjqtRF83Kvvf",
+      "id": "h9UNh3QXoSh5B3b9u3Tp",
+      "model": "eleven_v4",
+      "credits": 85
+     },
+     {
+      "piece": "Narrador 2",
+      "session": "qfswrbercoCAVelHjZJy",
+      "id": "30imWjHvsoR2Vt7i7aas",
+      "model": "eleven_v4",
+      "credits": 72
+     },
+     {
+      "piece": "Rey",
+      "session": "A8muebeaGWu4uHepMt3P",
+      "id": "Iceyl3ywI85YOc9vGVYm",
+      "model": "eleven_v4",
+      "credits": 121
+     },
+     {
+      "piece": "Narrador 3",
+      "session": "GpN54mhbEpfKo8YFKlS3",
+      "id": "mSLewJFhvgYIL139JiGJ",
+      "model": "eleven_v4",
+      "credits": 1766
+     }
+    ]
+   }
   },
   {
    "id": "02-plaza-de-capuchinos",
    "file": "02-plaza-de-capuchinos.mp3",
-   "paragraphs": 11,
-   "fingerprint": "63f7696b",
-   "duration": 188.317,
-   "starts": [0.0, 15.312, 18.868, 53.605, 69.391, 95.385, 111.253, 126.736, 134.062, 172.863, 180.276],
-   "ends": [14.133, 18.18, 52.754, 68.451, 94.423, 110.355, 125.983, 133.14, 172.025, 179.53, 187.834],
+   "paragraphs": 17,
+   "fingerprint": "83862bea",
+   "duration": 203.807,
+   "starts": [
+    1.58,
+    5.506,
+    20.079,
+    47.34,
+    60.544,
+    81.18,
+    93.66,
+    106.223,
+    121.153,
+    123.1,
+    133.74,
+    148.94,
+    153.84,
+    170.037,
+    181.26,
+    184.84,
+    192.6
+   ],
+   "ends": [
+    4.597,
+    19.1,
+    46.711,
+    59.963,
+    80.547,
+    93.169,
+    105.655,
+    119.168,
+    122.479,
+    129.179,
+    148.221,
+    153.357,
+    166.958,
+    179.2,
+    183.069,
+    191.563,
+    202.12
+   ],
+   "timing": "palabras de ElevenLabs Scribe, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "ambiente de día hasta «Imaginemos la escena», donde entran la cuerda grave del Potro y la noche de «A la luz de los faroles»; dos campanadas lejanas tras «Apenas hay luz» y unos pasos que huyen tras «huyeron», cada uno en un silencio abierto; la música se apaga tras «mientras vivió en Córdoba» y la noche tras «Hasta aquí, la leyenda», donde vuelve el día. Voz a -19 LUFS, ambiente y música atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
    "elevenlabs": {
-    "session": "FCp53ELPmqO1a2x3sM0A",
-    "generation": "NSi44j9a7sxfF0ZF1Cbt",
-    "credits": 2174
-   },
-   "timing": "alineación (tools/audio/align_paragraphs.py)"
+    "session": "bVNY6ilJ0dpkLLgGn5WD",
+    "generation": "LuPmWNr5AhltpKWRbh0n",
+    "credits": 2545
+   }
   },
   {
    "id": "03-cuesta-del-bailio",
    "file": "03-cuesta-del-bailio.mp3",
    "paragraphs": 5,
-   "fingerprint": "5bb65718",
-   "duration": 96.444,
-   "starts": [0.0, 8.093, 34.884, 55.352, 88.969],
-   "ends": [7.288, 34.102, 54.215, 88.319, 95.962],
+   "fingerprint": "fbbe683a",
+   "duration": 84.376,
+   "starts": [
+    1.5,
+    10.061,
+    30.78,
+    47.5,
+    76.14
+   ],
+   "ends": [
+    9.322,
+    30.123,
+    46.841,
+    75.189,
+    82.62
+   ],
+   "timing": "palabras de ElevenLabs Scribe, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "ambiente de día. Voz a -19 LUFS, ambiente y música atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
    "elevenlabs": {
-    "session": "EHN4lQCcO2K5ilsYeoch",
-    "generation": "UBiXPpNyREEf7myV7noe",
-    "credits": 1084
-   },
-   "timing": "alineación (tools/audio/align_paragraphs.py)"
+    "session": "fHnSAj7ftp7f4Oaw7lRr",
+    "generation": "9A1zzTHChhE0l4dEgSuF",
+    "credits": 1063
+   }
   },
   {
    "id": "04-plaza-del-potro",
    "file": "04-plaza-del-potro.mp3",
-   "paragraphs": 6,
-   "fingerprint": "3429e3e0",
-   "duration": 117.055,
-   "starts": [0.0, 6.498, 33.06, 47.957, 80.0, 99.842],
-   "ends": [5.762, 31.859, 47.202, 79.024, 98.985, 116.735],
+   "paragraphs": 7,
+   "fingerprint": "cfc9483c",
+   "duration": 114.756,
+   "starts": [
+    1.5,
+    8.3,
+    32.78,
+    46.896,
+    76.177,
+    92.684,
+    97.72
+   ],
+   "ends": [
+    7.648,
+    31.867,
+    45.977,
+    75.148,
+    88.356,
+    96.799,
+    113.0
+   ],
+   "timing": "palabras de ElevenLabs Scribe, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "ambiente de día; cascos y relinchos de un mercado de ganado en un silencio abierto tras «se conocía como el Potro». Voz a -19 LUFS, ambiente y música atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
    "elevenlabs": {
-    "session": "pZN06lEZpW3bY1XEk2Lf",
-    "generation": "TMHenUV7bhE5hAP5aBGM",
-    "credits": 1467
-   },
-   "timing": "alineación (tools/audio/align_paragraphs.py)"
+    "session": "yTKgpfZa9obKh7IfTTls",
+    "generation": "Xup4x57dT9nCKhoOErCG",
+    "credits": 1478
+   }
   },
   {
    "id": "05-cierre-largo",
    "file": "05-cierre-largo.mp3",
    "paragraphs": 2,
    "fingerprint": "e4dc76ac",
-   "duration": 26.749,
-   "starts": [0.0, 19.516],
-   "ends": [19.075, 26.703],
-   "timing": "palabras de ElevenLabs",
+   "duration": 27.585,
+   "starts": [
+    1.5,
+    19.02
+   ],
+   "ends": [
+    18.507,
+    25.82
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "ambiente de día. Voz a -19 LUFS, ambiente y música atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
    "elevenlabs": {
-    "session": "YAXZPryesOzS8cZsHTT2",
-    "generation": "EGCVOZE4B7QIj2hxWunV",
+    "session": "qEQMpRPTS2qS3y9zSy93",
+    "generation": "ZJXqaAchujncgsQoccfw",
     "credits": 344
    }
   },
@@ -105,13 +406,21 @@
    "file": "05-cierre-corto.mp3",
    "paragraphs": 2,
    "fingerprint": "99f6135e",
-   "duration": 23.118,
-   "starts": [0.0, 15.65],
-   "ends": [15.209, 23.081],
-   "timing": "palabras de ElevenLabs",
+   "duration": 24.712,
+   "starts": [
+    1.5,
+    15.98
+   ],
+   "ends": [
+    15.362,
+    22.94
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "ambiente de día. Voz a -19 LUFS, ambiente y música atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
    "elevenlabs": {
-    "session": "cs3EzUjW4fYQjnxDA1VM",
-    "generation": "G82KAeimSuX5B0yRMe0h",
+    "session": "epcHAsXbGrvJ8zrmmOMm",
+    "generation": "hYqufWVWcoo13f0a3WSt",
     "credits": 289
    }
   }

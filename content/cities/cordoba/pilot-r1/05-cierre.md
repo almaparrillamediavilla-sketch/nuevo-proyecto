@@ -10,6 +10,8 @@
 
 ### 5.1 · Orientación (versión con la plaza del Potro)
 
+🔊 **Ambiente:** el de día, como en el resto del paseo.
+
 > Aquí termina el paseo. Has oído la leyenda de una torre que, en parte, se pagó con multas del juego. Un Cristo al que la ciudad le cambió el nombre. Una escalera que unía dos Córdobas. Y una plaza de pícaros que Cervantes metió en su novela.
 >
 > La próxima vez que alguien te cuente una historia de Córdoba, pregúntate: ¿esto se cuenta, o se sabe?

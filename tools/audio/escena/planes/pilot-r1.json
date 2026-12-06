@@ -1,0 +1,62 @@
+{
+ "route": "pilot-r1",
+ "sources": {
+  "dia": {"file": "amb_dia.mp3", "level": -36, "loop": true},
+  "noche": {"file": "amb_noche.mp3", "level": -34, "loop": true},
+  "sala": {"file": "fx_sala.mp3", "level": -37, "loop": true},
+  "musica": {"file": "musica_larga.wav", "level": -33},
+  "galope": {"file": "fx_galope.mp3", "level": -31},
+  "campanas": {"file": "fx_campanas_dos.mp3", "level": -30},
+  "pasos": {"file": "fx_pasos.mp3", "level": -30},
+  "mercado": {"file": "fx_mercado.mp3", "level": -31}
+ },
+ "blocks": {
+  "00-presentacion": {
+   "beds": [{"src": "dia", "from": "start", "to": "end"}]
+  },
+  "01-torre-de-la-malmuerta": {
+   "beds": [
+    {"src": "dia", "from": "start", "to": {"before": ["Imaginemos", 1]}, "fade_out": 2.5},
+    {"src": "musica", "from": {"before": ["Imaginemos", 1]}, "to": {"after": ["ella", 3]}, "fade_in": 2.0, "cut": true},
+    {"src": "sala", "from": {"before": ["Imaginemos", 1]}, "to": {"after": ["ella", 3]}, "fade_in": 2.5, "cut": true},
+    {"src": "dia", "from": {"before": ["Ahora", 1]}, "to": "end", "fade_in": 2.5}
+   ],
+   "gaps": [
+    {"after": ["hablar", 1], "gap": 1.2},
+    {"after": ["ella", 3], "gap": 0.4},
+    {"after": ["leyenda", 3], "gap": 1.0}
+   ],
+   "fx": [{"after": ["escondido", 1], "src": "galope", "gap": 3.0}]
+  },
+  "02-plaza-de-capuchinos": {
+   "beds": [
+    {"src": "dia", "from": "start", "to": {"before": ["Imaginemos", 1]}, "fade_out": 2.5},
+    {"src": "musica", "from": {"before": ["Imaginemos", 1]}, "to": {"after": ["Córdoba", 3]}, "fade_in": 2.0, "fade_out": 3.0},
+    {"src": "noche", "from": {"before": ["Imaginemos", 1]}, "to": {"after": ["leyenda", 1]}, "fade_in": 2.5, "fade_out": 2.0},
+    {"src": "dia", "from": {"after": ["leyenda", 1]}, "to": "end", "fade_in": 2.5}
+   ],
+   "gaps": [
+    {"after": ["tradición", 1], "gap": 1.2},
+    {"after": ["Córdoba", 3], "gap": 1.5},
+    {"after": ["leyenda", 1], "gap": 1.5}
+   ],
+   "fx": [
+    {"after": ["luz", 1], "src": "campanas", "gap": 4.0},
+    {"after": ["huyeron", 1], "src": "pasos", "gap": 2.5}
+   ]
+  },
+  "03-cuesta-del-bailio": {
+   "beds": [{"src": "dia", "from": "start", "to": "end"}]
+  },
+  "04-plaza-del-potro": {
+   "beds": [{"src": "dia", "from": "start", "to": "end"}],
+   "fx": [{"after": ["Potro", 4], "src": "mercado", "gap": 3.5}]
+  },
+  "05-cierre-largo": {
+   "beds": [{"src": "dia", "from": "start", "to": "end"}]
+  },
+  "05-cierre-corto": {
+   "beds": [{"src": "dia", "from": "start", "to": "end"}]
+  }
+ }
+}

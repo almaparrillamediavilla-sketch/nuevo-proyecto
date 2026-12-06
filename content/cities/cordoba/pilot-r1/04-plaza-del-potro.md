@@ -5,16 +5,16 @@
 | Punto de vista | Por fijar en la pasada de marcado: dentro de la plaza, con la fuente y la posada a la vista |
 | Tramo previo | Unos 10 minutos a pie desde el final de la Cuesta del Bailío. **Sin audio hasta medirlo**: las indicaciones del camino se escribirán tras la pasada de marcado |
 | Modo de activación | Automático |
-| Duración estimada | ≈ 1 min 45 s (264 palabras a 150 por minuto, sin contar pausas) |
+| Duración estimada | ≈ 1 min 45 s (263 palabras a 150 por minuto, sin contar pausas) |
 | Estado editorial | `documentado` en parte; la cita del *Quijote* está cotejada con un texto completo de la novela (F10) |
 
 ## Guion
 
 ### 4.1 · Hecho documentado · F10
 
-> Estás en la plaza del Potro, uno de los rincones de Córdoba que aparecen en el *Quijote*.
+> «Potro de Córdoba». [pause] Con esas tres palabras metió Cervantes esta plaza en el *Quijote*.
 >
-> En el capítulo tercero, el ventero que arma caballero a don Quijote presume de su juventud de pícaro por media España. Entre los lugares que recorrió cita, cómo no, este: «…Playa de Sanlúcar, Potro de Córdoba y las Ventillas de Toledo», donde había ejercitado «la ligereza de sus pies, sutileza de sus manos».
+> Es en el capítulo tercero. El ventero que arma caballero a don Quijote presume de su juventud de pícaro por media España. Y entre los lugares que recorrió cita, cómo no, este: «…Playa de Sanlúcar, Potro de Córdoba y las Ventillas de Toledo», donde había ejercitado «la ligereza de sus pies, sutileza de sus manos».
 
 ### 4.2 · Leyenda o tradición · F12
 
@@ -26,7 +26,11 @@
 
 ### 4.4 · Interpretación · F11, F8
 
-> ¿De dónde viene el nombre de la plaza? Ramírez de Arellano, en el siglo diecinueve, recuerda que aquí estaba el mercado de caballos y mulas, y que todo el barrio se conocía como el Potro. Otros creen que el nombre viene del potrillo de la fuente, o de la posada.
+> ¿De dónde viene el nombre de la plaza? Ramírez de Arellano, en el siglo diecinueve, recuerda que aquí estaba el mercado de caballos y mulas, y que todo el barrio se conocía como el Potro.
+
+🔊 **Efecto:** tras «se conocía como el Potro», cascos y relinchos de un mercado de ganado, lejanos y cortos.
+
+> Otros creen que el nombre viene del potrillo de la fuente, o de la posada.
 
 ### 4.5 · Hecho documentado · F9
 
@@ -46,3 +50,4 @@
 - [ ] **Triunfo de la plaza:** fecha y autor (las fuentes consultadas no coinciden). El guion no los da.
 - *Material para otra versión:* F11 recoge una tradición de la posada en tiempos de Pedro I, que el propio autor llama «fabulosa» (vol. 2, pp. 219 y siguientes). Sirve para la ruta de leyendas, como leyenda.
 - [ ] **Uso actual de la posada:** varias guías la sitúan como centro dedicado al flamenco; confirmarlo antes de mencionarlo.
+- [ ] **Sonido:** el mercado de ganado del 4.4 es el que describe F11 (venta de caballos y mulas); suena lejano y en un silencio.

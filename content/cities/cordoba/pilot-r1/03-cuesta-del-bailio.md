@@ -4,16 +4,16 @@
 |---|---|
 | Punto de vista | En lo alto de la escalinata, junto a la fuente. **El audio suena con el usuario parado arriba; se baja después.** |
 | Modo de activación | Automático, porque está pegada a la parada anterior; si el GPS la confunde con Capuchinos, pasa a manual |
-| Duración estimada | ≈ 1 min 20 s (196 palabras a 150 por minuto, sin contar pausas) |
+| Duración estimada | ≈ 1 min 15 s (193 palabras a 150 por minuto, sin contar pausas) |
 | Estado editorial | `documentado` en parte; el origen del nombre se cuenta atribuido a F11, que no cita documentos |
 
 ## Guion
 
 ### 3.1 · Hecho documentado · F11, F6, F7
 
-> Estás en lo alto de la Cuesta del Bailío. Delante de ti, escalera abajo, treinta y dos escalones.
+> Treinta y dos escalones. [pause] Y, en la Córdoba andalusí, uno de los dos únicos pasos entre dos ciudades.
 >
-> Este paso unía dos Córdobas: arriba, la Villa, la ciudad antigua, dentro del recinto romano; abajo, la Ajerquía, la ciudad que creció fuera de él. Una muralla las separaba, y en la Córdoba andalusí solo había dos pasos entre ellas. Este era uno. Aquí hubo un arco hasta 1711.
+> Estás en lo alto de la Cuesta del Bailío. Arriba, la Villa: la ciudad antigua, dentro del recinto romano. Abajo, la Ajerquía: la ciudad que creció fuera de él. Una muralla las separaba, y este era uno de sus pasos. Aquí hubo un arco hasta 1711.
 
 ### 3.2 · Hecho documentado · F7, F6, F14
 

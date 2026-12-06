@@ -42,19 +42,20 @@ void main() {
       ActivationMode.automatic,
       ActivationMode.automatic,
     ]);
-    expect(route.stops.map((s) => s.duration.inSeconds), [180, 150, 80, 105]);
-    expect(route.intro.duration.inSeconds, 45);
+    expect(route.stops.map((s) => s.duration.inSeconds), [205, 175, 75, 105]);
+    expect(route.intro.duration.inSeconds, 50);
   });
 
   test('segmentos y naturalezas', () {
     final torre = route.stops.first;
-    expect(torre.segments.map((s) => s.id), ['1.1', '1.2', '1.3', '1.4', '1.5', '1.6']);
+    expect(torre.segments.map((s) => s.id), ['1.1', '1.2', '1.3', '1.4', '1.5', '1.6', '1.7']);
     expect(torre.segments[1].natures, [Nature.legend]);
-    expect(torre.segments[4].natures, [Nature.documented, Nature.legend]);
-    expect(torre.segments[5].natures, [Nature.interpretation]);
+    expect(torre.segments[2].natures, [Nature.recreation]);
+    expect(torre.segments[5].natures, [Nature.documented, Nature.legend]);
+    expect(torre.segments[6].natures, [Nature.interpretation]);
     expect(route.stops[1].segments.first.natures, [Nature.orientation]);
     expect(route.stops[1].segments.first.seals, isEmpty);
-    expect(route.intro.segments.single.paragraphs, hasLength(4));
+    expect(route.intro.segments.single.paragraphs, hasLength(5));
   });
 
   test('el texto locutado no arrastra marcado de Markdown', () {
@@ -68,7 +69,7 @@ void main() {
       }
     }
     expect(
-      route.stops.first.segments[2].paragraphs[1],
+      route.stops.first.segments[3].paragraphs[1],
       startsWith('Mira bajo el arco: hay una lápida'),
     );
     expect(route.stops[3].segments.first.paragraphs.first, contains('Quijote'));

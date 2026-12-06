@@ -2,30 +2,30 @@
 
 Guiones de la **prueba de contenido de la Fase 0.5 B**: tres paradas y una opcional de la ruta R1 (Leyendas y misterios), para grabarlas y recorrerlas con personas reales antes de programar nada. El procedimiento de la prueba está en el [plan de la prueba de contenido](../../../../docs/product/content-test-plan.md).
 
-**Estado:** guiones en `borrador` y `documentado` en parte. **No están revisados ni probados.** Cada parada termina con su lista de comprobaciones pendientes, y la grabación de la prueba espera a cerrarlas o a retirar del guion lo que no se confirme. Hay una grabación provisional para el prototipo de la app (ver [Audio](#audio)).
+**Estado:** guiones en `borrador` y `documentado` en parte. **No están revisados ni probados.** Cada parada termina con su lista de comprobaciones pendientes. Está grabada con Carmelo y su guion sonoro antes de cerrarlas, como las demás rutas (ver [Audio](#audio)): si una comprobación obliga a cambiar un párrafo, ese bloque se vuelve a grabar.
 
 ## Recorrido
 
 | # | Archivo | Parada | Audio | Modo |
 |---|---|---|---|---|
-| 0 | [00-presentacion.md](00-presentacion.md) | Presentación, antes de la torre | ≈ 0:40 | Manual |
-| 1 | [01-torre-de-la-malmuerta.md](01-torre-de-la-malmuerta.md) | Torre de la Malmuerta | ≈ 3:00 | Con confirmación |
-| 2 | [02-plaza-de-capuchinos.md](02-plaza-de-capuchinos.md) | Plaza de Capuchinos y Cristo de los Faroles | ≈ 2:30 | Con confirmación |
-| 3 | [03-cuesta-del-bailio.md](03-cuesta-del-bailio.md) | Cuesta del Bailío | ≈ 1:20 | Automático |
+| 0 | [00-presentacion.md](00-presentacion.md) | Presentación, antes de la torre | ≈ 0:50 | Manual |
+| 1 | [01-torre-de-la-malmuerta.md](01-torre-de-la-malmuerta.md) | Torre de la Malmuerta | ≈ 3:25 | Con confirmación |
+| 2 | [02-plaza-de-capuchinos.md](02-plaza-de-capuchinos.md) | Plaza de Capuchinos y Cristo de los Faroles | ≈ 2:55 | Con confirmación |
+| 3 | [03-cuesta-del-bailio.md](03-cuesta-del-bailio.md) | Cuesta del Bailío | ≈ 1:15 | Automático |
 | 4 | [04-plaza-del-potro.md](04-plaza-del-potro.md) | Plaza del Potro (opcional) | ≈ 1:45 | Automático |
-| 5 | [05-cierre.md](05-cierre.md) | Cierre (dos versiones) | ≈ 0:30 | — |
+| 5 | [05-cierre.md](05-cierre.md) | Cierre (dos versiones) | ≈ 0:25 | — |
 
-Casi 10 minutos de audio con la parada opcional y unos 8 sin ella. Las distancias, los puntos de vista y las indicaciones de los tramos se fijarán en la pasada de marcado del [protocolo de campo](../../../../docs/development/field-test-protocol.md). Hasta entonces, los tramos van sin audio.
+Unos 10 minutos y medio de voz con la parada opcional y casi 9 sin ella, sin contar las pausas ni el sonido. Las distancias, los puntos de vista y las indicaciones de los tramos se fijarán en la pasada de marcado del [protocolo de campo](../../../../docs/development/field-test-protocol.md). Hasta entonces, los tramos van sin audio.
 
 El orden sigue el terreno según las fuentes: la Cuesta del Bailío desemboca en la plaza de Capuchinos (F3, F6). El tramo de la Malmuerta a Capuchinos y el del Bailío al Potro están por medir.
 
 ## Audio
 
-Grabación provisional con ElevenLabs (voz Gloria, modelo Multilingual v2, 5 de diciembre de 2026), hecha antes de cerrar las comprobaciones y solo para el prototipo de la app ([D-03](../../../../docs/development/technical-decisions.md)). Plan gratuito: uso no comercial y citando a ElevenLabs.
+Grabada con ElevenLabs el 6 de diciembre de 2026, con el plan Creator ([D-03](../../../../docs/development/technical-decisions.md)), y mezclada con su guion sonoro ([D-11](../../../../docs/development/technical-decisions.md), [plan de la mezcla](../../../../tools/audio/escena/planes/pilot-r1.json)). Narra Carmelo. En la escena de la Malmuerta, el caballero es «Danny» y el rey, «Juanjo Relatos»; Carvajal no habla, porque es una persona real. Lleva ambiente de día en todo el paseo; en la escena del rey, la cuerda grave del Potro y una sala de piedra con antorchas, que se cortan en seco tras «morirás en ella»; un galope lejano tras «un tesoro escondido»; en la escena de Carvajal, la noche de «A la luz de los faroles», dos campanadas y unos pasos que huyen; y en la plaza del Potro, un mercado de ganado. Sustituye a la grabación provisional del 5 de diciembre (voz Gloria, plan gratuito), que tenía los guiones anteriores.
 
-[audio/manifest.json](audio/manifest.json) recoge cada bloque: archivo, identificadores de ElevenLabs, créditos, duración, dónde empieza y acaba cada párrafo y una huella del texto grabado. Si cambia el texto de un bloque, la app lo lee con la voz del móvil hasta que se vuelva a grabar, y la prueba `app/test/recordings_test.dart` falla para avisar. Los MP3 van en esa misma carpeta.
+[audio/manifest.json](audio/manifest.json) recoge cada bloque: archivo, identificadores de ElevenLabs, créditos, duración, dónde empieza y acaba cada párrafo, qué suena debajo y una huella del texto grabado. Si cambia el texto de un bloque, la app lo lee con la voz del móvil hasta que se vuelva a grabar, y la prueba `app/test/recordings_test.dart` falla para avisar. Los MP3 van en esa misma carpeta.
 
-ElevenLabs devolvió el momento de cada palabra en la presentación y los cierres, pero no en las cuatro paradas. En esas, los cortes los calcula [`tools/audio/align_paragraphs.py`](../../../../tools/audio/align_paragraphs.py) (campo `timing` del manifiesto). Falta comprobarlos escuchando en el móvil.
+ElevenLabs dio el momento de cada palabra en la presentación, los cierres y las piezas cortas de la escena del rey. En las tomas largas los sacó Scribe (`eleven_scribe_v1`), alineando la toma con su texto. Comprobada midiendo: cada corte entre párrafos cae en un silencio de la voz y todos los bloques quedan a unos -17 LUFS. Falta escucharla en un móvil y en la calle.
 
 ## Convenciones de los guiones
 
@@ -61,7 +61,7 @@ Las fuentes divulgativas sirven para orientarse. Según las normas, un hecho doc
 
 Decididas el 5 de diciembre de 2026 según la recomendación propuesta; las reglas generales están en las [normas editoriales](../../../../docs/content/editorial-guidelines.md#2-clasificación-editorial-obligatoria).
 
-- **E-1. Segmentos sin naturaleza histórica.** Las cinco naturalezas no cubren lo que se ve hoy, las instrucciones ni un comentario del narrador como el 1.6 sobre la víctima de la Malmuerta. **Decisión:** etiqueta **Orientación** sin sello visible para lo que no afirma nada histórico; el comentario del narrador se permite y se marca como interpretación.
-- **E-2. Decir «no lo sabemos».** El 1.3 (el origen del nombre de la Malmuerta) y el 4.2 (Cervantes en la posada) reconocen lo que no se sabe. **Decisión:** se mantiene, y la prueba de contenido pregunta si da confianza o decepciona (pregunta 8).
+- **E-1. Segmentos sin naturaleza histórica.** Las cinco naturalezas no cubren lo que se ve hoy, las instrucciones ni un comentario del narrador como el 1.7 sobre la víctima de la Malmuerta. **Decisión:** etiqueta **Orientación** sin sello visible para lo que no afirma nada histórico; el comentario del narrador se permite y se marca como interpretación.
+- **E-2. Decir «no lo sabemos».** El 1.4 (el origen del nombre de la Malmuerta) y el 4.2 (Cervantes en la posada) reconocen lo que no se sabe. **Decisión:** se mantiene, y la prueba de contenido pregunta si da confianza o decepciona (pregunta 8).
 - **E-3. Tono de la violencia contra la mujer** en la Malmuerta. **Decisión:** se mantiene el tono actual (sin detalles de la violencia y terminando con el recuerdo de ella), y la entrevista pregunta si se percibe respetuoso y sin morbo (pregunta 7).
 - **E-4. Lo que cuenta un historiador antiguo.** Varias afirmaciones (el origen del nombre del Bailío, la historia de Francisco Carvajal) solo están en F11, que mezcla documentos y tradiciones. El guion las atribuye, pero la presentación solo explica tres señales («cuenta la leyenda», «los documentos dicen», «no está claro»). **Decisión:** basta con la atribución; no se añade una cuarta señal.

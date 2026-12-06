@@ -119,13 +119,13 @@ void main() {
     final r = build();
     final first = r.find(intro[0])!.clip;
     final second = r.find(intro[1])!.clip;
-    final last = r.find(intro[3])!.clip;
+    final last = r.find(intro.last)!.clip;
     expect(first.asset, '${_prefix}00-presentacion.mp3');
     expect(first.start, Duration.zero);
-    expect(second.start, _s((11.308 + 11.633) / 2));
+    expect(second.start, _s((6.676 + 7.26) / 2));
     expect(first.end, second.start);
-    expect(second.speechStart, _s(11.633));
-    expect(last.end, _s(47.647));
+    expect(second.speechStart, _s(7.26));
+    expect(last.end, _s(51.017));
   });
 
   test('descarta un bloque cuyo guion cambió', () {
@@ -168,7 +168,7 @@ void main() {
       final done = narrator.speak(intro[1]);
       await Future<void>.delayed(Duration.zero);
       expect(player.played.single.$1, '${_prefix}00-presentacion.mp3');
-      expect(player.played.single.$2, _s((11.308 + 11.633) / 2));
+      expect(player.played.single.$2, _s((6.676 + 7.26) / 2));
       expect(fallback.spoken, isEmpty);
       player.finish();
       expect(await done, isTrue);
@@ -180,7 +180,7 @@ void main() {
       unawaited(narrator.speak(text.substring(skip)));
       await Future<void>.delayed(Duration.zero);
       final start = player.played.single.$2;
-      final expected = 11.633 + (33.774 - 11.633) * skip / text.length;
+      final expected = 7.26 + (19.74 - 7.26) * skip / text.length;
       expect(start.inMilliseconds / 1000, closeTo(expected, 0.002));
     });
 
@@ -188,8 +188,8 @@ void main() {
       final offsets = <int>[];
       unawaited(narrator.speak(intro[1], onProgress: offsets.add));
       await Future<void>.delayed(Duration.zero);
-      player.position!(_s(11.633));
-      player.position!(_s((11.633 + 33.774) / 2));
+      player.position!(_s(7.26));
+      player.position!(_s((7.26 + 19.74) / 2));
       player.position!(_s(40));
       expect(offsets, [0, (intro[1].length / 2).round(), intro[1].length]);
     });
@@ -291,6 +291,7 @@ void main() {
     ('angel-custodio', 'Tras el ángel custodio'),
     ('tesoros-y-enigmas', 'Tesoros y enigmas'),
     ('calles-con-leyenda', 'Calles con nombre de leyenda'),
+    ('pilot-r1', 'Lo que se cuenta y lo que se sabe'),
   ]) {
     test('«$name» está grabada entera y cuadra con sus guiones', () {
       final route = loadRealRoute(key);

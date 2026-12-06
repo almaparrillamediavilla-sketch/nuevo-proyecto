@@ -141,7 +141,7 @@ void main() {
     final c = make();
     await c.start();
     await settle();
-    expect(narrator.spoken.first, startsWith('Te doy la bienvenida'));
+    expect(narrator.spoken.first, startsWith('Hay en Córdoba una torre'));
     expect(c.phase, TourPhase.walking);
     expect(c.targetStop.title, 'Torre de la Malmuerta');
 
@@ -155,7 +155,7 @@ void main() {
     await settle();
     expect(storage.points.keys, ['pilot-r1/01-torre-de-la-malmuerta']);
     expect(notices.single, startsWith('Punto guardado'));
-    expect(narrator.spoken, contains(startsWith('Delante de ti tienes una torre')));
+    expect(narrator.spoken, contains(startsWith('Mírala bien')));
     expect(c.phase, TourPhase.walking);
     expect(c.targetIndex, 1);
 
@@ -226,7 +226,7 @@ void main() {
 
     c.confirmArrival();
     await settle();
-    expect(narrator.spoken, contains(startsWith('Delante de ti tienes una torre')));
+    expect(narrator.spoken, contains(startsWith('Mírala bien')));
     expect(c.targetIndex, 1);
     c.dispose();
   });
@@ -247,8 +247,8 @@ void main() {
     }
     expect(c.phase, TourPhase.intro, reason: 'no interrumpe la presentación');
 
-    // Termina la presentación (4 párrafos).
-    for (var i = 0; i < 4; i++) {
+    // Termina la presentación (5 párrafos).
+    for (var i = 0; i < 5; i++) {
       narrator.finishCurrent();
       await settle();
     }
@@ -287,7 +287,7 @@ void main() {
     c.nextPart();
     await settle();
     expect(c.currentSegment!.id, '1.2');
-    expect(narrator.spoken.last, startsWith('Pero su nombre no habla de guerras'));
+    expect(narrator.spoken.last, startsWith('Cuenta la leyenda que en el barrio de Santa Marina'));
     narrator.progress!(5);
     c.previousPart();
     expect(c.currentSegment!.id, '1.2');
