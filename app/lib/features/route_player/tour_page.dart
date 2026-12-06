@@ -139,7 +139,11 @@ class _TourPageState extends State<TourPage> {
     TourPhase.walking => WalkView(controller: c),
     TourPhase.arrived => ArrivedView(controller: c),
     TourPhase.askOptional => OptionalView(controller: c),
-    TourPhase.finished => FinishedView(controller: c),
+    TourPhase.finished => FinishedView(
+      controller: c,
+      topic: widget.route.entry.topic,
+      city: AppScope.of(context).catalog.cityOf(widget.route.entry)?.name ?? '',
+    ),
   };
 }
 

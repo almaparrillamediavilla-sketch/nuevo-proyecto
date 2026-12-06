@@ -131,6 +131,25 @@ void main() {
     }
   }, skip: _dir == null);
 
+  testWidgets('pasaporte lleno', (tester) async {
+    phone(tester);
+    final state = await appState();
+    for (final r in state.playableRoutes) {
+      for (final s in r.content.stops) {
+        await state.storage.addStamp(s.id, t0);
+      }
+    }
+    await state.refresh();
+    await tester.pumpWidget(frame(state, const AppShell()));
+    await tester.tap(find.byTooltip('Pasaporte'));
+    await tester.pumpAndSettle();
+    for (var i = 0; i < 4; i++) {
+      await shot(tester, '10-pasaporte-lleno-$i');
+      await tester.drag(find.byType(ListView).first, const Offset(0, -1400));
+      await tester.pumpAndSettle();
+    }
+  }, skip: _dir == null);
+
   testWidgets('ficha de ruta en preparación', (tester) async {
     phone(tester);
     final state = await appState();

@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/app_state.dart';
-import '../../core/ui/theme.dart';
+import '../../core/ui/stamp.dart';
 
 const _months = [
   'enero',
@@ -59,8 +59,14 @@ class PassportPage extends StatelessWidget {
               crossAxisSpacing: 12,
               childAspectRatio: 0.82,
               children: [
-                for (final s in r.content.stops)
+                for (final (i, s) in r.content.stops.indexed)
                   _Stamp(
+                    design: StampDesign.of(
+                      routeKey: r.content.key,
+                      topic: r.entry.topic,
+                      stop: s,
+                      index: i,
+                    ),
                     city: state.catalog.cityOf(r.entry)?.name ?? '',
                     number: s.number,
                     title: s.title,
@@ -85,8 +91,15 @@ class PassportPage extends StatelessWidget {
 }
 
 class _Stamp extends StatelessWidget {
-  const _Stamp({required this.city, required this.number, required this.title, this.date});
+  const _Stamp({
+    required this.design,
+    required this.city,
+    required this.number,
+    required this.title,
+    this.date,
+  });
 
+  final StampDesign design;
   final String city;
   final int number;
   final String title;
@@ -96,9 +109,12 @@ class _Stamp extends StatelessWidget {
   Widget build(BuildContext context) {
     final got = date != null;
     final scheme = Theme.of(context).colorScheme;
-    final ink = got ? AppColors.rojo : scheme.outline;
+    final d = date;
+    final footer = d == null
+        ? city.toUpperCase()
+        : '${city.toUpperCase()} · ${d.day} ${_months[d.month - 1].substring(0, 3).toUpperCase()} ${d.year}';
     return Container(
-      padding: const EdgeInsets.all(12),
+      padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
         color: got ? Colors.white : scheme.surface,
         borderRadius: BorderRadius.circular(18),
@@ -107,53 +123,8 @@ class _Stamp extends StatelessWidget {
       child: Column(
         children: [
           Expanded(
-            child: AspectRatio(
-              aspectRatio: 1,
-              child: Transform.rotate(
-                angle: got ? -0.12 : 0,
-                child: Container(
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    border: Border.all(color: ink, width: 3),
-                  ),
-                  padding: const EdgeInsets.all(5),
-                  child: Container(
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      border: Border.all(color: ink, width: 1.2),
-                    ),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          city.toUpperCase(),
-                          style: TextStyle(
-                            fontSize: 9,
-                            letterSpacing: 1.6,
-                            color: ink,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                        Text(
-                          '$number',
-                          style: TextStyle(
-                            fontFamily: AppFonts.display,
-                            fontSize: 30,
-                            fontWeight: FontWeight.w600,
-                            color: ink,
-                          ),
-                        ),
-                        if (got)
-                          Text(
-                            '${date!.day} ${_months[date!.month - 1].substring(0, 3)} ${date!.year}',
-                            style: TextStyle(fontSize: 9, color: ink),
-                          ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
+            child: Center(
+              child: StampArt(design: design, number: number, footer: footer, got: got),
             ),
           ),
           const SizedBox(height: 8),
