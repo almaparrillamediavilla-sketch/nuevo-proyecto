@@ -292,6 +292,7 @@ void main() {
     ('tesoros-y-enigmas', 'Tesoros y enigmas'),
     ('calles-con-leyenda', 'Calles con nombre de leyenda'),
     ('pilot-r1', 'Lo que se cuenta y lo que se sabe'),
+    ('mision-malmuerta', 'Misión Malmuerta'),
   ]) {
     test('«$name» está grabada entera y cuadra con sus guiones', () {
       final route = loadRealRoute(key);

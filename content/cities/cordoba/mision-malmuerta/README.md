@@ -6,7 +6,7 @@ Usa los mismos datos y fuentes que la parada de la torre en la [ruta piloto](../
 
 **Seguridad:** la torre está junto a calles con tráfico. El guion pide a los adultos elegir un sitio seguro desde el que mirar y no cruzar para ver mejor la lápida.
 
-**Estado:** guiones en `borrador`, sin revisar ni probar sobre el terreno ni con niños. Sin grabar: hasta que se grabe, la app la lee con la voz del móvil.
+**Estado:** guiones en `borrador`, sin revisar ni probar sobre el terreno ni con niños. Grabada con ElevenLabs ([manifiesto de audio](audio/manifest.json)): toque de misión al empezar cada pista, acierto, galope y brillo del tesoro en la leyenda, monedas, toque de misterio y fanfarria final. Falta escucharla en un móvil y en la calle.
 
 ## Recorrido
 
@@ -22,9 +22,9 @@ Todas las pistas se escuchan delante de la torre: no hay tramos. Todas son manua
 
 ## Voces
 
-Narra una voz de jefa o jefe de misión, divertida y cómplice (D-03, por decidir). Sin personajes.
+Narra Elena, una voz de jefa de misión, divertida y cómplice. Es la voz provisional de En familia ([D-03](../../../../docs/development/technical-decisions.md#d-03-voz-de-las-narraciones--aceptada-2026-12-05-elevenlabs)). Sin personajes.
 
-Suenan un toque de misión al empezar cada pista, un acierto, un toque de misterio, una fanfarria final y los efectos de la leyenda. Sin ambiente: la plaza ya suena. Nada que dé miedo (§8.3). Los sonidos ya están generados, a falta de la voz ([sonido](sonido/sonido.json)).
+Suenan un toque de misión al empezar cada pista, un acierto, un toque de misterio, una fanfarria final y los efectos de la leyenda. Sin ambiente: la plaza ya suena. Nada que dé miedo (§8.3). Los sonidos se generaron antes que la voz, con el plan gratuito ([sonido](sonido/sonido.json)).
 
 ## Fuentes
 

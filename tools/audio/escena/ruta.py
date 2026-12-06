@@ -89,14 +89,41 @@ def spoken(words):
     return out
 
 
-def paragraph_times(paragraphs, toks):
+VOCAL = re.compile(r'laugh|sigh|gasp|breath|chuckl|giggl')
+
+
+def vocal_leads(words):
+    """Para cada palabra hablada que va justo detrás de una indicación que
+    suena («[laughs]», «[sighs]»), dónde empieza esa indicación: la risa es
+    parte del párrafo que abre y el corte tiene que ir antes de ella."""
+    leads, pending, tag, tag_start, inside = {}, None, '', 0.0, False
+    for w in words:
+        if w['type'] != 'word':
+            continue
+        t = w['text']
+        if inside or t.startswith('['):
+            if not inside:
+                tag, tag_start = t, w['start']
+            else:
+                tag += ' ' + t
+            inside = not t.endswith(']')
+            if not inside and VOCAL.search(tag):
+                pending = tag_start if pending is None else min(pending, tag_start)
+            continue
+        if pending is not None:
+            leads[id(w)] = pending
+        pending = None
+    return leads
+
+
+def paragraph_times(paragraphs, toks, leads=None):
     starts, ends, i = [], [], 0
     for p in paragraphs:
         ws = p.split()
         a, b = toks[i], toks[i + len(ws) - 1]
         assert norm(a['text']) == norm(ws[0]) and norm(b['text']) == norm(ws[-1]), \
             (p[:40], a['text'], b['text'])
-        starts.append(a['start'])
+        starts.append(min(a['start'], (leads or {}).get(id(a), a['start'])))
         ends.append(b['end'])
         i += len(ws)
     assert i == len(toks), f'{len(toks) - i} palabras de más en la toma'
@@ -117,8 +144,9 @@ def render(inputs, filters, path, total):
 
 def mix_block(bid, plan, sources, paragraphs):
     take = f'voz/{bid}.mp3'
-    toks = spoken(json.load(open(f'voz/{bid}.json'))['words'])
-    starts, ends = paragraph_times(paragraphs, toks)
+    words = json.load(open(f'voz/{bid}.json'))['words']
+    toks = spoken(words)
+    starts, ends = paragraph_times(paragraphs, toks, vocal_leads(words))
     quiet = silences(take)
     raw = decoded(take)
     # Los tiempos de palabra a veces alargan la última palabra de un párrafo
