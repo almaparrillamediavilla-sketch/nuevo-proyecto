@@ -125,6 +125,8 @@ class RouteDetailPage extends StatelessWidget {
                   Text('El recorrido', style: text.titleLarge),
                   const SizedBox(height: 10),
                   RoutePlanTeaser(plan: plan, onTap: () => _overview(context)),
+                  const SizedBox(height: 10),
+                  GoogleMapsButtons(plan: plan),
                 ],
                 const SizedBox(height: 20),
                 Text('Paradas', style: text.titleLarge),

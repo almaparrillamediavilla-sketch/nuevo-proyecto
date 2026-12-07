@@ -9,6 +9,7 @@ import 'package:ruta_app/core/content/places.dart';
 import 'package:ruta_app/core/routing/custom_route.dart';
 import 'package:ruta_app/core/routing/route_builder.dart';
 import 'package:ruta_app/core/routing/route_plan.dart';
+import 'package:ruta_app/core/services/feedback.dart';
 import 'package:ruta_app/core/services/storage.dart';
 import 'package:ruta_app/core/ui/theme.dart';
 import 'package:ruta_app/features/create/create_route_page.dart';
@@ -108,6 +109,62 @@ void main() {
     expect(plan.stops[2].source, PointSource.place);
   });
 
+  test('Google Maps: la ruta a pie en orden, en un enlace o por tramos', () {
+    List<String> pointsOf(Uri u) => [
+      u.queryParameters['origin']!,
+      ...?u.queryParameters['waypoints']?.split('|'),
+      u.queryParameters['destination']!,
+    ];
+    String coords(PlanStop s) =>
+        '${s.point!.latitude.toStringAsFixed(6)},${s.point!.longitude.toStringAsFixed(6)}';
+
+    // Una ruta de autor: un solo enlace, de la parada 1 a la última.
+    final c = realCandidates.first;
+    final plan = RoutePlan.of(c.content, places: _places);
+    final links = plan.googleMapsLinks();
+    expect(links, hasLength(1));
+    final u = links.single.uri;
+    expect(u.toString(), startsWith('https://www.google.com/maps/dir/?api=1&'));
+    expect(u.queryParameters['travelmode'], 'walking');
+    expect(u.queryParameters.containsKey('key'), isFalse, reason: 'sin clave ni cuenta');
+    expect(pointsOf(u), [for (final s in plan.stops) coords(s)]);
+    expect((links.single.first, links.single.last), (1, plan.stops.length));
+
+    // Ninguna ruta de autor pasa de un enlace.
+    for (final c in realCandidates) {
+      expect(RoutePlan.of(c.content, places: _places).googleMapsLinks(), hasLength(1));
+    }
+
+    // Una ruta larga con salida: tramos de 11 puntos como mucho, que se
+    // solapan en una parada y las llevan todas en orden.
+    final sinagoga = _places.of('ciudad-1236/03-sinagoga')!;
+    final p = builder.build(RouteRequest(minutes: 120, start: sinagoga));
+    final long = RoutePlan.of(
+      composeRoute(p.chapters, key: 'k', title: 't'),
+      places: _places,
+      start: sinagoga,
+    );
+    final parts = long.googleMapsLinks();
+    expect(parts.length, greaterThan(1));
+    expect(parts.first.fromStart, isTrue);
+    expect(parts.skip(1).every((l) => !l.fromStart), isTrue);
+    final all = <String>[];
+    for (final (i, l) in parts.indexed) {
+      final pts = pointsOf(l.uri);
+      expect(pts.length, lessThanOrEqualTo(RoutePlan.mapsWaypoints + 2));
+      if (i > 0) {
+        expect(pts.first, all.last, reason: 'empieza donde acabó el tramo anterior');
+        expect(l.first, parts[i - 1].last);
+      }
+      all.addAll(i == 0 ? pts : pts.skip(1));
+    }
+    expect(all, [
+      '${sinagoga.latitude.toStringAsFixed(6)},${sinagoga.longitude.toStringAsFixed(6)}',
+      for (final s in long.stops) coords(s),
+    ]);
+    expect(parts.last.last, long.stops.length);
+  });
+
   test('distancias en texto', () {
     expect(formatMeters(0), '50 m');
     expect(formatMeters(349), '350 m');
@@ -145,6 +202,36 @@ void main() {
     expect(find.text('Antes de empezar'), findsOneWidget, reason: 'sigue el paso de siempre');
   });
 
+  testWidgets('el botón de Google Maps abre la ruta a pie', (tester) async {
+    tester.view.physicalSize = const Size(390, 4000); // todo a la vista
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final opened = <Uri>[];
+    final original = openExternal;
+    openExternal = (uri) async {
+      opened.add(uri);
+      return true;
+    };
+    addTearDown(() => openExternal = original);
+    final state = await _state();
+    final route = state.playableRoutes.first;
+    await tester.pumpWidget(_app(state, RouteDetailPage(route: route)));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Ver la ruta en Google Maps'));
+    await tester.pumpAndSettle();
+    expect(opened, hasLength(1));
+    expect(opened.single.host, 'www.google.com');
+    expect(opened.single.queryParameters['travelmode'], 'walking');
+
+    // Si no se puede abrir, lo dice.
+    openExternal = (uri) async => false;
+    await tester.tap(find.widgetWithText(OutlinedButton, 'Ver la ruta'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Ver la ruta en Google Maps'));
+    await tester.pump();
+    expect(find.text('No se pudo abrir Google Maps.'), findsOneWidget);
+  });
+
   testWidgets('la propuesta de «Tu ruta» se ve con su salida e historias', (tester) async {
     tester.view.physicalSize = const Size(390, 4000); // todo a la vista
     tester.view.devicePixelRatio = 1;
@@ -160,6 +247,8 @@ void main() {
     await tester.tap(find.text('Ver la ruta'));
     await tester.pumpAndSettle();
     expect(find.text('Salida: desde la Sinagoga'), findsOneWidget);
+    expect(find.textContaining('Google Maps: salida a parada '), findsOneWidget);
+    expect(find.textContaining('Google Maps: paradas '), findsWidgets);
     expect(find.textContaining('Historia 1 · '), findsOneWidget);
     expect(find.textContaining('Historia 2 · '), findsOneWidget);
     await tester.pageBack();

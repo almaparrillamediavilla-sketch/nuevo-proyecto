@@ -51,13 +51,18 @@
             <action android:name="android.intent.action.PROCESS_TEXT"/>
             <data android:mimeType="text/plain"/>
         </intent>
-        <!-- Voz del móvil (flutter_tts) y app de mapas (enlaces geo:). -->
+        <!-- Voz del móvil (flutter_tts) y app de mapas (enlaces geo: y https). -->
         <intent>
             <action android:name="android.intent.action.TTS_SERVICE"/>
         </intent>
         <intent>
             <action android:name="android.intent.action.VIEW"/>
             <data android:scheme="geo"/>
+        </intent>
+        <!-- Enlaces de Google Maps con la ruta a pie (https). -->
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <data android:scheme="https"/>
         </intent>
     </queries>
 </manifest>

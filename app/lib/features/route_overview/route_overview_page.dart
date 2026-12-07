@@ -93,11 +93,14 @@ class RouteOverviewPage extends StatelessWidget {
             ),
             child: RoutePlanView(plan: plan),
           ),
+          const SizedBox(height: 12),
+          GoogleMapsButtons(plan: plan),
           const SizedBox(height: 10),
           Text(
             'Plano aproximado, sin calles: cada número es una parada y la línea '
             'marca el orden. Las distancias se calculan en línea recta y se les '
-            'suma un tercio por las vueltas de las calles.',
+            'suma un tercio por las vueltas de las calles. Google Maps dibuja el '
+            'camino por las calles, con su propia distancia.',
             style: TextStyle(fontSize: 13, height: 1.4, color: scheme.onSurfaceVariant),
           ),
           if (plan.unlocated > 0) ...[
@@ -211,6 +214,57 @@ class RoutePlanTeaser extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+/// «Ver la ruta en Google Maps»: la ruta a pie, parada a parada, en la app
+/// de Google Maps (o en el navegador). Si es larga, un botón por tramo.
+class GoogleMapsButtons extends StatelessWidget {
+  const GoogleMapsButtons({super.key, required this.plan});
+
+  final RoutePlan plan;
+
+  @override
+  Widget build(BuildContext context) {
+    final links = plan.googleMapsLinks();
+    if (links.isEmpty) return const SizedBox.shrink();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (links.length > 1)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Text(
+              'Google Maps admite ${RoutePlan.mapsWaypoints + 2} puntos por ruta: '
+              'esta va en ${links.length} partes.',
+              style: TextStyle(fontSize: 13, color: Theme.of(context).colorScheme.onSurfaceVariant),
+            ),
+          ),
+        for (final (i, link) in links.indexed)
+          Padding(
+            padding: EdgeInsets.only(top: i == 0 ? 0 : 8),
+            child: OutlinedButton.icon(
+              onPressed: () => _open(context, link.uri),
+              icon: const Icon(Icons.directions),
+              label: Text(
+                links.length == 1
+                    ? 'Ver la ruta en Google Maps'
+                    : link.fromStart
+                    ? 'Google Maps: salida a parada ${link.last}'
+                    : 'Google Maps: paradas ${link.first} a ${link.last}',
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+
+  static Future<void> _open(BuildContext context, Uri uri) async {
+    final ok = await openExternal(uri).catchError((Object _) => false);
+    if (!ok && context.mounted) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('No se pudo abrir Google Maps.')));
+    }
   }
 }
 

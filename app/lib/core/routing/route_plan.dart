@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:trigger_engine/trigger_engine.dart' show GeoPoint;
 
 import '../content/models.dart';
@@ -102,4 +104,60 @@ class RoutePlan {
   int get unlocated => stops.where((s) => s.point == null).length;
 
   bool get hasOptional => stops.any((s) => s.stop.optional);
+
+  /// Paradas intermedias que admite un enlace de Google Maps al abrirse en
+  /// su app (en el navegador del móvil, solo 3).
+  static const mapsWaypoints = 9;
+
+  /// La ruta a pie en Google Maps, con las paradas en orden (y la salida, si
+  /// la hay). Son enlaces normales (Maps URLs), sin clave ni cuenta. Si no
+  /// caben en uno, se parte en tramos que se solapan en una parada.
+  List<MapsLink> googleMapsLinks({int maxWaypoints = mapsWaypoints}) {
+    final points = <({GeoPoint at, int? number})>[
+      if (start case final s?) (at: s, number: null),
+      for (final s in stops)
+        if (s.point case final p?) (at: p, number: s.stop.number),
+    ];
+    String coords(GeoPoint p) =>
+        '${p.latitude.toStringAsFixed(6)},${p.longitude.toStringAsFixed(6)}';
+    final per = maxWaypoints + 2;
+    return [
+      for (var i = 0; i < points.length - 1; i += per - 1)
+        () {
+          final part = points.sublist(i, math.min(i + per, points.length));
+          return MapsLink(
+            uri: Uri.https('www.google.com', '/maps/dir/', {
+              'api': '1',
+              'origin': coords(part.first.at),
+              'destination': coords(part.last.at),
+              if (part.length > 2)
+                'waypoints': [for (final p in part.sublist(1, part.length - 1)) coords(p.at)]
+                    .join('|'),
+              'travelmode': 'walking',
+            }),
+            fromStart: part.first.number == null,
+            first: part.firstWhere((p) => p.number != null).number!,
+            last: part.last.number!,
+          );
+        }(),
+    ];
+  }
+}
+
+/// Un enlace a Google Maps con el camino a pie de una parte de la ruta.
+class MapsLink {
+  const MapsLink({
+    required this.uri,
+    required this.fromStart,
+    required this.first,
+    required this.last,
+  });
+
+  final Uri uri;
+
+  /// Empieza en el punto de partida, no en una parada.
+  final bool fromStart;
+
+  /// Números de la primera y la última parada que lleva.
+  final int first, last;
 }

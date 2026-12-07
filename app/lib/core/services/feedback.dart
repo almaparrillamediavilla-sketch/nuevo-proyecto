@@ -22,6 +22,11 @@ class HapticTourFeedback implements TourFeedback {
   }
 }
 
+/// Abre un enlace fuera de la app (en la app de mapas, el navegador…).
+/// Las pruebas lo cambian para no salir de la app.
+Future<bool> Function(Uri uri) openExternal = (uri) =>
+    launchUrl(uri, mode: LaunchMode.externalApplication);
+
 /// Abre la app de mapas del móvil (gratuita, sin API): con el punto marcado o,
 /// si no lo hay, buscando el lugar por su nombre.
 Future<bool> openInMaps(String placeName, {GeoPoint? point}) {
@@ -32,5 +37,5 @@ Future<bool> openInMaps(String placeName, {GeoPoint? point}) {
           'geo:${point.latitude},${point.longitude}'
           '?q=${point.latitude},${point.longitude}($label)',
         );
-  return launchUrl(uri, mode: LaunchMode.externalApplication);
+  return openExternal(uri);
 }

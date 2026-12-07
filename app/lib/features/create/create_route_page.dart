@@ -309,6 +309,8 @@ class _CreateRoutePageState extends State<CreateRoutePage> {
         if (!p.isEmpty) ...[
           const SizedBox(height: 16),
           RoutePlanTeaser(plan: _planOf(p), onTap: () => _overview(context, p)),
+          const SizedBox(height: 10),
+          GoogleMapsButtons(plan: _planOf(p)),
         ],
         const SizedBox(height: 16),
         Card(
