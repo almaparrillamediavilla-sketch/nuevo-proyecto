@@ -26,7 +26,7 @@ flowchart TD
 - **Sin cuenta ni onboarding obligatorio.** Las preferencias se preguntan cuando aportan valor (por ejemplo, al crear una ruta).
 - **Permisos en el momento justo:** la ubicación se pide al iniciar la primera ruta, explicando para qué sirve y que no sale del dispositivo.
 - **Ficha antes de empezar:** duración, distancia, desnivel o escalones, mejor franja horaria, idiomas, naturaleza del contenido («Leyendas y hechos documentados») y tamaño de la descarga.
-- **Ver la ruta antes de empezar:** plano con las paradas en orden y el paso a paso con lo que se camina entre ellas, también en las rutas creadas y guardadas, y la ruta a pie en Google Maps (en la app desde la 0.8.0 y la 0.8.1).
+- **Ver la ruta antes de empezar:** plano con las paradas en orden y el paso a paso con lo que se camina entre ellas, también en las rutas creadas y guardadas (con su punto de partida desde la 0.9.1), y la ruta a pie en Google Maps (en la app desde la 0.8.0 y la 0.8.1).
 - **Pantalla de preparación:** recomienda llevar **un solo auricular o auriculares abiertos** por seguridad y avisa si la batería está por debajo de un umbral.
 
 ## J2. Durante el recorrido

@@ -203,7 +203,9 @@ class _CreateRoutePageState extends State<CreateRoutePage> {
                 contentPadding: EdgeInsets.zero,
                 value: _From.here,
                 title: Text('Desde donde estoy'),
-                subtitle: Text('Usa tu ubicación una vez; no sale del móvil'),
+                subtitle: Text(
+                  'Usa tu ubicación una vez; solo sale del móvil si abres la ruta en Google Maps',
+                ),
               ),
               RadioListTile(
                 contentPadding: EdgeInsets.zero,
@@ -453,6 +455,8 @@ class _CreateRoutePageState extends State<CreateRoutePage> {
         minutes: p.request.minutes,
         pace: p.request.pace,
         chapters: [for (final c in p.chapters) (route: c.source.key, optional: c.withOptional)],
+        start: p.request.start,
+        startLabel: p.request.startLabel == 'ti' ? savedHereLabel : p.request.startLabel,
       ),
     );
     if (mounted) setState(() => _saved = true);
@@ -542,6 +546,8 @@ Future<void> showSavedRoute(BuildContext context, SavedRoute saved) async {
       state.customRoute(chapters, title: saved.title, id: saved.id).content,
       places: state.places,
       pace: saved.pace,
+      start: saved.start,
+      startLabel: saved.startLabel,
     ),
     listen: chapters.fold(Duration.zero, (d, c) => d + c.listen),
     label: 'Mis rutas',
@@ -567,9 +573,11 @@ String savedRouteSummary(AppState state, SavedRoute saved) {
   if (chapters == null) return 'Falta alguna de sus historias';
   final stops = chapters.fold(0, (n, c) => n + c.stops.length);
   final builder = state.routeBuilder();
-  final minutes = builder.timeOf(chapters, RouteRequest(pace: saved.pace)).inMinutes;
+  final request = RouteRequest(pace: saved.pace, start: saved.start);
+  final minutes = builder.timeOf(chapters, request).inMinutes;
+  final from = saved.start == null ? '' : ' · desde ${saved.startLabel ?? 'tu salida'}';
   return '${chapters.length} ${chapters.length == 1 ? 'historia' : 'historias'} · '
-      '$stops paradas · unos $minutes min';
+      '$stops paradas · unos $minutes min$from';
 }
 
 extension on City {

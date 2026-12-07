@@ -1,3 +1,5 @@
+import 'package:trigger_engine/trigger_engine.dart' show GeoPoint;
+
 import '../content/models.dart';
 import 'route_builder.dart';
 
@@ -53,6 +55,9 @@ RouteContent composeRoute(
   );
 }
 
+/// Nombre de la salida de una ruta guardada que se creó «desde donde estoy».
+const savedHereLabel = 'donde creaste la ruta';
+
 /// Una ruta creada y guardada en el móvil: qué historias lleva y cómo se
 /// pidió, para poder rehacerla.
 class SavedRoute {
@@ -63,6 +68,8 @@ class SavedRoute {
     required this.chapters,
     required this.minutes,
     required this.pace,
+    this.start,
+    this.startLabel,
   });
 
   final String id;
@@ -74,6 +81,13 @@ class SavedRoute {
   final int minutes;
   final Pace pace;
 
+  /// Punto de partida que se eligió al crearla; `null` si daba igual (y en
+  /// las guardadas antes de la 0.9.1). Solo se guarda en el móvil.
+  final GeoPoint? start;
+
+  /// Cómo se llama esa salida: un sitio de la lista o [savedHereLabel].
+  final String? startLabel;
+
   Map<String, Object?> toJson() => {
     'id': id,
     'title': title,
@@ -83,17 +97,27 @@ class SavedRoute {
     'chapters': [
       for (final c in chapters) {'route': c.route, 'optional': c.optional},
     ],
+    if (start case final s?) 'start': {'lat': s.latitude, 'lon': s.longitude},
+    if (start != null && startLabel != null) 'startLabel': startLabel,
   };
 
-  factory SavedRoute.fromJson(Map<String, Object?> json) => SavedRoute(
-    id: json['id'] as String,
-    title: json['title'] as String,
-    created: DateTime.parse(json['created'] as String),
-    minutes: json['minutes'] as int,
-    pace: Pace.values.firstWhere((p) => p.name == json['pace'], orElse: () => Pace.normal),
-    chapters: [
-      for (final raw in json['chapters'] as List)
-        (route: (raw as Map)['route'] as String, optional: raw['optional'] == true),
-    ],
-  );
+  factory SavedRoute.fromJson(Map<String, Object?> json) {
+    final start = switch (json['start']) {
+      {'lat': final num lat, 'lon': final num lon} => GeoPoint(lat.toDouble(), lon.toDouble()),
+      _ => null,
+    };
+    return SavedRoute(
+      id: json['id'] as String,
+      title: json['title'] as String,
+      created: DateTime.parse(json['created'] as String),
+      minutes: json['minutes'] as int,
+      pace: Pace.values.firstWhere((p) => p.name == json['pace'], orElse: () => Pace.normal),
+      chapters: [
+        for (final raw in json['chapters'] as List)
+          (route: (raw as Map)['route'] as String, optional: raw['optional'] == true),
+      ],
+      start: start,
+      startLabel: start == null ? null : json['startLabel'] as String?,
+    );
+  }
 }

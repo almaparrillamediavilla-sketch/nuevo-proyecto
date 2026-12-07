@@ -306,6 +306,24 @@ void main() {
     expect(back.toJson(), saved.toJson());
     expect(back.chapters, saved.chapters);
     expect(back.pace, Pace.calm);
+    expect(back.start, isNull, reason: 'las guardadas antes de la 0.9.1 no tienen salida');
+
+    final withStart = SavedRoute(
+      id: '2',
+      title: 'Ruta de Misterio',
+      created: DateTime(2026, 12, 7),
+      chapters: const [(route: 'faroles', optional: false)],
+      minutes: 60,
+      pace: Pace.normal,
+      start: const GeoPoint(37.8789, -4.7794),
+      startLabel: 'la plaza del Potro',
+    );
+    final again = SavedRoute.fromJson(
+      jsonDecode(jsonEncode(withStart.toJson())) as Map<String, Object?>,
+    );
+    expect(again.start, withStart.start);
+    expect(again.startLabel, 'la plaza del Potro');
+    expect(again.toJson(), withStart.toJson());
   });
 
   test('las grabaciones de varias historias se juntan', () {

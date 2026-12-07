@@ -285,6 +285,44 @@ void main() {
     expect(find.textContaining('Historia 2 · '), findsOneWidget);
   });
 
+  testWidgets('una ruta guardada recuerda su punto de partida', (tester) async {
+    tester.view.physicalSize = const Size(390, 4000); // todo a la vista
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final state = await _state();
+    final sinagoga = state.places.of('ciudad-1236/03-sinagoga')!;
+    for (final (label, saved) in [
+      ('la Sinagoga', 'la Sinagoga'),
+      ('ti', savedHereLabel), // «desde donde estoy»
+    ]) {
+      final request = RouteRequest(minutes: 90, start: sinagoga, startLabel: label);
+      await tester.pumpWidget(_app(state, CreateRoutePage(key: UniqueKey(), initial: request)));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Guardar'));
+      await tester.pumpAndSettle();
+      final route = state.customRoutes.first;
+      expect(route.start, sinagoga);
+      expect(route.startLabel, saved);
+    }
+    expect(state.customRoutes, hasLength(2));
+
+    await tester.pumpWidget(_app(state, const AppShell()));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Mis rutas'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining(' · desde la Sinagoga'), findsOneWidget);
+    expect(find.textContaining(' · desde $savedHereLabel'), findsOneWidget);
+    await tester.tap(find.textContaining(' · desde la Sinagoga'));
+    await tester.pumpAndSettle();
+    expect(find.byType(RouteOverviewPage), findsOneWidget);
+    expect(find.text('Salida: desde la Sinagoga'), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tester.tap(find.textContaining(' · desde $savedHereLabel'));
+    await tester.pumpAndSettle();
+    expect(find.text('Salida: desde $savedHereLabel'), findsOneWidget);
+  });
+
   testWidgets('el plano se dibuja en claro y en oscuro', (tester) async {
     final state = await _state();
     final route = state.playableRoutes.first;
