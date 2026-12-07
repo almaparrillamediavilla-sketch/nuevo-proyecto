@@ -356,9 +356,9 @@ class PopNavBar extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.all(6),
           decoration: BoxDecoration(
-            color: AppColors.papel,
+            color: context.card,
             borderRadius: BorderRadius.circular(999),
-            border: Border.all(color: AppColors.tinta, width: 1.5),
+            border: Border.all(color: context.ink, width: 1.5),
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -393,7 +393,7 @@ class _NavItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final fg = selected ? AppColors.papel : AppColors.tinta;
+    final fg = selected ? context.onChosen : context.ink;
     return Semantics(
       button: true,
       selected: selected,
@@ -409,7 +409,7 @@ class _NavItem extends StatelessWidget {
             height: 48,
             padding: EdgeInsets.symmetric(horizontal: selected ? 16 : 12),
             decoration: BoxDecoration(
-              color: selected ? AppColors.tinta : Colors.transparent,
+              color: selected ? context.chosen : Colors.transparent,
               borderRadius: BorderRadius.circular(999),
             ),
             child: Row(

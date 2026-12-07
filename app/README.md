@@ -2,7 +2,7 @@
 
 Prototipo en Flutter con el aspecto y el comportamiento de la app final, hecho para recorrer las 20 rutas de Córdoba con sus guiones reales ([`content/cities/cordoba`](../content/README.md#rutas-que-se-pueden-recorrer)). No es aún la app del producto: sirve para probar los recorridos completos en la calle.
 
-**Estado:** implementado y compilado (APK 0.7.0, con las 20 rutas grabadas y el creador de rutas). Pruebas automáticas del contenido y del recorrido en verde. **Sin ejecutar todavía en un móvil:** en el entorno de compilación no hay emulador de Android.
+**Estado:** implementado y compilado (APK 0.7.0, con las 20 rutas grabadas, el creador de rutas y el modo oscuro). Pruebas automáticas del contenido y del recorrido en verde. **Sin ejecutar todavía en un móvil:** en el entorno de compilación no hay emulador de Android.
 
 ## Qué hace
 
@@ -16,6 +16,7 @@ Prototipo en Flutter con el aspecto y el comportamiento de la app final, hecho p
 - **Parada opcional:** en las rutas que la tienen (R1, «Poetas en la calle», «Mayo»), antes de ella pregunta si se sigue; el cierre cambia según la respuesta.
 - **Pasaporte:** un sello por parada escuchada entera, guardado en el móvil. Cada sello es distinto: la forma cambia de una parada a la siguiente, el dibujo sale del lugar (una torre, un puente, una fuente…) o, si no hay pista, de la temática, y lleva el nombre de la parada, la ciudad y la fecha.
 - **Crear mi propia ruta** (en Explorar): temática o «Sorpréndeme», 45 a 120 minutos y punto de partida (me da igual, mi ubicación una vez o un sitio de la lista), con el ritmo como opción. Propone una ruta que junta historias enteras de las 20 rutas, explica por qué las eligió y qué dejó fuera, y deja quitar y añadir historias y cambiar el tiempo. Se puede empezar o guardar en «Mis rutas» («Creadas por mí»). Funciona sin conexión y sin IA: el motor está en `lib/core/routing` ([diseño](../docs/architecture/architecture.md#5-motor-de-rutas-sin-ia-generativa)).
+- **Modo oscuro:** en *Mis rutas → Apariencia* (o el icono de arriba), según el móvil, siempre claro o siempre oscuro ([colores](../docs/ux-ui/design-system.md#41-modo-oscuro)). El recorrido es negro en los dos modos.
 - **Mapa:** abre cada lugar en la app de mapas del móvil (por su punto, si está marcado, o por su nombre).
 
 ## Límites de esta versión

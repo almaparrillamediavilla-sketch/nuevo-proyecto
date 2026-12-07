@@ -221,9 +221,9 @@ class _CityButton extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.fromLTRB(12, 8, 8, 8),
           decoration: BoxDecoration(
-            color: AppColors.papel,
+            color: context.card,
             borderRadius: BorderRadius.circular(999),
-            border: Border.all(color: AppColors.tinta, width: 1.5),
+            border: Border.all(color: context.ink, width: 1.5),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -232,7 +232,7 @@ class _CityButton extends StatelessWidget {
               const SizedBox(width: 6),
               Text(
                 city.name.toUpperCase(),
-                style: monoLabel(size: 12, color: AppColors.tinta, weight: FontWeight.w700),
+                style: monoLabel(size: 12, color: context.ink, weight: FontWeight.w700),
               ),
               const Icon(Icons.expand_more, size: 18),
             ],
@@ -254,7 +254,7 @@ class _FeaturedCard extends StatelessWidget {
     final content = route.content;
     final seals = content.natures.where((n) => n != Nature.interpretation).take(3).toList();
     return Material(
-      color: AppColors.papel,
+      color: context.card,
       borderRadius: BorderRadius.circular(32),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -388,7 +388,8 @@ class _CountChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final fg = selected ? AppColors.papel : AppColors.tinta;
+    final fg = selected ? context.onChosen : context.ink;
+    final bg = selected ? context.chosen : context.card;
     return Padding(
       padding: const EdgeInsets.only(right: 8),
       child: Semantics(
@@ -402,10 +403,7 @@ class _CountChip extends StatelessWidget {
           child: Container(
             height: 44,
             padding: const EdgeInsets.fromLTRB(14, 0, 6, 0),
-            decoration: BoxDecoration(
-              color: selected ? AppColors.tinta : AppColors.papel,
-              borderRadius: BorderRadius.circular(999),
-            ),
+            decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(999)),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -431,17 +429,10 @@ class _CountChip extends StatelessWidget {
                   height: 32,
                   alignment: Alignment.center,
                   padding: const EdgeInsets.symmetric(horizontal: 8),
-                  decoration: BoxDecoration(
-                    color: selected ? AppColors.papel : AppColors.tinta,
-                    borderRadius: BorderRadius.circular(999),
-                  ),
+                  decoration: BoxDecoration(color: fg, borderRadius: BorderRadius.circular(999)),
                   child: Text(
                     '$count',
-                    style: monoLabel(
-                      size: 12,
-                      weight: FontWeight.w700,
-                      color: selected ? AppColors.tinta : AppColors.papel,
-                    ),
+                    style: monoLabel(size: 12, weight: FontWeight.w700, color: bg),
                   ),
                 ),
               ],
@@ -473,7 +464,7 @@ class _TopicSection extends StatelessWidget {
               decoration: BoxDecoration(
                 color: AppColors.tint(topic.color),
                 shape: BoxShape.circle,
-                border: Border.all(color: AppColors.tinta, width: 1.5),
+                border: Border.all(color: context.ink, width: 1.5),
               ),
             ),
             const SizedBox(width: 10),
@@ -504,7 +495,7 @@ class RouteTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final kind = BlobKind.values[seed % BlobKind.values.length];
     return Material(
-      color: AppColors.papel,
+      color: context.card,
       borderRadius: BorderRadius.circular(28),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -542,11 +533,7 @@ class RouteTile extends StatelessWidget {
                       entry.pitch,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontSize: 13.5,
-                        color: AppColors.tintaSuave,
-                        height: 1.3,
-                      ),
+                      style: TextStyle(fontSize: 13.5, color: context.inkSoft, height: 1.3),
                     ),
                   ],
                 ),
@@ -574,7 +561,7 @@ class _UpcomingCities extends StatelessWidget {
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(32),
-        border: Border.all(color: AppColors.tinta, width: 1.5),
+        border: Border.all(color: context.ink, width: 1.5),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -588,7 +575,7 @@ class _UpcomingCities extends StatelessWidget {
               for (final c in cities)
                 Text(
                   c.name.toUpperCase(),
-                  style: posterStyle(40, color: AppColors.tinta.withValues(alpha: 0.5)),
+                  style: posterStyle(40, color: context.ink.withValues(alpha: 0.5)),
                 ),
             ],
           ),
@@ -618,8 +605,8 @@ class _ActionRow extends StatelessWidget {
       onTap: onTap,
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 16),
-        decoration: const BoxDecoration(
-          border: Border(bottom: BorderSide(color: AppColors.tinta, width: 1.5)),
+        decoration: BoxDecoration(
+          border: Border(bottom: BorderSide(color: context.ink, width: 1.5)),
         ),
         child: Row(
           children: [

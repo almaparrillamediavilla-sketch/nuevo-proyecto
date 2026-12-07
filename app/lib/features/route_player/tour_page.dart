@@ -115,14 +115,17 @@ class _TourPageState extends State<TourPage> {
         },
         child: ListenableBuilder(
           listenable: c,
-          builder: (context, _) => Scaffold(
-            body: DotGrid(
-              child: SafeArea(
-                child: Column(
-                  children: [
-                    TourHeader(controller: c, onClose: _requestExit),
-                    Expanded(child: _body(c)),
-                  ],
+          builder: (context, _) => AnnotatedRegion(
+            value: statusBarFor(Brightness.dark),
+            child: Scaffold(
+              body: DotGrid(
+                child: SafeArea(
+                  child: Column(
+                    children: [
+                      TourHeader(controller: c, onClose: _requestExit),
+                      Expanded(child: _body(c)),
+                    ],
+                  ),
                 ),
               ),
             ),

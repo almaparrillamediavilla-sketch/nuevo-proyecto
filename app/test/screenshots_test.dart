@@ -11,6 +11,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:ruta_app/app.dart';
 import 'package:ruta_app/core/app_state.dart';
+import 'package:ruta_app/core/content/catalog.dart';
 import 'package:ruta_app/core/content/content_repository.dart';
 import 'package:ruta_app/core/content/photos.dart';
 import 'package:ruta_app/core/content/places.dart';
@@ -103,11 +104,17 @@ void main() {
     return state;
   }
 
-  Widget frame(AppState state, Widget child) => RepaintBoundary(
+  Widget frame(AppState state, Widget child, {bool dark = false}) => RepaintBoundary(
     key: const Key('shot'),
     child: AppScope(
       state: state,
-      child: MaterialApp(debugShowCheckedModeBanner: false, theme: buildLightTheme(), home: child),
+      child: MaterialApp(
+        debugShowCheckedModeBanner: false,
+        theme: buildLightTheme(),
+        darkTheme: buildDarkTheme(),
+        themeMode: dark ? ThemeMode.dark : ThemeMode.light,
+        home: child,
+      ),
     ),
   );
 
@@ -194,6 +201,72 @@ void main() {
     await tester.tap(find.byTooltip('Mis rutas'));
     await tester.pumpAndSettle();
     await shot(tester, '14-mis-rutas-creadas');
+  }, skip: _dir == null);
+
+  testWidgets('modo oscuro', (tester) async {
+    phone(tester);
+    final state = await appState(withProgress: true);
+    for (final s in state.playableRoutes.take(3).expand((r) => r.content.stops)) {
+      await state.storage.addStamp(s.id, t0);
+    }
+    await state.refresh();
+    await tester.pumpWidget(frame(state, const AppShell(), dark: true));
+    await shot(tester, '20-oscuro-explorar');
+    for (final (i, offset) in [(1, 700.0), (2, 1400.0), (3, 2400.0)]) {
+      await tester.drag(find.byType(ListView).first, Offset(0, -offset));
+      await tester.pumpAndSettle();
+      await shot(tester, '20-oscuro-explorar-$i');
+    }
+    for (final (tab, name) in [
+      ('Mapa', '21-oscuro-mapa'),
+      ('Mis rutas', '22-oscuro-mis-rutas'),
+      ('Pasaporte', '23-oscuro-pasaporte'),
+    ]) {
+      await tester.tap(find.byTooltip(tab));
+      await tester.pumpAndSettle();
+      await shot(tester, name);
+    }
+    await tester.drag(find.byType(ListView).first, const Offset(0, -2600));
+    await tester.pumpAndSettle();
+    await shot(tester, '23-oscuro-pasaporte-1');
+    await tester.tap(find.byTooltip('Mis rutas'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Apariencia'));
+    await tester.pumpAndSettle();
+    await shot(tester, '24-oscuro-apariencia');
+    await tester.tap(find.text('Siempre oscuro'));
+    await tester.pumpAndSettle();
+    expect(state.themeMode.value, ThemeMode.dark);
+    expect(await state.storage.loadThemeMode(), 'dark');
+    await tester.tapAt(const Offset(20, 20)); // cierra la hoja
+    await tester.pumpAndSettle();
+    expect(find.text('apariencia'), findsNothing);
+
+    await tester.pumpWidget(
+      frame(state, RouteDetailPage(route: state.playableRoutes.first), dark: true),
+    );
+    await tester.pumpAndSettle();
+    await shot(tester, '25-oscuro-ficha');
+    final preparing = catalog.loaded['cordoba']!.routes.firstWhere(
+      (e) => e.status != RouteStatus.available,
+      orElse: () => catalog.loaded['cordoba']!.routes.first,
+    );
+    await tester.pumpWidget(frame(state, RoutePreviewPage(entry: preparing), dark: true));
+    await tester.pumpAndSettle();
+    await shot(tester, '26-oscuro-en-preparacion');
+    await tester.pumpWidget(frame(state, const CreateRoutePage(), dark: true));
+    await tester.pumpAndSettle();
+    await shot(tester, '27-oscuro-crear');
+    await tester.tap(find.text('Desde un sitio'));
+    await tester.pumpAndSettle();
+    await tester.drag(find.byType(ListView).first, const Offset(0, -500));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Crear ruta'));
+    await tester.pumpAndSettle();
+    await shot(tester, '28-oscuro-propuesta');
+    await tester.drag(find.byType(ListView).first, const Offset(0, -700));
+    await tester.pumpAndSettle();
+    await shot(tester, '28-oscuro-propuesta-1');
   }, skip: _dir == null);
 
   testWidgets('ficha de ruta en preparación', (tester) async {

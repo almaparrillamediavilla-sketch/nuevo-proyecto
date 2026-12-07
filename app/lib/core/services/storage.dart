@@ -17,12 +17,17 @@ abstract interface class AppStorage {
   /// Rutas creadas con «Crear mi propia ruta», en JSON.
   Future<List<Map<String, Object?>>> loadCustomRoutes();
   Future<void> saveCustomRoutes(List<Map<String, Object?>> routes);
+
+  /// Apariencia elegida: `system`, `light` o `dark`; null si no se ha elegido.
+  Future<String?> loadThemeMode();
+  Future<void> saveThemeMode(String mode);
 }
 
 class PrefsStorage implements AppStorage {
   static const _pointsKey = 'r1.points';
   static const _stampsKey = 'r1.stamps';
   static const _customKey = 'custom.routes';
+  static const _themeKey = 'ui.theme';
 
   Future<SharedPreferences> get _prefs => SharedPreferences.getInstance();
 
@@ -78,6 +83,12 @@ class PrefsStorage implements AppStorage {
   @override
   Future<void> saveCustomRoutes(List<Map<String, Object?>> routes) async =>
       (await _prefs).setString(_customKey, jsonEncode(routes));
+
+  @override
+  Future<String?> loadThemeMode() async => (await _prefs).getString(_themeKey);
+
+  @override
+  Future<void> saveThemeMode(String mode) async => (await _prefs).setString(_themeKey, mode);
 }
 
 /// Almacén en memoria, para pruebas.
@@ -85,6 +96,7 @@ class MemoryStorage implements AppStorage {
   final points = <String, GeoPoint>{};
   final stamps = <String, DateTime>{};
   final custom = <Map<String, Object?>>[];
+  String? theme;
 
   @override
   Future<Map<String, GeoPoint>> loadPoints() async => Map.of(points);
@@ -108,4 +120,10 @@ class MemoryStorage implements AppStorage {
   Future<void> saveCustomRoutes(List<Map<String, Object?>> routes) async => custom
     ..clear()
     ..addAll(routes);
+
+  @override
+  Future<String?> loadThemeMode() async => theme;
+
+  @override
+  Future<void> saveThemeMode(String mode) async => theme = mode;
 }

@@ -62,6 +62,28 @@ class AppState extends ChangeNotifier {
   /// Rutas creadas y guardadas, la más reciente primero.
   List<SavedRoute> customRoutes = [];
 
+  /// Claro, oscuro o según los ajustes del móvil (por defecto).
+  final themeMode = ValueNotifier(ThemeMode.system);
+
+  /// Lee la apariencia guardada. Va antes de pintar nada, para que la app no
+  /// se abra en claro y cambie a oscuro.
+  Future<void> loadThemeMode() async {
+    try {
+      final saved = await storage.loadThemeMode();
+      themeMode.value = ThemeMode.values.firstWhere(
+        (m) => m.name == saved,
+        orElse: () => ThemeMode.system,
+      );
+    } on Object catch (e) {
+      debugPrint('No se pudo leer la apariencia: $e');
+    }
+  }
+
+  Future<void> setThemeMode(ThemeMode mode) async {
+    themeMode.value = mode;
+    await storage.saveThemeMode(mode.name);
+  }
+
   City? get city {
     final active = catalog.activeCities;
     if (active.isEmpty) return null;

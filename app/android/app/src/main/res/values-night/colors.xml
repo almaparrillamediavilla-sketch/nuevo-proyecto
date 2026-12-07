@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Fondo de arranque con el móvil en modo oscuro: el ciruela del tema oscuro. -->
+    <color name="arranque">#1A1218</color>
+</resources>

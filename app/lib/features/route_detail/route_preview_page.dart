@@ -23,7 +23,7 @@ class RoutePreviewPage extends StatelessWidget {
       appBar: AppBar(
         title: Text(
           '${entry.topic.name} · ${city?.name ?? ''}'.toUpperCase(),
-          style: monoLabel(size: 12, color: AppColors.tinta, weight: FontWeight.w700),
+          style: monoLabel(size: 12, color: context.ink, weight: FontWeight.w700),
         ),
       ),
       body: ListView(
@@ -69,7 +69,7 @@ class RoutePreviewPage extends StatelessWidget {
           const SizedBox(height: 16),
           _Notice(
             icon: Icons.do_not_disturb_on_outlined,
-            color: AppColors.papel,
+            color: null,
             text: '${_statusText(entry.status)} Todavía no se puede recorrer.',
           ),
           const SizedBox(height: 32),
@@ -107,29 +107,30 @@ class RoutePreviewPage extends StatelessWidget {
 class _Notice extends StatelessWidget {
   const _Notice({required this.icon, required this.color, required this.text});
 
+  /// Un tinte de temática, o null para el papel de las tarjetas.
+
   final IconData icon;
-  final Color color;
+  final Color? color;
   final String text;
 
   @override
   Widget build(BuildContext context) {
+    // Sobre un tinte, tinta negra en los dos modos.
+    final ink = color == null ? context.ink : AppColors.tinta;
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: color,
+        color: color ?? context.card,
         borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: AppColors.tinta, width: 1.5),
+        border: Border.all(color: ink, width: 1.5),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, size: 22, color: AppColors.tinta),
+          Icon(icon, size: 22, color: ink),
           const SizedBox(width: 10),
           Expanded(
-            child: Text(
-              text,
-              style: const TextStyle(fontSize: 14.5, height: 1.4, color: AppColors.tinta),
-            ),
+            child: Text(text, style: TextStyle(fontSize: 14.5, height: 1.4, color: ink)),
           ),
         ],
       ),
@@ -147,7 +148,7 @@ class _PlaceRow extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.fromLTRB(12, 12, 14, 12),
-      decoration: BoxDecoration(color: AppColors.papel, borderRadius: BorderRadius.circular(22)),
+      decoration: BoxDecoration(color: context.card, borderRadius: BorderRadius.circular(22)),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -164,7 +165,7 @@ class _PlaceRow extends StatelessWidget {
                 const SizedBox(height: 3),
                 Text(
                   [place.check.label, ?place.note].join(' · '),
-                  style: const TextStyle(fontSize: 13.5, color: AppColors.tintaSuave, height: 1.3),
+                  style: TextStyle(fontSize: 13.5, color: context.inkSoft, height: 1.3),
                 ),
               ],
             ),

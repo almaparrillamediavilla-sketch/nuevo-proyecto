@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Colores del sistema de diseño v2, «pop editorial» (docs/ux-ui/design-system.md).
@@ -10,6 +11,15 @@ abstract final class AppColors {
   static const tinta = Color(0xFF111111);
   static const tintaSuave = Color(0xFF4D3F49);
   static const rojo = Color(0xFFD13A40);
+
+  // Base oscura: ciruela casi negra, papel ciruela y tinta clara rosada. El
+  // rosa pasa a ser el color de los botones y de lo elegido.
+  static const ciruela = Color(0xFF1A1218);
+  static const ciruelaPapel = Color(0xFF2A1F28);
+  static const ciruelaSombra = Color(0xFF433340);
+  static const tintaClara = Color(0xFFF8EEF4);
+  static const tintaClaraSuave = Color(0xFFD2BFCB);
+  static const rojoClaro = Color(0xFFFF8F87);
 
   // Tintes de las temáticas.
   static const lila = Color(0xFFB9A6FF);
@@ -66,8 +76,9 @@ TextStyle monoLabel({double size = 11, Color? color, FontWeight weight = FontWei
       color: color,
     );
 
-/// Titular extracondensado en mayúsculas.
-TextStyle posterStyle(double size, {Color color = AppColors.tinta}) => TextStyle(
+/// Titular extracondensado en mayúsculas. Sin [color], el del texto de
+/// alrededor (la tinta del tema).
+TextStyle posterStyle(double size, {Color? color}) => TextStyle(
   fontFamily: AppFonts.display,
   fontWeight: FontWeight.w900,
   fontSize: size,
@@ -98,6 +109,63 @@ ThemeData buildLightTheme() {
     error: AppColors.rojo,
   );
   return _base(scheme);
+}
+
+/// Modo oscuro: la misma composición sobre ciruela, con tinta clara y el
+/// rosa como acento. Las pegatinas, los sellos y los dibujos de las
+/// temáticas no cambian: son objetos de color sobre el fondo.
+ThemeData buildDarkTheme() {
+  final scheme = ColorScheme.fromSeed(
+    seedColor: AppColors.lila,
+    brightness: Brightness.dark,
+    primary: AppColors.rosa,
+    onPrimary: AppColors.tinta,
+    secondary: AppColors.lila,
+    onSecondary: AppColors.tinta,
+    surface: AppColors.ciruela,
+    onSurface: AppColors.tintaClara,
+    onSurfaceVariant: AppColors.tintaClaraSuave,
+    outline: AppColors.tintaClara,
+    outlineVariant: AppColors.ciruelaSombra,
+    surfaceContainerLowest: AppColors.ciruelaPapel,
+    surfaceContainerLow: AppColors.ciruelaPapel,
+    surfaceContainer: AppColors.ciruelaPapel,
+    surfaceContainerHigh: AppColors.ciruelaPapel,
+    surfaceContainerHighest: AppColors.ciruelaSombra,
+    secondaryContainer: AppColors.lila,
+    onSecondaryContainer: AppColors.tinta,
+    inverseSurface: AppColors.tintaClara,
+    onInverseSurface: AppColors.tinta,
+    error: AppColors.rojoClaro,
+  );
+  return _base(scheme);
+}
+
+/// Iconos de la barra de estado del móvil legibles sobre el fondo: oscuros
+/// sobre el rosa, claros sobre el ciruela y el negro del recorrido.
+SystemUiOverlayStyle statusBarFor(Brightness background) => SystemUiOverlayStyle(
+  statusBarColor: Colors.transparent,
+  statusBarIconBrightness: background == Brightness.dark ? Brightness.light : Brightness.dark,
+  statusBarBrightness: background,
+  systemNavigationBarIconBrightness: background == Brightness.dark
+      ? Brightness.light
+      : Brightness.dark,
+);
+
+/// Colores de la base, clara u oscura, para lo que se pinta a mano.
+extension PopColors on BuildContext {
+  /// Papel de las tarjetas: blanco o ciruela.
+  Color get card => Theme.of(this).colorScheme.surfaceContainer;
+
+  /// Tinta de textos, iconos y bordes.
+  Color get ink => Theme.of(this).colorScheme.onSurface;
+
+  /// Tinta de los textos secundarios.
+  Color get inkSoft => Theme.of(this).colorScheme.onSurfaceVariant;
+
+  /// Fondo de lo elegido (tinta en claro, rosa en oscuro) y su texto.
+  Color get chosen => Theme.of(this).colorScheme.primary;
+  Color get onChosen => Theme.of(this).colorScheme.onPrimary;
 }
 
 ThemeData buildTourTheme() {

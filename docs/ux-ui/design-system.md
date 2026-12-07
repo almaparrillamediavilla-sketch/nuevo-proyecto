@@ -53,6 +53,23 @@ Tintes de temática (siempre con texto en tinta encima):
 
 Contraste calculado con la fórmula de WCAG 2.2 (no medido en pantalla): tinta sobre rosa 12,7:1; secundario sobre rosa 6,7:1; tinta sobre cualquier tinte, más de 8,9:1; claro sobre negro 17,5:1; secundario del recorrido 7,8:1; lila sobre negro 9,2:1; rojo sobre blanco 4,8:1. Los nombres de las próximas ciudades van en tinta al 50 % (3,2:1), solo en titulares grandes.
 
+### 4.1. Modo oscuro
+
+Explorar, Mapa, Mis rutas, Pasaporte, las fichas y el creador de rutas tienen una versión oscura. Se elige en *Mis rutas → Apariencia*: **según el móvil** (por defecto), **siempre claro** o **siempre oscuro**. La elección se guarda en el móvil y se aplica al momento. Al abrir la app con el móvil en oscuro, el fondo de arranque ya es ciruela. El recorrido no cambia: sigue siendo negro con puntos en los dos modos, para que se note la entrada en la historia.
+
+| Token | Claro | Oscuro | Uso |
+|---|---|---|---|
+| Fondo | `rosa` `#F6C6E7` | `ciruela` `#1A1218` | Fondo de las pestañas |
+| Tarjetas | `papel` `#FFFFFF` | `ciruelaPapel` `#2A1F28` | Tarjetas, barra inferior, píldoras sin elegir |
+| Texto y bordes | `tinta` `#111111` | `tintaClara` `#F8EEF4` | Texto, iconos y bordes de 1,5 px |
+| Secundario | `tintaSuave` `#4D3F49` | `tintaClaraSuave` `#D2BFCB` | Texto secundario |
+| Elegido y botón principal | Tinta con texto blanco | Rosa con texto en tinta | Botones, pestaña y píldora elegidas |
+| Error | `rojo` `#D13A40` | `rojoClaro` `#FF8F87` | Errores |
+
+No cambian, porque son objetos de color encima del fondo: las pegatinas (tinte o blanco, con borde y texto en tinta), los dibujos de las temáticas, el contorno de las portadas y los sellos del pasaporte, que siguen en papel blanco con su nombre en tinta.
+
+Contraste en oscuro, con la misma fórmula: texto sobre el fondo 16,2:1 y sobre las tarjetas 14,0:1; secundario 10,5:1 y 9,1:1; tinta sobre el rosa de los botones 12,7:1; error sobre el fondo 8,3:1; próximas ciudades al 50 %, 4,8:1. Una prueba comprueba los mínimos.
+
 Las formas de las ilustraciones son tres: **squircle** (superelipse), **flor** (borde festoneado) y **guijarro** (orgánica). Se alternan en las listas.
 
 ## 5. Tipografía

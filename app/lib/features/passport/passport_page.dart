@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/app_state.dart';
 import '../../core/ui/stamp.dart';
+import '../../core/ui/theme.dart';
 
 const _months = [
   'enero',
@@ -136,7 +137,8 @@ class _Stamp extends StatelessWidget {
             style: TextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w600,
-              color: got ? scheme.onSurface : scheme.onSurfaceVariant,
+              // El sello conseguido va en papel blanco también en oscuro.
+              color: got ? AppColors.tinta : scheme.onSurfaceVariant,
             ),
           ),
         ],

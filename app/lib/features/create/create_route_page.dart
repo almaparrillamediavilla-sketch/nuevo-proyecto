@@ -445,7 +445,7 @@ class _ChapterCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.fromLTRB(14, 12, 4, 12),
       decoration: BoxDecoration(
-        color: AppColors.papel,
+        color: context.card,
         borderRadius: BorderRadius.circular(20),
         border: Border.all(color: scheme.outline),
       ),
@@ -454,8 +454,8 @@ class _ChapterCard extends StatelessWidget {
         children: [
           CircleAvatar(
             radius: 16,
-            backgroundColor: AppColors.tinta,
-            foregroundColor: AppColors.papel,
+            backgroundColor: context.ink,
+            foregroundColor: context.card,
             child: Text('$index', style: const TextStyle(fontWeight: FontWeight.w700)),
           ),
           const SizedBox(width: 12),

@@ -20,11 +20,16 @@ class RutaApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return AppScope(
       state: state,
-      child: MaterialApp(
-        title: appName,
-        debugShowCheckedModeBanner: false,
-        theme: buildLightTheme(),
-        home: const AppShell(),
+      child: ValueListenableBuilder(
+        valueListenable: state.themeMode,
+        builder: (context, mode, _) => MaterialApp(
+          title: appName,
+          debugShowCheckedModeBanner: false,
+          theme: buildLightTheme(),
+          darkTheme: buildDarkTheme(),
+          themeMode: mode,
+          home: const AppShell(),
+        ),
       ),
     );
   }
@@ -59,17 +64,20 @@ class _AppShellState extends State<AppShell> {
         ],
       );
     }
-    return Scaffold(
-      body: body,
-      bottomNavigationBar: PopNavBar(
-        selected: _tab,
-        onSelect: (i) => setState(() => _tab = i),
-        items: const [
-          (Icons.explore_outlined, 'Explorar'),
-          (Icons.map_outlined, 'Mapa'),
-          (Icons.bookmark_outline, 'Mis rutas'),
-          (Icons.approval_outlined, 'Pasaporte'),
-        ],
+    return AnnotatedRegion(
+      value: statusBarFor(Theme.of(context).brightness),
+      child: Scaffold(
+        body: body,
+        bottomNavigationBar: PopNavBar(
+          selected: _tab,
+          onSelect: (i) => setState(() => _tab = i),
+          items: const [
+            (Icons.explore_outlined, 'Explorar'),
+            (Icons.map_outlined, 'Mapa'),
+            (Icons.bookmark_outline, 'Mis rutas'),
+            (Icons.approval_outlined, 'Pasaporte'),
+          ],
+        ),
       ),
     );
   }

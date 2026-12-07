@@ -7,10 +7,11 @@ import 'core/app_state.dart';
 import 'core/content/content_repository.dart';
 import 'core/services/storage.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   _registerFontLicenses();
   final state = AppState(storage: PrefsStorage());
+  await state.loadThemeMode();
   final content = ContentRepository();
   state.load(
     catalog: content.loadCatalog,

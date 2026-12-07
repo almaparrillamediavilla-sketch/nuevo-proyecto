@@ -26,7 +26,7 @@ class RouteDetailPage extends StatelessWidget {
       appBar: AppBar(
         title: Text(
           [entry.topic.name, ?state.catalog.cityOf(entry)?.name].join(' · ').toUpperCase(),
-          style: monoLabel(size: 12, color: AppColors.tinta, weight: FontWeight.w700),
+          style: monoLabel(size: 12, color: context.ink, weight: FontWeight.w700),
         ),
       ),
       body: CustomScrollView(
@@ -86,7 +86,7 @@ class RouteDetailPage extends StatelessWidget {
                 ],
                 _Notice(
                   icon: Icons.science_outlined,
-                  color: AppColors.papel,
+                  color: null,
                   text: 'Versión de prueba: los guiones están en borrador; ${route.voiceNote}',
                 ),
                 const SizedBox(height: 24),
@@ -168,29 +168,30 @@ class RouteDetailPage extends StatelessWidget {
 class _Notice extends StatelessWidget {
   const _Notice({required this.icon, required this.color, required this.text});
 
+  /// Un tinte de temática, o null para el papel de las tarjetas.
+
   final IconData icon;
-  final Color color;
+  final Color? color;
   final String text;
 
   @override
   Widget build(BuildContext context) {
+    // Sobre un tinte, tinta negra en los dos modos.
+    final ink = color == null ? context.ink : AppColors.tinta;
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: color,
+        color: color ?? context.card,
         borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: AppColors.tinta, width: 1.5),
+        border: Border.all(color: ink, width: 1.5),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, size: 22, color: AppColors.tinta),
+          Icon(icon, size: 22, color: ink),
           const SizedBox(width: 10),
           Expanded(
-            child: Text(
-              text,
-              style: const TextStyle(fontSize: 14, height: 1.4, color: AppColors.tinta),
-            ),
+            child: Text(text, style: TextStyle(fontSize: 14, height: 1.4, color: ink)),
           ),
         ],
       ),

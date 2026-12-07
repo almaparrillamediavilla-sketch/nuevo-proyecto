@@ -8,6 +8,7 @@ import '../../core/ui/pop.dart';
 import '../../core/ui/theme.dart';
 import '../create/create_route_page.dart';
 import '../route_detail/route_detail_page.dart';
+import 'appearance_sheet.dart';
 
 /// Rutas guardadas en el móvil.
 class LibraryPage extends StatelessWidget {
@@ -27,7 +28,16 @@ class LibraryPage extends StatelessWidget {
       child: ListView(
         padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
         children: [
-          Text('mis rutas', style: Theme.of(context).textTheme.displayMedium),
+          Row(
+            children: [
+              Expanded(child: Text('mis rutas', style: Theme.of(context).textTheme.displayMedium)),
+              IconButton(
+                tooltip: 'Apariencia',
+                onPressed: () => showAppearance(context),
+                icon: const Icon(Icons.contrast),
+              ),
+            ],
+          ),
           const SizedBox(height: 6),
           Text(
             'Van dentro de la app y funcionan sin conexión.',
@@ -58,6 +68,16 @@ class LibraryPage extends StatelessWidget {
               ),
               onTap: () => _confirmClear(context, state),
             ),
+          ValueListenableBuilder(
+            valueListenable: state.themeMode,
+            builder: (context, mode, _) => ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.contrast),
+              title: const Text('Apariencia'),
+              subtitle: Text(themeModeLabel(mode)),
+              onTap: () => showAppearance(context),
+            ),
+          ),
           ListTile(
             contentPadding: EdgeInsets.zero,
             leading: const Icon(Icons.photo_library_outlined),
@@ -122,7 +142,7 @@ class _CustomCard extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final chapters = state.chaptersOf(saved);
     return Material(
-      color: AppColors.papel,
+      color: context.card,
       borderRadius: BorderRadius.circular(28),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -195,7 +215,7 @@ class _RouteCard extends StatelessWidget {
     final heard = stops.where((s) => state.stamps.containsKey(s.id)).length;
     final marked = stops.where((s) => state.points.containsKey(s.id)).length;
     return Material(
-      color: AppColors.papel,
+      color: context.card,
       borderRadius: BorderRadius.circular(28),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
