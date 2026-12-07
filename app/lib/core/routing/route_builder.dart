@@ -203,7 +203,7 @@ class RouteBuilder {
   bool walkable(Candidate c) =>
       c.content.stops.every((s) => _at(s).distanceTo(_center) <= walkableRadius);
 
-  double _walkMeters(GeoPoint a, GeoPoint b) => a.distanceTo(b) * detour;
+  double _walkMeters(GeoPoint a, GeoPoint b) => walkingMeters(a, b);
 
   /// Metros a pie dentro de la historia.
   double inner(Chapter c) {
@@ -237,8 +237,7 @@ class RouteBuilder {
     return (meters: meters, startMeters: startMeters, listen: listen, stops: stops);
   }
 
-  Duration _walkTime(double meters, Pace pace) =>
-      Duration(seconds: (meters / pace.metersPerMinute * 60).round());
+  Duration _walkTime(double meters, Pace pace) => walkingTime(meters, pace);
 
   /// Tiempo total de una secuencia: escuchar, mirar y caminar (incluido el
   /// camino desde el punto de partida).
@@ -449,7 +448,7 @@ class RouteBuilder {
     }
     if (r.start != null) {
       final s = _measure(chosen, r.start).startMeters!;
-      notes.add('Empieza a ${_meters(s)} de ${r.startLabel ?? 'tu punto de partida'}.');
+      notes.add('Empieza a ${formatMeters(s)} de ${r.startLabel ?? 'tu punto de partida'}.');
     }
     for (final c in leftOut) {
       notes.add(
@@ -511,8 +510,17 @@ class RouteBuilder {
     1 => items.first,
     _ => '${items.sublist(0, items.length - 1).join(', ')} y ${items.last}',
   };
-
-  static String _meters(double m) => m >= 1000
-      ? '${(m / 1000).toStringAsFixed(1).replaceAll('.', ',')} km'
-      : '${math.max(50, (m / 50).round() * 50)} m';
 }
+
+/// Metros a pie entre dos puntos: la línea recta y un tercio más por las
+/// calles ([RouteBuilder.detour]). Es una estimación, no un camino real.
+double walkingMeters(GeoPoint a, GeoPoint b) => a.distanceTo(b) * RouteBuilder.detour;
+
+/// Lo que se tarda en andar esos metros a ese ritmo.
+Duration walkingTime(double meters, Pace pace) =>
+    Duration(seconds: (meters / pace.metersPerMinute * 60).round());
+
+/// «350 m», «1,2 km». Redondea a 50 m: no hay más precisión que esa.
+String formatMeters(double m) => m >= 1000
+    ? '${(m / 1000).toStringAsFixed(1).replaceAll('.', ',')} km'
+    : '${math.max(50, (m / 50).round() * 50)} m';

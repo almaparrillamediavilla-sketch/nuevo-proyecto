@@ -3,10 +3,12 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/app_state.dart';
 import '../../core/content/catalog.dart';
 import '../../core/content/models.dart';
+import '../../core/routing/route_plan.dart';
 import '../../core/ui/cover.dart';
 import '../../core/ui/pop.dart';
 import '../../core/ui/seal.dart';
 import '../../core/ui/theme.dart';
+import '../route_overview/route_overview_page.dart';
 import '../route_player/tour_page.dart';
 
 /// Ficha de una ruta que se puede recorrer.
@@ -118,6 +120,12 @@ class RouteDetailPage extends StatelessWidget {
                       ],
                     ),
                   ),
+                if (_plan(state) case final plan?) ...[
+                  const SizedBox(height: 20),
+                  Text('El recorrido', style: text.titleLarge),
+                  const SizedBox(height: 10),
+                  RoutePlanTeaser(plan: plan, onTap: () => _overview(context)),
+                ],
                 const SizedBox(height: 20),
                 Text('Paradas', style: text.titleLarge),
                 const SizedBox(height: 8),
@@ -142,14 +150,46 @@ class RouteDetailPage extends StatelessWidget {
       bottomNavigationBar: SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
-          child: FilledButton.icon(
-            onPressed: () => _confirmStart(context),
-            icon: const Icon(Icons.headphones),
-            label: const Text('Empezar el recorrido'),
+          child: Row(
+            children: [
+              if (_plan(state) != null) ...[
+                OutlinedButton.icon(
+                  onPressed: () => _overview(context),
+                  icon: const Icon(Icons.map_outlined),
+                  label: const Text('Ver la ruta'),
+                ),
+                const SizedBox(width: 10),
+              ],
+              Expanded(
+                child: FilledButton.icon(
+                  onPressed: () => _confirmStart(context),
+                  icon: const Icon(Icons.headphones),
+                  label: const Text('Empezar'),
+                ),
+              ),
+            ],
           ),
         ),
       ),
     );
+  }
+
+  /// El plano de la ruta, si la ciudad tiene los puntos de sus paradas.
+  RoutePlan? _plan(AppState state) {
+    final plan = RoutePlan.of(route.content, places: state.places);
+    return plan.unlocated == plan.stops.length ? null : plan;
+  }
+
+  Future<void> _overview(BuildContext context) async {
+    final state = AppScope.of(context);
+    final go = await showRouteOverview(
+      context,
+      title: route.content.title,
+      plan: _plan(state)!,
+      listen: route.content.totalDuration,
+      label: [route.entry.topic.name, ?state.catalog.cityOf(route.entry)?.name].join(' · '),
+    );
+    if (go && context.mounted) await _confirmStart(context);
   }
 
   Future<void> _confirmStart(BuildContext context) async {

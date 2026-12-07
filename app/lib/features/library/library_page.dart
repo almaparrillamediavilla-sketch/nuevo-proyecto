@@ -91,7 +91,7 @@ class LibraryPage extends StatelessWidget {
             onTap: () => showLicensePage(
               context: context,
               applicationName: appName,
-              applicationVersion: 'Versión de prueba 0.7.0',
+              applicationVersion: 'Versión de prueba 0.8.0',
               applicationLegalese:
                   'Guiones en borrador. ${_voice(state)} Sin cuentas, sin '
                   'anuncios y sin enviar datos.',
@@ -146,7 +146,7 @@ class _CustomCard extends StatelessWidget {
       borderRadius: BorderRadius.circular(28),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
-        onTap: () => startSavedRoute(context, saved),
+        onTap: () => showSavedRoute(context, saved),
         child: Padding(
           padding: const EdgeInsets.fromLTRB(18, 14, 6, 14),
           child: Row(

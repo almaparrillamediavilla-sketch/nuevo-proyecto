@@ -7,8 +7,10 @@ import '../../core/app_state.dart';
 import '../../core/content/catalog.dart';
 import '../../core/routing/custom_route.dart';
 import '../../core/routing/route_builder.dart';
+import '../../core/routing/route_plan.dart';
 import '../../core/services/location.dart';
 import '../../core/ui/theme.dart';
+import '../route_overview/route_overview_page.dart';
 import '../route_player/tour_page.dart';
 
 /// Lugares conocidos desde los que empezar, con el punto de una parada que
@@ -295,7 +297,7 @@ class _CreateRoutePageState extends State<CreateRoutePage> {
           Text(
             'Unos ${p.total.inMinutes} min · ${p.chapters.length} '
             '${p.chapters.length == 1 ? 'historia' : 'historias'} · ${p.stopCount} paradas · '
-            '${_km(p.meters + (p.startMeters ?? 0))}',
+            '${formatMeters(p.meters + (p.startMeters ?? 0))}',
             style: const TextStyle(fontWeight: FontWeight.w700),
           ),
           Text(
@@ -303,6 +305,10 @@ class _CreateRoutePageState extends State<CreateRoutePage> {
             '${p.walk.inMinutes} caminando',
             style: TextStyle(color: scheme.onSurfaceVariant),
           ),
+        ],
+        if (!p.isEmpty) ...[
+          const SizedBox(height: 16),
+          RoutePlanTeaser(plan: _planOf(p), onTap: () => _overview(context, p)),
         ],
         const SizedBox(height: 16),
         Card(
@@ -366,10 +372,6 @@ class _CreateRoutePageState extends State<CreateRoutePage> {
     );
   }
 
-  static String _km(double m) => m >= 1000
-      ? '${(m / 1000).toStringAsFixed(1).replaceAll('.', ',')} km'
-      : '${(m / 50).round() * 50} m';
-
   Future<void> _pickOther(BuildContext context, Proposal p) async {
     final picked = await showModalBottomSheet<String>(
       context: context,
@@ -404,6 +406,30 @@ class _CreateRoutePageState extends State<CreateRoutePage> {
         avoid: {...r.avoid}..remove(picked),
       ),
     );
+  }
+
+  RoutePlan _planOf(Proposal p) {
+    final state = AppScope.of(context);
+    final r = p.request;
+    return RoutePlan.of(
+      state.customRoute(p.chapters, title: _title(p)).content,
+      places: state.places,
+      pace: r.pace,
+      start: r.start,
+      startLabel: r.startLabel,
+    );
+  }
+
+  Future<void> _overview(BuildContext context, Proposal p) async {
+    final go = await showRouteOverview(
+      context,
+      title: _title(p),
+      plan: _planOf(p),
+      listen: p.listen,
+      label: 'Tu ruta',
+      chapters: chapterStarts(p.chapters),
+    );
+    if (go && context.mounted) await _start(context, p);
   }
 
   Future<void> _start(BuildContext context, Proposal p) async {
@@ -497,6 +523,40 @@ Future<void> startSavedRoute(BuildContext context, SavedRoute saved) async {
   final route = state.customRoute(chapters, title: saved.title, id: saved.id);
   await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TourPage(route: route)));
   if (context.mounted) await state.refresh();
+}
+
+/// «Ver la ruta» de una ruta guardada; «Empezar» la abre en el reproductor.
+Future<void> showSavedRoute(BuildContext context, SavedRoute saved) async {
+  final state = AppScope.of(context);
+  final chapters = state.chaptersOf(saved);
+  if (chapters == null) {
+    await startSavedRoute(context, saved); // avisa de lo que falta
+    return;
+  }
+  final go = await showRouteOverview(
+    context,
+    title: saved.title,
+    plan: RoutePlan.of(
+      state.customRoute(chapters, title: saved.title, id: saved.id).content,
+      places: state.places,
+      pace: saved.pace,
+    ),
+    listen: chapters.fold(Duration.zero, (d, c) => d + c.listen),
+    label: 'Mis rutas',
+    chapters: chapterStarts(chapters),
+  );
+  if (go && context.mounted) await startSavedRoute(context, saved);
+}
+
+/// Número de la primera parada de cada historia → su título.
+Map<int, String> chapterStarts(List<Chapter> chapters) {
+  final out = <int, String>{};
+  var n = 1;
+  for (final c in chapters) {
+    out[n] = c.source.title;
+    n += c.stops.length;
+  }
+  return out;
 }
 
 /// Lo que se ve de una ruta guardada en «Mis rutas».

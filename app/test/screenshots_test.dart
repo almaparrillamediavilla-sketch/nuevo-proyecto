@@ -15,6 +15,7 @@ import 'package:ruta_app/core/content/catalog.dart';
 import 'package:ruta_app/core/content/content_repository.dart';
 import 'package:ruta_app/core/content/photos.dart';
 import 'package:ruta_app/core/content/places.dart';
+import 'package:ruta_app/core/routing/route_builder.dart';
 import 'package:ruta_app/core/services/location.dart';
 import 'package:ruta_app/core/services/storage.dart';
 import 'package:ruta_app/core/ui/theme.dart';
@@ -267,6 +268,60 @@ void main() {
     await tester.drag(find.byType(ListView).first, const Offset(0, -700));
     await tester.pumpAndSettle();
     await shot(tester, '28-oscuro-propuesta-1');
+  }, skip: _dir == null);
+
+  testWidgets('ver la ruta', (tester) async {
+    phone(tester);
+    final state = await appState(withProgress: true);
+    for (final dark in [false, true]) {
+      final tag = dark ? '-oscuro' : '';
+      for (final (i, r) in state.playableRoutes.take(3).indexed) {
+        await tester.pumpWidget(frame(state, RouteDetailPage(route: r), dark: dark));
+        await tester.pumpAndSettle();
+        if (i == 0) {
+          await tester.dragUntilVisible(
+            find.text('El recorrido'),
+            find.byType(CustomScrollView),
+            const Offset(0, -300),
+          );
+          await tester.pumpAndSettle();
+          await shot(tester, '30-ficha-recorrido$tag');
+        }
+        await tester.tap(find.widgetWithText(OutlinedButton, 'Ver la ruta'));
+        await tester.pumpAndSettle();
+        await shot(tester, '31-ver-la-ruta-$i$tag');
+        if (i == 0) {
+          await tester.drag(find.byType(ListView).first, const Offset(0, -600));
+          await tester.pumpAndSettle();
+          await shot(tester, '31-ver-la-ruta-$i-b$tag');
+        }
+        await tester.pageBack();
+        await tester.pumpAndSettle();
+      }
+      await tester.pumpWidget(
+        frame(
+          state,
+          CreateRoutePage(
+            initial: RouteRequest(
+              minutes: 120,
+              start: state.places.of('ciudad-1236/03-sinagoga'),
+              startLabel: 'la Sinagoga',
+            ),
+          ),
+          dark: dark,
+        ),
+      );
+      await tester.pumpAndSettle();
+      await shot(tester, '32-propuesta-plano$tag');
+      await tester.tap(find.text('Ver la ruta'));
+      await tester.pumpAndSettle();
+      await shot(tester, '33-ver-tu-ruta$tag');
+      await tester.drag(find.byType(ListView).first, const Offset(0, -600));
+      await tester.pumpAndSettle();
+      await shot(tester, '33-ver-tu-ruta-b$tag');
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+    }
   }, skip: _dir == null);
 
   testWidgets('ficha de ruta en preparación', (tester) async {
