@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ruta_app/core/content/places.dart';
 import 'package:ruta_app/core/services/feedback.dart';
 import 'package:ruta_app/core/services/location.dart';
 import 'package:ruta_app/core/services/narrator.dart';
@@ -84,12 +85,13 @@ void main() {
   late MemoryStorage storage;
   late FakeFeedback feedback;
 
-  TourController make() => TourController(
+  TourController make({StopPlaces places = StopPlaces.empty}) => TourController(
     route: route,
     narrator: narrator,
     location: location,
     storage: storage,
     feedback: feedback,
+    places: places,
     clock: () => now,
     paragraphGap: Duration.zero,
     segmentGap: Duration.zero,
@@ -229,6 +231,86 @@ void main() {
     expect(narrator.spoken, contains(startsWith('Mírala bien')));
     expect(c.targetIndex, 1);
     c.dispose();
+  });
+
+  group('primera vez, con el punto aproximado de places.json', () {
+    const torreId = 'pilot-r1/01-torre-de-la-malmuerta';
+    const capuchinosId = 'pilot-r1/02-plaza-de-capuchinos';
+    const torre = GeoPoint(37.8890, -4.7740);
+    const capuchinos = GeoPoint(37.8855, -4.7760);
+
+    Future<void> walk(GeoPoint p, List<(double, int)> steps, {int from = 0}) async {
+      for (final (meters, seconds) in steps) {
+        now = t0.add(Duration(seconds: from + seconds));
+        location.controller.add(at(p.offset(meters, 200)));
+        await settle();
+      }
+    }
+
+    test('avisa al acercarse, pregunta al llegar y guarda el punto al empezar', () async {
+      final c = make(places: StopPlaces({torreId: torre, capuchinosId: capuchinos}));
+      await c.start();
+      await settle();
+      expect(c.phase, TourPhase.walking);
+      expect(c.isApproximate(torreId), isTrue);
+      final notices = <String>[];
+      final sub = c.notices.listen(notices.add);
+
+      await walk(torre, [(400, 0)]);
+      expect(c.distanceToTarget, closeTo(400, 5), reason: 'mide con el punto aproximado');
+      await walk(torre, [(140, 60), (45, 100), (40, 102)]);
+      expect(feedback.approachingCount, 1);
+      expect(feedback.arrivedCount, 1);
+      expect(c.phase, TourPhase.arrived, reason: 'pregunta: nunca empieza sola');
+      expect(narrator.spoken.last, 'Estás cerca: Torre de la Malmuerta.');
+      expect(storage.points, isEmpty);
+
+      await c.confirmArrival();
+      await settle();
+      expect(storage.points[torreId]!.distanceTo(torre), closeTo(40, 1));
+      expect(notices, [startsWith('Punto guardado')]);
+      expect(narrator.spoken, contains(startsWith('Mírala bien')));
+      expect(c.targetIndex, 1);
+      expect(c.phase, TourPhase.walking);
+
+      // La segunda parada también avisa. «Todavía no» y luego «Ya estoy aquí».
+      await walk(capuchinos, [(30, 0), (25, 2)], from: 300);
+      expect(c.phase, TourPhase.arrived);
+      c.notYet();
+      expect(c.phase, TourPhase.walking);
+      await c.iAmHere();
+      await settle();
+      expect(storage.points.keys, [torreId, capuchinosId]);
+      expect(c.targetIndex, 2);
+      await sub.cancel();
+      c.dispose();
+    });
+
+    test('lejos del punto aproximado no pregunta; con «near» el radio es mayor', () async {
+      final c = make(places: StopPlaces({torreId: torre}, near: {torreId}));
+      await c.start();
+      await settle();
+      await walk(torre, [(120, 0), (100, 2), (100, 12)]);
+      expect(c.phase, TourPhase.walking);
+      await walk(torre, [(70, 20), (65, 22)]);
+      expect(c.phase, TourPhase.arrived, reason: 'radio de 80 m con un lugar cercano');
+      c.dispose();
+    });
+
+    test('el punto marcado manda sobre el aproximado', () async {
+      const lejos = GeoPoint(37.8910, -4.7700); // a unos 400 m de la torre
+      storage.points[torreId] = torre;
+      final c = make(places: StopPlaces({torreId: lejos}));
+      await c.start();
+      await settle();
+      expect(c.isApproximate(torreId), isFalse);
+      await walk(lejos, [(5, 0), (4, 2), (4, 12)]);
+      expect(c.phase, TourPhase.walking, reason: 'el aproximado ya no cuenta');
+      await walk(torre, [(5, 30), (4, 32)]);
+      expect(c.phase, isNot(TourPhase.walking));
+      expect(narrator.spoken, isNot(contains(startsWith('Estás cerca'))));
+      c.dispose();
+    });
   });
 
   test('una llegada durante la presentación espera a que termine', () async {

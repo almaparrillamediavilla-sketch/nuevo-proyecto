@@ -348,6 +348,50 @@ void main() {
     await shot(tester, '02b-ficha-paradas');
   }, skip: _dir == null);
 
+  testWidgets('llegada con el punto aproximado', (tester) async {
+    phone(tester);
+    final state = await appState();
+    final narrator = FakeNarrator(autoComplete: false);
+    final location = FakeLocation();
+    var now = t0;
+    final c = TourController(
+      route: route,
+      narrator: narrator,
+      location: location,
+      storage: state.storage,
+      feedback: FakeFeedback(),
+      places: state.places,
+      clock: () => now,
+      paragraphGap: Duration.zero,
+      segmentGap: Duration.zero,
+    );
+    await tester.pumpWidget(
+      frame(state, TourPage(route: state.playableRoutes.first, controller: c)),
+    );
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+    while (c.phase == TourPhase.intro) {
+      c.nextPart();
+    }
+    final torre = state.places.of(c.targetStop.id)!;
+    Future<void> at(double meters, int seconds) async {
+      now = t0.add(Duration(seconds: seconds));
+      location.controller.add(
+        GpsReading(LocationFix(position: torre.offset(meters, 200), accuracy: 6, timestamp: now)),
+      );
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
+      await tester.pump();
+    }
+
+    await at(320, 0);
+    await shot(tester, '15-tramo-aproximado');
+    await at(40, 200);
+    await at(38, 202);
+    expect(c.phase, TourPhase.arrived);
+    await shot(tester, '16-ya-estas-cerca');
+    await tester.pumpWidget(const SizedBox());
+    c.dispose();
+  }, skip: _dir == null);
+
   testWidgets('recorrido', (tester) async {
     phone(tester);
     final state = await appState();

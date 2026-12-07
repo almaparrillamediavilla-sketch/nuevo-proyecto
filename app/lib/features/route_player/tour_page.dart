@@ -44,6 +44,7 @@ class _TourPageState extends State<TourPage> {
           location: GeolocatorLocationSource(),
           storage: state.storage,
           feedback: HapticTourFeedback(),
+          places: state.places,
         );
     _c = c;
     _notices = c.notices.listen((message) {

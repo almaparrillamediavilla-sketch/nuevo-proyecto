@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:trigger_engine/trigger_engine.dart';
 
 import '../../core/content/models.dart';
+import '../../core/content/places.dart';
 import '../../core/services/feedback.dart';
 import '../../core/services/location.dart';
 import '../../core/services/narrator.dart';
@@ -36,8 +37,11 @@ enum TourPhase {
 /// sellos del pasaporte. No dibuja nada.
 ///
 /// Las paradas cuyo punto de vista está marcado se activan con el motor de
-/// activación (`trigger_engine`). Las demás, con «Ya estoy aquí», que además
-/// guarda la posición como punto de la parada para el siguiente recorrido.
+/// activación (`trigger_engine`). Las que no lo tienen usan su punto
+/// aproximado ([places]): avisan al acercarse y preguntan al llegar, nunca
+/// empiezan solas. Siempre queda «Ya estoy aquí». Al empezar una parada sin
+/// punto marcado, la posición se guarda como su punto para el siguiente
+/// recorrido.
 class TourController extends ChangeNotifier {
   TourController({
     required this.route,
@@ -45,6 +49,7 @@ class TourController extends ChangeNotifier {
     required this.location,
     required this.storage,
     required this.feedback,
+    this.places = StopPlaces.empty,
     DateTime Function()? clock,
     this.paragraphGap = const Duration(milliseconds: 450),
     this.segmentGap = const Duration(milliseconds: 900),
@@ -55,12 +60,22 @@ class TourController extends ChangeNotifier {
   final LocationSource location;
   final AppStorage storage;
   final TourFeedback feedback;
+
+  /// Punto aproximado de cada parada (`places.json`), para las que aún no
+  /// tienen uno marcado.
+  final StopPlaces places;
   final DateTime Function() _clock;
   final Duration paragraphGap;
   final Duration segmentGap;
 
   /// Precisión mínima para guardar un punto de vista (metros).
   static const markAccuracy = 25.0;
+
+  /// Radios de llegada y aviso con un punto aproximado: más anchos que con
+  /// uno marcado (30 y 100 m), porque el punto puede estar en medio del
+  /// monumento y no donde se escucha. Con `near`, el de un lugar cercano.
+  static const approxArrival = 50.0, approxApproach = 150.0;
+  static const nearArrival = 80.0, nearApproach = 200.0;
 
   /// Ritmo de locución con el que se estimaron los guiones.
   static const wordsPerMinute = 150;
@@ -99,6 +114,13 @@ class TourController extends ChangeNotifier {
   double? get gpsAccuracy => _last?.fix.accuracy;
   Stream<String> get notices => _notices.stream;
   bool hasPoint(String stopId) => _points.containsKey(stopId);
+
+  /// La parada no tiene punto marcado, pero sí uno aproximado: se avisa al
+  /// acercarse y se pregunta al llegar.
+  bool isApproximate(String stopId) => !_points.containsKey(stopId) && places.of(stopId) != null;
+
+  /// Punto con el que se mide la distancia: el marcado o el aproximado.
+  GeoPoint? _pointFor(String stopId) => _points[stopId] ?? places.of(stopId);
 
   /// Paradas escuchadas en este recorrido.
   Set<String> get completed => Set.unmodifiable(_done);
@@ -166,9 +188,10 @@ class TourController extends ChangeNotifier {
   static Duration _wordsToDuration(int words) =>
       Duration(seconds: (words * 60 / wordsPerMinute).round());
 
-  /// Distancia en línea recta a la siguiente parada, si su punto está marcado.
+  /// Distancia en línea recta a la siguiente parada, si se sabe dónde está
+  /// (por su punto marcado o el aproximado).
   double? get distanceToTarget {
-    final p = _points[targetStop.id];
+    final p = _pointFor(targetStop.id);
     final last = _last;
     if (p == null || last == null) return null;
     return last.fix.position.distanceTo(p);
@@ -176,7 +199,7 @@ class TourController extends ChangeNotifier {
 
   /// Giro hacia la siguiente parada respecto al rumbo de la marcha (grados).
   double? get turnToTarget {
-    final p = _points[targetStop.id];
+    final p = _pointFor(targetStop.id);
     final last = _last;
     if (p == null || last == null || last.heading == null) return null;
     return (last.fix.position.bearingTo(p) - last.heading! + 360) % 360;
@@ -247,29 +270,42 @@ class TourController extends ChangeNotifier {
     if (_phase != TourPhase.walking && _phase != TourPhase.arrived) return;
     final stop = targetStop;
     final now = _clock();
-    if (!_points.containsKey(stop.id)) {
-      final last = _last;
-      if (last != null &&
-          last.fix.accuracy <= markAccuracy &&
-          now.difference(last.fix.timestamp).inSeconds.abs() <= 30) {
-        _points[stop.id] = last.fix.position;
-        await storage.savePoint(stop.id, last.fix.position);
-        _notices.add('Punto guardado: la próxima vez, esta parada empezará sola.');
-      }
-    } else if (_engineHas(stop.id)) {
-      _engine!.manualArrival(stop.id, now);
+    await _markHere(stop, now);
+    // Un segundo toque mientras se guardaba no la empieza dos veces.
+    if ((_phase != TourPhase.walking && _phase != TourPhase.arrived) || targetStop != stop) {
+      return;
+    }
+    if (_engineHas(stop.id)) _engine!.manualArrival(stop.id, now);
+    _beginStop();
+  }
+
+  /// Confirma una llegada detectada por el GPS. Si la avisó el punto
+  /// aproximado, guarda también la posición como punto de la parada.
+  Future<void> confirmArrival() async {
+    if (_phase != TourPhase.arrived) return;
+    final stop = targetStop;
+    final now = _clock();
+    await _markHere(stop, now);
+    if (_phase != TourPhase.arrived || targetStop != stop) return;
+    if (_engineHas(stop.id) && _engine!.statusOf(stop.id) == StopStatus.awaitingConfirmation) {
+      _engine!.confirmArrival(stop.id, now);
     }
     _beginStop();
   }
 
-  /// Confirma una llegada detectada por el GPS.
-  void confirmArrival() {
-    if (_phase != TourPhase.arrived) return;
-    final id = targetStop.id;
-    if (_engineHas(id) && _engine!.statusOf(id) == StopStatus.awaitingConfirmation) {
-      _engine!.confirmArrival(id, _clock());
+  /// Guarda la posición como punto de la parada si aún no tenía y el GPS es
+  /// preciso y reciente.
+  Future<void> _markHere(StopContent stop, DateTime now) async {
+    if (_points.containsKey(stop.id)) return;
+    final last = _last;
+    if (last == null ||
+        last.fix.accuracy > markAccuracy ||
+        now.difference(last.fix.timestamp).inSeconds.abs() > 30) {
+      return;
     }
-    _beginStop();
+    _points[stop.id] = last.fix.position;
+    await storage.savePoint(stop.id, last.fix.position);
+    _notices.add('Punto guardado: la próxima vez, esta parada empezará sola.');
   }
 
   /// «Todavía no»: sigue caminando.
@@ -474,7 +510,12 @@ class TourController extends ChangeNotifier {
     _phase = TourPhase.arrived;
     _notify();
     if (_voiceAvailable) {
-      unawaited(narrator.speak('Has llegado: ${targetStop.title}.'));
+      final stop = targetStop;
+      unawaited(
+        narrator.speak(
+          isApproximate(stop.id) ? 'Estás cerca: ${stop.title}.' : 'Has llegado: ${stop.title}.',
+        ),
+      );
     }
   }
 
@@ -483,14 +524,26 @@ class TourController extends ChangeNotifier {
   void _buildEngine() {
     final stops = [
       for (final s in route.stops)
-        if (_points[s.id] != null)
+        if (_points[s.id] case final p?)
           StopConfig(
             id: s.id,
             title: s.title,
-            position: _points[s.id]!,
+            position: p,
             arrivalRadius: 30,
             approachRadius: 100,
             mode: s.mode,
+          )
+        else if (places.of(s.id) case final p?)
+          StopConfig(
+            id: s.id,
+            title: s.title,
+            position: p,
+            arrivalRadius: places.near.contains(s.id) ? nearArrival : approxArrival,
+            approachRadius: places.near.contains(s.id) ? nearApproach : approxApproach,
+            // Con un punto aproximado, nunca empieza sola: pregunta.
+            mode: s.mode == ActivationMode.manual
+                ? ActivationMode.manual
+                : ActivationMode.semiAutomatic,
           ),
     ];
     _engine = stops.isEmpty ? null : TriggerEngine(stops: stops);

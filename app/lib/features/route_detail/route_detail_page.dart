@@ -369,10 +369,11 @@ class _BeforeStartSheet extends StatelessWidget {
                   'ningún sitio; se queda en el móvil.',
             ),
             tip(
-              Icons.touch_app_outlined,
-              'La primera vez, «Ya estoy aquí»',
-              'Al llegar a cada parada, púlsalo. La app guarda ese punto y '
-                  'la próxima vez la parada empezará sola.',
+              Icons.vibration,
+              'Te avisa al llegar',
+              'La primera vez, el móvil vibra al acercarte a cada parada y te '
+                  'pregunta si empiezas; si no avisa, pulsa «Ya estoy aquí». Guarda '
+                  'ese punto y la próxima vez la parada empezará sola.',
             ),
             const SizedBox(height: 8),
             FilledButton(

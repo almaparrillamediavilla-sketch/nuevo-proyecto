@@ -22,6 +22,7 @@ class WalkView extends StatelessWidget {
     final c = controller;
     final stop = c.targetStop;
     final marked = c.hasPoint(stop.id);
+    final approximate = c.isApproximate(stop.id);
     final distance = c.distanceToTarget;
     final access = c.locationAccess;
     return ListView(
@@ -40,7 +41,7 @@ class WalkView extends StatelessWidget {
         Text(stop.title, style: Theme.of(context).textTheme.headlineMedium),
         const SizedBox(height: 8),
         Text(
-          _distanceText(distance, marked, stop),
+          _distanceText(distance, marked, approximate, stop),
           style: const TextStyle(fontSize: 15, color: AppColors.claroTenue),
         ),
         const SizedBox(height: 24),
@@ -60,6 +61,10 @@ class WalkView extends StatelessWidget {
           Text(
             marked
                 ? 'Al acercarte notarás una vibración, y la parada empezará al llegar.'
+                : approximate
+                ? 'Al acercarte notarás una vibración y te preguntaremos si empiezas. '
+                      'Si no te avisa, pulsa «Ya estoy aquí». Guardaremos el punto '
+                      'para que la próxima vez empiece sola.'
                 : 'Cuando llegues, pulsa «Ya estoy aquí». Guardaremos el punto '
                       'para la próxima vez.',
             textAlign: TextAlign.center,
@@ -116,11 +121,11 @@ class WalkView extends StatelessWidget {
     );
   }
 
-  String _distanceText(double? distance, bool marked, StopContent stop) {
+  String _distanceText(double? distance, bool marked, bool approximate, StopContent stop) {
     if (distance != null) {
       final minutes = (distance / 75).round();
       final time = minutes <= 1 ? 'a un minuto a pie' : 'unos $minutes min a pie';
-      return 'A ${_meters(distance)} en línea recta · $time';
+      return '${approximate ? 'A unos' : 'A'} ${_meters(distance)} en línea recta · $time';
     }
     if (stop.walkNote != null) return stop.walkNote!;
     return marked
@@ -276,6 +281,7 @@ class ArrivedView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final stop = controller.targetStop;
+    final approximate = controller.isApproximate(stop.id);
     return Padding(
       padding: const EdgeInsets.fromLTRB(24, 24, 24, 24),
       child: Column(
@@ -284,13 +290,26 @@ class ArrivedView extends StatelessWidget {
           const Spacer(),
           const Icon(Icons.where_to_vote, size: 56, color: AppColors.acento),
           const SizedBox(height: 16),
-          const Text('Has llegado', textAlign: TextAlign.center, style: TextStyle(fontSize: 18)),
+          Text(
+            approximate ? 'Ya estás cerca' : 'Has llegado',
+            textAlign: TextAlign.center,
+            style: const TextStyle(fontSize: 18),
+          ),
           const SizedBox(height: 6),
           Text(
             stop.title,
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.headlineMedium,
           ),
+          if (approximate) ...[
+            const SizedBox(height: 12),
+            const Text(
+              'Pulsa «Empezar» cuando estés en el sitio. Guardaremos el punto para '
+              'que la próxima vez la parada empiece sola.',
+              textAlign: TextAlign.center,
+              style: TextStyle(color: AppColors.claroTenue),
+            ),
+          ],
           if (stop.observation != null) ...[
             const SizedBox(height: 16),
             Text(

@@ -3,8 +3,9 @@ import 'package:trigger_engine/trigger_engine.dart' show GeoPoint;
 /// Dónde está cada parada, aproximadamente, para que el motor de rutas a
 /// medida mida distancias. Sale de `content/cities/<ciudad>/places.json`.
 ///
-/// No sirve para activar paradas por GPS: eso sigue usando los puntos
-/// marcados en la calle con «Ya estoy aquí».
+/// En el recorrido, una parada sin punto marcado lo usa para avisar al
+/// acercarse y preguntar al llegar, con radios más anchos; nunca empieza sola.
+/// Empezar solas solo lo hacen las paradas con un punto marcado en la calle.
 class StopPlaces {
   const StopPlaces(this._points, {this.near = const {}});
 

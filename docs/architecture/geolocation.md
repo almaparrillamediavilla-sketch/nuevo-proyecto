@@ -22,6 +22,7 @@ Cada **punto de experiencia** define:
 - **Punto de vista:** dónde debe situarse el usuario (no el monumento en sí).
 - **Radio de llegada:** propuesta de 25 a 40 m según el entorno (más amplio en la Judería).
 - **Radio de aproximación:** propuesta de 80 a 120 m.
+- **Sin punto marcado (primer recorrido):** la app usa el punto aproximado de `places.json` (coordenadas de Wikipedia) con radios de 50 m de llegada y 150 m de aviso, o 80 y 200 m si es el de un lugar cercano, y siempre pide confirmación. Al confirmar, guarda la posición como punto de la parada. Hipótesis pendiente de trazas reales.
 - **Dirección de la mirada** (rumbo) para las instrucciones de observación.
 - **Modo de activación recomendado:** automático o semiautomático.
 

@@ -1,5 +1,5 @@
 {
- "about": "Punto aproximado de cada parada, para que el motor de rutas a medida mida distancias y tiempos a pie. Son las coordenadas del artículo de Wikipedia en español del lugar («ref»); con «near», las de un lugar cercano que nombra el guion. No activan paradas por GPS: eso lo hacen los puntos marcados en la calle.",
+ "about": "Punto aproximado de cada parada, para que el motor de rutas a medida mida distancias y tiempos a pie. Son las coordenadas del artículo de Wikipedia en español del lugar («ref»); con «near», las de un lugar cercano que nombra el guion. En el recorrido, una parada sin punto marcado usa este para avisar al acercarse y preguntar al llegar; nunca empieza sola. Al empezarla, se guarda la posición como su punto.",
  "consulted": "2026-12-06",
  "stops": {
   "angel-custodio/01-iglesia-del-juramento": {
