@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 
 import 'catalog.dart';
 import 'models.dart';
+import 'places.dart';
 import 'photos.dart';
 import 'recordings.dart';
 import 'script_parser.dart';
@@ -36,6 +37,21 @@ class ContentRepository {
       cities[id] = await _json('assets/content/cities/$id.json');
     }
     return Catalog.parse(index, (id) => cities[id]!);
+  }
+
+  /// Dónde está cada parada, para las rutas a medida. Sin archivo, nada.
+  Future<StopPlaces> loadPlaces(Catalog catalog) async {
+    var places = StopPlaces.empty;
+    for (final city in catalog.activeCities) {
+      try {
+        places = places.merge(
+          StopPlaces.parse(await _json('assets/content/cities/${city.id}-places.json')),
+        );
+      } on Object {
+        // Ciudad sin coordenadas: no entra en las rutas a medida.
+      }
+    }
+    return places;
   }
 
   /// Fotos con su autoría y licencia.
@@ -112,7 +128,10 @@ class ContentRepository {
     // Un cierre con dos versiones trae la corta rotulada «sin …». Lo demás
     // es el cierre entero, aunque sean varios apartados (el de «Manos»).
     final short = segments.where((s) => s.label.toLowerCase().contains('sin ')).firstOrNull;
-    final full = _joined([for (final s in segments) if (s != short) s]);
+    final full = _joined([
+      for (final s in segments)
+        if (s != short) s,
+    ]);
     return RouteContent(
       key: key,
       title: parser.parseRouteTitle(readme),

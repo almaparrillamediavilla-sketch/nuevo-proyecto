@@ -60,7 +60,7 @@ stateDiagram-v2
 
 ## J4. Crear una experiencia a medida
 
-Motor v0 en el MVP (ajusta rutas de autor); motor v1 en la Fase 3 (compone desde cero).
+Motor v0 en el MVP (junta historias enteras de las rutas de autor; [hecho](../architecture/architecture.md#5-motor-de-rutas-sin-ia-generativa) en la app 0.7.0, sin accesibilidad, final ni mapa todavía); motor v1 en la Fase 3 (compone desde cero).
 
 ```mermaid
 flowchart LR

@@ -8,6 +8,7 @@
 // declarar cada ruta en pubspec.yaml:
 //   content/cities/<ciudad>/<guiones>/X.md     → assets/content/routes/<guiones>--X.md
 //   content/cities/<ciudad>/<guiones>/audio/X  → assets/content/audio/<guiones>--X
+//   content/cities/<ciudad>/places.json        → assets/content/cities/<ciudad>-places.json
 //   content/photos/X                           → assets/content/photos/X
 // y assets/content/routes/index.json dice qué archivos tiene cada ruta.
 import 'dart:convert';
@@ -43,6 +44,8 @@ void main() {
     if (!cityFile.existsSync()) continue;
     final cityId = dir.uri.pathSegments.where((s) => s.isNotEmpty).last;
     cityFile.copySync('${cities.path}/$cityId.json');
+    final placesFile = File('${dir.path}/places.json');
+    if (placesFile.existsSync()) placesFile.copySync('${cities.path}/$cityId-places.json');
     final city = jsonDecode(cityFile.readAsStringSync()) as Map<String, Object?>;
     for (final r in city['routes'] as List) {
       final key = (r as Map<String, Object?>)['scripts'] as String?;

@@ -41,6 +41,10 @@ La app rechaza el catálogo si una ruta repite `id`, usa una temática que no ex
 
 Una ruta `disponible` se recorre en la app con los guiones de su carpeta `scripts`: un `README.md` con el título entre «», el recorrido y las fuentes, y un archivo por parada con el formato del piloto ([`pilot-r1`](cities/cordoba/pilot-r1/README.md)). Hasta que se graba, la app la lee con la voz del móvil. [`content_test.dart`](../app/test/content_test.dart) comprueba cada ruta disponible: paradas, segmentos, duraciones y que cada fuente citada exista. La duración estimada de cada parada se calcula con [`tools/content/durations.py`](../tools/content/durations.py).
 
+## `cities/<ciudad>/places.json`
+
+Un punto aproximado por parada (`lat`, `lon`), que usa el creador de rutas para medir distancias y tiempos a pie. Sale de las coordenadas del artículo de Wikipedia en español del lugar (`ref`). Si no hay artículo del sitio exacto, lleva `near: true` y las de un lugar cercano que nombra el guion. No activa paradas: eso lo hacen los puntos marcados en la calle. Las pruebas comprueban que cada parada de una ruta disponible tiene su punto.
+
 ## `photos/`
 
 `photos.json` lista cada foto con `id`, `file`, `title` (qué se ve), `author`, `license` y `source` (su página en Wikimedia Commons). Solo se aceptan licencias que permiten el uso con atribución: CC BY, CC BY-SA, CC0 o dominio público, sin cláusulas NC ni ND. La app muestra el crédito bajo cada portada y en «Créditos de las fotos». Las fotos se guardan a unos 1000 px de lado.

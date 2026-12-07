@@ -17,6 +17,7 @@ void main() {
     route: content.loadRoute,
     recordings: content.loadRecordings,
     photos: content.loadPhotos,
+    places: content.loadPlaces,
   );
   runApp(RutaApp(state: state));
 }

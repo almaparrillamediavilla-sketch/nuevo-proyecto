@@ -13,9 +13,11 @@ import 'package:ruta_app/app.dart';
 import 'package:ruta_app/core/app_state.dart';
 import 'package:ruta_app/core/content/content_repository.dart';
 import 'package:ruta_app/core/content/photos.dart';
+import 'package:ruta_app/core/content/places.dart';
 import 'package:ruta_app/core/services/location.dart';
 import 'package:ruta_app/core/services/storage.dart';
 import 'package:ruta_app/core/ui/theme.dart';
+import 'package:ruta_app/features/create/create_route_page.dart';
 import 'package:ruta_app/features/route_detail/route_detail_page.dart';
 import 'package:ruta_app/features/route_detail/route_preview_page.dart';
 import 'package:ruta_app/features/route_player/tour_controller.dart';
@@ -89,8 +91,13 @@ void main() {
       catalog: () async => catalog,
       route: (entry) async => loadRealRoute(entry.scripts!),
       photos: () async => PhotoIndex.parse(
-        jsonDecode(File('../content/photos/photos.json').readAsStringSync()) as Map<String, Object?>,
+        jsonDecode(File('../content/photos/photos.json').readAsStringSync())
+            as Map<String, Object?>,
         dir: ContentRepository.photosDir,
+      ),
+      places: (_) async => StopPlaces.parse(
+        jsonDecode(File('../content/cities/cordoba/places.json').readAsStringSync())
+            as Map<String, Object?>,
       ),
     );
     return state;
@@ -148,6 +155,45 @@ void main() {
       await tester.drag(find.byType(ListView).first, const Offset(0, -1400));
       await tester.pumpAndSettle();
     }
+  }, skip: _dir == null);
+
+  testWidgets('crear ruta', (tester) async {
+    phone(tester);
+    final state = await appState(withProgress: true);
+    await tester.pumpWidget(frame(state, const CreateRoutePage()));
+    await tester.pumpAndSettle();
+    await shot(tester, '11-crear');
+    await tester.tap(find.text('Misterio'));
+    await tester.tap(find.text('90 min'));
+    await tester.tap(find.text('Desde un sitio'));
+    await tester.pumpAndSettle();
+    await tester.drag(find.byType(ListView).first, const Offset(0, -500));
+    await tester.pumpAndSettle();
+    await shot(tester, '11-crear-1');
+    await tester.tap(find.text('Crear ruta'));
+    await tester.pumpAndSettle();
+    for (var i = 0; i < 4; i++) {
+      await shot(tester, '12-propuesta-$i');
+      await tester.drag(find.byType(ListView).first, const Offset(0, -650));
+      await tester.pumpAndSettle();
+    }
+    await tester.tap(find.text('Guardar'));
+    await tester.pumpAndSettle();
+    expect(state.customRoutes, hasLength(1));
+    await tester.tap(find.text('Añadir otra historia'));
+    await tester.pumpAndSettle();
+    await shot(tester, '13-anadir');
+    await tester.tap(
+      find
+          .descendant(of: find.byType(DraggableScrollableSheet), matching: find.byIcon(Icons.add))
+          .first,
+    );
+    await tester.pumpAndSettle();
+    await shot(tester, '13-anadida');
+    await tester.pumpWidget(frame(state, const AppShell()));
+    await tester.tap(find.byTooltip('Mis rutas'));
+    await tester.pumpAndSettle();
+    await shot(tester, '14-mis-rutas-creadas');
   }, skip: _dir == null);
 
   testWidgets('ficha de ruta en preparación', (tester) async {

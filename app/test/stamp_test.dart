@@ -16,8 +16,10 @@ void main() {
 
   test('el dibujo sale del lugar; si no hay pista, de la temática', () {
     expect(stampMotif('Torre de la Malmuerta', 'misterio'), Icons.fort);
-    expect(stampMotif('Triunfo de San Rafael, junto a la Puerta del Puente', 'misterio'),
-        Icons.auto_awesome);
+    expect(
+      stampMotif('Triunfo de San Rafael, junto a la Puerta del Puente', 'misterio'),
+      Icons.auto_awesome,
+    );
     expect(stampMotif('Molino de la Albolafia', 'capas'), Icons.settings);
     expect(stampMotif('Un sitio cualquiera', 'oficios-y-sabores'), Icons.handyman);
   });

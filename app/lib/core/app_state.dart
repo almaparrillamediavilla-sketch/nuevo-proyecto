@@ -4,8 +4,12 @@ import 'package:trigger_engine/trigger_engine.dart';
 import 'content/catalog.dart';
 import 'content/models.dart';
 import 'content/photos.dart';
+import 'content/places.dart';
 import 'content/recordings.dart';
+import 'routing/custom_route.dart';
+import 'routing/route_builder.dart';
 import 'services/storage.dart';
+import 'ui/stamp.dart';
 
 /// Una ruta que se puede recorrer, con sus guiones y grabaciones.
 class LoadedRoute {
@@ -52,6 +56,12 @@ class AppState extends ChangeNotifier {
   Map<String, GeoPoint> points = {};
   Map<String, DateTime> stamps = {};
 
+  /// Dónde está cada parada, para las rutas a medida.
+  StopPlaces places = StopPlaces.empty;
+
+  /// Rutas creadas y guardadas, la más reciente primero.
+  List<SavedRoute> customRoutes = [];
+
   City? get city {
     final active = catalog.activeCities;
     if (active.isEmpty) return null;
@@ -76,10 +86,12 @@ class AppState extends ChangeNotifier {
     required Future<RouteContent> Function(RouteEntry entry) route,
     Future<Recordings> Function(RouteContent route)? recordings,
     Future<PhotoIndex> Function()? photos,
+    Future<StopPlaces> Function(Catalog catalog)? places,
   }) async {
     try {
       this.catalog = await catalog();
       if (photos != null) this.photos = await photos();
+      if (places != null) this.places = await places(this.catalog);
       for (final entry in this.catalog.playable) {
         try {
           final content = await route(entry);
@@ -105,7 +117,106 @@ class AppState extends ChangeNotifier {
   Future<void> refresh() async {
     points = _migrate(await storage.loadPoints());
     stamps = _migrate(await storage.loadStamps());
+    customRoutes = [];
+    for (final raw in await storage.loadCustomRoutes()) {
+      try {
+        customRoutes.add(SavedRoute.fromJson(raw));
+      } on Object catch (e) {
+        debugPrint('Ruta guardada ilegible: $e');
+      }
+    }
     notifyListeners();
+  }
+
+  // ----- Rutas a medida -----
+
+  /// Ruta cargada por la carpeta de sus guiones.
+  LoadedRoute? routeByKey(String key) =>
+      playableRoutes.where((r) => r.content.key == key).firstOrNull;
+
+  /// Cada ruta de la ciudad elegida, como historia para el motor.
+  List<Candidate> get candidates {
+    final ids = {for (final r in city?.routes ?? const <RouteEntry>[]) r.id};
+    return [
+      for (final r in playableRoutes)
+        if (ids.contains(r.entry.id))
+          Candidate(
+            content: r.content,
+            title: r.entry.title,
+            topicId: r.entry.topic.id,
+            topicName: r.entry.topic.name,
+            paragraphTime: (p) =>
+                r.recordings.durationOf(p) ??
+                Duration(milliseconds: (countWords(p) * 60000 / 150).round() + 450),
+          ),
+    ];
+  }
+
+  RouteBuilder routeBuilder() =>
+      RouteBuilder(candidates: candidates, places: places, heard: stamps.keys.toSet());
+
+  /// La ruta a medida lista para recorrer: guiones montados y las grabaciones
+  /// de todas sus historias.
+  LoadedRoute customRoute(List<Chapter> chapters, {required String title, String? id}) {
+    final sources = [for (final c in chapters) routeByKey(c.source.key)!];
+    final first = sources.first.entry;
+    final key = 'a-medida-${id ?? 'nueva'}';
+    return LoadedRoute(
+      entry: RouteEntry(
+        id: key,
+        title: title,
+        topic: first.topic,
+        status: RouteStatus.available,
+        pitch: '',
+        places: const [],
+        scripts: key,
+        cover: first.cover,
+      ),
+      content: composeRoute(
+        chapters,
+        key: key,
+        title: title,
+        walkNote: (c) => 'Empieza otra historia: «${c.source.title}».',
+      ),
+      recordings: Recordings.merge([for (final r in sources) r.recordings]),
+    );
+  }
+
+  /// Capítulos de una ruta guardada; `null` si falta alguna de sus historias.
+  List<Chapter>? chaptersOf(SavedRoute saved) {
+    final byKey = {for (final c in candidates) c.key: c};
+    final out = <Chapter>[];
+    for (final c in saved.chapters) {
+      final source = byKey[c.route];
+      if (source == null) return null;
+      out.add(Chapter(source, withOptional: c.optional && source.optionalStop != null));
+    }
+    return out.isEmpty ? null : out;
+  }
+
+  Future<void> saveCustomRoute(SavedRoute route) async {
+    final all = [route, ...customRoutes.where((r) => r.id != route.id)];
+    await storage.saveCustomRoutes([for (final r in all) r.toJson()]);
+    await refresh();
+  }
+
+  Future<void> deleteCustomRoute(String id) async {
+    await storage.saveCustomRoutes([
+      for (final r in customRoutes)
+        if (r.id != id) r.toJson(),
+    ]);
+    await refresh();
+  }
+
+  /// Sello de una parada con el diseño de su ruta de origen (también dentro
+  /// de una ruta a medida).
+  StampDesign? stampDesignOf(String stopId) {
+    final key = stopId.substring(0, stopId.indexOf('/'));
+    final r = routeByKey(key);
+    if (r == null) return null;
+    final i = r.content.stops.indexWhere((s) => s.id == stopId);
+    if (i < 0) return null;
+    return StampDesign.of(routeKey: key, topic: r.entry.topic, stop: r.content.stops[i], index: i);
   }
 
   /// Hasta la versión 0.3 solo había una ruta y las paradas se guardaban sin

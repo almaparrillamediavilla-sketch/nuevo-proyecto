@@ -1,0 +1,373 @@
+{
+ "about": "Punto aproximado de cada parada, para que el motor de rutas a medida mida distancias y tiempos a pie. Son las coordenadas del artículo de Wikipedia en español del lugar («ref»); con «near», las de un lugar cercano que nombra el guion. No activan paradas por GPS: eso lo hacen los puntos marcados en la calle.",
+ "consulted": "2026-12-06",
+ "stops": {
+  "angel-custodio/01-iglesia-del-juramento": {
+   "lat": 37.88839404,
+   "lon": -4.77006104,
+   "ref": "Iglesia del Juramento de San Rafael (Córdoba)"
+  },
+  "angel-custodio/02-san-pedro": {
+   "lat": 37.8825997,
+   "lon": -4.77183253,
+   "ref": "Basílica de San Pedro (Córdoba)"
+  },
+  "angel-custodio/03-triunfo-puerta-del-puente": {
+   "lat": 37.87785584,
+   "lon": -4.77958043,
+   "ref": "Triunfo de San Rafael (Puerta del Puente)"
+  },
+  "calles-con-leyenda/01-calleja-del-panuelo": {
+   "lat": 37.87990849,
+   "lon": -4.77859541,
+   "ref": "Calleja del Pañuelo (Córdoba)"
+  },
+  "calles-con-leyenda/02-calle-cabezas": {
+   "lat": 37.88051058,
+   "lon": -4.77680956,
+   "ref": "Casa de las Cabezas (Córdoba)"
+  },
+  "calles-con-leyenda/03-arco-del-portillo": {
+   "lat": 37.8814,
+   "lon": -4.77627,
+   "ref": "Arco del Portillo"
+  },
+  "calles-con-leyenda/04-siete-revueltas": {
+   "lat": 37.88264773,
+   "lon": -4.76881237,
+   "ref": "Santiago (Córdoba)",
+   "near": true
+  },
+  "ciudad-1236/01-santa-marina": {
+   "lat": 37.88994032,
+   "lon": -4.77467388,
+   "ref": "Iglesia de Santa Marina (Córdoba)"
+  },
+  "ciudad-1236/02-san-lorenzo": {
+   "lat": 37.88855855,
+   "lon": -4.76889366,
+   "ref": "Iglesia de San Lorenzo (Córdoba)"
+  },
+  "ciudad-1236/03-sinagoga": {
+   "lat": 37.87978968,
+   "lon": -4.78343981,
+   "ref": "Sinagoga de Córdoba"
+  },
+  "corduba-qurtuba/01-templo-romano": {
+   "lat": 37.88476184,
+   "lon": -4.7763862,
+   "ref": "Templo romano de Córdoba"
+  },
+  "corduba-qurtuba/02-mezquita-catedral": {
+   "lat": 37.87886543,
+   "lon": -4.77934163,
+   "ref": "Mezquita-catedral de Córdoba"
+  },
+  "corduba-qurtuba/03-puerta-del-puente": {
+   "lat": 37.87759006,
+   "lon": -4.77901039,
+   "ref": "Puerta del Puente (Córdoba)"
+  },
+  "corduba-qurtuba/04-puente-romano": {
+   "lat": 37.8766,
+   "lon": -4.77776,
+   "ref": "Triunfo de San Rafael (Puente romano de Córdoba)"
+  },
+  "cronica-negra/01-torre-de-la-malmuerta": {
+   "lat": 37.89173113,
+   "lon": -4.77765773,
+   "ref": "Torre de la Malmuerta (Córdoba)"
+  },
+  "cronica-negra/02-alcazar": {
+   "lat": 37.87659511,
+   "lon": -4.78138059,
+   "ref": "Alcázar de los Reyes Cristianos",
+   "near": true
+  },
+  "cronica-negra/03-la-puerta-del-rio": {
+   "lat": 37.87659511,
+   "lon": -4.78138059,
+   "ref": "Alcázar de los Reyes Cristianos",
+   "near": true
+  },
+  "faroles/01-plaza-de-don-gome": {
+   "lat": 37.88853276,
+   "lon": -4.77381612,
+   "ref": "Palacio de Viana (Córdoba)",
+   "near": true
+  },
+  "faroles/02-calle-osario": {
+   "lat": 37.88914167,
+   "lon": -4.77937778,
+   "ref": "Puerta de Osario"
+  },
+  "faroles/03-capuchinos-de-noche": {
+   "lat": 37.88817,
+   "lon": -4.77761,
+   "ref": "Cristo de los Faroles (Córdoba)"
+  },
+  "guardianes-del-puente/01-la-puerta": {
+   "lat": 37.87759006,
+   "lon": -4.77901039,
+   "ref": "Puerta del Puente (Córdoba)"
+  },
+  "guardianes-del-puente/02-el-puente": {
+   "lat": 37.8766,
+   "lon": -4.77776,
+   "ref": "Triunfo de San Rafael (Puente romano de Córdoba)"
+  },
+  "guardianes-del-puente/03-la-torre": {
+   "lat": 37.87564901,
+   "lon": -4.77658854,
+   "ref": "Torre de la Calahorra (Córdoba)"
+  },
+  "guardianes-del-puente/04-el-gran-angel": {
+   "lat": 37.87785584,
+   "lon": -4.77958043,
+   "ref": "Triunfo de San Rafael (Puerta del Puente)"
+  },
+  "historias-de-amor/01-monumento-a-los-enamorados": {
+   "lat": 37.87769167,
+   "lon": -4.78192778,
+   "ref": "Monumento a los enamorados (Córdoba)"
+  },
+  "historias-de-amor/02-calleja-de-las-flores": {
+   "lat": 37.88038056,
+   "lon": -4.77959167,
+   "ref": "Calleja de las Flores (Córdoba)"
+  },
+  "historias-de-amor/03-calle-valdes-leal": {
+   "lat": 37.88273484,
+   "lon": -4.78138693,
+   "ref": "Alminar de San Juan (Córdoba)",
+   "near": true
+  },
+  "lo-que-ya-no-esta/01-puerta-de-gallegos": {
+   "lat": 37.88503056,
+   "lon": -4.78450833,
+   "ref": "Puerta de Gallegos"
+  },
+  "lo-que-ya-no-esta/02-calle-cairuan": {
+   "lat": 37.87978968,
+   "lon": -4.78343981,
+   "ref": "Sinagoga de Córdoba",
+   "near": true
+  },
+  "lo-que-ya-no-esta/03-puerta-de-sevilla": {
+   "lat": 37.87535208,
+   "lon": -4.7856772,
+   "ref": "Puerta de Sevilla (Córdoba)"
+  },
+  "lo-que-ya-no-esta/04-cercadilla": {
+   "lat": 37.88805585,
+   "lon": -4.79211172,
+   "ref": "Yacimiento arqueológico de Cercadilla"
+  },
+  "manos/01-lineros-y-badanas": {
+   "lat": 37.88105087,
+   "lon": -4.7748413,
+   "ref": "Plaza del Potro (Córdoba)",
+   "near": true
+  },
+  "manos/02-callejas-de-san-eloy": {
+   "lat": 37.8825997,
+   "lon": -4.77183253,
+   "ref": "Basílica de San Pedro (Córdoba)",
+   "near": true
+  },
+  "manos/03-la-esparteria": {
+   "lat": 37.88354444,
+   "lon": -4.77443333,
+   "ref": "Plaza de la Corredera",
+   "near": true
+  },
+  "mayo/01-calle-empedrada": {
+   "lat": 37.88994032,
+   "lon": -4.77467388,
+   "ref": "Iglesia de Santa Marina (Córdoba)",
+   "near": true
+  },
+  "mayo/02-la-regaora": {
+   "lat": 37.88849735,
+   "lon": -4.77636322,
+   "ref": "Torre de la Puerta del Rincón (Córdoba)",
+   "near": true
+  },
+  "mayo/03-paseo-de-la-victoria": {
+   "lat": 37.88503056,
+   "lon": -4.78450833,
+   "ref": "Puerta de Gallegos",
+   "near": true
+  },
+  "mision-malmuerta/01-pista-los-lados": {
+   "lat": 37.89173113,
+   "lon": -4.77765773,
+   "ref": "Torre de la Malmuerta (Córdoba)"
+  },
+  "mision-malmuerta/02-pista-la-lapida": {
+   "lat": 37.89173113,
+   "lon": -4.77765773,
+   "ref": "Torre de la Malmuerta (Córdoba)"
+  },
+  "mision-malmuerta/03-pista-quien-pago": {
+   "lat": 37.89173113,
+   "lon": -4.77765773,
+   "ref": "Torre de la Malmuerta (Córdoba)"
+  },
+  "navidad/01-calleja-de-los-pastores": {
+   "lat": 37.88594452,
+   "lon": -4.77936462,
+   "ref": "Iglesia de San Miguel (Córdoba)",
+   "near": true
+  },
+  "navidad/02-la-navidad-de-1571": {
+   "lat": 37.88354444,
+   "lon": -4.77443333,
+   "ref": "Plaza de la Corredera"
+  },
+  "navidad/03-zambombas-y-turron": {
+   "lat": 37.88354444,
+   "lon": -4.77443333,
+   "ref": "Plaza de la Corredera"
+  },
+  "pilot-r1/01-torre-de-la-malmuerta": {
+   "lat": 37.89173113,
+   "lon": -4.77765773,
+   "ref": "Torre de la Malmuerta (Córdoba)"
+  },
+  "pilot-r1/02-plaza-de-capuchinos": {
+   "lat": 37.88817,
+   "lon": -4.77761,
+   "ref": "Cristo de los Faroles (Córdoba)"
+  },
+  "pilot-r1/03-cuesta-del-bailio": {
+   "lat": 37.88782641,
+   "lon": -4.77677425,
+   "ref": "Cuesta del Bailío (Córdoba)"
+  },
+  "pilot-r1/04-plaza-del-potro": {
+   "lat": 37.88105087,
+   "lon": -4.7748413,
+   "ref": "Plaza del Potro (Córdoba)"
+  },
+  "poetas/01-calle-lucano": {
+   "lat": 37.88105087,
+   "lon": -4.7748413,
+   "ref": "Plaza del Potro (Córdoba)",
+   "near": true
+  },
+  "poetas/02-calle-juan-de-mena": {
+   "lat": 37.884491,
+   "lon": -4.779565,
+   "ref": "Plaza de las Tendillas",
+   "near": true
+  },
+  "poetas/03-plaza-de-la-trinidad": {
+   "lat": 37.88262204,
+   "lon": -4.78353985,
+   "ref": "Iglesia de San Juan y Todos los Santos",
+   "near": true
+  },
+  "poetas/04-ibn-hazm": {
+   "lat": 37.87535208,
+   "lon": -4.7856772,
+   "ref": "Puerta de Sevilla (Córdoba)",
+   "near": true
+  },
+  "qurtuba/01-la-ciudad-brillante": {
+   "lat": 37.88608047,
+   "lon": -4.86778547,
+   "ref": "Medina Azahara",
+   "near": true
+  },
+  "qurtuba/02-casa-de-yafar": {
+   "lat": 37.88608047,
+   "lon": -4.86778547,
+   "ref": "Medina Azahara",
+   "near": true
+  },
+  "qurtuba/03-salon-rico": {
+   "lat": 37.88608047,
+   "lon": -4.86778547,
+   "ref": "Medina Azahara",
+   "near": true
+  },
+  "qurtuba/04-la-caida": {
+   "lat": 37.88608047,
+   "lon": -4.86778547,
+   "ref": "Medina Azahara",
+   "near": true
+  },
+  "rio-y-molinos/01-molino-de-martos": {
+   "lat": 37.88052213,
+   "lon": -4.76963469,
+   "ref": "Molino de Martos (Córdoba)"
+  },
+  "rio-y-molinos/02-las-riadas": {
+   "lat": 37.88075955,
+   "lon": -4.77157725,
+   "ref": "Paseo de la Ribera (Córdoba)",
+   "near": true
+  },
+  "rio-y-molinos/03-el-puente": {
+   "lat": 37.87662548,
+   "lon": -4.7778841,
+   "ref": "Puente romano de Córdoba"
+  },
+  "rio-y-molinos/04-albolafia": {
+   "lat": 37.87677924,
+   "lon": -4.77999838,
+   "ref": "Molino de la Albolafia (Córdoba)"
+  },
+  "sabios/01-seneca": {
+   "lat": 37.87978968,
+   "lon": -4.78343981,
+   "ref": "Sinagoga de Córdoba",
+   "near": true
+  },
+  "sabios/02-averroes": {
+   "lat": 37.87978968,
+   "lon": -4.78343981,
+   "ref": "Sinagoga de Córdoba",
+   "near": true
+  },
+  "sabios/03-maimonides": {
+   "lat": 37.87978968,
+   "lon": -4.78343981,
+   "ref": "Sinagoga de Córdoba",
+   "near": true
+  },
+  "tabernas/01-posada-del-potro": {
+   "lat": 37.880947,
+   "lon": -4.774942,
+   "ref": "Posada del Potro (Córdoba)"
+  },
+  "tabernas/02-la-corredera": {
+   "lat": 37.88354444,
+   "lon": -4.77443333,
+   "ref": "Plaza de la Corredera"
+  },
+  "tabernas/03-mercado-sanchez-pena": {
+   "lat": 37.88354444,
+   "lon": -4.77443333,
+   "ref": "Plaza de la Corredera",
+   "near": true
+  },
+  "tesoros-y-enigmas/01-puerta-de-gallegos": {
+   "lat": 37.88503056,
+   "lon": -4.78450833,
+   "ref": "Puerta de Gallegos"
+  },
+  "tesoros-y-enigmas/02-san-nicolas-de-la-villa": {
+   "lat": 37.88445072,
+   "lon": -4.78222091,
+   "ref": "Iglesia de San Nicolás de la Villa (Córdoba)"
+  },
+  "tesoros-y-enigmas/03-calle-del-tesoro": {
+   "lat": 37.88262204,
+   "lon": -4.78353985,
+   "ref": "Iglesia de San Juan y Todos los Santos",
+   "near": true
+  }
+ }
+}

@@ -3,7 +3,6 @@ import 'dart:math' as math;
 import 'package:geolocator/geolocator.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/content/catalog.dart';
 import '../../core/content/models.dart';
 import '../../core/services/feedback.dart';
 import '../../core/services/location.dart';
@@ -169,10 +168,7 @@ Future<void> confirmGoBack(BuildContext context, TourController c) async {
           onPressed: () => Navigator.of(context).pop(false),
           child: const Text('Cancelar'),
         ),
-        TextButton(
-          onPressed: () => Navigator.of(context).pop(true),
-          child: const Text('Volver'),
-        ),
+        TextButton(onPressed: () => Navigator.of(context).pop(true), child: const Text('Volver')),
       ],
     ),
   );
@@ -362,12 +358,12 @@ class OptionalView extends StatelessWidget {
 
 /// Fin del recorrido.
 class FinishedView extends StatelessWidget {
-  const FinishedView({super.key, required this.controller, this.topic, this.city = ''});
+  const FinishedView({super.key, required this.controller, this.designOf, this.city = ''});
 
   final TourController controller;
 
-  /// Temática de la ruta, para dibujar sus sellos.
-  final Topic? topic;
+  /// Sello de cada parada, con el diseño de su ruta de origen.
+  final StampDesign? Function(StopContent stop)? designOf;
   final String city;
 
   @override
@@ -398,31 +394,27 @@ class FinishedView extends StatelessWidget {
           style: const TextStyle(fontSize: 16, color: AppColors.claroTenue),
         ),
         const SizedBox(height: 24),
-        if (topic != null)
+        if (designOf != null)
           Wrap(
             alignment: WrapAlignment.center,
             spacing: 12,
             runSpacing: 12,
             children: [
               for (final s in heard)
-                Container(
-                  width: 132,
-                  padding: const EdgeInsets.all(8),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  child: StampArt(
-                    design: StampDesign.of(
-                      routeKey: c.route.key,
-                      topic: topic!,
-                      stop: s,
-                      index: c.route.stops.indexOf(s),
+                if (designOf!(s) case final design?)
+                  Container(
+                    width: 132,
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(16),
                     ),
-                    number: s.number,
-                    footer: city.toUpperCase(),
+                    child: StampArt(
+                      design: design,
+                      number: int.tryParse(s.id.split('/').last.split('-').first) ?? s.number,
+                      footer: city.toUpperCase(),
+                    ),
                   ),
-                ),
             ],
           )
         else

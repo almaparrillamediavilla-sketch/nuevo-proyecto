@@ -13,11 +13,16 @@ abstract interface class AppStorage {
   /// Sellos del pasaporte: parada y fecha en que se escuchó.
   Future<Map<String, DateTime>> loadStamps();
   Future<void> addStamp(String stopId, DateTime at);
+
+  /// Rutas creadas con «Crear mi propia ruta», en JSON.
+  Future<List<Map<String, Object?>>> loadCustomRoutes();
+  Future<void> saveCustomRoutes(List<Map<String, Object?>> routes);
 }
 
 class PrefsStorage implements AppStorage {
   static const _pointsKey = 'r1.points';
   static const _stampsKey = 'r1.stamps';
+  static const _customKey = 'custom.routes';
 
   Future<SharedPreferences> get _prefs => SharedPreferences.getInstance();
 
@@ -62,12 +67,24 @@ class PrefsStorage implements AppStorage {
       jsonEncode({for (final e in stamps.entries) e.key: e.value.toIso8601String()}),
     );
   }
+
+  @override
+  Future<List<Map<String, Object?>>> loadCustomRoutes() async {
+    final raw = (await _prefs).getString(_customKey);
+    if (raw == null) return [];
+    return [for (final r in jsonDecode(raw) as List) (r as Map).cast<String, Object?>()];
+  }
+
+  @override
+  Future<void> saveCustomRoutes(List<Map<String, Object?>> routes) async =>
+      (await _prefs).setString(_customKey, jsonEncode(routes));
 }
 
 /// Almacén en memoria, para pruebas.
 class MemoryStorage implements AppStorage {
   final points = <String, GeoPoint>{};
   final stamps = <String, DateTime>{};
+  final custom = <Map<String, Object?>>[];
 
   @override
   Future<Map<String, GeoPoint>> loadPoints() async => Map.of(points);
@@ -83,4 +100,12 @@ class MemoryStorage implements AppStorage {
 
   @override
   Future<void> addStamp(String stopId, DateTime at) async => stamps.putIfAbsent(stopId, () => at);
+
+  @override
+  Future<List<Map<String, Object?>>> loadCustomRoutes() async => List.of(custom);
+
+  @override
+  Future<void> saveCustomRoutes(List<Map<String, Object?>> routes) async => custom
+    ..clear()
+    ..addAll(routes);
 }

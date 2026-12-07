@@ -7,6 +7,7 @@ import '../../core/ui/cover.dart';
 import '../../core/ui/pop.dart';
 import '../../core/ui/seal.dart';
 import '../../core/ui/theme.dart';
+import '../create/create_route_page.dart';
 import '../route_detail/route_detail_page.dart';
 import '../route_detail/route_preview_page.dart';
 
@@ -135,26 +136,7 @@ class _ExplorePageState extends State<ExplorePage> {
   }
 
   void _showCustomRoute(BuildContext context) {
-    showModalBottomSheet<void>(
-      context: context,
-      builder: (sheet) => Padding(
-        padding: const EdgeInsets.fromLTRB(24, 0, 24, 32),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text('próximamente', style: Theme.of(sheet).textTheme.displayMedium),
-            const SizedBox(height: 12),
-            const Text(
-              'Elegirás cuánto tiempo tienes, qué te interesa y por dónde '
-              'empiezas, y la app compondrá la ruta en el móvil con historias '
-              'ya escritas y revisadas. Llegará cuando haya suficientes '
-              'historias en cada temática.',
-            ),
-          ],
-        ),
-      ),
-    );
+    Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const CreateRoutePage()));
   }
 
   void _showChecks(BuildContext context) {

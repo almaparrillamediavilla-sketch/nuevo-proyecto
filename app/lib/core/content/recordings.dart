@@ -84,6 +84,28 @@ class Recordings {
     return sameFile ?? clips.first;
   }
 
+  /// Lo que dura la grabación de [text], si la hay.
+  Duration? durationOf(String text) {
+    final c = _byText[text]?.first;
+    return c == null ? null : c.end - c.start;
+  }
+
+  /// Las grabaciones de varias rutas juntas, para una ruta a medida.
+  static Recordings merge(Iterable<Recordings> all) {
+    final byText = <String, List<RecordedClip>>{};
+    for (final r in all) {
+      for (final e in r._byText.entries) {
+        (byText[e.key] ??= []).addAll(e.value);
+      }
+    }
+    return Recordings._(
+      byText,
+      complete: all.isNotEmpty && all.every((r) => r.complete),
+      skipped: {for (final r in all) ...r.skipped},
+      credit: all.map((r) => r.credit).nonNulls.firstOrNull,
+    );
+  }
+
   /// Bloques grabados de la ruta, en el orden en que se generaron.
   /// Las claves son los nombres de archivo (sin la carpeta de la ruta). Si el
   /// cierre tiene dos versiones, `<cierre>-largo` y `<cierre>-corto`.

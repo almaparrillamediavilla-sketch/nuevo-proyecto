@@ -2,9 +2,11 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app.dart' show appName;
 import '../../core/app_state.dart';
+import '../../core/routing/custom_route.dart';
 import '../../core/ui/cover.dart';
 import '../../core/ui/pop.dart';
 import '../../core/ui/theme.dart';
+import '../create/create_route_page.dart';
 import '../route_detail/route_detail_page.dart';
 
 /// Rutas guardadas en el móvil.
@@ -32,6 +34,17 @@ class LibraryPage extends StatelessWidget {
             style: TextStyle(color: scheme.onSurfaceVariant),
           ),
           const SizedBox(height: 20),
+          if (state.customRoutes.isNotEmpty) ...[
+            Text('Creadas por mí', style: Theme.of(context).textTheme.titleLarge),
+            const SizedBox(height: 10),
+            for (final c in state.customRoutes) ...[
+              _CustomCard(saved: c),
+              const SizedBox(height: 12),
+            ],
+            const SizedBox(height: 14),
+            Text('De la app', style: Theme.of(context).textTheme.titleLarge),
+            const SizedBox(height: 10),
+          ],
           for (final r in routes) ...[_RouteCard(route: r), const SizedBox(height: 14)],
           const SizedBox(height: 24),
           if (marked > 0)
@@ -58,7 +71,7 @@ class LibraryPage extends StatelessWidget {
             onTap: () => showLicensePage(
               context: context,
               applicationName: appName,
-              applicationVersion: 'Versión de prueba 0.4.0',
+              applicationVersion: 'Versión de prueba 0.7.0',
               applicationLegalese:
                   'Guiones en borrador. ${_voice(state)} Sin cuentas, sin '
                   'anuncios y sin enviar datos.',
@@ -95,6 +108,77 @@ class LibraryPage extends StatelessWidget {
       ),
     );
     if (ok == true) await state.clearPoints();
+  }
+}
+
+class _CustomCard extends StatelessWidget {
+  const _CustomCard({required this.saved});
+
+  final SavedRoute saved;
+
+  @override
+  Widget build(BuildContext context) {
+    final state = AppScope.of(context);
+    final scheme = Theme.of(context).colorScheme;
+    final chapters = state.chaptersOf(saved);
+    return Material(
+      color: AppColors.papel,
+      borderRadius: BorderRadius.circular(28),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () => startSavedRoute(context, saved),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(18, 14, 6, 14),
+          child: Row(
+            children: [
+              const Icon(Icons.route, size: 32),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(saved.title, style: Theme.of(context).textTheme.titleLarge),
+                    const SizedBox(height: 4),
+                    Text(
+                      savedRouteSummary(state, saved),
+                      style: TextStyle(fontSize: 13, color: scheme.onSurfaceVariant),
+                    ),
+                    if (chapters != null)
+                      Text(
+                        chapters.map((c) => c.source.title).join(' · '),
+                        style: const TextStyle(fontSize: 13),
+                      ),
+                  ],
+                ),
+              ),
+              IconButton(
+                tooltip: 'Borrar',
+                onPressed: () => _confirmDelete(context, state),
+                icon: const Icon(Icons.delete_outline),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _confirmDelete(BuildContext context, AppState state) async {
+    final go = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text('¿Borrar «${saved.title}»?'),
+        content: const Text('Los sellos que conseguiste con ella se quedan en el pasaporte.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: const Text('Cancelar'),
+          ),
+          TextButton(onPressed: () => Navigator.of(context).pop(true), child: const Text('Borrar')),
+        ],
+      ),
+    );
+    if (go == true) await state.deleteCustomRoute(saved.id);
   }
 }
 

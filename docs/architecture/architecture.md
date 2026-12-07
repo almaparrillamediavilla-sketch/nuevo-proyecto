@@ -99,8 +99,18 @@ Comprobado el 4 de diciembre de 2026. Las licencias de los paquetes se verificar
 
 | Versión | Qué hace | Fase |
 |---|---|---|
-| **v0** | Ajusta rutas de autor: elimina paradas opcionales para encajar la duración, empieza en la parada más cercana (rutas circulares) y aplica la variante accesible | MVP |
+| **v0** | Junta historias enteras de las rutas de autor para encajar la duración (ver abajo) | Hecho en la app 0.7.0 |
 | **v1** | Compone experiencias desde cápsulas de toda la biblioteca | Fase 3 |
+
+**Lo que hace el motor v0** ([`app/lib/core/routing`](../../app/lib/core/routing)): cada ruta de autor es un capítulo que no se parte, porque muchas paradas se apoyan en la anterior («Segunda capa», «El tercero es Maimónides»). Cada capítulo conserva su presentación y su cierre, y sus paradas, sus sellos y sus puntos marcados.
+
+1. **Filtra** por temática. «Sorpréndeme» mezcla todas menos En familia y De temporada. Deja fuera las rutas a más de 3,5 km del centro, como Medina Azahara.
+2. **Elige con inserción voraz** la historia y el hueco con más interés por minuto añadido mientras quepa en el tiempo pedido más 5 minutos. Las historias no escuchadas puntúan más, las que repiten sitio (paradas a menos de 60 m) menos, y las ya escuchadas enteras solo entran si no cabe ninguna nueva.
+3. **Ordena** probando todas las permutaciones (hasta 7 historias) para caminar lo menos posible.
+4. **Añade las paradas opcionales** si queda tiempo.
+5. **Explica** con plantillas qué eligió, desde dónde empieza, qué dejó fuera y por qué.
+
+**Cómo estima el tiempo:** suma la escucha (lo que duran las grabaciones o, sin ellas, 150 palabras por minuto), un minuto para mirar en cada parada y el camino. El camino es la distancia en línea recta entre los puntos de [`places.json`](../../content/README.md#citiesciudadplacesjson), más un 35 % por las calles, a 3,5, 4,3 o 5 km/h según el ritmo. La matriz con el callejero (ADR-009) sigue pendiente.
 | v2 (opcional) | IA generativa externa **opcional** para redactar transiciones o explicaciones, nunca necesaria para funcionar | Futuro, con tu aprobación y coste evaluado |
 
 ## 6. Estrategia offline-first
