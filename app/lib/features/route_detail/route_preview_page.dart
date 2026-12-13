@@ -34,9 +34,7 @@ class RoutePreviewPage extends StatelessWidget {
             child: Stack(
               clipBehavior: Clip.none,
               children: [
-                Positioned.fill(
-                  child: RouteCover(entry: entry, kind: BlobKind.flower, seed: entry.title.length),
-                ),
+                Positioned.fill(child: RouteCover(entry: entry)),
                 Positioned(top: 8, right: 0, child: StatusSticker(entry.status, angle: 0.09)),
                 if (entry.minutes != null)
                   Positioned(

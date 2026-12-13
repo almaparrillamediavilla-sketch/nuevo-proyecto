@@ -58,8 +58,8 @@ class RouteOverviewPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
     final scheme = Theme.of(context).colorScheme;
-    final look = Duration(minutes: RouteBuilder.lookMinutes * plan.stops.length);
-    final total = listen + look + plan.walk;
+    final look = plan.look;
+    final total = plan.total(listen);
     return Scaffold(
       appBar: AppBar(
         title: Text(

@@ -4,28 +4,37 @@ import '../app_state.dart';
 import '../content/catalog.dart';
 import '../content/photos.dart';
 import 'pop.dart';
+import 'stamp.dart' show stableHash;
 import 'theme.dart';
 
+/// Forma y semilla de la portada de una ruta. Salen de su identificador, así
+/// que la portada es la misma en Explorar, Mis rutas y su ficha.
+({BlobKind kind, int seed}) coverShapeOf(String routeId) {
+  final h = stableHash(routeId);
+  return (kind: BlobKind.values[h % BlobKind.values.length], seed: (h ~/ 3) % 97);
+}
+
 /// Portada de una ruta: su foto recortada con la forma orgánica y un borde
-/// del color de la temática. Sin foto, el dibujo de la temática.
+/// del color de la temática. Sin foto, el dibujo de la temática. La forma
+/// sale del identificador de la ruta ([coverShapeOf]).
 class RouteCover extends StatelessWidget {
-  const RouteCover({
-    super.key,
-    required this.entry,
-    this.kind = BlobKind.squircle,
-    this.seed = 0,
-    this.border = 9,
-  });
+  const RouteCover({super.key, required this.entry, this.border = 9, this.kind, this.seed});
 
   final RouteEntry entry;
-  final BlobKind kind;
-  final int seed;
 
   /// Grosor del borde de color alrededor de la foto.
   final double border;
 
+  /// Solo para el modo recorrido, que cambia la forma en cada parada; en el
+  /// resto de pantallas la forma es la de la ruta.
+  final BlobKind? kind;
+  final int? seed;
+
   @override
   Widget build(BuildContext context) {
+    final shape = coverShapeOf(entry.id);
+    final kind = this.kind ?? shape.kind;
+    final seed = this.seed ?? shape.seed;
     final photo = AppScope.of(context).photos[entry.cover];
     if (photo == null) return TopicArt(topic: entry.topic, kind: kind, seed: seed);
     return PhotoBlob(
@@ -121,7 +130,7 @@ class PhotoCredit extends StatelessWidget {
     if (photo == null) return const SizedBox.shrink();
     return Text(
       'Foto: ${photo.credit}',
-      style: monoLabel(size: 10, color: Theme.of(context).colorScheme.onSurfaceVariant),
+      style: monoLabel(color: Theme.of(context).colorScheme.onSurfaceVariant),
     );
   }
 }

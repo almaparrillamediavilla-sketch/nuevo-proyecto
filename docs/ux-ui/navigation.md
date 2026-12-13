@@ -1,6 +1,6 @@
 # Arquitectura de información y navegación
 
-> Estado: **Diseñado (borrador)** · Fase 0 · Última actualización: 2026-12-04
+> Estado: **Diseñado; Fase A de UX en la app (0.10.0)** · Última actualización: 2026-12-13
 > Los flujos que recorren estas pantallas están en [user-journeys.md](../product/user-journeys.md).
 
 ## 1. Propuesta: cuatro pestañas y una acción destacada
@@ -10,9 +10,11 @@ Tu propuesta inicial tenía cinco secciones: Inicio, Crear, Mapa, Biblioteca y P
 | Pestaña | Contenido | Por qué |
 |---|---|---|
 | **Explorar** | Experiencias destacadas, temáticas, «de temporada», «cerca de ti», acceso a **Crear una experiencia** | Es la puerta de entrada y el lugar natural para empezar a crear |
-| **Mapa** | Lugares, experiencias y puntos sobre el mapa de la ciudad, con filtros por temática; desde un lugar, «experiencias que pasan por aquí» | Expresa el concepto de capas: un lugar, varias historias |
-| **Mis rutas** | Descargadas, en curso, guardadas, creadas por mí y completadas | Es lo que el usuario consulta durante el viaje |
+| **Lugares** (antes «Mapa») | Lugares de la ciudad elegida, por ruta, con filtros por temática; en cada lugar, «qué otras rutas pasan por aquí». El mapa propio llegará después | Expresa el concepto de capas: un lugar, varias historias |
+| **Mis rutas** | Descargadas, en curso, guardadas, creadas por mí y terminadas | Es lo que el usuario consulta durante el viaje |
 | **Pasaporte** | Progreso, sellos, logros y, dentro, Ajustes y preferencias | Da identidad a la parte de juego sin ocupar una pestaña técnica («Perfil») |
+
+**Regla de producto.** Explorar y Lugares enseñan **la ciudad elegida** (la misma píldora de ciudad en las dos). Mis rutas y Pasaporte son **de la persona y globales**: no cambian al cambiar de ciudad y llevan la ciudad en cada tarjeta o agrupan por ciudad. La **temática** es un filtro transversal, nunca una carpeta. **Crear** es la acción destacada de Explorar, no una quinta pestaña.
 
 **Motivos:** crear es una acción ocasional, no un lugar al que se vuelva. Una pestaña dedicada se vería vacía el 95 % del tiempo y empujaría a crear antes de explorar. Si prefieres mantener cinco pestañas, la arquitectura lo admite sin problemas; es una decisión menor que puedes cambiar en la Fase 1.
 
@@ -27,17 +29,18 @@ App
 │   │   ├── Fuentes y créditos
 │   │   └── Descargar → Preparación → Modo recorrido
 │   └── Crear experiencia (asistente de 3 pasos + opciones) → Propuesta → Ajustes
-├── Mapa
-│   ├── Ficha de lugar («historias que pasan por aquí»)
-│   └── Ficha de experiencia
+├── Lugares
+│   ├── Lugares por ruta, con «aquí o muy cerca pasa también…» → app de mapas del móvil
+│   └── Ficha de lugar (más adelante)
 ├── Mis rutas
-│   ├── En curso → Continuar recorrido
-│   ├── Descargadas (gestionar espacio)
-│   ├── Guardadas / Creadas por mí
-│   └── Completadas → Resumen
+│   ├── En curso → Continuar (abre la ficha)
+│   ├── Guardadas
+│   ├── Creadas
+│   ├── Terminadas → ficha o Repetir
+│   └── Descargadas (gestionar espacio; más adelante)
 ├── Pasaporte
-│   ├── Sellos por ciudad, logros
-│   └── Ajustes: idioma, modo de activación, accesibilidad, datos y privacidad, almacenamiento, créditos y licencias
+│   ├── Resumen, ciudades y todas las rutas con sus sellos → detalle del sello
+│   └── Ajustes (rueda): apariencia, créditos de las fotos, versión, borrar puntos marcados; más adelante idioma, accesibilidad, almacenamiento
 └── Modo recorrido (pantalla completa, fuera de las pestañas)
     ├── Tramo / Aproximación / Parada
     ├── Observación y alternativa
@@ -49,7 +52,7 @@ App
 | Pantalla | MVP | Más adelante |
 |---|---|---|
 | Explorar, Ficha, Preparación, Modo recorrido, Mis rutas, Ajustes | Sí | — |
-| Mapa con lugares y experiencias | Sí (básico) | Capas históricas |
+| Lugares (lista por ruta, sin mapa) | Sí | Mapa sin conexión, capas históricas |
 | Crear experiencia | Sí (motor v0: ajustar ruta de autor) | Motor v1 |
 | Pasaporte | Sí (sellos) | Logros, coleccionables |
 | Ficha de lugar | Deseable | — |
@@ -85,3 +88,13 @@ Es la pantalla más importante del producto. Se abre a pantalla completa, por en
 - «Atrás» desde el modo recorrido pide confirmación solo si el audio está sonando.
 - Abrir la app con un recorrido en curso ofrece «Continuar» como primera opción.
 - Enlaces profundos (compartir una experiencia o un lugar): en la Fase 5.
+
+## 5. Estado en la app (0.10.0)
+
+Lo que ya se ve en el móvil, para no confundirlo con lo diseñado:
+
+- **Barra de pestañas:** píldora flotante con las cuatro pestañas y su nombre siempre a la vista; la elegida se rellena (fondo e icono relleno). Cada pestaña mide al menos 48 × 56 px; con el texto del sistema muy grande, los nombres se encogen en vez de cortarse.
+- **Explorar**, de arriba abajo: ciudad (con «Próximamente» dentro del selector) y «Funciona sin conexión»; buscador (título, frase, temática y lugares, sin conexión); «Continuar donde lo dejaste» si hay una ruta de esa ciudad a medias; cabecera corta de la ciudad; «Crear mi ruta · Dime cuánto tiempo tienes»; filtros por temática y duración total, con recuento y «Quitar filtros»; tarjetas de ruta comparables; «Cómo se comprueba cada historia». Al escribir, la cabecera se oculta y los resultados suben. No hay ruta destacada: no hay un motivo real en los datos para destacar una.
+- **Continuar** abre la ficha de la ruta con las paradas escuchadas marcadas: el recorrido aún no se reanuda a mitad (empieza por la presentación y se pueden saltar paradas).
+- **Sin colecciones** («de temporada», «de noche»…): el contenido aún no tiene esos datos y repetirían los filtros.
+- Las piezas en código están descritas en [design-system.md](design-system.md#componentes-de-navegación-y-listas).

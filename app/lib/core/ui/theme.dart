@@ -66,7 +66,7 @@ abstract final class AppFonts {
 }
 
 /// Etiqueta monoespaciada en mayúsculas («4 PARADAS · A PIE»).
-TextStyle monoLabel({double size = 11, Color? color, FontWeight weight = FontWeight.w400}) =>
+TextStyle monoLabel({double size = 12, Color? color, FontWeight weight = FontWeight.w400}) =>
     TextStyle(
       fontFamily: AppFonts.mono,
       fontSize: size,

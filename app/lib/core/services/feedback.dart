@@ -28,9 +28,10 @@ Future<bool> Function(Uri uri) openExternal = (uri) =>
     launchUrl(uri, mode: LaunchMode.externalApplication);
 
 /// Abre la app de mapas del móvil (gratuita, sin API): con el punto marcado o,
-/// si no lo hay, buscando el lugar por su nombre.
-Future<bool> openInMaps(String placeName, {GeoPoint? point}) {
-  final label = Uri.encodeComponent('$placeName, Córdoba');
+/// si no lo hay, buscando el lugar por su nombre en [city]. Sin [city], la
+/// ciudad del piloto, como hasta ahora (el modo recorrido aún no la pasa).
+Future<bool> openInMaps(String placeName, {GeoPoint? point, String? city}) {
+  final label = Uri.encodeComponent('$placeName, ${city ?? 'Córdoba'}');
   final uri = point == null
       ? Uri.parse('geo:0,0?q=$label')
       : Uri.parse(

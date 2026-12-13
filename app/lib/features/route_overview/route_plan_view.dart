@@ -305,7 +305,7 @@ class _PlanPainter extends CustomPainter {
     final label = TextPainter(
       text: TextSpan(
         text: meters >= 1000 ? '${meters ~/ 1000} km' : '$meters m',
-        style: font.copyWith(color: colors.ink, fontSize: 11, fontWeight: FontWeight.w700),
+        style: font.copyWith(color: colors.ink, fontSize: 12, fontWeight: FontWeight.w700),
       ),
       textDirection: TextDirection.ltr,
     )..layout();
@@ -325,7 +325,7 @@ class _PlanPainter extends CustomPainter {
       canvas,
       'N',
       c + const Offset(0, 12),
-      font.copyWith(color: colors.ink, fontSize: 11, fontWeight: FontWeight.w700, height: 1),
+      font.copyWith(color: colors.ink, fontSize: 12, fontWeight: FontWeight.w700, height: 1),
     );
   }
 

@@ -1,0 +1,398 @@
+// Pantallas de la Fase A de UX: barra de pestañas, Explorar, Lugares, Mis
+// rutas, Pasaporte y Ajustes, con el catálogo y los guiones reales.
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:ruta_app/app.dart';
+import 'package:ruta_app/core/app_state.dart';
+import 'package:ruta_app/core/content/places.dart';
+import 'package:ruta_app/core/services/feedback.dart';
+import 'package:ruta_app/core/services/storage.dart';
+import 'package:ruta_app/core/ui/controls.dart';
+import 'package:ruta_app/core/ui/route_card.dart';
+import 'package:ruta_app/core/ui/theme.dart';
+
+import 'catalog_test.dart' show loadRealCatalog;
+import 'content_test.dart' show loadRealRoute;
+
+final _places = StopPlaces.parse(
+  jsonDecode(File('../content/cities/cordoba/places.json').readAsStringSync())
+      as Map<String, Object?>,
+);
+final _t0 = DateTime(2026, 12, 6, 18, 30);
+
+Future<AppState> _state([MemoryStorage? storage]) async {
+  final state = AppState(storage: storage ?? MemoryStorage());
+  final catalog = loadRealCatalog();
+  await state.load(
+    catalog: () async => catalog,
+    route: (entry) async => loadRealRoute(entry.scripts!),
+    places: (_) async => _places,
+  );
+  return state;
+}
+
+Widget _app(AppState state, {double textScale = 1}) => MediaQuery(
+  data: MediaQueryData(size: const Size(390, 844), textScaler: TextScaler.linear(textScale)),
+  child: AppScope(
+    state: state,
+    child: MaterialApp(theme: buildLightTheme(), home: const AppShell()),
+  ),
+);
+
+void _phone(WidgetTester tester, {double height = 844}) {
+  tester.view.physicalSize = Size(390, height);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+}
+
+const _tabs = ['Explorar', 'Lugares', 'Mis rutas', 'Pasaporte'];
+
+void main() {
+  group('barra de pestañas', () {
+    testWidgets('las cuatro pestañas enseñan su nombre siempre', (tester) async {
+      _phone(tester);
+      await tester.pumpWidget(_app(await _state()));
+      await tester.pumpAndSettle();
+      for (final tab in _tabs) {
+        await tester.tap(find.text(tab));
+        await tester.pumpAndSettle();
+        for (final other in _tabs) {
+          expect(find.text(other), findsOneWidget, reason: 'en $tab falta $other');
+        }
+      }
+      expect(find.text('Mapa'), findsNothing);
+    });
+
+    testWidgets('cada pestaña mide al menos 48 px y se rellena al elegirla', (tester) async {
+      _phone(tester);
+      await tester.pumpWidget(_app(await _state()));
+      await tester.pumpAndSettle();
+      for (final tab in _tabs) {
+        final box = tester.getSize(
+          find.ancestor(of: find.text(tab), matching: find.byType(InkWell)).first,
+        );
+        expect(box.height, greaterThanOrEqualTo(48), reason: tab);
+        expect(box.width, greaterThanOrEqualTo(48), reason: tab);
+      }
+      expect(find.byIcon(Icons.explore), findsOneWidget, reason: 'elegida: icono relleno');
+      expect(find.byIcon(Icons.place_outlined), findsOneWidget);
+      await tester.tap(find.text('Lugares'));
+      await tester.pumpAndSettle();
+      expect(find.byIcon(Icons.place), findsWidgets);
+      expect(find.byIcon(Icons.explore_outlined), findsOneWidget);
+    });
+
+    testWidgets('con el texto muy grande nada se corta ni se desborda', (tester) async {
+      _phone(tester);
+      final state = await _state();
+      await state.storage.addStamp(state.playableRoutes.first.content.stops.first.id, _t0);
+      await state.refresh();
+      await tester.pumpWidget(_app(state, textScale: 2));
+      await tester.pumpAndSettle();
+      for (final tab in _tabs) {
+        await tester.tap(find.text(tab));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull, reason: tab);
+        final label = tester.getRect(find.text(tab));
+        final item = tester.getRect(
+          find.ancestor(of: find.text(tab), matching: find.byType(InkWell)).first,
+        );
+        expect(item.contains(label.topLeft) && item.contains(label.bottomRight), isTrue);
+      }
+    });
+  });
+
+  group('Explorar', () {
+    testWidgets('se busca por lugar, con recuento y forma de quitarlo', (tester) async {
+      _phone(tester, height: 9000);
+      final state = await _state();
+      await tester.pumpWidget(_app(state));
+      await tester.pumpAndSettle();
+      final all = state.city!.routes.length;
+      expect(find.byType(RouteCard), findsNWidgets(all));
+      await tester.enterText(find.byType(TextField), 'malmuerta');
+      await tester.pumpAndSettle();
+      final hits = find.byType(RouteCard).evaluate().length;
+      expect(hits, inInclusiveRange(1, all - 1));
+      expect(find.textContaining('con «malmuerta»'), findsOneWidget);
+      expect(find.text('Crear mi ruta'), findsNothing, reason: 'al buscar, los resultados suben');
+      await tester.tap(find.text('Quitar filtros'));
+      await tester.pumpAndSettle();
+      expect(find.byType(RouteCard), findsNWidgets(all));
+      expect(find.text('Crear mi ruta'), findsOneWidget);
+    });
+
+    testWidgets('sin resultados, un aviso amable que lo devuelve todo', (tester) async {
+      _phone(tester, height: 9000);
+      final state = await _state();
+      await tester.pumpWidget(_app(state));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), 'xyzzy');
+      await tester.pumpAndSettle();
+      expect(find.byType(RouteCard), findsNothing);
+      expect(find.text('Ninguna ruta coincide'), findsOneWidget);
+      await tester.tap(find.text('Ver todas las rutas'));
+      await tester.pumpAndSettle();
+      expect(find.byType(RouteCard), findsNWidgets(state.city!.routes.length));
+      expect(find.text('xyzzy'), findsNothing, reason: 'también borra lo escrito');
+    });
+
+    testWidgets('filtrar por temática y por duración total', (tester) async {
+      _phone(tester, height: 9000);
+      final state = await _state();
+      await tester.pumpWidget(_app(state));
+      await tester.pumpAndSettle();
+      final topic = state.city!.routes.first.topic;
+      await tester.tap(find.text(topic.name).first);
+      await tester.pumpAndSettle();
+      expect(find.byType(RouteCard), findsNWidgets(state.city!.routesOf(topic).length));
+      expect(find.text(topic.pitch), findsOneWidget);
+      await tester.ensureVisible(find.text('Hasta 20 min'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Hasta 20 min'));
+      await tester.pumpAndSettle();
+      final cards = tester.widgetList<RouteCard>(find.byType(RouteCard)).toList();
+      expect(cards.length, lessThan(state.city!.routesOf(topic).length));
+      for (final c in cards) {
+        expect(c.facts.entry.topic.id, topic.id);
+        expect(c.facts.total!.inSeconds / 60, lessThanOrEqualTo(20.5));
+      }
+      expect(find.text('Quitar filtros'), findsOneWidget);
+    });
+
+    testWidgets('ninguna ruta sale dos veces y Crear está arriba', (tester) async {
+      _phone(tester, height: 9000);
+      final state = await _state();
+      await tester.pumpWidget(_app(state));
+      await tester.pumpAndSettle();
+      for (final r in state.city!.routes) {
+        expect(find.text(r.title), findsOneWidget, reason: r.title);
+      }
+      expect(find.text('DISPONIBLE'), findsNothing);
+      expect(find.text('FUNCIONA SIN CONEXIÓN'), findsOneWidget);
+      final create = tester.getTopLeft(find.text('Dime cuánto tiempo tienes'));
+      final firstCard = tester.getTopLeft(find.byType(RouteCard).first);
+      expect(create.dy, lessThan(firstCard.dy));
+      expect(create.dy, lessThan(844), reason: 'se ve sin desplazarse');
+    });
+
+    testWidgets('las tarjetas comparan duración, paradas e inicio', (tester) async {
+      _phone(tester, height: 1600);
+      final state = await _state();
+      await tester.pumpWidget(_app(state));
+      await tester.pumpAndSettle();
+      final card = find.byType(RouteCard).first;
+      expect(find.descendant(of: card, matching: find.textContaining('UNOS ')), findsOneWidget);
+      expect(find.descendant(of: card, matching: find.textContaining('PARADAS')), findsOneWidget);
+      expect(find.descendant(of: card, matching: find.textContaining('SALE DE ')), findsOneWidget);
+    });
+
+    testWidgets('las ciudades que vendrán están aparte, bajo Próximamente', (tester) async {
+      _phone(tester);
+      final state = await _state();
+      await tester.pumpWidget(_app(state));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Toledo'), findsNothing, reason: 'no en la lista de rutas');
+      await tester.tap(find.byType(CityPill));
+      await tester.pumpAndSettle();
+      expect(find.text('PRÓXIMAMENTE'), findsOneWidget);
+      final soon = tester.getTopLeft(find.text('PRÓXIMAMENTE')).dy;
+      for (final c in state.catalog.upcoming) {
+        expect(tester.getTopLeft(find.textContaining(c.name)).dy, greaterThan(soon));
+      }
+    });
+  });
+
+  group('guardar rutas', () {
+    testWidgets('guardar desde la tarjeta la lleva a Mis rutas → Guardadas', (tester) async {
+      _phone(tester, height: 1600);
+      final storage = MemoryStorage();
+      final state = await _state(storage);
+      final entry = state.city!.routes.first;
+      await tester.pumpWidget(_app(state));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Guardar ruta: ${entry.title}'));
+      await tester.pumpAndSettle();
+      expect(state.bookmarks, [entry.id]);
+      expect(storage.bookmarks, [entry.id], reason: 'queda en el móvil');
+      expect(find.byTooltip('Quitar de guardadas: ${entry.title}'), findsOneWidget);
+
+      await tester.tap(find.text('Mis rutas'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Guardadas'));
+      await tester.pumpAndSettle();
+      expect(find.byType(RouteCard), findsOneWidget);
+      expect(find.text(entry.title), findsWidgets);
+
+      // Al volver a abrir la app sigue guardada.
+      final again = await _state(storage);
+      expect(again.isBookmarked(entry), isTrue);
+    });
+
+    testWidgets('quitarla la saca de Guardadas', (tester) async {
+      _phone(tester, height: 1600);
+      final storage = MemoryStorage();
+      final state = await _state(storage);
+      final entry = state.city!.routes[2];
+      await state.toggleBookmark(entry);
+      await tester.pumpWidget(_app(state));
+      await tester.tap(find.text('Mis rutas'));
+      await tester.pumpAndSettle();
+      expect(find.byType(RouteCard), findsOneWidget, reason: 'abre en Guardadas, lo único');
+      await tester.tap(find.byTooltip('Quitar de guardadas: ${entry.title}'));
+      await tester.pumpAndSettle();
+      expect(storage.bookmarks, isEmpty);
+      expect(find.text('Todavía no has guardado ninguna ruta'), findsOneWidget);
+    });
+  });
+
+  group('Mis rutas', () {
+    testWidgets('sin nada, ni catálogo ni ajustes: un aviso con una acción', (tester) async {
+      _phone(tester);
+      await tester.pumpWidget(_app(await _state()));
+      await tester.tap(find.text('Mis rutas'));
+      await tester.pumpAndSettle();
+      expect(find.byType(RouteCard), findsNothing);
+      for (final s in ['En curso', 'Guardadas', 'Creadas', 'Terminadas']) {
+        expect(find.text(s), findsOneWidget);
+      }
+      for (final setting in ['Apariencia', 'Créditos de las fotos', 'Borrar puntos marcados']) {
+        expect(find.text(setting), findsNothing);
+      }
+      expect(find.text('Todavía no has empezado ninguna ruta'), findsOneWidget);
+      await tester.tap(find.text('Explorar rutas'));
+      await tester.pumpAndSettle();
+      expect(find.text('Crear mi ruta'), findsOneWidget, reason: 'vuelve a Explorar');
+    });
+
+    testWidgets('en curso con Continuar y terminadas con Repetir', (tester) async {
+      _phone(tester, height: 1600);
+      final state = await _state();
+      final half = state.playableRoutes[0];
+      final done = state.playableRoutes[1];
+      await state.storage.addStamp(half.content.mainStops.first.id, _t0);
+      for (final s in done.content.mainStops) {
+        await state.storage.addStamp(s.id, _t0);
+      }
+      await state.refresh();
+      await tester.pumpWidget(_app(state));
+      await tester.tap(find.text('Mis rutas'));
+      await tester.pumpAndSettle();
+      expect(find.byType(RouteCard), findsOneWidget);
+      expect(find.text(half.entry.title), findsWidgets);
+      expect(find.widgetWithText(FilledButton, 'Continuar'), findsOneWidget);
+      expect(find.textContaining('sigue en ${half.content.mainStops[1].title}'), findsWidgets);
+      expect(find.textContaining('CÓRDOBA'), findsWidgets, reason: 'la ciudad en la tarjeta');
+
+      await tester.tap(find.text('Terminadas'));
+      await tester.pumpAndSettle();
+      expect(find.byType(RouteCard), findsOneWidget);
+      expect(find.text(done.entry.title), findsWidgets);
+      expect(find.widgetWithText(OutlinedButton, 'Repetir'), findsOneWidget);
+      expect(find.text('TERMINADA'), findsOneWidget);
+    });
+  });
+
+  group('Pasaporte', () {
+    testWidgets('agrupa por ciudad y ruta, también las no empezadas', (tester) async {
+      _phone(tester, height: 9000);
+      final state = await _state();
+      final first = state.playableRoutes.first;
+      await state.storage.addStamp(first.content.stops.first.id, _t0);
+      await state.refresh();
+      await tester.pumpWidget(_app(state));
+      await tester.tap(find.text('Pasaporte'));
+      await tester.pumpAndSettle();
+      expect(find.text('CÓRDOBA'), findsOneWidget);
+      for (final r in state.playableRoutes) {
+        expect(find.text(r.entry.title), findsOneWidget, reason: r.entry.title);
+      }
+      expect(find.textContaining('sin empezar'), findsWidgets);
+      expect(find.text('TU SIGUIENTE SELLO'), findsOneWidget);
+    });
+
+    testWidgets('tocar un sello enseña lugar, ruta, ciudad y fecha', (tester) async {
+      _phone(tester, height: 9000);
+      final state = await _state();
+      final first = state.playableRoutes.first;
+      final stop = first.content.stops.first;
+      await state.storage.addStamp(stop.id, _t0);
+      await state.refresh();
+      await tester.pumpWidget(_app(state));
+      await tester.tap(find.text('Pasaporte'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(stop.title).last);
+      await tester.pumpAndSettle();
+      expect(find.text('Conseguido el 6 de diciembre de 2026.'), findsOneWidget);
+      expect(find.text('${first.entry.title} · Córdoba'), findsOneWidget);
+      expect(find.text('Ver la ruta'), findsOneWidget);
+    });
+
+    testWidgets('la rueda abre los ajustes que salieron de Mis rutas', (tester) async {
+      _phone(tester);
+      await tester.pumpWidget(_app(await _state()));
+      await tester.tap(find.text('Pasaporte'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Ajustes'));
+      await tester.pumpAndSettle();
+      for (final setting in [
+        'Apariencia',
+        'Créditos de las fotos',
+        'Acerca de esta versión',
+        'Borrar puntos marcados',
+      ]) {
+        expect(find.text(setting), findsOneWidget);
+      }
+      expect(find.text('Versión de prueba $appVersion'), findsOneWidget);
+    });
+  });
+
+  group('Lugares', () {
+    testWidgets('sin promesa de mapa: lugares por ruta, compartidos y abribles', (tester) async {
+      _phone(tester, height: 2400);
+      final opened = <Uri>[];
+      final original = openExternal;
+      openExternal = (uri) async {
+        opened.add(uri);
+        return true;
+      };
+      addTearDown(() => openExternal = original);
+      final state = await _state();
+      await tester.pumpWidget(_app(state));
+      await tester.tap(find.text('Lugares'));
+      await tester.pumpAndSettle();
+      expect(find.text('lugares'), findsOneWidget);
+      expect(find.textContaining('mapa sin conexión está en preparación'), findsOneWidget);
+      expect(find.byType(ChoiceChip), findsNothing);
+      final route = state.playableRoutes.first;
+      await tester.tap(find.text(route.entry.title));
+      await tester.pumpAndSettle();
+      final stop = route.content.stops.first;
+      expect(find.textContaining('Aquí o muy cerca pasa también'), findsWidgets);
+      await tester.tap(find.byTooltip('Abrir ${stop.title} en el mapa'));
+      await tester.pumpAndSettle();
+      expect(opened.single.scheme, 'geo');
+      expect(opened.single.toString(), contains(Uri.encodeComponent(stop.title)));
+    });
+
+    testWidgets('buscar un lugar abre las rutas que pasan por él', (tester) async {
+      _phone(tester, height: 2400);
+      final state = await _state();
+      await tester.pumpWidget(_app(state));
+      await tester.tap(find.text('Lugares'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), 'corredera');
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Corredera'), findsWidgets);
+      expect(
+        find.byWidgetPredicate((w) => w is Tooltip && (w.message ?? '').contains('Corredera')),
+        findsWidgets,
+        reason: 'las rutas con resultados se abren solas',
+      );
+      expect(find.text('Quitar filtros'), findsOneWidget);
+    });
+  });
+}

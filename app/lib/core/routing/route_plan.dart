@@ -100,6 +100,12 @@ class RoutePlan {
   /// Caminando, incluido el camino desde el punto de partida.
   Duration get walk => walkingTime(meters + (startMeters ?? 0), pace);
 
+  /// Mirando: un rato en cada parada, como cuenta el motor de rutas.
+  Duration get look => Duration(minutes: RouteBuilder.lookMinutes * stops.length);
+
+  /// Duración total estimada: escuchar [listen], mirar y caminar.
+  Duration total(Duration listen) => listen + look + walk;
+
   /// Paradas sin punto conocido: no salen en el plano ni en las distancias.
   int get unlocated => stops.where((s) => s.point == null).length;
 

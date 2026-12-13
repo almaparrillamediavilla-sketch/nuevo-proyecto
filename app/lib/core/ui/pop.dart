@@ -338,12 +338,23 @@ class _DotGridPainter extends CustomPainter {
   bool shouldRepaint(_DotGridPainter old) => old.color != color || old.dot != dot;
 }
 
-/// Barra inferior de iconos redondos: la pestaña elegida se estira y muestra
-/// su nombre.
+/// Una pestaña de la barra inferior: icono de contorno y relleno, y nombre.
+class PopNavItem {
+  const PopNavItem(this.icon, this.selectedIcon, this.label);
+
+  final IconData icon;
+  final IconData selectedIcon;
+  final String label;
+}
+
+/// Barra inferior flotante en píldora. Todas las pestañas enseñan su nombre;
+/// la elegida se rellena, con el icono relleno y el nombre en negrita. Con
+/// el texto del sistema muy grande, los nombres se encogen en vez de
+/// cortarse.
 class PopNavBar extends StatelessWidget {
   const PopNavBar({super.key, required this.items, required this.selected, required this.onSelect});
 
-  final List<(IconData, String)> items;
+  final List<PopNavItem> items;
   final int selected;
   final ValueChanged<int> onSelect;
 
@@ -352,25 +363,28 @@ class PopNavBar extends StatelessWidget {
     return SafeArea(
       top: false,
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 4, 16, 10),
+        padding: const EdgeInsets.fromLTRB(12, 4, 12, 10),
         child: Container(
-          padding: const EdgeInsets.all(6),
+          padding: const EdgeInsets.all(5),
           decoration: BoxDecoration(
             color: context.card,
             borderRadius: BorderRadius.circular(999),
             border: Border.all(color: context.ink, width: 1.5),
           ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              for (var i = 0; i < items.length; i++)
-                _NavItem(
-                  icon: items[i].$1,
-                  label: items[i].$2,
-                  selected: i == selected,
-                  onTap: () => onSelect(i),
-                ),
-            ],
+          child: MediaQuery.withClampedTextScaling(
+            maxScaleFactor: 1.3,
+            child: Row(
+              children: [
+                for (var i = 0; i < items.length; i++)
+                  Expanded(
+                    child: _NavItem(
+                      item: items[i],
+                      selected: i == selected,
+                      onTap: () => onSelect(i),
+                    ),
+                  ),
+              ],
+            ),
           ),
         ),
       ),
@@ -379,15 +393,9 @@ class PopNavBar extends StatelessWidget {
 }
 
 class _NavItem extends StatelessWidget {
-  const _NavItem({
-    required this.icon,
-    required this.label,
-    required this.selected,
-    required this.onTap,
-  });
+  const _NavItem({required this.item, required this.selected, required this.onTap});
 
-  final IconData icon;
-  final String label;
+  final PopNavItem item;
   final bool selected;
   final VoidCallback onTap;
 
@@ -397,39 +405,40 @@ class _NavItem extends StatelessWidget {
     return Semantics(
       button: true,
       selected: selected,
-      label: label,
+      label: item.label,
       excludeSemantics: true,
-      child: Tooltip(
-        message: label,
-        child: InkWell(
-          onTap: onTap,
-          customBorder: const StadiumBorder(),
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 200),
-            height: 48,
-            padding: EdgeInsets.symmetric(horizontal: selected ? 16 : 12),
-            decoration: BoxDecoration(
-              color: selected ? context.chosen : Colors.transparent,
-              borderRadius: BorderRadius.circular(999),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(icon, color: fg, size: 22),
-                if (selected) ...[
-                  const SizedBox(width: 8),
-                  Text(
-                    label,
-                    style: TextStyle(
-                      fontFamily: AppFonts.text,
-                      fontWeight: FontWeight.w800,
-                      fontSize: 14,
-                      color: fg,
-                    ),
+      child: InkWell(
+        onTap: onTap,
+        customBorder: const StadiumBorder(),
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 200),
+          constraints: const BoxConstraints(minHeight: 56),
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
+          decoration: BoxDecoration(
+            color: selected ? context.chosen : Colors.transparent,
+            borderRadius: BorderRadius.circular(999),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(selected ? item.selectedIcon : item.icon, color: fg, size: 24),
+              const SizedBox(height: 2),
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  item.label,
+                  maxLines: 1,
+                  style: TextStyle(
+                    fontFamily: AppFonts.text,
+                    fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
+                    fontSize: 13,
+                    height: 1.1,
+                    color: fg,
                   ),
-                ],
-              ],
-            ),
+                ),
+              ),
+            ],
           ),
         ),
       ),

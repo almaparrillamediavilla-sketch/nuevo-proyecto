@@ -18,6 +18,7 @@ import 'package:ruta_app/core/content/places.dart';
 import 'package:ruta_app/core/routing/route_builder.dart';
 import 'package:ruta_app/core/services/location.dart';
 import 'package:ruta_app/core/services/storage.dart';
+import 'package:ruta_app/core/ui/controls.dart';
 import 'package:ruta_app/core/ui/theme.dart';
 import 'package:ruta_app/features/create/create_route_page.dart';
 import 'package:ruta_app/features/route_detail/route_detail_page.dart';
@@ -125,22 +126,138 @@ void main() {
     addTearDown(tester.view.reset);
   }
 
-  testWidgets('pestañas', (tester) async {
-    phone(tester);
+  /// Estado de quien ya ha usado la app: una ruta a medias, otra terminada y
+  /// dos guardadas.
+  Future<AppState> usedState() async {
     final state = await appState(withProgress: true);
-    await tester.pumpWidget(frame(state, const AppShell()));
-    await shot(tester, '01-explorar');
-    for (final (i, offset) in [(1, 700.0), (2, 700.0), (3, 700.0), (4, 900.0), (5, 900.0)]) {
-      await tester.drag(find.byType(ListView).first, Offset(0, -offset));
-      await tester.pumpAndSettle();
-      await shot(tester, '01-explorar-$i');
+    final done = state.playableRoutes[3];
+    for (final s in done.content.stops) {
+      await state.storage.addStamp(s.id, t0.subtract(const Duration(days: 2)));
     }
+    await state.storage.saveBookmarks([
+      state.playableRoutes[5].entry.id,
+      state.playableRoutes[9].entry.id,
+    ]);
+    await state.refresh();
+    return state;
+  }
+
+  for (final dark in [false, true]) {
+    final tag = dark ? '-oscuro' : '';
+    testWidgets('pestañas$tag', (tester) async {
+      phone(tester);
+      final state = await usedState();
+      await tester.pumpWidget(frame(state, const AppShell(), dark: dark));
+      await tester.pumpAndSettle();
+      await shot(tester, '01-explorar$tag');
+      for (final i in [1, 2, 3]) {
+        await tester.drag(find.byType(ListView).first, const Offset(0, -650));
+        await tester.pumpAndSettle();
+        await shot(tester, '01-explorar-$i$tag');
+      }
+      await tester.drag(find.byType(ListView).first, const Offset(0, 4000));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField).first, 'malmuerta');
+      await tester.pumpAndSettle();
+      await shot(tester, '02-explorar-busqueda$tag');
+      await tester.enterText(find.byType(TextField).first, 'zzz');
+      await tester.pumpAndSettle();
+      await shot(tester, '02-explorar-sin-resultados$tag');
+      await tester.tap(find.text('Ver todas las rutas'));
+      await tester.pumpAndSettle();
+      await tester.dragUntilVisible(
+        find.text('Hasta 20 min'),
+        find.byType(ListView).first,
+        const Offset(0, -200),
+      );
+      await tester.tap(find.text('Misterio').first);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Hasta 20 min'));
+      await tester.pumpAndSettle();
+      await tester.drag(find.byType(ListView).first, const Offset(0, -200));
+      await tester.pumpAndSettle();
+      await shot(tester, '02-explorar-filtros$tag');
+      await tester.drag(find.byType(ListView).first, const Offset(0, 4000));
+      await tester.pumpAndSettle();
+      FocusManager.instance.primaryFocus?.unfocus();
+      await tester.tap(find.byType(CityPill));
+      await tester.pumpAndSettle();
+      await shot(tester, '03-ciudades$tag');
+      Navigator.of(tester.element(find.text('ciudades'))).pop();
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Lugares'));
+      await tester.pumpAndSettle();
+      await shot(tester, '07-lugares$tag');
+      await tester.tap(find.text(state.playableRoutes.first.entry.title).last);
+      await tester.pumpAndSettle();
+      await tester.drag(find.byType(ListView).first, const Offset(0, -420));
+      await tester.pumpAndSettle();
+      await shot(tester, '07-lugares-abierta$tag');
+      await tester.drag(find.byType(ListView).first, const Offset(0, 4000));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField).first, 'corredera');
+      await tester.pumpAndSettle();
+      await tester.drag(find.byType(ListView).first, const Offset(0, -320));
+      await tester.pumpAndSettle();
+      await shot(tester, '07-lugares-busqueda$tag');
+
+      await tester.tap(find.text('Mis rutas'));
+      await tester.pumpAndSettle();
+      await shot(tester, '08-mis-rutas-en-curso$tag');
+      for (final (seg, name) in [
+        ('Guardadas', 'guardadas'),
+        ('Creadas', 'creadas-vacio'),
+        ('Terminadas', 'terminadas'),
+      ]) {
+        await tester.tap(find.text(seg));
+        await tester.pumpAndSettle();
+        await shot(tester, '08-mis-rutas-$name$tag');
+      }
+
+      await tester.tap(find.text('Pasaporte'));
+      await tester.pumpAndSettle();
+      await shot(tester, '09-pasaporte$tag');
+      await tester.drag(find.byType(ListView).first, const Offset(0, -600));
+      await tester.pumpAndSettle();
+      await shot(tester, '09-pasaporte-1$tag');
+      final r1 = state.playableRoutes.firstWhere((r) => r.content.key == 'pilot-r1');
+      final stamp = find.text(r1.content.stops.first.title).last;
+      await tester.dragUntilVisible(stamp, find.byType(ListView).first, const Offset(0, -200));
+      await tester.pumpAndSettle();
+      await tester.tap(stamp);
+      await tester.pumpAndSettle();
+      await shot(tester, '09-sello$tag');
+      Navigator.of(tester.element(find.text('Ver la ruta'))).pop();
+      await tester.pumpAndSettle();
+      await tester.drag(find.byType(ListView).first, const Offset(0, 4000));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Ajustes'));
+      await tester.pumpAndSettle();
+      await shot(tester, '09-ajustes$tag');
+    }, skip: _dir == null);
+  }
+
+  testWidgets('texto grande', (tester) async {
+    phone(tester);
+    final state = await usedState();
+    await tester.pumpWidget(
+      MediaQuery(
+        data: const MediaQueryData(size: Size(390, 844), textScaler: TextScaler.linear(1.6)),
+        child: frame(state, const AppShell()),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await shot(tester, '40-grande-explorar');
+    await tester.drag(find.byType(ListView).first, const Offset(0, -900));
+    await tester.pumpAndSettle();
+    await shot(tester, '40-grande-explorar-1');
     for (final (tab, name) in [
-      ('Mapa', '07-mapa'),
-      ('Mis rutas', '08-mis-rutas'),
-      ('Pasaporte', '09-pasaporte'),
+      ('Lugares', '41-grande-lugares'),
+      ('Mis rutas', '42-grande-mis-rutas'),
+      ('Pasaporte', '43-grande-pasaporte'),
     ]) {
-      await tester.tap(find.byTooltip(tab));
+      await tester.tap(find.text(tab));
       await tester.pumpAndSettle();
       await shot(tester, name);
     }
@@ -156,13 +273,14 @@ void main() {
     }
     await state.refresh();
     await tester.pumpWidget(frame(state, const AppShell()));
-    await tester.tap(find.byTooltip('Pasaporte'));
+    await tester.tap(find.text('Pasaporte'));
     await tester.pumpAndSettle();
-    for (var i = 0; i < 4; i++) {
-      await shot(tester, '10-pasaporte-lleno-$i');
-      await tester.drag(find.byType(ListView).first, const Offset(0, -1400));
-      await tester.pumpAndSettle();
-    }
+    await shot(tester, '10-pasaporte-lleno-0');
+    await tester.tap(find.text(state.playableRoutes.first.entry.title).last);
+    await tester.pumpAndSettle();
+    await tester.drag(find.byType(ListView).first, const Offset(0, -700));
+    await tester.pumpAndSettle();
+    await shot(tester, '10-pasaporte-lleno-1');
   }, skip: _dir == null);
 
   testWidgets('crear ruta', (tester) async {
@@ -199,7 +317,9 @@ void main() {
     await tester.pumpAndSettle();
     await shot(tester, '13-anadida');
     await tester.pumpWidget(frame(state, const AppShell()));
-    await tester.tap(find.byTooltip('Mis rutas'));
+    await tester.tap(find.text('Mis rutas'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Creadas'));
     await tester.pumpAndSettle();
     await shot(tester, '14-mis-rutas-creadas');
   }, skip: _dir == null);
@@ -212,27 +332,11 @@ void main() {
     }
     await state.refresh();
     await tester.pumpWidget(frame(state, const AppShell(), dark: true));
-    await shot(tester, '20-oscuro-explorar');
-    for (final (i, offset) in [(1, 700.0), (2, 1400.0), (3, 2400.0)]) {
-      await tester.drag(find.byType(ListView).first, Offset(0, -offset));
-      await tester.pumpAndSettle();
-      await shot(tester, '20-oscuro-explorar-$i');
-    }
-    for (final (tab, name) in [
-      ('Mapa', '21-oscuro-mapa'),
-      ('Mis rutas', '22-oscuro-mis-rutas'),
-      ('Pasaporte', '23-oscuro-pasaporte'),
-    ]) {
-      await tester.tap(find.byTooltip(tab));
-      await tester.pumpAndSettle();
-      await shot(tester, name);
-    }
-    await tester.drag(find.byType(ListView).first, const Offset(0, -2600));
+    await tester.tap(find.text('Pasaporte'));
     await tester.pumpAndSettle();
-    await shot(tester, '23-oscuro-pasaporte-1');
-    await tester.tap(find.byTooltip('Mis rutas'));
+    await tester.tap(find.byTooltip('Ajustes'));
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Apariencia'));
+    await tester.tap(find.text('Apariencia'));
     await tester.pumpAndSettle();
     await shot(tester, '24-oscuro-apariencia');
     await tester.tap(find.text('Siempre oscuro'));
@@ -242,6 +346,8 @@ void main() {
     await tester.tapAt(const Offset(20, 20)); // cierra la hoja
     await tester.pumpAndSettle();
     expect(find.text('apariencia'), findsNothing);
+    await tester.pageBack(); // sale de Ajustes
+    await tester.pumpAndSettle();
 
     await tester.pumpWidget(
       frame(state, RouteDetailPage(route: state.playableRoutes.first), dark: true),

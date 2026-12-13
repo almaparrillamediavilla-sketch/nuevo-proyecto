@@ -8,6 +8,7 @@ import 'content/places.dart';
 import 'content/recordings.dart';
 import 'routing/custom_route.dart';
 import 'routing/route_builder.dart';
+import 'routing/route_facts.dart';
 import 'services/storage.dart';
 import 'ui/stamp.dart';
 
@@ -62,6 +63,9 @@ class AppState extends ChangeNotifier {
   /// Rutas creadas y guardadas, la más reciente primero.
   List<SavedRoute> customRoutes = [];
 
+  /// Rutas del catálogo guardadas para después (ids), la más reciente primero.
+  List<String> bookmarks = [];
+
   /// Claro, oscuro o según los ajustes del móvil (por defecto).
   final themeMode = ValueNotifier(ThemeMode.system);
 
@@ -93,10 +97,35 @@ class AppState extends ChangeNotifier {
   /// Rutas cargadas, en el orden del catálogo.
   List<LoadedRoute> get playableRoutes => [for (final e in catalog.playable) ?routes[e.id]];
 
-  /// Primera ruta que se puede recorrer (la destacada).
-  RouteEntry? get playableEntry => playableRoutes.firstOrNull?.entry;
-
   LoadedRoute? routeOf(RouteEntry entry) => routes[entry.id];
+
+  final _facts = <String, RouteFacts>{};
+
+  /// Lo que se compara de una ruta: duración total, paradas, inicio… No
+  /// cambia mientras la app está abierta, así que se calcula una vez.
+  RouteFacts factsOf(RouteEntry entry) => _facts[entry.id] ??= RouteFacts.of(
+    entry,
+    city: catalog.cityOf(entry),
+    content: routes[entry.id]?.content,
+    places: places,
+  );
+
+  /// Cuánto se ha escuchado de una ruta que se puede recorrer.
+  RouteProgress progressOf(LoadedRoute route) => RouteProgress.of(route.content, stamps);
+
+  bool isBookmarked(RouteEntry entry) => bookmarks.contains(entry.id);
+
+  /// Guarda la ruta en «Mis rutas → Guardadas», o la quita si ya estaba.
+  Future<void> toggleBookmark(RouteEntry entry) async {
+    bookmarks = isBookmarked(entry)
+        ? [
+            for (final id in bookmarks)
+              if (id != entry.id) id,
+          ]
+        : [entry.id, ...bookmarks];
+    notifyListeners();
+    await storage.saveBookmarks(bookmarks);
+  }
 
   void selectCity(String id) {
     cityId = id;
@@ -112,6 +141,7 @@ class AppState extends ChangeNotifier {
   }) async {
     try {
       this.catalog = await catalog();
+      _facts.clear();
       if (photos != null) this.photos = await photos();
       if (places != null) this.places = await places(this.catalog);
       for (final entry in this.catalog.playable) {
@@ -139,6 +169,7 @@ class AppState extends ChangeNotifier {
   Future<void> refresh() async {
     points = _migrate(await storage.loadPoints());
     stamps = _migrate(await storage.loadStamps());
+    bookmarks = List.of(await storage.loadBookmarks());
     customRoutes = [];
     for (final raw in await storage.loadCustomRoutes()) {
       try {

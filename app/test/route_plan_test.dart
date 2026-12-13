@@ -276,7 +276,7 @@ void main() {
     final state = await _state(storage: storage);
     await tester.pumpWidget(_app(state, const AppShell()));
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Mis rutas'));
+    await tester.tap(find.text('Mis rutas'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Mi paseo'));
     await tester.pumpAndSettle();
@@ -308,7 +308,7 @@ void main() {
 
     await tester.pumpWidget(_app(state, const AppShell()));
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Mis rutas'));
+    await tester.tap(find.text('Mis rutas'));
     await tester.pumpAndSettle();
     expect(find.textContaining(' · desde la Sinagoga'), findsOneWidget);
     expect(find.textContaining(' · desde $savedHereLabel'), findsOneWidget);

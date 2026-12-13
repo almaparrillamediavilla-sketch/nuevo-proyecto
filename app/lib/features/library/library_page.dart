@@ -1,133 +1,196 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../app.dart' show appName;
 import '../../core/app_state.dart';
+import '../../core/content/catalog.dart';
 import '../../core/routing/custom_route.dart';
-import '../../core/ui/cover.dart';
-import '../../core/ui/pop.dart';
+import '../../core/ui/controls.dart';
+import '../../core/ui/route_card.dart';
 import '../../core/ui/theme.dart';
 import '../create/create_route_page.dart';
+import '../explore/explore_page.dart';
 import '../route_detail/route_detail_page.dart';
-import 'appearance_sheet.dart';
 
-/// Rutas guardadas en el móvil.
-class LibraryPage extends StatelessWidget {
-  const LibraryPage({super.key});
+/// Los apartados de Mis rutas.
+enum LibrarySegment {
+  inProgress('En curso'),
+  saved('Guardadas'),
+  created('Creadas'),
+  finished('Terminadas');
+
+  const LibrarySegment(this.label);
+
+  final String label;
+}
+
+/// Las rutas de la persona, de todas las ciudades: empezadas, guardadas,
+/// creadas y terminadas. Ni el catálogo ni los ajustes.
+class LibraryPage extends StatefulWidget {
+  const LibraryPage({super.key, required this.onOpenTab});
+
+  /// Para ir a Explorar desde los avisos de lista vacía.
+  final ValueChanged<int> onOpenTab;
+
+  @override
+  State<LibraryPage> createState() => _LibraryPageState();
+}
+
+class _LibraryPageState extends State<LibraryPage> {
+  /// Elegido a mano; sin elegir, el primero que tenga algo.
+  LibrarySegment? _segment;
 
   @override
   Widget build(BuildContext context) {
     final state = AppScope.of(context);
-    final routes = state.playableRoutes;
-    final scheme = Theme.of(context).colorScheme;
-    final marked = routes
-        .expand((r) => r.content.stops)
-        .where((s) => state.points.containsKey(s.id))
-        .length;
+    final text = Theme.of(context).textTheme;
+    final progress = {for (final r in state.playableRoutes) r: state.progressOf(r)};
+    final inProgress = [
+      for (final e in progress.entries)
+        if (e.value.inProgress) e.key,
+    ]..sort((a, b) => progress[b]!.last!.compareTo(progress[a]!.last!));
+    final finished = [
+      for (final e in progress.entries)
+        if (e.value.finished) e.key,
+    ]..sort((a, b) => progress[b]!.last!.compareTo(progress[a]!.last!));
+    final saved = [for (final id in state.bookmarks) ?state.catalog.entry(id)];
+    final counts = {
+      LibrarySegment.inProgress: inProgress.length,
+      LibrarySegment.saved: saved.length,
+      LibrarySegment.created: state.customRoutes.length,
+      LibrarySegment.finished: finished.length,
+    };
+    final segment =
+        _segment ??
+        LibrarySegment.values.firstWhere(
+          (s) => counts[s]! > 0,
+          orElse: () => LibrarySegment.inProgress,
+        );
+    // Una vez a la vista, el apartado no cambia solo (por ejemplo, al quitar
+    // la última guardada).
+    if (TickerMode.valuesOf(context).enabled) _segment = segment;
+    void explore() => widget.onOpenTab(0);
+    Widget card(RouteEntry entry, {Widget? action}) => Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: RouteCard(
+        facts: state.factsOf(entry),
+        onTap: () => openRoute(context, entry),
+        action: action,
+      ),
+    );
+    final List<Widget> body = switch (segment) {
+      LibrarySegment.inProgress =>
+        inProgress.isEmpty
+            ? [
+                EmptyNote(
+                  icon: Icons.headphones_outlined,
+                  title: 'Todavía no has empezado ninguna ruta',
+                  body: 'Las que empieces quedarán aquí, con la parada por la que vas.',
+                  actionLabel: 'Explorar rutas',
+                  onAction: explore,
+                ),
+              ]
+            : [
+                for (final r in inProgress)
+                  card(
+                    r.entry,
+                    action: FilledButton.icon(
+                      onPressed: () => openRoute(context, r.entry),
+                      icon: const Icon(Icons.play_arrow),
+                      label: const Text('Continuar'),
+                    ),
+                  ),
+              ],
+      LibrarySegment.saved =>
+        saved.isEmpty
+            ? [
+                EmptyNote(
+                  icon: Icons.bookmark_border,
+                  title: 'Todavía no has guardado ninguna ruta',
+                  body: 'Toca el marcador de una ruta para tenerla aquí.',
+                  actionLabel: 'Explorar rutas',
+                  onAction: explore,
+                ),
+              ]
+            : [for (final e in saved) card(e)],
+      LibrarySegment.created => [
+        if (state.customRoutes.isEmpty)
+          EmptyNote(
+            icon: Icons.timer_outlined,
+            title: 'Todavía no has creado ninguna ruta',
+            body: 'Dime cuánto tiempo tienes y te armo una con las historias de la ciudad.',
+            actionLabel: 'Crear mi ruta',
+            onAction: () => _create(context),
+          )
+        else ...[
+          for (final c in state.customRoutes) ...[
+            _CustomCard(saved: c),
+            const SizedBox(height: 12),
+          ],
+          OutlinedButton.icon(
+            onPressed: () => _create(context),
+            icon: const Icon(Icons.add),
+            label: const Text('Crear otra ruta'),
+          ),
+        ],
+      ],
+      LibrarySegment.finished =>
+        finished.isEmpty
+            ? [
+                EmptyNote(
+                  icon: Icons.approval_outlined,
+                  title: 'Todavía no has terminado ninguna ruta',
+                  body: 'Una ruta se termina al escuchar todas sus paradas.',
+                  actionLabel: 'Explorar rutas',
+                  onAction: explore,
+                ),
+              ]
+            : [
+                for (final r in finished)
+                  card(
+                    r.entry,
+                    action: OutlinedButton.icon(
+                      onPressed: () => startTour(context, r),
+                      icon: const Icon(Icons.replay),
+                      label: const Text('Repetir'),
+                    ),
+                  ),
+              ],
+    };
     return SafeArea(
       bottom: false,
       child: ListView(
         padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
         children: [
-          Row(
-            children: [
-              Expanded(child: Text('mis rutas', style: Theme.of(context).textTheme.displayMedium)),
-              IconButton(
-                tooltip: 'Apariencia',
-                onPressed: () => showAppearance(context),
-                icon: const Icon(Icons.contrast),
-              ),
-            ],
-          ),
+          Text('mis rutas', style: text.displayMedium),
           const SizedBox(height: 6),
           Text(
-            'Van dentro de la app y funcionan sin conexión.',
-            style: TextStyle(color: scheme.onSurfaceVariant),
+            'Las tuyas, de todas las ciudades. Se guardan en este móvil.',
+            style: TextStyle(color: context.inkSoft),
+          ),
+          const SizedBox(height: 16),
+          // Los cuatro apartados a la vista, aunque ocupen dos filas.
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final s in LibrarySegment.values)
+                PopPill(
+                  label: s.label,
+                  count: counts[s],
+                  selected: s == segment,
+                  semanticLabel: '${s.label}, ${counts[s]}',
+                  onTap: () => setState(() => _segment = s),
+                ),
+            ],
           ),
           const SizedBox(height: 20),
-          if (state.customRoutes.isNotEmpty) ...[
-            Text('Creadas por mí', style: Theme.of(context).textTheme.titleLarge),
-            const SizedBox(height: 10),
-            for (final c in state.customRoutes) ...[
-              _CustomCard(saved: c),
-              const SizedBox(height: 12),
-            ],
-            const SizedBox(height: 14),
-            Text('De la app', style: Theme.of(context).textTheme.titleLarge),
-            const SizedBox(height: 10),
-          ],
-          for (final r in routes) ...[_RouteCard(route: r), const SizedBox(height: 14)],
-          const SizedBox(height: 24),
-          if (marked > 0)
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.location_off_outlined),
-              title: const Text('Borrar puntos marcados'),
-              subtitle: const Text(
-                'Las paradas volverán a empezar con «Ya estoy aquí» hasta que '
-                'las marques de nuevo.',
-              ),
-              onTap: () => _confirmClear(context, state),
-            ),
-          ValueListenableBuilder(
-            valueListenable: state.themeMode,
-            builder: (context, mode, _) => ListTile(
-              contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.contrast),
-              title: const Text('Apariencia'),
-              subtitle: Text(themeModeLabel(mode)),
-              onTap: () => showAppearance(context),
-            ),
-          ),
-          ListTile(
-            contentPadding: EdgeInsets.zero,
-            leading: const Icon(Icons.photo_library_outlined),
-            title: const Text('Créditos de las fotos'),
-            onTap: () => showPhotoCredits(context),
-          ),
-          ListTile(
-            contentPadding: EdgeInsets.zero,
-            leading: const Icon(Icons.info_outline),
-            title: const Text('Acerca de esta versión'),
-            onTap: () => showLicensePage(
-              context: context,
-              applicationName: appName,
-              applicationVersion: 'Versión de prueba 0.9.1',
-              applicationLegalese:
-                  'Guiones en borrador. ${_voice(state)} Sin cuentas, sin '
-                  'anuncios y sin enviar datos.',
-            ),
-          ),
+          ...body,
         ],
       ),
     );
   }
 
-  static String _voice(AppState state) {
-    final recorded = [
-      for (final r in state.playableRoutes)
-        if (!r.recordings.isEmpty) r.recordings,
-    ];
-    if (recorded.isEmpty) return 'Voz provisional: la síntesis del propio móvil.';
-    final credit = recorded.first.credit ?? 'Voz grabada';
-    return '$credit. Grabación provisional; lo que no está grabado se lee con '
-        'la voz del móvil.';
-  }
-
-  Future<void> _confirmClear(BuildContext context, AppState state) async {
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('¿Borrar los puntos marcados?'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(false),
-            child: const Text('Cancelar'),
-          ),
-          TextButton(onPressed: () => Navigator.of(context).pop(true), child: const Text('Borrar')),
-        ],
-      ),
-    );
-    if (ok == true) await state.clearPoints();
+  void _create(BuildContext context) {
+    Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const CreateRoutePage()));
   }
 }
 
@@ -159,6 +222,11 @@ class _CustomCard extends StatelessWidget {
                   children: [
                     Text(saved.title, style: Theme.of(context).textTheme.titleLarge),
                     const SizedBox(height: 4),
+                    if (_cityOf(state, saved) case final city?)
+                      Text(
+                        city.toUpperCase(),
+                        style: monoLabel(color: context.inkSoft, weight: FontWeight.w700),
+                      ),
                     Text(
                       savedRouteSummary(state, saved),
                       style: TextStyle(fontSize: 13, color: scheme.onSurfaceVariant),
@@ -172,7 +240,7 @@ class _CustomCard extends StatelessWidget {
                 ),
               ),
               IconButton(
-                tooltip: 'Borrar',
+                tooltip: 'Borrar ${saved.title}',
                 onPressed: () => _confirmDelete(context, state),
                 icon: const Icon(Icons.delete_outline),
               ),
@@ -200,100 +268,11 @@ class _CustomCard extends StatelessWidget {
     );
     if (go == true) await state.deleteCustomRoute(saved.id);
   }
-}
 
-class _RouteCard extends StatelessWidget {
-  const _RouteCard({required this.route});
-
-  final LoadedRoute route;
-
-  @override
-  Widget build(BuildContext context) {
-    final state = AppScope.of(context);
-    final scheme = Theme.of(context).colorScheme;
-    final stops = route.content.stops;
-    final heard = stops.where((s) => state.stamps.containsKey(s.id)).length;
-    final marked = stops.where((s) => state.points.containsKey(s.id)).length;
-    return Material(
-      color: context.card,
-      borderRadius: BorderRadius.circular(28),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: () =>
-            Navigator.of(context)
-                .push(MaterialPageRoute<void>(builder: (_) => RouteDetailPage(route: route))),
-        child: Padding(
-          padding: const EdgeInsets.all(10),
-          child: Row(
-            children: [
-              SizedBox.square(
-                dimension: 92,
-                child: RouteCover(entry: route.entry, kind: BlobKind.pebble, seed: 2, border: 4),
-              ),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(route.content.title, style: Theme.of(context).textTheme.titleLarge),
-                    const SizedBox(height: 10),
-                    LinearProgressIndicator(
-                      value: heard / stops.length,
-                      borderRadius: BorderRadius.circular(4),
-                      minHeight: 6,
-                    ),
-                    const SizedBox(height: 6),
-                    Text(
-                      '$heard de ${stops.length} paradas escuchadas'
-                      '${marked > 0 ? ' · $marked ${marked == 1 ? 'punto marcado' : 'puntos marcados'}' : ''}',
-                      style: TextStyle(fontSize: 13, color: scheme.onSurfaceVariant),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
+  /// La ciudad de sus historias.
+  static String? _cityOf(AppState state, SavedRoute saved) {
+    final key = saved.chapters.firstOrNull?.route;
+    final entry = key == null ? null : state.routeByKey(key)?.entry;
+    return entry == null ? null : state.catalog.cityOf(entry)?.name;
   }
-}
-
-/// Autoría y licencia de todas las fotos de la app.
-void showPhotoCredits(BuildContext context) {
-  final photos = AppScope.of(context).photos.byId.values.toList();
-  showModalBottomSheet<void>(
-    context: context,
-    isScrollControlled: true,
-    builder: (context) => DraggableScrollableSheet(
-      expand: false,
-      initialChildSize: 0.75,
-      maxChildSize: 0.95,
-      builder: (context, controller) => ListView(
-        controller: controller,
-        padding: const EdgeInsets.fromLTRB(24, 0, 24, 32),
-        children: [
-          Text('fotos', style: Theme.of(context).textTheme.displayMedium),
-          const SizedBox(height: 8),
-          const Text(
-            'Fotos de Wikimedia Commons con licencia libre. Se pueden usar '
-            'citando a quien las hizo y su licencia.',
-          ),
-          const SizedBox(height: 16),
-          for (final p in photos)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 14),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(p.title, style: const TextStyle(fontWeight: FontWeight.w800)),
-                  Text('${p.author} · ${p.license}'),
-                  Text(p.source, style: monoLabel(size: 10)),
-                ],
-              ),
-            ),
-        ],
-      ),
-    ),
-  );
 }

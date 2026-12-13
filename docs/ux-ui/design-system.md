@@ -1,7 +1,7 @@
 # Dirección artística y sistema de diseño
 
-> Estado: **versión 2, «pop editorial»**, a partir de las dos referencias que enviaste el 5 de diciembre de 2026 (titulares grandes en minúscula, formas orgánicas, píldoras con contador y fondo de puntos; rosa pastel, mayúsculas condensadas, etiquetas monoespaciadas y pegatinas giradas). Se toma el estilo, no las marcas de las referencias. Sustituye a la versión 1 (cal, almagre y serifa) · Última actualización: 2026-12-05
-> Aplicada en la app 0.3.0 ([`theme.dart`](../../app/lib/core/ui/theme.dart) y [`pop.dart`](../../app/lib/core/ui/pop.dart)).
+> Estado: **versión 2, «pop editorial»**, a partir de las dos referencias que enviaste el 5 de diciembre de 2026 (titulares grandes en minúscula, formas orgánicas, píldoras con contador y fondo de puntos; rosa pastel, mayúsculas condensadas, etiquetas monoespaciadas y pegatinas giradas). Se toma el estilo, no las marcas de las referencias. Sustituye a la versión 1 (cal, almagre y serifa) · Última actualización: 2026-12-13
+> Aplicada en la app 0.3.0 ([`theme.dart`](../../app/lib/core/ui/theme.dart) y [`pop.dart`](../../app/lib/core/ui/pop.dart)). Componentes de navegación y listas añadidos en la 0.10.0 (Fase A de UX, 2026-12-13).
 
 ## 1. Concepto: «una identidad, dos registros, un tinte por temática»
 
@@ -55,7 +55,7 @@ Contraste calculado con la fórmula de WCAG 2.2 (no medido en pantalla): tinta s
 
 ### 4.1. Modo oscuro
 
-Explorar, Mapa, Mis rutas, Pasaporte, las fichas y el creador de rutas tienen una versión oscura. Se elige en *Mis rutas → Apariencia*: **según el móvil** (por defecto), **siempre claro** o **siempre oscuro**. La elección se guarda en el móvil y se aplica al momento. Al abrir la app con el móvil en oscuro, el fondo de arranque ya es ciruela. El recorrido no cambia: sigue siendo negro con puntos en los dos modos, para que se note la entrada en la historia.
+Explorar, Lugares, Mis rutas, Pasaporte, Ajustes, las fichas y el creador de rutas tienen una versión oscura. Se elige en *Pasaporte → Ajustes (rueda) → Apariencia*: **según el móvil** (por defecto), **siempre claro** o **siempre oscuro**. La elección se guarda en el móvil y se aplica al momento. Al abrir la app con el móvil en oscuro, el fondo de arranque ya es ciruela. El recorrido no cambia: sigue siendo negro con puntos en los dos modos, para que se note la entrada en la historia.
 
 | Token | Claro | Oscuro | Uso |
 |---|---|---|---|
@@ -70,7 +70,7 @@ No cambian, porque son objetos de color encima del fondo: las pegatinas (tinte o
 
 Contraste en oscuro, con la misma fórmula: texto sobre el fondo 16,2:1 y sobre las tarjetas 14,0:1; secundario 10,5:1 y 9,1:1; tinta sobre el rosa de los botones 12,7:1; error sobre el fondo 8,3:1; próximas ciudades al 50 %, 4,8:1. Una prueba comprueba los mínimos.
 
-Las formas de las ilustraciones son tres: **squircle** (superelipse), **flor** (borde festoneado) y **guijarro** (orgánica). Se alternan en las listas.
+Las formas de las ilustraciones son tres: **squircle** (superelipse), **flor** (borde festoneado) y **guijarro** (orgánica). Cada ruta tiene siempre la misma forma, calculada a partir de su identificador (`coverShapeOf`), así que se ve igual en Explorar, Mis rutas y la ficha. En el recorrido cada parada sigue cambiando de forma.
 
 ## 5. Tipografía
 
@@ -82,7 +82,9 @@ Las tres familias tienen licencia SIL Open Font License y van **dentro de la app
 | Texto, interfaz y titulares en minúscula | Archivo | 400, 600 y 800 |
 | Etiquetas y datos («4 PARADAS · A PIE») | Space Mono | 400 y 700 |
 
-Pendiente para la Fase 1: probar la legibilidad al sol y con el texto del sistema aumentado.
+Las etiquetas monoespaciadas miden **12 px como mínimo** (`monoLabel`). La barra de pestañas limita el aumento de su texto a 1,3 veces y encoge la palabra si no cabe, para que nunca se corte; el resto de pantallas crece con el texto del sistema. Una prueba abre las cuatro pestañas con el texto al 200 % y comprueba que nada se desborda; las capturas de texto grande usan el 160 % (en el ordenador de pruebas, no en un móvil).
+
+Pendiente para la Fase 1: probar la legibilidad al sol.
 
 ## 6. Sellos editoriales (componente de marca)
 
@@ -100,7 +102,7 @@ Para las reconstrucciones 3D y AR hay un sello paralelo con el **nivel de eviden
 
 ## 7. Componentes clave (inventario para la Fase 1)
 
-1. Tarjeta de experiencia (en ambos registros). Hechas: tarjeta destacada, fila de ruta y ficha de ruta en preparación.
+1. Tarjeta de experiencia (en ambos registros). Hechas: tarjeta de ruta comparable (`RouteCard`) y ficha de ruta. Ver [Componentes de navegación y listas](#componentes-de-navegación-y-listas).
 2. Sello editorial y sello de nivel de evidencia.
 3. Reproductor: mini, completo y pantalla bloqueada.
 4. Panel de próximo destino (flecha, distancia, tiempo).
@@ -109,8 +111,24 @@ Para las reconstrucciones 3D y AR hay un sello paralelo con el **nivel de eviden
 7. Comparador pasado/presente (deslizador o fundido).
 8. Tarjeta de reto con pistas escalonadas y alternativa.
 9. Pasaporte y sellos.
-11. Hechos en la versión 0.3.0: pegatina (`Sticker`), pegatina de estado, marca de verificación de un lugar (`CheckBadge`), píldora con contador, barra de pestañas redonda (`PopNavBar`), fondo de puntos (`DotGrid`) e ilustración de temática (`TopicArt`), en [`pop.dart`](../../app/lib/core/ui/pop.dart).
+11. Hechos en la versión 0.3.0: pegatina (`Sticker`), pegatina de estado, marca de verificación de un lugar (`CheckBadge`), barra de pestañas redonda (`PopNavBar`), fondo de puntos (`DotGrid`) e ilustración de temática (`TopicArt`), en [`pop.dart`](../../app/lib/core/ui/pop.dart). La píldora con contador pasó a `PopPill` en la 0.10.0.
 10. Avisos de seguridad (calor, cruce, noche, batería).
+
+### Componentes de navegación y listas
+
+Añadidos en la 0.10.0 para la Fase A de UX. Todos usan los colores del tema (funcionan en claro y en oscuro) y tienen como mínimo 48 px de alto para tocarlos.
+
+| Componente | Archivo | Uso |
+|---|---|---|
+| `PopNavBar` + `PopNavItem` | [`pop.dart`](../../app/lib/core/ui/pop.dart) | Barra flotante de 4 pestañas con la palabra siempre visible; la elegida va rellena (tinta o rosa en oscuro) y con el icono lleno, las demás con el icono de contorno. |
+| `PopPill` y `PillRow` | [`controls.dart`](../../app/lib/core/ui/controls.dart) | Píldora de filtro o de opción, con marca ✓ al elegirla, contador y punto de color opcionales. Sustituye a los chips de Material en Explorar, Lugares, Mis rutas y el creador. |
+| `PopSearchField` | `controls.dart` | Buscador en forma de píldora con botón para borrar. |
+| `PopProgress` | `controls.dart` | Barra de progreso «x de y» con valor para el lector de pantalla. |
+| `FoldSection` | `controls.dart` | Tarjeta plegable (Lugares, Pasaporte) que anuncia si está abierta o cerrada. |
+| `EmptyNote` | `controls.dart` | Estado vacío con icono, título, explicación y una acción. |
+| `CityPill` | `controls.dart` | Ciudad elegida y botón para cambiarla. |
+| `TopicDot` y `SectionLabel` | `controls.dart` | Punto con el tinte de la temática y título de sección en mono. |
+| `RouteCard` y `RouteFactsLine` | [`route_card.dart`](../../app/lib/core/ui/route_card.dart) | Tarjeta de ruta comparable: temática y ciudad, título, frase, duración total, paradas, lugar de salida, progreso y botón de guardar. |
 
 ## 8. Sonido y háptica como parte del sistema
 

@@ -9,6 +9,7 @@ import '../../core/routing/custom_route.dart';
 import '../../core/routing/route_builder.dart';
 import '../../core/routing/route_plan.dart';
 import '../../core/services/location.dart';
+import '../../core/ui/controls.dart';
 import '../../core/ui/theme.dart';
 import '../route_overview/route_overview_page.dart';
 import '../route_player/tour_page.dart';
@@ -167,17 +168,19 @@ class _CreateRoutePageState extends State<CreateRoutePage> {
           spacing: 8,
           runSpacing: 8,
           children: [
-            FilterChip(
-              label: const Text('Sorpréndeme'),
+            PopPill(
+              label: 'Sorpréndeme',
               selected: _topics.isEmpty,
-              onSelected: (_) => setState(_topics.clear),
+              onTap: () => setState(_topics.clear),
             ),
             for (final t in topics)
-              FilterChip(
-                label: Text(t.name),
+              PopPill(
+                label: t.name,
+                dot: AppColors.tint(t.color),
                 selected: _topics.contains(t.id),
-                selectedColor: AppColors.tint(t.color),
-                onSelected: (on) => setState(() => on ? _topics.add(t.id) : _topics.remove(t.id)),
+                onTap: () => setState(
+                  () => _topics.contains(t.id) ? _topics.remove(t.id) : _topics.add(t.id),
+                ),
               ),
           ],
         ),
@@ -235,12 +238,17 @@ class _CreateRoutePageState extends State<CreateRoutePage> {
           children: [
             Align(
               alignment: Alignment.centerLeft,
-              child: SegmentedButton<Pace>(
-                segments: [
-                  for (final p in Pace.values) ButtonSegment(value: p, label: Text(p.label)),
+              child: Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final p in Pace.values)
+                    PopPill(
+                      label: p.label,
+                      selected: _pace == p,
+                      onTap: () => setState(() => _pace = p),
+                    ),
                 ],
-                selected: {_pace},
-                onSelectionChanged: (s) => setState(() => _pace = s.first),
               ),
             ),
             const SizedBox(height: 12),
@@ -271,12 +279,13 @@ class _CreateRoutePageState extends State<CreateRoutePage> {
 
   Widget _minutesChips({void Function(int)? onPick}) => Wrap(
     spacing: 8,
+    runSpacing: 8,
     children: [
       for (final m in const [45, 60, 90, 120])
-        ChoiceChip(
-          label: Text('$m min'),
+        PopPill(
+          label: '$m min',
           selected: (onPick == null ? _minutes : _proposal!.request.minutes) == m,
-          onSelected: (_) => onPick == null ? setState(() => _minutes = m) : onPick(m),
+          onTap: () => onPick == null ? setState(() => _minutes = m) : onPick(m),
         ),
     ],
   );

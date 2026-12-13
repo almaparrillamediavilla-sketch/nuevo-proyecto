@@ -1,11 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/app_state.dart';
-import '../../core/content/catalog.dart';
 import '../../core/content/models.dart';
 import '../../core/routing/route_plan.dart';
+import '../../core/ui/controls.dart';
 import '../../core/ui/cover.dart';
 import '../../core/ui/pop.dart';
+import '../../core/ui/route_card.dart';
 import '../../core/ui/seal.dart';
 import '../../core/ui/theme.dart';
 import '../route_overview/route_overview_page.dart';
@@ -24,12 +25,23 @@ class RouteDetailPage extends StatelessWidget {
     final entry = route.entry;
     final text = Theme.of(context).textTheme;
     final scheme = Theme.of(context).colorScheme;
+    final progress = state.progressOf(route);
+    final saved = state.isBookmarked(entry);
     return Scaffold(
       appBar: AppBar(
         title: Text(
           [entry.topic.name, ?state.catalog.cityOf(entry)?.name].join(' · ').toUpperCase(),
           style: monoLabel(size: 12, color: context.ink, weight: FontWeight.w700),
         ),
+        actions: [
+          IconButton(
+            tooltip: saved ? 'Quitar de guardadas' : 'Guardar ruta',
+            isSelected: saved,
+            icon: const Icon(Icons.bookmark_border),
+            selectedIcon: const Icon(Icons.bookmark),
+            onPressed: () => state.toggleBookmark(entry),
+          ),
+        ],
       ),
       body: CustomScrollView(
         slivers: [
@@ -42,14 +54,18 @@ class RouteDetailPage extends StatelessWidget {
                   child: Stack(
                     clipBehavior: Clip.none,
                     children: [
-                      Positioned.fill(
-                        child: RouteCover(entry: entry, kind: BlobKind.squircle, seed: 5),
-                      ),
-                      const Positioned(
-                        top: 8,
-                        right: 0,
-                        child: StatusSticker(RouteStatus.available, angle: 0.08),
-                      ),
+                      Positioned.fill(child: RouteCover(entry: entry)),
+                      if (progress.finished)
+                        const Positioned(
+                          top: 8,
+                          right: 0,
+                          child: Sticker(
+                            label: 'Terminada',
+                            color: AppColors.lima,
+                            icon: Icons.check,
+                            angle: 0.08,
+                          ),
+                        ),
                       Positioned(
                         left: 0,
                         bottom: 10,
@@ -77,6 +93,22 @@ class RouteDetailPage extends StatelessWidget {
                   ].join(' '),
                   style: text.bodyLarge,
                 ),
+                const SizedBox(height: 12),
+                RouteFactsLine(facts: state.factsOf(entry)),
+                if (progress.started) ...[
+                  const SizedBox(height: 16),
+                  PopProgress(value: progress.heard, total: progress.total),
+                  const SizedBox(height: 6),
+                  Text(
+                    progress.finished
+                        ? 'Has escuchado las ${progress.total} paradas.'
+                        : '${progress.heard} de ${progress.total} paradas escuchadas'
+                              '${progress.next == null ? '' : ' · sigue en ${progress.next!.title}'}. '
+                              'El recorrido vuelve a empezar por la presentación y puedes '
+                              'saltarte las paradas que ya oíste.',
+                    style: TextStyle(fontSize: 14, color: context.inkSoft),
+                  ),
+                ],
                 const SizedBox(height: 16),
                 if (entry.sensitive != null) ...[
                   _Notice(
@@ -132,7 +164,11 @@ class RouteDetailPage extends StatelessWidget {
                 Text('Paradas', style: text.titleLarge),
                 const SizedBox(height: 8),
                 for (final s in content.stops)
-                  _StopRow(stop: s, marked: state.points.containsKey(s.id)),
+                  _StopRow(
+                    stop: s,
+                    marked: state.points.containsKey(s.id),
+                    heard: state.stamps.containsKey(s.id),
+                  ),
                 const SizedBox(height: 8),
                 ListTile(
                   contentPadding: EdgeInsets.zero,
@@ -164,9 +200,9 @@ class RouteDetailPage extends StatelessWidget {
               ],
               Expanded(
                 child: FilledButton.icon(
-                  onPressed: () => _confirmStart(context),
+                  onPressed: () => startTour(context, route),
                   icon: const Icon(Icons.headphones),
-                  label: const Text('Empezar'),
+                  label: Text(progress.finished ? 'Repetir' : 'Empezar'),
                 ),
               ),
             ],
@@ -191,20 +227,21 @@ class RouteDetailPage extends StatelessWidget {
       listen: route.content.totalDuration,
       label: [route.entry.topic.name, ?state.catalog.cityOf(route.entry)?.name].join(' · '),
     );
-    if (go && context.mounted) await _confirmStart(context);
+    if (go && context.mounted) await startTour(context, route);
   }
+}
 
-  Future<void> _confirmStart(BuildContext context) async {
-    final go = await showModalBottomSheet<bool>(
-      context: context,
-      isScrollControlled: true,
-      builder: (context) => const _BeforeStartSheet(),
-    );
-    if (go != true || !context.mounted) return;
-    await Navigator.of(context)
-        .push(MaterialPageRoute<void>(builder: (_) => TourPage(route: route)));
-    if (context.mounted) await AppScope.of(context).refresh();
-  }
+/// Antes de empezar (o repetir) un recorrido, los consejos; después, el
+/// recorrido; al volver, los sellos nuevos.
+Future<void> startTour(BuildContext context, LoadedRoute route) async {
+  final go = await showModalBottomSheet<bool>(
+    context: context,
+    isScrollControlled: true,
+    builder: (context) => const _BeforeStartSheet(),
+  );
+  if (go != true || !context.mounted) return;
+  await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TourPage(route: route)));
+  if (context.mounted) await AppScope.of(context).refresh();
 }
 
 class _Notice extends StatelessWidget {
@@ -242,10 +279,13 @@ class _Notice extends StatelessWidget {
 }
 
 class _StopRow extends StatelessWidget {
-  const _StopRow({required this.stop, required this.marked});
+  const _StopRow({required this.stop, required this.marked, required this.heard});
 
   final StopContent stop;
   final bool marked;
+
+  /// Tiene sello: se escuchó entera.
+  final bool heard;
 
   @override
   Widget build(BuildContext context) {
@@ -276,6 +316,20 @@ class _StopRow extends StatelessWidget {
                   parts.join(' · '),
                   style: TextStyle(fontSize: 13, color: scheme.onSurfaceVariant),
                 ),
+                if (heard)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 4),
+                    child: Row(
+                      children: [
+                        Icon(Icons.approval, size: 14, color: scheme.primary),
+                        const SizedBox(width: 4),
+                        Text(
+                          'Escuchada: sello en el pasaporte',
+                          style: TextStyle(fontSize: 12, color: scheme.primary),
+                        ),
+                      ],
+                    ),
+                  ),
                 if (marked)
                   Padding(
                     padding: const EdgeInsets.only(top: 4),
