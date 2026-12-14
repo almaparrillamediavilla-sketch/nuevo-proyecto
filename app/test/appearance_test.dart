@@ -49,17 +49,34 @@ void main() {
     expect(Theme.of(tester.element(find.byType(AppShell))).colorScheme.surface, AppColors.ciruela);
   });
 
+  double ratio(Color a, Color b) {
+    final la = a.computeLuminance(), lb = b.computeLuminance();
+    return (math.max(la, lb) + 0.05) / (math.min(la, lb) + 0.05);
+  }
+
+  test('en claro, lo elegido y los botones no son negros y se leen (WCAG)', () {
+    final light = buildLightTheme().colorScheme;
+    expect(light.primaryContainer, AppColors.lila);
+    expect(light.primaryContainer, isNot(AppColors.tinta));
+    expect(ratio(light.onPrimaryContainer, light.primaryContainer), greaterThan(7));
+    // El borde de tinta separa el lila del blanco y del rosa (3:1 como mínimo).
+    final edge = chosenEdgeOf(light);
+    expect(ratio(edge, light.surfaceContainer), greaterThan(3));
+    expect(ratio(edge, light.surface), greaterThan(3));
+    final button = buildLightTheme().filledButtonTheme.style!;
+    expect(button.backgroundColor!.resolve({}), AppColors.lila);
+    expect(button.side!.resolve({})!.color, AppColors.tinta);
+  });
+
   test('contraste del modo oscuro (WCAG)', () {
     final dark = buildDarkTheme().colorScheme;
-    double ratio(Color a, Color b) {
-      final la = a.computeLuminance(), lb = b.computeLuminance();
-      return (math.max(la, lb) + 0.05) / (math.min(la, lb) + 0.05);
-    }
 
     expect(ratio(dark.onSurface, dark.surface), greaterThan(7));
     expect(ratio(dark.onSurfaceVariant, dark.surface), greaterThan(7));
     expect(ratio(dark.onSurface, dark.surfaceContainer), greaterThan(7));
     expect(ratio(dark.onSurfaceVariant, dark.surfaceContainer), greaterThan(4.5));
     expect(ratio(dark.onPrimary, dark.primary), greaterThan(7));
+    expect(ratio(dark.onPrimaryContainer, dark.primaryContainer), greaterThan(7));
+    expect(buildDarkTheme().filledButtonTheme.style!.side, isNull);
   });
 }

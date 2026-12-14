@@ -1,6 +1,6 @@
 # Dirección artística y sistema de diseño
 
-> Estado: **versión 2, «pop editorial»**, a partir de las dos referencias que enviaste el 5 de diciembre de 2026 (titulares grandes en minúscula, formas orgánicas, píldoras con contador y fondo de puntos; rosa pastel, mayúsculas condensadas, etiquetas monoespaciadas y pegatinas giradas). Se toma el estilo, no las marcas de las referencias. Sustituye a la versión 1 (cal, almagre y serifa) · Última actualización: 2026-12-13
+> Estado: **versión 2, «pop editorial»**, a partir de las dos referencias que enviaste el 5 de diciembre de 2026 (titulares grandes en minúscula, formas orgánicas, píldoras con contador y fondo de puntos; rosa pastel, mayúsculas condensadas, etiquetas monoespaciadas y pegatinas giradas). Se toma el estilo, no las marcas de las referencias. Sustituye a la versión 1 (cal, almagre y serifa) · Última actualización: 2026-12-14
 > Aplicada en la app 0.3.0 ([`theme.dart`](../../app/lib/core/ui/theme.dart) y [`pop.dart`](../../app/lib/core/ui/pop.dart)). Componentes de navegación y listas añadidos en la 0.10.0 (Fase A de UX, 2026-12-13).
 
 ## 1. Concepto: «una identidad, dos registros, un tinte por temática»
@@ -63,8 +63,10 @@ Explorar, Lugares, Mis rutas, Pasaporte, Ajustes, las fichas y el creador de rut
 | Tarjetas | `papel` `#FFFFFF` | `ciruelaPapel` `#2A1F28` | Tarjetas, barra inferior, píldoras sin elegir |
 | Texto y bordes | `tinta` `#111111` | `tintaClara` `#F8EEF4` | Texto, iconos y bordes de 1,5 px |
 | Secundario | `tintaSuave` `#4D3F49` | `tintaClaraSuave` `#D2BFCB` | Texto secundario |
-| Elegido y botón principal | Tinta con texto blanco | Rosa con texto en tinta | Botones, pestaña y píldora elegidas |
+| Elegido y botón principal | `lila` `#B9A6FF` con borde de tinta de 1,5 px y texto en tinta | Rosa con texto en tinta | Botones, pestaña y píldora elegidas, «Crear mi ruta» |
 | Error | `rojo` `#D13A40` | `rojoClaro` `#FF8F87` | Errores |
+
+En claro no hay botones negros (decidido el 14 de diciembre de 2026): lo elegido y los botones principales son lila con texto en tinta (9,0:1) y borde de tinta, porque el lila solo contrasta 2,1:1 con el blanco y 1,4:1 con el rosa; el borde de tinta (18,9:1 sobre blanco) marca el contorno. «Continuar donde lo dejaste» es una tarjeta blanca en claro y negra con puntos en oscuro. Siguen en tinta el texto, los iconos, los números de las paradas y la marca de las opciones elegidas.
 
 No cambian, porque son objetos de color encima del fondo: las pegatinas (tinte o blanco, con borde y texto en tinta), los dibujos de las temáticas, el contorno de las portadas y los sellos del pasaporte, que siguen en papel blanco con su nombre en tinta.
 
@@ -120,7 +122,7 @@ Añadidos en la 0.10.0 para la Fase A de UX. Todos usan los colores del tema (fu
 
 | Componente | Archivo | Uso |
 |---|---|---|
-| `PopNavBar` + `PopNavItem` | [`pop.dart`](../../app/lib/core/ui/pop.dart) | Barra flotante de 4 pestañas con la palabra siempre visible; la elegida va rellena (tinta o rosa en oscuro) y con el icono lleno, las demás con el icono de contorno. |
+| `PopNavBar` + `PopNavItem` | [`pop.dart`](../../app/lib/core/ui/pop.dart) | Barra flotante de 4 pestañas con la palabra siempre visible; la elegida va rellena (lila con borde de tinta, o rosa en oscuro) y con el icono lleno, las demás con el icono de contorno. |
 | `PopPill` y `PillRow` | [`controls.dart`](../../app/lib/core/ui/controls.dart) | Píldora de filtro o de opción, con marca ✓ al elegirla, contador y punto de color opcionales. Sustituye a los chips de Material en Explorar, Lugares, Mis rutas y el creador. |
 | `PopSearchField` | `controls.dart` | Buscador en forma de píldora con botón para borrar. |
 | `PopProgress` | `controls.dart` | Barra de progreso «x de y» con valor para el lector de pantalla. |

@@ -417,6 +417,10 @@ class _NavItem extends StatelessWidget {
           decoration: BoxDecoration(
             color: selected ? context.chosen : Colors.transparent,
             borderRadius: BorderRadius.circular(999),
+            border: Border.all(
+              color: selected ? context.chosenEdge : Colors.transparent,
+              width: 1.5,
+            ),
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,

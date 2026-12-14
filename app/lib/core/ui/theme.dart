@@ -92,6 +92,10 @@ ThemeData buildLightTheme() {
     seedColor: AppColors.lila,
     primary: AppColors.tinta,
     onPrimary: AppColors.papel,
+    // Lo elegido y los botones principales: lila con borde y texto en tinta,
+    // nunca negro sobre el rosa.
+    primaryContainer: AppColors.lila,
+    onPrimaryContainer: AppColors.tinta,
     secondary: AppColors.lila,
     onSecondary: AppColors.tinta,
     surface: AppColors.rosa,
@@ -120,6 +124,8 @@ ThemeData buildDarkTheme() {
     brightness: Brightness.dark,
     primary: AppColors.rosa,
     onPrimary: AppColors.tinta,
+    primaryContainer: AppColors.rosa,
+    onPrimaryContainer: AppColors.tinta,
     secondary: AppColors.lila,
     onSecondary: AppColors.tinta,
     surface: AppColors.ciruela,
@@ -163,10 +169,19 @@ extension PopColors on BuildContext {
   /// Tinta de los textos secundarios.
   Color get inkSoft => Theme.of(this).colorScheme.onSurfaceVariant;
 
-  /// Fondo de lo elegido (tinta en claro, rosa en oscuro) y su texto.
-  Color get chosen => Theme.of(this).colorScheme.primary;
-  Color get onChosen => Theme.of(this).colorScheme.onPrimary;
+  /// Fondo de lo elegido y de los botones principales (lila en claro, rosa
+  /// en oscuro) y su texto, en tinta en los dos.
+  Color get chosen => Theme.of(this).colorScheme.primaryContainer;
+  Color get onChosen => Theme.of(this).colorScheme.onPrimaryContainer;
+
+  /// Borde de lo elegido: tinta en claro, porque el lila se distingue poco
+  /// del blanco y del rosa; en oscuro, el mismo rosa.
+  Color get chosenEdge => chosenEdgeOf(Theme.of(this).colorScheme);
 }
+
+/// Borde de lo elegido para un esquema de color (ver [PopColors.chosenEdge]).
+Color chosenEdgeOf(ColorScheme scheme) =>
+    scheme.brightness == Brightness.light ? scheme.onSurface : scheme.primaryContainer;
 
 ThemeData buildTourTheme() {
   const scheme = ColorScheme.dark(
@@ -235,6 +250,8 @@ ThemeData _base(ColorScheme scheme) {
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
+        backgroundColor: scheme.primaryContainer,
+        foregroundColor: scheme.onPrimaryContainer,
         minimumSize: const Size(64, 56),
         shape: const StadiumBorder(),
         textStyle: const TextStyle(
@@ -242,7 +259,7 @@ ThemeData _base(ColorScheme scheme) {
           fontWeight: FontWeight.w800,
           fontSize: 16,
         ),
-      ),
+      ).copyWith(side: _chosenSide(scheme)),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
@@ -285,6 +302,20 @@ ThemeData _base(ColorScheme scheme) {
     ),
   );
 }
+
+/// Borde de los botones principales: en claro, tinta (o tinta tenue si el
+/// botón está desactivado); en oscuro y en el recorrido, ninguno.
+WidgetStateProperty<BorderSide?>? _chosenSide(ColorScheme scheme) =>
+    scheme.brightness == Brightness.light
+    ? WidgetStateProperty.resolveWith(
+        (states) => BorderSide(
+          color: states.contains(WidgetState.disabled)
+              ? scheme.onSurface.withValues(alpha: 0.25)
+              : chosenEdgeOf(scheme),
+          width: 1.5,
+        ),
+      )
+    : null;
 
 /// Duración en formato «3:00».
 String formatClock(Duration d) {

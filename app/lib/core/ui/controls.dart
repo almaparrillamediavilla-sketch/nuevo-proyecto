@@ -34,6 +34,11 @@ class PopPill extends StatelessWidget {
   Widget build(BuildContext context) {
     final fg = selected ? context.onChosen : context.ink;
     final bg = selected ? context.chosen : context.card;
+    // El contador: en claro, sin negro (blanco sobre lo elegido, rosa sobre
+    // el blanco); en oscuro, invertido como siempre.
+    final light = Theme.of(context).brightness == Brightness.light;
+    final bubble = light ? (selected ? context.card : Theme.of(context).colorScheme.surface) : fg;
+    final onBubble = light ? context.ink : bg;
     return Semantics(
       button: true,
       selected: selected,
@@ -58,7 +63,10 @@ class PopPill extends StatelessWidget {
           decoration: BoxDecoration(
             color: bg,
             borderRadius: BorderRadius.circular(999),
-            border: Border.all(color: selected ? bg : context.ink.withValues(alpha: 0.25)),
+            border: Border.all(
+              color: selected ? context.chosenEdge : context.ink.withValues(alpha: 0.25),
+              width: 1.5,
+            ),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -77,10 +85,13 @@ class PopPill extends StatelessWidget {
                   constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
                   alignment: Alignment.center,
                   padding: const EdgeInsets.symmetric(horizontal: 8),
-                  decoration: BoxDecoration(color: fg, borderRadius: BorderRadius.circular(999)),
+                  decoration: BoxDecoration(
+                    color: bubble,
+                    borderRadius: BorderRadius.circular(999),
+                  ),
                   child: Text(
                     '$count',
-                    style: monoLabel(size: 12, weight: FontWeight.w700, color: bg),
+                    style: monoLabel(size: 12, weight: FontWeight.w700, color: onBubble),
                   ),
                 ),
               ],

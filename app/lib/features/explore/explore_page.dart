@@ -354,8 +354,8 @@ void openRoute(BuildContext context, RouteEntry entry) {
   );
 }
 
-/// La ruta empezada más reciente, con su siguiente parada. Negro con puntos,
-/// como el modo recorrido.
+/// La ruta empezada más reciente, con su siguiente parada. En oscuro, negro
+/// con puntos, como el modo recorrido; en claro, tarjeta blanca, sin negro.
 class _ResumeCard extends StatelessWidget {
   const _ResumeCard({required this.route, required this.city});
 
@@ -365,56 +365,55 @@ class _ResumeCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = AppScope.of(context).progressOf(route);
+    final light = Theme.of(context).brightness == Brightness.light;
+    final ink = light ? context.ink : AppColors.claro;
+    final soft = light ? context.inkSoft : AppColors.claroTenue;
+    final content = Padding(
+      padding: const EdgeInsets.fromLTRB(18, 16, 18, 18),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'CONTINUAR DONDE LO DEJASTE',
+            style: monoLabel(color: light ? soft : AppColors.acento, weight: FontWeight.w700),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            route.entry.title,
+            style: TextStyle(fontWeight: FontWeight.w800, fontSize: 20, height: 1.15, color: ink),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            '$city · ${p.heard} de ${p.total} paradas'
+            '${p.next == null ? '' : ' · sigue en ${p.next!.title}'}',
+            style: TextStyle(fontSize: 14, color: soft),
+          ),
+          const SizedBox(height: 12),
+          PopProgress(
+            value: p.heard,
+            total: p.total,
+            fill: AppColors.acento,
+            track: light ? Theme.of(context).colorScheme.surface : AppColors.nocheAlta,
+            ink: ink,
+          ),
+          const SizedBox(height: 14),
+          FilledButton.icon(
+            style: light
+                ? null
+                : FilledButton.styleFrom(
+                    backgroundColor: AppColors.claro,
+                    foregroundColor: AppColors.noche,
+                  ),
+            onPressed: () => openRoute(context, route.entry),
+            icon: const Icon(Icons.play_arrow),
+            label: const Text('Continuar'),
+          ),
+        ],
+      ),
+    );
     return ClipRRect(
       borderRadius: BorderRadius.circular(28),
-      child: DotGrid(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(18, 16, 18, 18),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'CONTINUAR DONDE LO DEJASTE',
-                style: monoLabel(color: AppColors.acento, weight: FontWeight.w700),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                route.entry.title,
-                style: const TextStyle(
-                  fontWeight: FontWeight.w800,
-                  fontSize: 20,
-                  height: 1.15,
-                  color: AppColors.claro,
-                ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                '$city · ${p.heard} de ${p.total} paradas'
-                '${p.next == null ? '' : ' · sigue en ${p.next!.title}'}',
-                style: const TextStyle(fontSize: 14, color: AppColors.claroTenue),
-              ),
-              const SizedBox(height: 12),
-              PopProgress(
-                value: p.heard,
-                total: p.total,
-                fill: AppColors.acento,
-                track: AppColors.nocheAlta,
-                ink: AppColors.claro,
-              ),
-              const SizedBox(height: 14),
-              FilledButton.icon(
-                style: FilledButton.styleFrom(
-                  backgroundColor: AppColors.claro,
-                  foregroundColor: AppColors.noche,
-                ),
-                onPressed: () => openRoute(context, route.entry),
-                icon: const Icon(Icons.play_arrow),
-                label: const Text('Continuar'),
-              ),
-            ],
-          ),
-        ),
-      ),
+      child: light ? ColoredBox(color: context.card, child: content) : DotGrid(child: content),
     );
   }
 }
@@ -428,7 +427,10 @@ class _CreateCard extends StatelessWidget {
     final fg = context.onChosen;
     return Material(
       color: context.chosen,
-      borderRadius: BorderRadius.circular(28),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(28),
+        side: BorderSide(color: context.chosenEdge, width: 1.5),
+      ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: () =>
