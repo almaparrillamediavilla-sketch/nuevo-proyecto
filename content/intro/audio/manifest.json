@@ -1,0 +1,230 @@
+{
+ "voices": [
+  {
+   "provider": "ElevenLabs",
+   "model": "eleven_v4",
+   "role": "Narrador",
+   "name": "Mario - Warm and Deep Storyteller",
+   "voice_id": "8lbMAldPdNgaVy6tKwSs"
+  }
+ ],
+ "flow": "FrwvZgad6yupE4K8aaBC",
+ "generated": "2026-12-17",
+ "plan": "Creator (de pago)",
+ "credit": "Voz, música y efectos generados con ElevenLabs (elevenlabs.io)",
+ "mixer": "tools/audio/escena/intro.py (plan: tools/audio/escena/planes/intro.json)",
+ "voice_take": {
+  "session": "dZAbmfgr8ynu8HbcNXk5",
+  "generation": "QkylItP0TBa3AirQX8j7",
+  "credits": 328,
+  "note": "una de dos tomas (656 créditos las dos); la otra, clDQDYPmA0EYapxZjFtv, no se usa"
+ },
+ "sound": [
+  {
+   "piece": "Ambiente · día en el casco antiguo (20 s, en bucle)",
+   "id": "ulgur9l30iE38Atms6kw",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "el de las rutas de día, reutilizado"
+  },
+  {
+   "piece": "Música · asombro luminoso (60 s)",
+   "id": "wz2K4XyOKfFDoF8vBGoJ",
+   "model": "eleven_music_v2_5",
+   "credits": 0,
+   "note": "la de angel-custodio y las rutas de capas, reutilizada"
+  },
+  {
+   "piece": "Efecto · campanada lejana",
+   "id": "Psy4CF0ch93713s1J9Yk",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "el de ciudad-1236, reutilizado"
+  },
+  {
+   "piece": "Efecto · brillo",
+   "id": "nIZHV4P4AjwzfS94irty",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "el de guardianes-del-puente, reutilizado"
+  },
+  {
+   "piece": "Efecto · libro viejo que se abre",
+   "id": "K73Zlz0duDrn41Tdtlco",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "el de lo-que-ya-no-esta, reutilizado"
+  },
+  {
+   "piece": "Efecto · sello de goma sobre papel",
+   "id": "DglfzCj9c48zzmK4qHhY",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 8,
+   "note": "una de cuatro variantes (8 créditos las cuatro, según el saldo: 664 la intro entera), recortada al primer golpe"
+  }
+ ],
+ "mix": "voz a -19 LUFS (la primera escena, dicha en voz baja, +4 dB), ambiente y música atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+ "intro": {
+  "file": "intro.mp3",
+  "duration": 55.667,
+  "scenes": [
+   {
+    "id": "escucha",
+    "start": 0.0,
+    "speech": [
+     2.48,
+     7.92
+    ],
+    "text": "Escucha… Esa calle por la que pasas cada día… guarda historias que nadie te ha contado."
+   },
+   {
+    "id": "camina",
+    "start": 8.251,
+    "speech": [
+     9.56,
+     15.669
+    ],
+    "text": "Ponte los auriculares, guarda el móvil y camina. Cuando llegas al sitio, la historia empieza sola."
+   },
+   {
+    "id": "historias",
+    "start": 15.67,
+    "speech": [
+     17.16,
+     23.885
+    ],
+    "text": "Nada de fechas de memoria. Escenas, voces, sonido… como un pódcast que suena justo donde estás."
+   },
+   {
+    "id": "rincon",
+    "start": 23.886,
+    "speech": [
+     25.2,
+     32.474
+    ],
+    "text": "Un mismo rincón esconde leyendas, amores, oficios… y misiones para ir en familia. Tú eliges cuál escuchar."
+   },
+   {
+    "id": "verdad",
+    "start": 32.475,
+    "speech": [
+     33.58,
+     39.804
+    ],
+    "text": "Y siempre sabrás qué es verdad: lo documentado, la leyenda y lo inventado llevan cada uno su sello."
+   },
+   {
+    "id": "ritmo",
+    "start": 39.805,
+    "speech": [
+     41.0,
+     45.983
+    ],
+    "text": "Sin horarios, sin grupos, sin conexión. A tu ritmo, con el tiempo que tengas."
+   },
+   {
+    "id": "sello",
+    "start": 45.984,
+    "speech": [
+     47.189,
+     51.44
+    ],
+    "text": "Cada parada que vivas, un sello más en tu pasaporte… ¿Empezamos?"
+   }
+  ],
+  "cues": [
+   {
+    "id": "historias",
+    "at": 6.16
+   },
+   {
+    "id": "auriculares",
+    "at": 10.04
+   },
+   {
+    "id": "camina",
+    "at": 11.96
+   },
+   {
+    "id": "llegas",
+    "at": 13.16
+   },
+   {
+    "id": "empieza",
+    "at": 14.72
+   },
+   {
+    "id": "escenas",
+    "at": 18.84
+   },
+   {
+    "id": "voces",
+    "at": 19.76
+   },
+   {
+    "id": "sonido",
+    "at": 20.56
+   },
+   {
+    "id": "leyendas",
+    "at": 26.4
+   },
+   {
+    "id": "amores",
+    "at": 27.4
+   },
+   {
+    "id": "oficios",
+    "at": 28.16
+   },
+   {
+    "id": "misiones",
+    "at": 29.2
+   },
+   {
+    "id": "eliges",
+    "at": 31.12
+   },
+   {
+    "id": "documentado",
+    "at": 35.7
+   },
+   {
+    "id": "leyenda",
+    "at": 36.74
+   },
+   {
+    "id": "inventado",
+    "at": 37.54
+   },
+   {
+    "id": "horarios",
+    "at": 41.12
+   },
+   {
+    "id": "grupos",
+    "at": 42.04
+   },
+   {
+    "id": "conexion",
+    "at": 42.92
+   },
+   {
+    "id": "ritmo",
+    "at": 44.12
+   },
+   {
+    "id": "tiempo",
+    "at": 44.92
+   },
+   {
+    "id": "pasaporte",
+    "at": 48.64
+   },
+   {
+    "id": "empezamos",
+    "at": 50.613
+   }
+  ]
+ }
+}

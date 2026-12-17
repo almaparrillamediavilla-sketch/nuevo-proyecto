@@ -7,7 +7,7 @@ import '../welcome/welcome_page.dart';
 import 'appearance_sheet.dart';
 
 /// Ajustes: apariencia, paradas que empiezan solas, volver a ver la
-/// bienvenida, créditos, versión y borrar los puntos marcados. Se abre con la rueda del Pasaporte.
+/// intro, créditos, versión y borrar los puntos marcados. Se abre con la rueda del Pasaporte.
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
 
@@ -55,9 +55,9 @@ class SettingsPage extends StatelessWidget {
             ),
           ),
           _SettingRow(
-            icon: Icons.waving_hand_outlined,
-            title: 'Ver la bienvenida',
-            subtitle: 'Qué es $appName y cómo se usa, en cinco pasos',
+            icon: Icons.headphones_outlined,
+            title: 'Ver la intro',
+            subtitle: 'Qué es $appName, en un minuto con voz y sonido',
             onTap: () => Navigator.of(context).push(
               MaterialPageRoute<void>(
                 fullscreenDialog: true,

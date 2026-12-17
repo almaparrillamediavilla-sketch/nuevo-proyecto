@@ -3,6 +3,7 @@
 //   SCREENSHOTS_DIR=/ruta flutter test test/screenshots_test.dart
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/rendering.dart';
@@ -13,9 +14,11 @@ import 'package:ruta_app/app.dart';
 import 'package:ruta_app/core/app_state.dart';
 import 'package:ruta_app/core/content/catalog.dart';
 import 'package:ruta_app/core/content/content_repository.dart';
+import 'package:ruta_app/core/content/intro.dart';
 import 'package:ruta_app/core/content/photos.dart';
 import 'package:ruta_app/core/content/places.dart';
 import 'package:ruta_app/core/routing/route_builder.dart';
+import 'package:ruta_app/core/services/intro_player.dart';
 import 'package:ruta_app/core/services/location.dart';
 import 'package:ruta_app/core/services/storage.dart';
 import 'package:ruta_app/core/ui/controls.dart';
@@ -455,28 +458,48 @@ void main() {
     await shot(tester, '02b-ficha-paradas');
   }, skip: _dir == null);
 
-  testWidgets('bienvenida', (tester) async {
-    for (final (dark, tag) in [(false, ''), (true, '-oscuro')]) {
-      phone(tester);
-      final state = await appState();
-      await tester.pumpWidget(frame(state, WelcomePage(onDone: () {}), dark: dark));
-      Future<void> wait(int ms) async {
-        for (var t = 0; t < ms; t += 50) {
-          await tester.pump(const Duration(milliseconds: 50));
-        }
+  testWidgets('intro', (tester) async {
+    // Sin audio en las pruebas: la intro lleva el tiempo ella misma.
+    makeIntroPlayer = SilentIntroPlayer.new;
+    addTearDown(() => makeIntroPlayer = JustAudioIntroPlayer.new);
+    phone(tester);
+    final state = await appState();
+    await tester.pumpWidget(frame(state, WelcomePage(onDone: () {})));
+    final timeline = IntroTimeline.parse(File(IntroTimeline.manifest).readAsStringSync());
+    var now = 0.0;
+    Future<void> wait(double seconds) async {
+      for (var t = 0.0; t < seconds; t += 0.05) {
+        await tester.pump(const Duration(milliseconds: 50));
+        now += 0.05;
       }
-
-      for (var i = 0; i < WelcomePage.pages; i++) {
-        // Al final de la animación de cada página.
-        await wait(7000);
-        await shot(tester, '18-bienvenida-${i + 1}$tag');
-        if (i < WelcomePage.pages - 1) {
-          await tester.tap(find.text('Siguiente'));
-          await wait(600);
-        }
-      }
-      await tester.pumpWidget(const SizedBox());
     }
+
+    await wait(1.5);
+    await shot(tester, '18-intro-0-portada');
+    await tester.tap(find.text('Escuchar la intro'));
+    await tester.pump();
+    now = 0;
+    // Como suena con audio: sin subtítulos.
+    await tester.tap(find.byTooltip('Quitar los subtítulos'));
+    for (final (i, scene) in timeline.scenes.indexed) {
+      if (i > 0) {
+        await tester.tap(find.text('Siguiente'));
+        await tester.pump();
+        now = scene.start + 0.02;
+      }
+      // Cuando el narrador termina: todo lo de la escena ya ha salido.
+      final end = math.min(scene.speech.$2 + 0.4, timeline.sceneEnd(i) - 0.4);
+      await wait(end - now);
+      await shot(tester, '18-intro-${i + 1}-${scene.id}');
+      if (scene.id == 'verdad') {
+        await tester.tap(find.byTooltip('Poner subtítulos'));
+        await tester.pump();
+        await shot(tester, '18-intro-${i + 1}-${scene.id}-subtitulos');
+        await tester.tap(find.byTooltip('Quitar los subtítulos'));
+        await tester.pump();
+      }
+    }
+    await tester.pumpWidget(const SizedBox());
   }, skip: _dir == null);
 
   testWidgets('antes de empezar: permiso de ubicación', (tester) async {

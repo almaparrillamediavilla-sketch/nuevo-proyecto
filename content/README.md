@@ -6,6 +6,7 @@ Todo lo que cuenta la app está aquí, como texto versionado (ADR-010). La app n
 content/
 ├── catalog.json            temáticas comunes y lista de ciudades
 ├── photos/                 portadas: photos.json y las fotos
+├── intro/audio/            la intro de la primera vez: intro.mp3 y manifest.json (escenas y tiempos)
 └── cities/
     └── <ciudad>/
         ├── city.json       rutas de la ciudad y su estado

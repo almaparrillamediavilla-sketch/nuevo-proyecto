@@ -31,7 +31,7 @@ abstract interface class AppStorage {
   Future<bool?> loadAutoStart();
   Future<void> saveAutoStart(bool value);
 
-  /// Si ya se ha visto la bienvenida de la primera vez.
+  /// Si ya se ha visto la intro de la primera vez.
   Future<bool> loadWelcomeSeen();
   Future<void> saveWelcomeSeen();
 }
@@ -136,7 +136,7 @@ class MemoryStorage implements AppStorage {
   String? theme;
   bool? autoStart;
 
-  /// Las pruebas empiezan con la bienvenida ya vista; las de la bienvenida
+  /// Las pruebas empiezan con la intro ya vista; las de la intro
   /// lo ponen a false.
   bool welcomeSeen = true;
 

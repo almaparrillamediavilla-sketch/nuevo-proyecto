@@ -1,736 +1,771 @@
+import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart' show ValueListenable;
+import 'package:flutter/scheduler.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app.dart' show appName;
 import '../../core/app_state.dart';
 import '../../core/content/catalog.dart';
+import '../../core/content/intro.dart';
 import '../../core/content/models.dart';
+import '../../core/services/intro_player.dart';
+import '../../core/ui/controls.dart';
 import '../../core/ui/motion.dart';
 import '../../core/ui/pop.dart';
 import '../../core/ui/seal.dart';
 import '../../core/ui/stamp.dart';
 import '../../core/ui/theme.dart';
 
-/// Bienvenida de la primera vez, como un pequeño tutorial: qué es la app, en
-/// qué se distingue de otras formas de conocer una ciudad (sin nombrar a
-/// nadie), cómo funciona una ruta, qué hay en cada pestaña y el pasaporte.
-/// Se puede saltar en cualquier momento y volver a ver desde Ajustes.
+/// La intro de la primera vez: un minuto narrado, como las rutas, con voz,
+/// ambiente de calle, música y efectos. Cuenta para qué sirve la app y en qué
+/// se distingue (historias y no fechas, qué es verdad, a tu ritmo) con muy
+/// poca letra: cada escena, unas palabras grandes y una animación que va al
+/// ritmo de lo que dice el narrador.
 ///
-/// Cada página tiene una animación que se reproduce una vez al llegar a ella
-/// y cuenta lo mismo que el texto: capas que se superponen, sellos de
-/// verdad, un paseo que llega a su sitio, las pestañas y los sellos del
-/// pasaporte.
+/// Empieza en una portada que pide ponerse los auriculares; el audio no
+/// suena hasta que se pulsa. Se puede ver sin sonido (con subtítulos),
+/// pasar de escena tocando la pantalla, saltar y volver a ver desde Ajustes.
+/// Con «quitar animaciones», cada cosa aparece en su momento, sin moverse.
 class WelcomePage extends StatefulWidget {
   const WelcomePage({super.key, required this.onDone});
 
   /// Al saltarla o terminarla.
   final VoidCallback onDone;
 
-  static const pages = 5;
-
   @override
   State<WelcomePage> createState() => _WelcomePageState();
 }
 
-class _WelcomePageState extends State<WelcomePage> {
-  final _pages = PageController();
-  int _page = 0;
+/// Lo que se ve en cada escena de la grabación: unas palabras grandes, una
+/// línea corta y la animación.
+class _SceneLook {
+  const _SceneLook(this.headline, this.line, this.art);
+
+  final String headline;
+  final String? Function(AppState state) line;
+  final Widget Function(_Beat beat, AppState state) art;
+}
+
+final _looks = <String, _SceneLook>{
+  'escucha': _SceneLook(
+    'Escucha',
+    (_) => 'Las calles tienen historias',
+    (beat, _) => _StreetArt(beat: beat),
+  ),
+  'camina': _SceneLook(
+    'Guarda el móvil y camina',
+    (_) => 'Al llegar, la historia empieza sola',
+    (beat, _) => _WalkArt(beat: beat),
+  ),
+  'historias': _SceneLook(
+    'Historias, no fechas',
+    (_) => 'Como un pódcast, donde estás',
+    (beat, _) => _PodcastArt(beat: beat),
+  ),
+  'rincon': _SceneLook(
+    'Un rincón, muchas historias',
+    (_) => 'Tú eliges cuál',
+    (beat, state) => _LayersArt(beat: beat, topics: state.catalog.topics),
+  ),
+  'verdad': _SceneLook(
+    'Sabes qué es verdad',
+    (_) => 'Cada historia lleva su sello',
+    (beat, _) => _SealsArt(beat: beat),
+  ),
+  'ritmo': _SceneLook(
+    'A tu ritmo',
+    (_) => 'Con el tiempo que tengas',
+    (beat, _) => _FreeArt(beat: beat),
+  ),
+  'sello': _SceneLook('¿Empezamos?', (state) {
+    final city = state.city;
+    final routes = state.playableRoutes.length;
+    if (city == null || routes == 0) return 'Cada parada, un sello';
+    return '${routes == 1 ? 'Una ruta' : '$routes rutas'} en ${city.name}';
+  }, (beat, state) => _PassportArt(beat: beat, state: state)),
+};
+
+/// Si no se puede leer la grabación: las mismas escenas, en silencio, unos
+/// segundos cada una.
+final _silentTimeline = IntroTimeline(
+  audio: '',
+  duration: 6.0 * _looks.length,
+  scenes: [
+    for (final (i, id) in _looks.keys.indexed)
+      IntroScene(id: id, start: 6.0 * i, speech: (6.0 * i, 6.0 * i), text: ''),
+  ],
+  cues: const {},
+);
+
+/// La intro va en oscuro, como el modo recorrido, con los botones en lila.
+final ThemeData _theme = () {
+  final base = buildTourTheme();
+  return base.copyWith(
+    colorScheme: base.colorScheme.copyWith(
+      primaryContainer: AppColors.acento,
+      onPrimaryContainer: AppColors.noche,
+    ),
+    filledButtonTheme: FilledButtonThemeData(
+      style: base.filledButtonTheme.style?.copyWith(
+        backgroundColor: const WidgetStatePropertyAll(AppColors.acento),
+        foregroundColor: const WidgetStatePropertyAll(AppColors.noche),
+      ),
+    ),
+  );
+}();
+
+class _WelcomePageState extends State<WelcomePage>
+    with SingleTickerProviderStateMixin, WidgetsBindingObserver {
+  final IntroPlayer _player = makeIntroPlayer();
+  late final Ticker _ticker = createTicker(_tick);
+
+  /// Segundo de la intro que se está viendo.
+  final _time = ValueNotifier<double>(0);
+
+  late final Future<bool> _ready = _prepare();
+  IntroTimeline _timeline = _silentTimeline;
+  bool _started = false;
+  bool _running = false;
+  bool _suspended = false;
+  bool _done = false;
+  bool _audio = false;
+  bool _muted = false;
+  bool? _captionsChoice;
+  int _scene = 0;
+  Duration _lastTick = Duration.zero;
+
+  /// Tras saltar de escena, adónde va el audio, hasta que llega.
+  double? _seekTo;
+  double _seekWait = 0;
+
+  bool get _captions => _captionsChoice ?? (_muted || !_audio);
 
   @override
-  void dispose() {
-    _pages.dispose();
-    super.dispose();
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    unawaited(_ready);
+  }
+
+  /// Lee la grabación y deja el audio cargado mientras se ve la portada.
+  Future<bool> _prepare() async {
+    final timeline = await IntroTimeline.load(rootBundle);
+    if (timeline == null) return false;
+    if (mounted) setState(() => _timeline = timeline);
+    return _player.load(timeline.audio);
+  }
+
+  Future<void> _start({required bool sound}) async {
+    if (_started) return;
+    final audio = await _ready;
+    if (!mounted || _started) return;
+    setState(() {
+      _started = true;
+      _audio = audio;
+      _muted = !sound;
+    });
+    if (audio) {
+      _player.setMuted(!sound);
+      _player.play();
+    }
+    _running = true;
+    _lastTick = Duration.zero;
+    _ticker.start();
+  }
+
+  void _tick(Duration elapsed) {
+    final dt = (elapsed - _lastTick).inMicroseconds / 1e6;
+    _lastTick = elapsed;
+    if (!_running) return;
+    var t = _time.value + dt;
+    final heard = _audio ? _player.position : null;
+    if (heard != null) {
+      final at = heard.inMicroseconds / 1e6;
+      final target = _seekTo;
+      _seekWait += dt;
+      if (target == null || (at - target).abs() < 0.4 || _seekWait > 1.5) {
+        _seekTo = null;
+        t = at;
+      }
+    }
+    // El audio puede quedarse a unas centésimas del final.
+    if (t >= _timeline.duration - 0.25) {
+      t = _timeline.duration;
+      _running = false;
+      _ticker.stop();
+    }
+    _time.value = t;
+    final scene = _timeline.sceneAt(t);
+    if (scene != _scene) setState(() => _scene = scene);
+  }
+
+  void _goTo(int i) {
+    final target = _timeline.scenes[i].start + 0.02;
+    if (_audio) {
+      _player.seek(Duration(microseconds: (target * 1e6).round()));
+      _seekTo = target;
+      _seekWait = 0;
+    }
+    _time.value = target;
+    setState(() => _scene = i);
   }
 
   void _next() {
-    if (_page == WelcomePage.pages - 1) {
-      widget.onDone();
-      return;
-    }
-    if (Motion.reduced(context)) {
-      _pages.jumpToPage(_page + 1);
-    } else {
-      _pages.nextPage(duration: const Duration(milliseconds: 380), curve: Curves.easeOutCubic);
+    if (_scene + 1 < _timeline.scenes.length) _goTo(_scene + 1);
+  }
+
+  void _finish() {
+    if (_done) return;
+    _done = true;
+    _running = false;
+    _player.pause();
+    widget.onDone();
+  }
+
+  void _toggleMute() {
+    setState(() => _muted = !_muted);
+    _player.setMuted(_muted);
+  }
+
+  void _toggleCaptions() => setState(() => _captionsChoice = !_captions);
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused || state == AppLifecycleState.hidden) {
+      if (!_running) return;
+      _running = false;
+      _suspended = true;
+      _player.pause();
+    } else if (state == AppLifecycleState.resumed && _suspended && !_done) {
+      _suspended = false;
+      _running = true;
+      if (_audio) _player.play();
     }
   }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _ticker.dispose();
+    _time.dispose();
+    unawaited(_player.dispose());
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final reduced = Motion.reduced(context);
+    return Theme(
+      data: _theme,
+      child: AnnotatedRegion(
+        value: statusBarFor(Brightness.dark),
+        child: Scaffold(
+          body: SafeArea(
+            child: AnimatedSwitcher(
+              duration: reduced ? Duration.zero : const Duration(milliseconds: 450),
+              child: _started
+                  ? _Scenes(
+                      key: const ValueKey('scenes'),
+                      timeline: _timeline,
+                      scene: _scene,
+                      time: _time,
+                      audio: _audio,
+                      muted: _muted,
+                      captions: _captions,
+                      onNext: _next,
+                      onFinish: _finish,
+                      onMute: _toggleMute,
+                      onCaptions: _toggleCaptions,
+                    )
+                  : _Cover(
+                      key: const ValueKey('cover'),
+                      onListen: () => _start(sound: true),
+                      onSilent: () => _start(sound: false),
+                      onSkip: _finish,
+                    ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Portada: el nombre, los auriculares y la invitación a escuchar.
+class _Cover extends StatelessWidget {
+  const _Cover({super.key, required this.onListen, required this.onSilent, required this.onSkip});
+
+  final VoidCallback onListen;
+  final VoidCallback onSilent;
+  final VoidCallback onSkip;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    return Column(
+      children: [
+        Align(
+          alignment: Alignment.centerRight,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(8, 8, 8, 0),
+            child: TextButton(
+              onPressed: onSkip,
+              style: TextButton.styleFrom(foregroundColor: context.ink),
+              child: const Text('Saltar'),
+            ),
+          ),
+        ),
+        Expanded(
+          child: Center(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.symmetric(horizontal: 24),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  ExcludeSemantics(
+                    child: PulseRings(
+                      color: AppColors.acento,
+                      radius: 92,
+                      child: Container(
+                        width: 104,
+                        height: 104,
+                        decoration: BoxDecoration(
+                          color: AppColors.acento,
+                          shape: BoxShape.circle,
+                          border: Border.all(color: AppColors.claro, width: 1.5),
+                        ),
+                        child: const Icon(Icons.headphones, size: 52, color: AppColors.noche),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 20),
+                  Semantics(
+                    header: true,
+                    child: StampIn(
+                      delay: const Duration(milliseconds: 250),
+                      child: MediaQuery.withClampedTextScaling(
+                        maxScaleFactor: 1.3,
+                        child: Text(appName.toUpperCase(), style: posterStyle(68)),
+                      ),
+                    ),
+                  ),
+                  Text('ANDA, MIRA, ESCUCHA', style: monoLabel(size: 13, color: context.inkSoft)),
+                  const SizedBox(height: 32),
+                  Text(
+                    'Ponte los auriculares',
+                    style: text.titleLarge,
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    'Un minuto, con voz y sonido.',
+                    style: text.bodyLarge?.copyWith(color: context.inkSoft),
+                    textAlign: TextAlign.center,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(24, 8, 24, 12),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              FilledButton.icon(
+                onPressed: onListen,
+                icon: const Icon(Icons.play_arrow_rounded),
+                label: const Text('Escuchar la intro'),
+              ),
+              const SizedBox(height: 4),
+              TextButton(
+                onPressed: onSilent,
+                style: TextButton.styleFrom(foregroundColor: context.ink),
+                child: const Text('Verla sin sonido'),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Las escenas: avance arriba, la animación, las palabras grandes, los
+/// subtítulos si están puestos y el botón para seguir.
+class _Scenes extends StatelessWidget {
+  const _Scenes({
+    super.key,
+    required this.timeline,
+    required this.scene,
+    required this.time,
+    required this.audio,
+    required this.muted,
+    required this.captions,
+    required this.onNext,
+    required this.onFinish,
+    required this.onMute,
+    required this.onCaptions,
+  });
+
+  final IntroTimeline timeline;
+  final int scene;
+  final ValueListenable<double> time;
+  final bool audio;
+  final bool muted;
+  final bool captions;
+  final VoidCallback onNext;
+  final VoidCallback onFinish;
+  final VoidCallback onMute;
+  final VoidCallback onCaptions;
 
   @override
   Widget build(BuildContext context) {
     final state = AppScope.of(context);
-    final last = _page == WelcomePage.pages - 1;
-    final pages = <Widget>[
-      _HelloPage(state: state, play: _page == 0),
-      _WhyPage(play: _page == 1),
-      _WalkPage(play: _page == 2),
-      _TabsPage(play: _page == 3),
-      _PassportPage(state: state, play: _page == 4),
-    ];
-    return AnnotatedRegion(
-      value: statusBarFor(Theme.of(context).brightness),
-      child: Scaffold(
-        body: SafeArea(
-          child: Column(
+    final reduced = Motion.reduced(context);
+    final current = timeline.scenes[scene];
+    final look = _looks[current.id];
+    final last = scene == timeline.scenes.length - 1;
+    final text = Theme.of(context).textTheme;
+    final line = look?.line(state);
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(20, 4, 4, 0),
+          child: Row(
             children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(24, 8, 8, 0),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Semantics(
-                        label: 'Página ${_page + 1} de ${WelcomePage.pages}',
-                        excludeSemantics: true,
-                        child: Text(
-                          '${_page + 1} / ${WelcomePage.pages}',
-                          style: monoLabel(color: context.inkSoft),
-                        ),
-                      ),
-                    ),
-                    // Mismo sitio en todas las páginas; en la última no hace
-                    // falta.
-                    Visibility(
-                      visible: !last,
-                      maintainSize: true,
-                      maintainAnimation: true,
-                      maintainState: true,
-                      child: TextButton(
-                        onPressed: widget.onDone,
-                        style: TextButton.styleFrom(foregroundColor: context.ink),
-                        child: const Text('Saltar'),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
               Expanded(
-                child: PageView(
-                  controller: _pages,
-                  onPageChanged: (i) => setState(() => _page = i),
-                  children: pages,
+                child: Semantics(
+                  label: 'Escena ${scene + 1} de ${timeline.scenes.length}',
+                  child: ExcludeSemantics(
+                    child: ValueListenableBuilder(
+                      valueListenable: time,
+                      builder: (context, t, _) => _Progress(timeline: timeline, t: t),
+                    ),
+                  ),
                 ),
               ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(24, 8, 24, 16),
-                child: Row(
+              const SizedBox(width: 4),
+              if (audio)
+                IconButton(
+                  tooltip: muted ? 'Activar el sonido' : 'Silenciar',
+                  onPressed: onMute,
+                  icon: Icon(muted ? Icons.volume_off : Icons.volume_up),
+                ),
+              IconButton(
+                tooltip: captions ? 'Quitar los subtítulos' : 'Poner subtítulos',
+                onPressed: onCaptions,
+                isSelected: captions,
+                icon: const Icon(Icons.closed_caption_off_outlined),
+                selectedIcon: const Icon(Icons.closed_caption),
+              ),
+              Visibility(
+                visible: !last,
+                maintainSize: true,
+                maintainAnimation: true,
+                maintainState: true,
+                maintainInteractivity: false,
+                maintainSemantics: false,
+                child: TextButton(
+                  onPressed: onFinish,
+                  style: TextButton.styleFrom(foregroundColor: context.ink),
+                  child: const Text('Saltar'),
+                ),
+              ),
+            ],
+          ),
+        ),
+        Expanded(
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: last ? null : onNext,
+            child: AnimatedSwitcher(
+              duration: reduced ? Duration.zero : const Duration(milliseconds: 380),
+              transitionBuilder: (child, animation) => FadeTransition(
+                opacity: animation,
+                child: ScaleTransition(
+                  scale: Tween(
+                    begin: 0.96,
+                    end: 1.0,
+                  ).animate(CurvedAnimation(parent: animation, curve: Curves.easeOutCubic)),
+                  child: child,
+                ),
+              ),
+              child: LayoutBuilder(
+                key: ValueKey(current.id),
+                builder: (context, box) => Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    _Dots(count: WelcomePage.pages, current: _page),
-                    const SizedBox(width: 16),
+                    SizedBox(
+                      height: box.maxHeight * 0.56,
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(24, 16, 24, 0),
+                        child: ExcludeSemantics(
+                          child: IgnorePointer(
+                            child: look == null
+                                ? const SizedBox.shrink()
+                                : ValueListenableBuilder(
+                                    valueListenable: time,
+                                    builder: (context, t, _) => look.art(
+                                      _Beat(
+                                        t: t - current.start,
+                                        start: current.start,
+                                        cues: timeline.cues,
+                                        reduced: reduced,
+                                      ),
+                                      state,
+                                    ),
+                                  ),
+                          ),
+                        ),
+                      ),
+                    ),
                     Expanded(
-                      child: FilledButton(
-                        onPressed: _next,
-                        child: Text(last ? 'Empezar a explorar' : 'Siguiente'),
+                      child: SingleChildScrollView(
+                        padding: const EdgeInsets.fromLTRB(24, 20, 24, 8),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            if (look != null)
+                              Semantics(
+                                header: true,
+                                child: MediaQuery.withClampedTextScaling(
+                                  maxScaleFactor: 1.3,
+                                  child: Text(look.headline.toUpperCase(), style: posterStyle(46)),
+                                ),
+                              ),
+                            if (line != null) ...[
+                              const SizedBox(height: 8),
+                              Text(line, style: text.bodyLarge?.copyWith(color: context.inkSoft)),
+                            ],
+                          ],
+                        ),
                       ),
                     ),
                   ],
                 ),
               ),
-            ],
+            ),
           ),
         ),
-      ),
-    );
-  }
-}
-
-/// Puntos de página: el actual se alarga en píldora.
-class _Dots extends StatelessWidget {
-  const _Dots({required this.count, required this.current});
-
-  final int count;
-  final int current;
-
-  @override
-  Widget build(BuildContext context) {
-    return ExcludeSemantics(
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          for (var i = 0; i < count; i++)
-            AnimatedContainer(
-              duration: Motion.quick,
-              curve: Curves.easeOut,
-              margin: const EdgeInsets.only(right: 6),
-              width: i == current ? 22 : 9,
-              height: 9,
-              decoration: BoxDecoration(
-                color: i == current ? context.chosen : Colors.transparent,
-                borderRadius: BorderRadius.circular(99),
-                border: Border.all(color: context.ink, width: 1.5),
-              ),
+        if (captions && current.text.isNotEmpty)
+          Container(
+            margin: const EdgeInsets.fromLTRB(16, 0, 16, 4),
+            padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
+            decoration: BoxDecoration(
+              color: AppColors.nocheAlta,
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: AppColors.nocheBorde),
             ),
-        ],
-      ),
-    );
-  }
-}
-
-/// Esqueleto de cada página: la animación arriba y el texto debajo, con
-/// desplazamiento si la letra del móvil es grande.
-class _Page extends StatelessWidget {
-  const _Page({
-    required this.art,
-    required this.kicker,
-    required this.title,
-    required this.children,
-  });
-
-  final Widget art;
-  final String kicker;
-  final String title;
-  final List<Widget> children;
-
-  @override
-  Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, box) {
-        final artHeight = (box.maxHeight * 0.36).clamp(140.0, 300.0);
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            SizedBox(
-              height: artHeight,
-              child: Padding(padding: const EdgeInsets.fromLTRB(24, 12, 24, 4), child: art),
-            ),
-            Expanded(
-              // Un degradado abajo deja ver que el texto sigue.
-              child: ShaderMask(
-                blendMode: BlendMode.dstIn,
-                shaderCallback: (rect) => const LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  stops: [0, 0.9, 1],
-                  colors: [Colors.white, Colors.white, Colors.transparent],
-                ).createShader(rect),
-                child: SingleChildScrollView(
-                  padding: const EdgeInsets.fromLTRB(24, 14, 24, 24),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(kicker.toUpperCase(), style: monoLabel(color: context.inkSoft)),
-                      const SizedBox(height: 8),
-                      Semantics(
-                        header: true,
-                        child: MediaQuery.withClampedTextScaling(
-                          maxScaleFactor: 1.4,
-                          child: Text(title.toUpperCase(), style: posterStyle(44)),
-                        ),
-                      ),
-                      const SizedBox(height: 14),
-                      ...children,
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ],
-        );
-      },
-    );
-  }
-}
-
-/// Una idea con su icono (o su sello), en negrita lo principal.
-class _Point extends StatelessWidget {
-  const _Point({
-    required this.lead,
-    required this.title,
-    required this.text,
-    this.lit = false,
-    this.boxed = false,
-  });
-
-  final Widget lead;
-  final String title;
-  final String text;
-
-  /// Resaltada (en la página de las pestañas, la que se está enseñando).
-  final bool lit;
-
-  /// Con margen para el resaltado.
-  final bool boxed;
-
-  @override
-  Widget build(BuildContext context) {
-    return AnimatedContainer(
-      duration: Motion.quick,
-      margin: EdgeInsets.only(bottom: boxed ? 6 : 12),
-      padding: boxed ? const EdgeInsets.fromLTRB(10, 9, 12, 9) : EdgeInsets.zero,
-      decoration: BoxDecoration(
-        color: lit ? context.chosen : Colors.transparent,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: lit ? context.chosenEdge : Colors.transparent, width: 1.5),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SizedBox(
-            width: 32,
-            child: IconTheme.merge(
-              data: IconThemeData(color: lit ? context.onChosen : context.ink, size: 24),
-              child: lead,
+            child: Text(
+              current.text,
+              style: const TextStyle(fontSize: 15.5, height: 1.35, color: AppColors.claro),
             ),
           ),
-          const SizedBox(width: 10),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(24, 8, 24, 12),
+          child: SizedBox(
+            width: double.infinity,
+            child: last
+                ? FilledButton(onPressed: onFinish, child: const Text('Empezar a explorar'))
+                : OutlinedButton(
+                    onPressed: onNext,
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: AppColors.claro,
+                      minimumSize: const Size(64, 56),
+                      shape: const StadiumBorder(),
+                      side: const BorderSide(color: AppColors.claro, width: 1.5),
+                    ),
+                    child: const Text('Siguiente'),
+                  ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Una barra por escena, que se llena mientras dura.
+class _Progress extends StatelessWidget {
+  const _Progress({required this.timeline, required this.t});
+
+  final IntroTimeline timeline;
+  final double t;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        for (var i = 0; i < timeline.scenes.length; i++) ...[
+          if (i > 0) const SizedBox(width: 4),
           Expanded(
-            child: Text.rich(
-              TextSpan(
-                children: [
-                  TextSpan(
-                    text: '$title ',
-                    style: const TextStyle(fontWeight: FontWeight.w800),
-                  ),
-                  TextSpan(text: text),
-                ],
-              ),
-              style: TextStyle(
-                fontSize: 15.5,
-                height: 1.4,
-                color: lit ? context.onChosen : context.ink,
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(2),
+              child: LinearProgressIndicator(
+                value:
+                    ((t - timeline.scenes[i].start) /
+                            (timeline.sceneEnd(i) - timeline.scenes[i].start))
+                        .clamp(0.0, 1.0),
+                minHeight: 4,
+                color: AppColors.claro,
+                backgroundColor: AppColors.nocheBorde,
               ),
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-// ----- 1. Bienvenida: un lugar, muchas capas -----
-
-class _HelloPage extends StatelessWidget {
-  const _HelloPage({required this.state, required this.play});
-
-  final AppState state;
-  final bool play;
-
-  @override
-  Widget build(BuildContext context) {
-    final topics = state.catalog.topics;
-    final city = state.city;
-    final routes = state.playableRoutes.length;
-    final body = Theme.of(context).textTheme.bodyLarge;
-    return _Page(
-      art: _LayersArt(topics: topics.take(3).toList(), play: play),
-      kicker: 'Te damos la bienvenida a $appName',
-      title: 'Anda, mira, escucha',
-      children: [
-        Text(
-          'Un paseo que se convierte en una historia que solo se vive en ese lugar. '
-          'Caminas con el móvil en el bolsillo y las calles te cuentan lo que no se '
-          've a simple vista.',
-          style: body,
-        ),
-        if (topics.length > 1) ...[
-          const SizedBox(height: 12),
-          Text('Y el mismo sitio se cuenta de muchas maneras:', style: body),
-          const SizedBox(height: 10),
-          Wrap(
-            spacing: 6,
-            runSpacing: 8,
-            children: [
-              for (final (i, t) in topics.indexed)
-                Sticker(
-                  label: t.name,
-                  color: AppColors.tint(t.color),
-                  angle: i.isEven ? -0.04 : 0.04,
-                ),
-            ],
-          ),
-        ],
-        if (city != null && routes > 0) ...[
-          const SizedBox(height: 12),
-          Text(
-            'En ${city.name}, ${routes == 1 ? 'una ruta' : '$routes rutas'} para empezar.',
-            style: body,
-          ),
-        ],
       ],
     );
   }
 }
 
-/// Tres temáticas como capas que caen una encima de otra y un camino que las
-/// cruza hasta un punto: la ciudad como palimpsesto.
-class _LayersArt extends StatelessWidget {
-  const _LayersArt({required this.topics, required this.play});
+/// El tiempo dentro de una escena y los momentos en que el narrador dice
+/// cada cosa, para animarla justo entonces.
+class _Beat {
+  const _Beat({required this.t, required this.start, required this.cues, required this.reduced});
 
-  final List<Topic> topics;
-  final bool play;
+  /// Segundos desde que empezó la escena.
+  final double t;
+
+  /// Segundo de la intro en que empezó.
+  final double start;
+  final Map<String, double> cues;
+
+  /// Con «quitar animaciones»: cada cosa aparece en su momento, sin moverse.
+  final bool reduced;
+
+  /// Segundo de la escena en que se dice [cue] ([fallback] si la grabación
+  /// no lo marca).
+  double at(String cue, double fallback) => switch (cues[cue]) {
+    final at? => at - start,
+    null => fallback,
+  };
+
+  /// Avance de 0 a 1 de algo que empieza en el segundo [from] de la escena y
+  /// dura [length].
+  double p(double from, [double length = 0.56]) =>
+      reduced ? (t >= from ? 1 : 0) : ((t - from) / length).clamp(0.0, 1.0);
+}
+
+// ----- 1. Escucha: una calle y las historias que guarda -----
+
+class _StreetArt extends StatelessWidget {
+  const _StreetArt({required this.beat});
+
+  final _Beat beat;
+
+  static const _stories = [
+    (Icons.graphic_eq, AppColors.amarillo),
+    (Icons.auto_stories_outlined, AppColors.coral),
+    (Icons.favorite_border, AppColors.lima),
+    (Icons.history_edu, AppColors.celeste),
+    (Icons.record_voice_over_outlined, AppColors.lila),
+  ];
 
   @override
   Widget build(BuildContext context) {
-    return ExcludeSemantics(
+    final pop = beat.at('historias', 3.4) - 0.5;
+    return _Panel(
       child: LayoutBuilder(
         builder: (context, box) {
-          final w = box.maxWidth;
-          final h = box.maxHeight;
-          final s = math.min(w * 0.46, h * 0.62);
-          final spots = [
-            (Offset(w * 0.04, h * 0.04), s, BlobKind.flower, -0.12),
-            (Offset(w * 0.96 - s * 0.9, h * 0.12), s * 0.9, BlobKind.pebble, 0.1),
-            (Offset(w * 0.5 - s * 0.4, h * 0.98 - s * 0.8), s * 0.8, BlobKind.squircle, -0.05),
-          ];
-          return PlayOnce(
-            play: play,
-            duration: const Duration(milliseconds: 2600),
-            builder: (context, t, _) => Stack(
-              clipBehavior: Clip.none,
-              children: [
-                for (final (i, topic) in topics.indexed)
-                  Positioned(
-                    left: spots[i].$1.dx,
-                    top: spots[i].$1.dy,
-                    width: spots[i].$2,
-                    height: spots[i].$2,
-                    child: StampIn(
-                      play: play,
-                      delay: Duration(milliseconds: 120 + 260 * i),
-                      child: Transform.rotate(
-                        angle: spots[i].$4,
-                        child: _OutlinedBlob(topic: topic, kind: spots[i].$3, seed: i + 1),
-                      ),
-                    ),
-                  ),
-                // El paseo cruza las capas y llega a su sitio.
-                Positioned.fill(
-                  child: CustomPaint(
-                    painter: _TrailPainter(
-                      progress: Motion.drawCurve.transform(interval(t, 0.4, 0.92)),
-                      ink: context.ink,
-                      halo: Theme.of(context).colorScheme.surface,
-                    ),
-                  ),
-                ),
-                Positioned(
-                  right: w * 0.02,
-                  top: h * 0.62,
-                  child: StampIn(
-                    play: t >= 0.9,
-                    child: Icon(Icons.where_to_vote, size: 40, color: context.ink),
-                  ),
-                ),
-              ],
-            ),
-          );
-        },
-      ),
-    );
-  }
-}
-
-/// Mancha de una temática con borde de tinta, como las portadas.
-class _OutlinedBlob extends StatelessWidget {
-  const _OutlinedBlob({required this.topic, required this.kind, required this.seed});
-
-  final Topic topic;
-  final BlobKind kind;
-  final int seed;
-
-  @override
-  Widget build(BuildContext context) {
-    return Stack(
-      fit: StackFit.expand,
-      children: [
-        TopicArt(topic: topic, kind: kind, seed: seed),
-        CustomPaint(
-          painter: _BlobEdgePainter(kind: kind, seed: seed, color: AppColors.tinta),
-        ),
-      ],
-    );
-  }
-}
-
-class _BlobEdgePainter extends CustomPainter {
-  _BlobEdgePainter({required this.kind, required this.seed, required this.color});
-
-  final BlobKind kind;
-  final int seed;
-  final Color color;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    canvas.drawPath(
-      blobPath(kind, size, seed: seed),
-      Paint()
-        ..color = color
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 2,
-    );
-  }
-
-  @override
-  bool shouldRepaint(_BlobEdgePainter old) =>
-      old.kind != kind || old.seed != seed || old.color != color;
-}
-
-/// Camino de puntos, de abajo a la izquierda hasta el punto de llegada.
-class _TrailPainter extends CustomPainter {
-  _TrailPainter({required this.progress, required this.ink, required this.halo});
-
-  final double progress;
-  final Color ink;
-  final Color halo;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    if (progress <= 0) return;
-    final w = size.width;
-    final h = size.height;
-    final path = Path()
-      ..moveTo(w * 0.02, h * 0.9)
-      ..cubicTo(w * 0.3, h * 1.02, w * 0.22, h * 0.38, w * 0.5, h * 0.46)
-      ..cubicTo(w * 0.76, h * 0.54, w * 0.66, h * 0.9, w * 0.92, h * 0.74);
-    final drawn = partialPath(path, progress);
-    canvas.drawPath(
-      drawn,
-      Paint()
-        ..color = halo
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 9
-        ..strokeCap = StrokeCap.round,
-    );
-    // Puntos como pasos.
-    final dot = Paint()..color = ink;
-    for (final m in drawn.computeMetrics()) {
-      for (var d = 0.0; d < m.length; d += 11) {
-        final p = m.getTangentForOffset(d)?.position;
-        if (p != null) canvas.drawCircle(p, 2.6, dot);
-      }
-    }
-  }
-
-  @override
-  bool shouldRepaint(_TrailPainter old) =>
-      old.progress != progress || old.ink != ink || old.halo != halo;
-}
-
-// ----- 2. En qué se distingue -----
-
-class _WhyPage extends StatelessWidget {
-  const _WhyPage({required this.play});
-
-  final bool play;
-
-  @override
-  Widget build(BuildContext context) {
-    return _Page(
-      art: _SealsArt(play: play),
-      kicker: 'Otra forma de conocer una ciudad',
-      title: 'Historias, no fechas',
-      children: const [
-        _Point(
-          lead: Icon(Icons.headphones),
-          title: 'Como un pódcast, en la calle.',
-          text: 'Historias narradas mientras caminas, no fechas leídas en voz alta.',
-        ),
-        _Point(
-          lead: Icon(Icons.schedule),
-          title: 'A tu hora y a tu ritmo.',
-          text: 'Sin horario de grupo: empiezas cuando quieres y sigues otro día.',
-        ),
-        _Point(
-          lead: Seal(Nature.documented, size: 26),
-          title: 'Sabes qué es verdad.',
-          text:
-              'Cada historia lleva su sello: hecho documentado, leyenda, interpretación, '
-              'recreación o ficción.',
-        ),
-        _Point(
-          lead: Icon(Icons.visibility_outlined),
-          title: 'Te enseña a mirar.',
-          text: 'Te dice en qué fijarte, para que mires la calle y no la pantalla.',
-        ),
-      ],
-    );
-  }
-}
-
-/// Los cinco sellos de veracidad se estampan uno tras otro, en arco.
-class _SealsArt extends StatelessWidget {
-  const _SealsArt({required this.play});
-
-  final bool play;
-
-  @override
-  Widget build(BuildContext context) {
-    final natures = [
-      for (final n in Nature.values)
-        if (n.hasSeal) n,
-    ];
-    return ExcludeSemantics(
-      child: LayoutBuilder(
-        builder: (context, box) {
-          final w = box.maxWidth;
-          final h = box.maxHeight;
-          final size = math.min(w / (natures.length + 0.6), h * 0.42);
+          final size = box.biggest;
+          final street = _streetPath(size);
+          final metric = street.computeMetrics().first;
           return Stack(
+            clipBehavior: Clip.none,
             children: [
-              for (final (i, n) in natures.indexed)
-                Positioned(
-                  left: w / 2 + (i - (natures.length - 1) / 2) * size * 1.08 - size / 2,
-                  // En arco: los del centro, más arriba.
-                  top: h * 0.14 + math.pow(i - (natures.length - 1) / 2, 2) * size * 0.16,
-                  width: size,
-                  height: size,
-                  child: StampIn(
-                    play: play,
-                    ink: AppColors.tinta,
-                    delay: Duration(milliseconds: 150 + 230 * i),
-                    child: Transform.rotate(
-                      angle: (i.isEven ? -1 : 1) * 0.08,
-                      child: Container(
-                        padding: EdgeInsets.all(size * 0.14),
-                        decoration: BoxDecoration(
-                          color: AppColors.papel,
-                          shape: BoxShape.circle,
-                          border: Border.all(color: AppColors.tinta, width: 1.5),
-                        ),
-                        child: Seal(n, size: size * 0.7, color: AppColors.tinta),
-                      ),
-                    ),
-                  ),
-                ),
-              Positioned(
-                left: 0,
-                right: 0,
-                bottom: h * 0.08,
-                child: Center(
-                  child: RiseIn(
-                    play: play,
-                    delay: Duration(milliseconds: 300 + 230 * natures.length),
-                    child: const Sticker(
-                      label: 'Cada historia, su sello',
-                      color: AppColors.amarillo,
-                      icon: Icons.verified_outlined,
-                    ),
+              Positioned.fill(
+                child: CustomPaint(
+                  painter: _DotTrailPainter(
+                    path: street,
+                    progress: Motion.drawCurve.transform(beat.p(0.2, 2.2)),
+                    ink: AppColors.claroApagado,
+                    band: AppColors.nocheTenue,
                   ),
                 ),
               ),
+              for (final (i, (icon, color)) in _stories.indexed)
+                if (metric.getTangentForOffset(metric.length * (0.12 + 0.19 * i))?.position
+                    case final spot?)
+                  Positioned(
+                    left: spot.dx - 22,
+                    top: spot.dy - 50,
+                    child: StampFrame(
+                      progress: beat.p(pop + 0.22 * i, 0.5),
+                      child: _Badge(icon: icon, color: color, size: 44),
+                    ),
+                  ),
             ],
           );
         },
       ),
     );
   }
-}
 
-// ----- 3. Cómo funciona una ruta -----
-
-class _WalkPage extends StatelessWidget {
-  const _WalkPage({required this.play});
-
-  final bool play;
-
-  @override
-  Widget build(BuildContext context) {
-    return _Page(
-      art: _WalkArt(play: play),
-      kicker: 'Así funciona una ruta',
-      title: 'Guarda el móvil y camina',
-      children: const [
-        _Point(
-          lead: _Step(1),
-          title: 'Ponte los auriculares y elige una ruta.',
-          text: 'Al empezar te pedimos la ubicación para saber cuándo llegas. No sale del móvil.',
-        ),
-        _Point(
-          lead: _Step(2),
-          title: 'Al llegar, el móvil vibra',
-          text: 'y la historia empieza sola, sin sacarlo del bolsillo.',
-        ),
-        _Point(
-          lead: _Step(3),
-          title: '¿No avisa?',
-          text:
-              'Pulsa «Ya estoy aquí». Las pistas de los juegos en familia esperan '
-              'siempre a ese botón.',
-        ),
-        _Point(
-          lead: _Step(4),
-          title: 'Para cuando quieras.',
-          text: 'La ruta te espera en «Mis rutas». Todo funciona sin conexión.',
-        ),
-      ],
+  static Path _streetPath(Size s) => Path()
+    ..moveTo(s.width * 0.04, s.height * 0.8)
+    ..cubicTo(
+      s.width * 0.3,
+      s.height * 0.98,
+      s.width * 0.32,
+      s.height * 0.4,
+      s.width * 0.52,
+      s.height * 0.5,
+    )
+    ..cubicTo(
+      s.width * 0.72,
+      s.height * 0.6,
+      s.width * 0.7,
+      s.height * 0.26,
+      s.width * 0.96,
+      s.height * 0.3,
     );
-  }
 }
 
-class _Step extends StatelessWidget {
-  const _Step(this.n);
+// ----- 2. Guarda el móvil y camina -----
 
-  final int n;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: 26,
-      height: 26,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: context.chosen,
-        shape: BoxShape.circle,
-        border: Border.all(color: context.chosenEdge, width: 1.5),
-      ),
-      child: Text(
-        '$n',
-        style: TextStyle(fontWeight: FontWeight.w800, fontSize: 13, color: context.onChosen),
-      ),
-    );
-  }
-}
-
-/// El modo recorrido en pequeño: un punto camina por un trazo hasta la
-/// parada, que avisa con unas ondas, y empieza la historia.
 class _WalkArt extends StatelessWidget {
-  const _WalkArt({required this.play});
+  const _WalkArt({required this.beat});
 
-  final bool play;
+  final _Beat beat;
 
   @override
   Widget build(BuildContext context) {
-    return ExcludeSemantics(
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(28),
-        child: DotGrid(
-          child: PlayOnce(
-            play: play,
-            duration: const Duration(milliseconds: 4200),
-            builder: (context, t, _) {
-              final walk = Motion.drawCurve.transform(interval(t, 0.05, 0.6));
-              final arrived = t >= 0.6;
-              return Stack(
-                children: [
-                  Positioned.fill(
-                    child: CustomPaint(
-                      painter: _WalkPainter(walk: walk, ring: interval(t, 0.6, 1)),
-                    ),
-                  ),
-                  Positioned(
-                    left: 16,
-                    top: 14,
-                    child: Text(
-                      arrived ? 'HAS LLEGADO' : 'CAMINO DE LA PARADA',
-                      style: monoLabel(color: AppColors.claroTenue),
-                    ),
-                  ),
-                  Positioned(
-                    right: 16,
-                    bottom: 14,
-                    child: RiseIn(
-                      play: arrived,
-                      child: const Sticker(
-                        label: 'Empieza la historia',
-                        color: AppColors.lila,
-                        icon: Icons.graphic_eq,
-                        angle: 0.04,
-                      ),
-                    ),
-                  ),
-                ],
-              );
-            },
+    final setOff = beat.at('camina', 3.6) - 0.5;
+    final arrive = beat.at('empieza', 6.2) - 0.3;
+    final walk = Motion.drawCurve.transform(beat.p(setOff, math.max(0.5, arrive - setOff)));
+    return _Panel(
+      child: Stack(
+        children: [
+          Positioned.fill(
+            child: CustomPaint(
+              painter: _WalkPainter(walk: walk, ring: beat.p(arrive, 2.8)),
+            ),
           ),
-        ),
+          Positioned(
+            left: 16,
+            top: 16,
+            child: StampFrame(
+              progress: beat.p(beat.at('auriculares', 1.6) - 0.3),
+              child: const _Badge(icon: Icons.headphones, color: AppColors.lila, size: 48),
+            ),
+          ),
+          Positioned(
+            right: 16,
+            bottom: 16,
+            child: RiseFrame(
+              progress: beat.p(arrive + 0.2, 0.42),
+              child: const Sticker(
+                label: 'Empieza la historia',
+                color: AppColors.lila,
+                icon: Icons.graphic_eq,
+                angle: 0.04,
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -749,19 +784,21 @@ class _WalkPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final w = size.width;
     final h = size.height;
-    final from = Offset(w * 0.12, h * 0.82);
-    final to = Offset(w * 0.74, h * 0.34);
+    final from = Offset(w * 0.14, h * 0.82);
+    final to = Offset(w * 0.74, h * 0.4);
     final path = Path()
       ..moveTo(from.dx, from.dy)
-      ..cubicTo(w * 0.42, h * 0.9, w * 0.3, h * 0.36, w * 0.52, h * 0.42)
-      ..cubicTo(w * 0.62, h * 0.45, w * 0.66, h * 0.3, to.dx, to.dy);
+      ..cubicTo(w * 0.42, h * 0.92, w * 0.3, h * 0.4, w * 0.52, h * 0.48)
+      ..cubicTo(w * 0.62, h * 0.52, w * 0.66, h * 0.36, to.dx, to.dy);
     // El camino que queda, tenue; el andado, en lila.
-    final rest = Paint()
-      ..color = AppColors.nocheBorde
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 3
-      ..strokeCap = StrokeCap.round;
-    canvas.drawPath(path, rest);
+    canvas.drawPath(
+      path,
+      Paint()
+        ..color = AppColors.nocheBorde
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 3
+        ..strokeCap = StrokeCap.round,
+    );
     final done = partialPath(path, walk);
     canvas.drawPath(
       done,
@@ -771,10 +808,13 @@ class _WalkPainter extends CustomPainter {
         ..strokeWidth = 4
         ..strokeCap = StrokeCap.round,
     );
-    // La parada.
-    final pinPaint = Paint()..color = ring > 0 ? AppColors.acento : AppColors.claroApagado;
-    canvas.drawCircle(to, 11, pinPaint);
-    canvas.drawCircle(to, 4.5, Paint()..color = AppColors.noche);
+    // La parada, que se enciende al llegar.
+    canvas.drawCircle(
+      to,
+      12,
+      Paint()..color = ring > 0 ? AppColors.acento : AppColors.claroApagado,
+    );
+    canvas.drawCircle(to, 5, Paint()..color = AppColors.noche);
     // Ondas al llegar: dos latidos que se apagan.
     if (ring > 0 && ring < 1) {
       for (final offset in [0.0, 0.5]) {
@@ -783,7 +823,7 @@ class _WalkPainter extends CustomPainter {
         final phase = k - k.floorToDouble();
         canvas.drawCircle(
           to,
-          14 + 46 * Curves.easeOutCubic.transform(phase),
+          15 + 50 * Curves.easeOutCubic.transform(phase),
           Paint()
             ..color = AppColors.acento.withValues(alpha: 0.75 * (1 - phase))
             ..style = PaintingStyle.stroke
@@ -815,63 +855,188 @@ class _WalkPainter extends CustomPainter {
   bool shouldRepaint(_WalkPainter old) => old.walk != walk || old.ring != ring;
 }
 
-// ----- 4. Las cuatro pestañas -----
+// ----- 3. Historias, no fechas: como un pódcast -----
 
-class _TabsPage extends StatelessWidget {
-  const _TabsPage({required this.play});
+class _PodcastArt extends StatelessWidget {
+  const _PodcastArt({required this.beat});
 
-  final bool play;
+  final _Beat beat;
 
-  static const _tabs = [
-    (Icons.explore_outlined, Icons.explore, 'Explorar'),
-    (Icons.place_outlined, Icons.place, 'Lugares'),
-    (Icons.bookmark_outline, Icons.bookmark, 'Mis rutas'),
-    (Icons.approval_outlined, Icons.approval, 'Pasaporte'),
+  @override
+  Widget build(BuildContext context) {
+    final speech = beat.at('escenas', 1.6) - 1.2;
+    final stickers = [
+      (
+        'escenas',
+        'Escenas',
+        Icons.theater_comedy_outlined,
+        AppColors.coral,
+        const Alignment(-0.95, -0.8),
+        -0.08,
+      ),
+      (
+        'voces',
+        'Voces',
+        Icons.record_voice_over_outlined,
+        AppColors.amarillo,
+        const Alignment(0.95, -0.25),
+        0.06,
+      ),
+      ('sonido', 'Sonido', Icons.graphic_eq, AppColors.lima, const Alignment(-0.85, 0.85), 0.04),
+    ];
+    return LayoutBuilder(
+      builder: (context, box) {
+        final size = math.min(box.maxWidth * 0.58, box.maxHeight * 0.82);
+        return Stack(
+          alignment: Alignment.center,
+          children: [
+            PulseFrame(
+              value: beat.p(speech, 5.6),
+              color: AppColors.acento,
+              child: SizedBox.square(dimension: size * 1.3),
+            ),
+            StampFrame(
+              progress: beat.p(0.3),
+              child: SizedBox.square(
+                dimension: size,
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    const ClipPath(
+                      clipper: BlobClipper(BlobKind.flower, seed: 3),
+                      child: ColoredBox(color: AppColors.acento),
+                    ),
+                    CustomPaint(
+                      painter: _BlobEdgePainter(
+                        kind: BlobKind.flower,
+                        seed: 3,
+                        color: AppColors.claro,
+                      ),
+                    ),
+                    FractionallySizedBox(
+                      widthFactor: 0.46,
+                      heightFactor: 0.46,
+                      child: const FittedBox(child: Icon(Icons.headphones, color: AppColors.noche)),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            for (final (cue, label, icon, color, align, angle) in stickers)
+              Align(
+                alignment: align,
+                child: StampFrame(
+                  progress: beat.p(beat.at(cue, 2) - 0.2),
+                  child: Sticker(label: label, icon: icon, color: color, angle: angle),
+                ),
+              ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+// ----- 4. Un rincón, muchas historias -----
+
+class _LayersArt extends StatelessWidget {
+  const _LayersArt({required this.beat, required this.topics});
+
+  final _Beat beat;
+  final List<Topic> topics;
+
+  /// Lo que nombra el narrador y la temática del catálogo que le toca.
+  static const _named = [
+    ('leyendas', 'misterio'),
+    ('amores', 'amor-y-palabra'),
+    ('oficios', 'oficios-y-sabores'),
+    ('misiones', 'en-familia'),
   ];
 
   @override
   Widget build(BuildContext context) {
-    return PlayOnce(
-      play: play,
-      duration: const Duration(milliseconds: 6000),
-      builder: (context, t, _) {
-        // Recorre las pestañas una a una y vuelve a Explorar, donde se empieza.
-        final shown = t >= 1 || t == 0 ? null : (t * 4.4).floor().clamp(0, 3);
-        final selected = shown ?? 0;
-        return _Page(
-          art: _TabsArt(tabs: _tabs, selected: selected),
-          kicker: 'La app en cuatro pestañas',
-          title: 'Encuentra tu ruta',
+    // Cada palabra, con su temática; si el catálogo no la tiene, otra.
+    final left = [...topics];
+    final shown = <(String, Topic)>[];
+    for (final (cue, id) in _named) {
+      final topic = left.where((t) => t.id == id).firstOrNull ?? left.firstOrNull;
+      if (topic == null) break;
+      left.remove(topic);
+      shown.add((cue, topic));
+    }
+    final choose = beat.at('eliges', 6) - 0.2;
+    return LayoutBuilder(
+      builder: (context, box) {
+        final w = box.maxWidth;
+        final h = box.maxHeight;
+        final s = math.min(w * 0.44, h * 0.52);
+        final spots = [
+          (Offset(w * 0.02, h * 0.0), s, BlobKind.flower, -0.12),
+          (Offset(w * 0.98 - s * 0.92, h * 0.03), s * 0.92, BlobKind.pebble, 0.1),
+          (Offset(w * 0.06, h * 1.0 - s * 0.9), s * 0.9, BlobKind.squircle, -0.05),
+          (Offset(w * 0.96 - s * 0.86, h * 0.99 - s * 0.86), s * 0.86, BlobKind.flower, 0.08),
+        ];
+        final center = Offset(w * 0.5, h * 0.5);
+        return Stack(
+          clipBehavior: Clip.none,
           children: [
-            _Point(
-              boxed: true,
-              lit: shown == 0,
-              lead: const Icon(Icons.explore_outlined),
-              title: 'Explorar.',
-              text:
-                  'Busca y filtra rutas. O «Crear mi ruta»: dices cuánto tiempo tienes '
-                  'y junta historias para ti.',
+            for (final (i, (cue, topic)) in shown.indexed)
+              Positioned(
+                left: spots[i].$1.dx,
+                top: spots[i].$1.dy,
+                width: spots[i].$2,
+                height: spots[i].$2,
+                child: StampFrame(
+                  progress: beat.p(beat.at(cue, 0.6 + 1.0 * i) - 0.25),
+                  ink: AppColors.claro,
+                  child: Stack(
+                    clipBehavior: Clip.none,
+                    fit: StackFit.expand,
+                    children: [
+                      Transform.rotate(
+                        angle: spots[i].$4,
+                        child: _OutlinedBlob(topic: topic, kind: spots[i].$3, seed: i + 1),
+                      ),
+                      // El nombre puede salirse un poco de la mancha y, si
+                      // aun así no cabe, se encoge.
+                      Align(
+                        alignment: const Alignment(0, 0.95),
+                        child: OverflowBox(
+                          maxWidth: spots[i].$2 * 1.3,
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Sticker(
+                              label: topic.name,
+                              color: AppColors.tint(topic.color),
+                              angle: i.isEven ? -0.05 : 0.05,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            // Tú eliges: un camino que llega a una.
+            Positioned.fill(
+              child: CustomPaint(
+                painter: _DotTrailPainter(
+                  path: Path()
+                    ..moveTo(w * 0.02, h * 0.56)
+                    ..cubicTo(w * 0.24, h * 0.7, w * 0.3, h * 0.36, center.dx, center.dy),
+                  progress: Motion.drawCurve.transform(beat.p(choose, 1.0)),
+                  ink: AppColors.claro,
+                  band: AppColors.noche,
+                ),
+              ),
             ),
-            _Point(
-              boxed: true,
-              lit: shown == 1,
-              lead: const Icon(Icons.place_outlined),
-              title: 'Lugares.',
-              text: 'Cada sitio y las rutas que pasan por él.',
-            ),
-            _Point(
-              boxed: true,
-              lit: shown == 2,
-              lead: const Icon(Icons.bookmark_outline),
-              title: 'Mis rutas.',
-              text: 'A medias, guardadas, creadas y terminadas.',
-            ),
-            _Point(
-              boxed: true,
-              lit: shown == 3,
-              lead: const Icon(Icons.approval_outlined),
-              title: 'Pasaporte.',
-              text: 'Tus sellos, y en la rueda, los ajustes.',
+            Positioned(
+              left: center.dx - 22,
+              top: center.dy - 40,
+              child: StampFrame(
+                progress: beat.p(choose + 0.9),
+                child: const Icon(Icons.where_to_vote, size: 44, color: AppColors.claro),
+              ),
             ),
           ],
         );
@@ -880,112 +1045,223 @@ class _TabsPage extends StatelessWidget {
   }
 }
 
-/// Réplica de la barra de pestañas: la píldora salta de una a otra y arriba
-/// se ve el icono de la que toca.
-class _TabsArt extends StatelessWidget {
-  const _TabsArt({required this.tabs, required this.selected});
+/// Mancha de una temática con borde, como las portadas.
+class _OutlinedBlob extends StatelessWidget {
+  const _OutlinedBlob({required this.topic, required this.kind, required this.seed});
 
-  final List<(IconData, IconData, String)> tabs;
-  final int selected;
-
-  @override
-  Widget build(BuildContext context) {
-    return ExcludeSemantics(
-      child: IgnorePointer(
-        child: Column(
-          children: [
-            Expanded(
-              child: Center(
-                child: AspectRatio(
-                  aspectRatio: 1,
-                  child: Stack(
-                    fit: StackFit.expand,
-                    children: [
-                      ClipPath(
-                        clipper: const BlobClipper(BlobKind.flower, seed: 2),
-                        child: ColoredBox(color: context.chosen),
-                      ),
-                      CustomPaint(
-                        painter: _BlobEdgePainter(
-                          kind: BlobKind.flower,
-                          seed: 2,
-                          color: context.chosenEdge,
-                        ),
-                      ),
-                      AnimatedSwitcher(
-                        duration: Motion.quick,
-                        transitionBuilder: (child, a) => ScaleTransition(
-                          scale: CurvedAnimation(parent: a, curve: Motion.stampCurve),
-                          child: child,
-                        ),
-                        child: FractionallySizedBox(
-                          key: ValueKey(selected),
-                          widthFactor: 0.42,
-                          heightFactor: 0.42,
-                          child: FittedBox(child: Icon(tabs[selected].$2, color: context.onChosen)),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-            const SizedBox(height: 10),
-            MediaQuery.removePadding(
-              context: context,
-              removeBottom: true,
-              child: PopNavBar(
-                selected: selected,
-                onSelect: (_) {},
-                items: [for (final (icon, filled, label) in tabs) PopNavItem(icon, filled, label)],
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-// ----- 5. Pasaporte y privacidad -----
-
-class _PassportPage extends StatelessWidget {
-  const _PassportPage({required this.state, required this.play});
-
-  final AppState state;
-  final bool play;
+  final Topic topic;
+  final BlobKind kind;
+  final int seed;
 
   @override
   Widget build(BuildContext context) {
-    return _Page(
-      art: _StampsArt(state: state, play: play),
-      kicker: 'Tu pasaporte',
-      title: 'Cada parada, un sello',
+    return Stack(
+      fit: StackFit.expand,
       children: [
-        Text(
-          'Escucha una parada entera y se estampa su sello, distinto en cada lugar. '
-          'El pasaporte guarda las ciudades y las rutas por las que has pasado, y el '
-          'siguiente sello que puedes conseguir.',
-          style: Theme.of(context).textTheme.bodyLarge,
-        ),
-        const SizedBox(height: 14),
-        const _Point(
-          lead: Icon(Icons.lock_outline),
-          title: 'Sin cuenta, sin anuncios y sin conexión.',
-          text: 'Tus sellos, tus rutas y tu ubicación se quedan en tu móvil.',
+        TopicArt(topic: topic, kind: kind, seed: seed),
+        CustomPaint(
+          painter: _BlobEdgePainter(kind: kind, seed: seed, color: AppColors.claro),
         ),
       ],
     );
   }
 }
 
-/// Tres sellos de verdad, de tres rutas distintas, que se estampan sobre
-/// papel uno tras otro.
-class _StampsArt extends StatelessWidget {
-  const _StampsArt({required this.state, required this.play});
+class _BlobEdgePainter extends CustomPainter {
+  _BlobEdgePainter({required this.kind, required this.seed, required this.color});
 
+  final BlobKind kind;
+  final int seed;
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.drawPath(
+      blobPath(kind, size, seed: seed),
+      Paint()
+        ..color = color
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_BlobEdgePainter old) =>
+      old.kind != kind || old.seed != seed || old.color != color;
+}
+
+// ----- 5. Sabes qué es verdad -----
+
+class _SealsArt extends StatelessWidget {
+  const _SealsArt({required this.beat});
+
+  final _Beat beat;
+
+  static const _said = [
+    ('documentado', Nature.documented),
+    ('leyenda', Nature.legend),
+    ('inventado', Nature.fiction),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, box) {
+        final size = math.min(box.maxWidth / 3.5, box.maxHeight * 0.5);
+        return Row(
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            for (final (i, (cue, nature)) in _said.indexed)
+              Padding(
+                // El del medio, más arriba.
+                padding: EdgeInsets.only(bottom: i == 1 ? size * 0.4 : 0),
+                child: StampFrame(
+                  progress: beat.p(beat.at(cue, 2.0 + 0.9 * i) - 0.33),
+                  ink: AppColors.claro,
+                  child: SizedBox(
+                    width: size * 1.1,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Transform.rotate(
+                          angle: (i - 1) * 0.1,
+                          child: Container(
+                            width: size,
+                            height: size,
+                            padding: EdgeInsets.all(size * 0.13),
+                            decoration: BoxDecoration(
+                              color: AppColors.papel,
+                              shape: BoxShape.circle,
+                              border: Border.all(color: AppColors.claro, width: 1.5),
+                            ),
+                            child: Seal(nature, size: size * 0.74, color: AppColors.tinta),
+                          ),
+                        ),
+                        const SizedBox(height: 10),
+                        Text(
+                          nature.label.toUpperCase(),
+                          textAlign: TextAlign.center,
+                          maxLines: 2,
+                          style: monoLabel(size: 11, color: AppColors.claro),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+// ----- 6. A tu ritmo -----
+
+class _FreeArt extends StatelessWidget {
+  const _FreeArt({required this.beat});
+
+  final _Beat beat;
+
+  static const _without = [
+    ('horarios', Icons.schedule),
+    ('grupos', Icons.groups_outlined),
+    ('conexion', Icons.wifi),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final time = beat.at('tiempo', 4.0) - 0.3;
+    return LayoutBuilder(
+      builder: (context, box) {
+        final size = math.min(box.maxWidth / 4, box.maxHeight * 0.4);
+        return Column(
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                for (final (i, (cue, icon)) in _without.indexed)
+                  StampFrame(
+                    progress: beat.p(beat.at(cue, 0.4 + 0.9 * i) - 0.3),
+                    child: SizedBox.square(
+                      dimension: size,
+                      child: CustomPaint(
+                        // Tachado, en cuanto se ha dicho.
+                        foregroundPainter: _StrikePainter(
+                          progress: beat.p(beat.at(cue, 0.4 + 0.9 * i) + 0.3, 0.3),
+                        ),
+                        child: Container(
+                          decoration: BoxDecoration(
+                            color: AppColors.nocheAlta,
+                            shape: BoxShape.circle,
+                            border: Border.all(color: AppColors.claro, width: 1.5),
+                          ),
+                          child: FractionallySizedBox(
+                            widthFactor: 0.5,
+                            heightFactor: 0.5,
+                            child: FittedBox(child: Icon(icon, color: AppColors.claro)),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+            // El tiempo que tengas, como al crear una ruta.
+            Wrap(
+              alignment: WrapAlignment.center,
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final (i, m) in const [45, 60, 90, 120].indexed)
+                  RiseFrame(
+                    progress: beat.p(time + 0.12 * i, 0.42),
+                    child: PopPill(label: '$m min', selected: m == 60, onTap: () {}),
+                  ),
+              ],
+            ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+class _StrikePainter extends CustomPainter {
+  _StrikePainter({required this.progress});
+
+  final double progress;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (progress <= 0) return;
+    final from = Offset(size.width * 0.16, size.height * 0.16);
+    final to = Offset(size.width * 0.84, size.height * 0.84);
+    canvas.drawLine(
+      from,
+      Offset.lerp(from, to, Curves.easeOut.transform(progress))!,
+      Paint()
+        ..color = AppColors.coral
+        ..strokeWidth = 5
+        ..strokeCap = StrokeCap.round,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_StrikePainter old) => old.progress != progress;
+}
+
+// ----- 7. Cada parada, un sello. ¿Empezamos? -----
+
+/// Tres sellos de verdad, de rutas de tres temáticas, sobre papel; el último
+/// cae cuando el narrador dice «un sello más».
+class _PassportArt extends StatelessWidget {
+  const _PassportArt({required this.beat, required this.state});
+
+  final _Beat beat;
   final AppState state;
-  final bool play;
 
   @override
   Widget build(BuildContext context) {
@@ -998,44 +1274,129 @@ class _StampsArt extends StatelessWidget {
       final stop = r.content.stops.first;
       if (state.stampDesignOf(stop.id) case final design?) picks.add((design, stop));
     }
-    return ExcludeSemantics(
-      child: LayoutBuilder(
-        builder: (context, box) {
-          final w = box.maxWidth;
-          final h = box.maxHeight;
-          final size = math.min(w * 0.4, h * 0.78);
-          final spots = [
-            Offset(w * 0.5 - size * 1.08, h * 0.16),
-            Offset(w * 0.5 - size / 2, h * 0.02),
-            Offset(w * 0.5 + size * 0.08, h * 0.2),
-          ];
-          return Stack(
-            children: [
-              for (final (i, (design, stop)) in picks.indexed)
-                Positioned(
-                  left: spots[i].dx,
-                  top: spots[i].dy,
-                  width: size,
-                  height: size,
-                  child: StampIn(
-                    play: play,
-                    ink: design.ink,
-                    delay: Duration(milliseconds: 200 + 380 * i),
-                    child: Container(
-                      padding: EdgeInsets.all(size * 0.07),
-                      decoration: BoxDecoration(
-                        color: AppColors.papel,
-                        borderRadius: BorderRadius.circular(18),
-                        border: Border.all(color: AppColors.tinta, width: 1.5),
-                      ),
-                      child: StampArt(design: design, number: stop.number, footer: city),
+    final times = [0.3, 0.8, beat.at('pasaporte', 1.6) - 0.33];
+    return LayoutBuilder(
+      builder: (context, box) {
+        final w = box.maxWidth;
+        final h = box.maxHeight;
+        final size = math.min(w * 0.4, h * 0.78);
+        final spots = [
+          Offset(w * 0.5 - size * 1.08, h * 0.16),
+          Offset(w * 0.5 + size * 0.08, h * 0.2),
+          Offset(w * 0.5 - size / 2, h * 0.02),
+        ];
+        return Stack(
+          children: [
+            for (final (i, (design, stop)) in picks.indexed)
+              Positioned(
+                left: spots[i].dx,
+                top: spots[i].dy,
+                width: size,
+                height: size,
+                child: StampFrame(
+                  progress: beat.p(times[i]),
+                  ink: design.ink,
+                  child: Container(
+                    padding: EdgeInsets.all(size * 0.07),
+                    decoration: BoxDecoration(
+                      color: AppColors.papel,
+                      borderRadius: BorderRadius.circular(18),
+                      border: Border.all(color: AppColors.claro, width: 1.5),
                     ),
+                    child: StampArt(design: design, number: stop.number, footer: city),
                   ),
                 ),
-            ],
-          );
-        },
+              ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+// ----- Piezas comunes -----
+
+/// Recuadro de retícula de puntos, como el modo recorrido.
+class _Panel extends StatelessWidget {
+  const _Panel({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return DecoratedBox(
+      position: DecorationPosition.foreground,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(28),
+        border: Border.all(color: AppColors.nocheBorde, width: 1.5),
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(28),
+        child: DotGrid(color: AppColors.nocheAlta, child: child),
       ),
     );
   }
+}
+
+/// Círculo de color con un icono, como una pegatina redonda.
+class _Badge extends StatelessWidget {
+  const _Badge({required this.icon, required this.color, required this.size});
+
+  final IconData icon;
+  final Color color;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        color: color,
+        shape: BoxShape.circle,
+        border: Border.all(color: AppColors.tinta, width: 1.5),
+      ),
+      child: Icon(icon, size: size * 0.5, color: AppColors.tinta),
+    );
+  }
+}
+
+/// Camino de puntos sobre una franja, que se dibuja hasta [progress].
+class _DotTrailPainter extends CustomPainter {
+  _DotTrailPainter({
+    required this.path,
+    required this.progress,
+    required this.ink,
+    required this.band,
+  });
+
+  final Path path;
+  final double progress;
+  final Color ink;
+  final Color band;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (progress <= 0) return;
+    final drawn = partialPath(path, progress);
+    canvas.drawPath(
+      drawn,
+      Paint()
+        ..color = band
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 14
+        ..strokeCap = StrokeCap.round,
+    );
+    final dot = Paint()..color = ink;
+    for (final m in drawn.computeMetrics()) {
+      for (var d = 0.0; d < m.length; d += 12) {
+        final p = m.getTangentForOffset(d)?.position;
+        if (p != null) canvas.drawCircle(p, 2.6, dot);
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_DotTrailPainter old) =>
+      old.progress != progress || old.ink != ink || old.band != band || old.path != path;
 }

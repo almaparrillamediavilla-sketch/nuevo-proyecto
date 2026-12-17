@@ -56,7 +56,7 @@ class AppState extends ChangeNotifier {
     await storage.saveAutoStart(value);
   }
 
-  /// La bienvenida de la primera vez ya se ha visto (o saltado). Null hasta
+  /// La intro de la primera vez ya se ha visto (o saltado). Null hasta
   /// que se lee del móvil.
   bool? welcomeSeen;
 

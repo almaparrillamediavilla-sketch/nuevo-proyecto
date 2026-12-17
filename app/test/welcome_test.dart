@@ -1,6 +1,6 @@
-// Bienvenida de la primera vez y movimiento: se ve una vez, se puede saltar
-// o volver a ver desde Ajustes, y las animaciones terminan solas y respetan
-// «quitar animaciones».
+// La intro de la primera vez y el movimiento: sale una vez, va al ritmo de su
+// grabación, se puede ver sin sonido, saltar o volver a ver desde Ajustes, y
+// respeta «quitar animaciones».
 import 'dart:convert';
 import 'dart:io';
 
@@ -8,11 +8,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:ruta_app/app.dart';
 import 'package:ruta_app/core/app_state.dart';
+import 'package:ruta_app/core/content/intro.dart';
 import 'package:ruta_app/core/content/places.dart';
+import 'package:ruta_app/core/services/intro_player.dart';
 import 'package:ruta_app/core/services/storage.dart';
 import 'package:ruta_app/core/ui/motion.dart';
 import 'package:ruta_app/core/ui/theme.dart';
-import 'package:ruta_app/features/welcome/welcome_page.dart';
 
 import 'catalog_test.dart' show loadRealCatalog;
 import 'content_test.dart' show loadRealRoute;
@@ -47,28 +48,120 @@ void _phone(WidgetTester tester) {
   addTearDown(tester.view.reset);
 }
 
-void main() {
-  group('bienvenida de la primera vez', () {
-    testWidgets('sale la primera vez y, al terminarla, no vuelve a salir', (tester) async {
-      _phone(tester);
-      final storage = MemoryStorage()..welcomeSeen = false;
-      final state = await _state(storage);
-      await tester.pumpWidget(_app(state));
-      await tester.pumpAndSettle();
-      expect(find.text('ANDA, MIRA, ESCUCHA'), findsOneWidget);
-      expect(find.text('Crear mi ruta'), findsNothing, reason: 'todavía no se ve la app');
+// La fuente, en content/; la app lee su copia en assets/.
+final _timeline = IntroTimeline.parse(
+  File('../content/intro/audio/manifest.json').readAsStringSync(),
+);
 
-      // Las cinco páginas: qué es, en qué se distingue, cómo funciona una
-      // ruta, las pestañas y el pasaporte.
-      for (final title in [
-        'HISTORIAS, NO FECHAS',
-        'GUARDA EL MÓVIL Y CAMINA',
-        'ENCUENTRA TU RUTA',
-        'CADA PARADA, UN SELLO',
-      ]) {
-        await tester.tap(find.text('Siguiente'));
-        await tester.pumpAndSettle();
-        expect(find.text(title), findsOneWidget);
+/// Lo que se ve en grande en cada escena de la grabación.
+const _headlines = {
+  'escucha': 'ESCUCHA',
+  'camina': 'GUARDA EL MÓVIL Y CAMINA',
+  'historias': 'HISTORIAS, NO FECHAS',
+  'rincon': 'UN RINCÓN, MUCHAS HISTORIAS',
+  'verdad': 'SABES QUÉ ES VERDAD',
+  'ritmo': 'A TU RITMO',
+  'sello': '¿EMPEZAMOS?',
+};
+
+/// Reproductor de mentira: dice que suena y está donde la prueba lo pone.
+class _FakePlayer implements IntroPlayer {
+  final calls = <String>[];
+  Duration now = Duration.zero;
+  bool muted = false;
+
+  @override
+  Future<bool> load(String asset) async {
+    calls.add('load $asset');
+    return true;
+  }
+
+  @override
+  void play() => calls.add('play');
+
+  @override
+  void pause() => calls.add('pause');
+
+  @override
+  void seek(Duration to) {
+    calls.add('seek');
+    now = to;
+  }
+
+  @override
+  void setMuted(bool muted) => this.muted = muted;
+
+  @override
+  Duration? get position => now;
+
+  @override
+  Future<void> dispose() async => calls.add('dispose');
+}
+
+/// Abre la app por primera vez y empieza la intro.
+Future<(MemoryStorage, AppState)> _startIntro(
+  WidgetTester tester, {
+  bool sound = true,
+  bool reduceMotion = false,
+}) async {
+  _phone(tester);
+  final storage = MemoryStorage()..welcomeSeen = false;
+  final state = await _state(storage);
+  await tester.pumpWidget(_app(state, reduceMotion: reduceMotion));
+  await tester.pumpAndSettle();
+  await tester.tap(find.text(sound ? 'Escuchar la intro' : 'Verla sin sonido'));
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 500));
+  return (storage, state);
+}
+
+Future<void> _next(WidgetTester tester) async {
+  await tester.tap(find.text('Siguiente'));
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 500));
+}
+
+Duration _seconds(double s) => Duration(milliseconds: (s * 1000).round());
+
+void main() {
+  setUp(() => makeIntroPlayer = SilentIntroPlayer.new);
+  tearDown(() => makeIntroPlayer = JustAudioIntroPlayer.new);
+
+  test('la grabación de la intro: escenas, subtítulos y momentos cuadran', () {
+    expect(File('../content/intro/audio/intro.mp3').existsSync(), isTrue);
+    expect(_timeline.audio, 'assets/content/audio/intro.mp3');
+    expect(_timeline.scenes.map((s) => s.id), _headlines.keys);
+    for (final (i, s) in _timeline.scenes.indexed) {
+      expect(s.text, isNotEmpty, reason: s.id);
+      expect(s.speech.$1, greaterThan(s.start), reason: '${s.id}: cambia antes de que hable');
+      expect(s.speech.$2, lessThan(_timeline.sceneEnd(i)), reason: '${s.id}: acaba en su escena');
+    }
+    expect(_timeline.duration, greaterThan(_timeline.scenes.last.speech.$2));
+    for (final MapEntry(:key, :value) in _timeline.cues.entries) {
+      final s = _timeline.scenes[_timeline.sceneAt(value)];
+      expect(value, inInclusiveRange(s.speech.$1, s.speech.$2), reason: key);
+    }
+  });
+
+  group('intro de la primera vez', () {
+    testWidgets('sale la primera vez, va escena a escena y no vuelve a salir', (tester) async {
+      final (storage, _) = await _startIntro(tester, sound: false);
+      expect(find.text('Crear mi ruta'), findsNothing, reason: 'todavía no se ve la app');
+      expect(find.text('ESCUCHA'), findsOneWidget);
+      // Sin sonido, con subtítulos: lo que dice el narrador.
+      expect(find.text(_timeline.scenes.first.text), findsOneWidget);
+
+      // Sola, al ritmo de la grabación…
+      await tester.pump(_seconds(_timeline.scenes[1].start));
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(find.text('GUARDA EL MÓVIL Y CAMINA'), findsOneWidget);
+      expect(find.text(_timeline.scenes[1].text), findsOneWidget);
+
+      // …o tocando «Siguiente».
+      for (final s in _timeline.scenes.skip(2)) {
+        await _next(tester);
+        expect(find.text(_headlines[s.id]!), findsOneWidget, reason: s.id);
+        expect(find.text(s.text), findsOneWidget, reason: s.id);
       }
       expect(find.text('Saltar').hitTestable(), findsNothing, reason: 'en la última no hace falta');
       await tester.tap(find.text('Empezar a explorar'));
@@ -85,30 +178,100 @@ void main() {
       expect(find.text('Crear mi ruta'), findsOneWidget);
     });
 
-    testWidgets('se puede saltar desde la primera página', (tester) async {
+    testWidgets('se puede saltar desde la portada', (tester) async {
       _phone(tester);
       final storage = MemoryStorage()..welcomeSeen = false;
       await tester.pumpWidget(_app(await _state(storage)));
       await tester.pumpAndSettle();
+      expect(find.text('ANDA, MIRA, ESCUCHA'), findsOneWidget);
+      expect(find.text('Ponte los auriculares'), findsOneWidget);
       await tester.tap(find.text('Saltar'));
       await tester.pumpAndSettle();
       expect(find.text('Crear mi ruta'), findsOneWidget);
       expect(storage.welcomeSeen, isTrue);
     });
 
-    testWidgets('no promete lo que la app no hace: cita temáticas y rutas del catálogo', (
-      tester,
-    ) async {
-      _phone(tester);
-      final storage = MemoryStorage()..welcomeSeen = false;
-      final state = await _state(storage);
-      await tester.pumpWidget(_app(state));
+    testWidgets('con sonido, las escenas siguen al audio y «Siguiente» lo lleva', (tester) async {
+      final player = _FakePlayer();
+      makeIntroPlayer = () => player;
+      await _startIntro(tester);
+      expect(player.calls, ['load ${_timeline.audio}', 'play']);
+      expect(player.muted, isFalse);
+      expect(
+        find.text(_timeline.scenes.first.text),
+        findsNothing,
+        reason: 'con sonido, sin subtítulos',
+      );
+
+      // El audio va por la tercera escena: la pantalla también.
+      player.now = _seconds(_timeline.scenes[2].start + 0.3);
+      await tester.pump(const Duration(milliseconds: 16));
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(find.text('HISTORIAS, NO FECHAS'), findsOneWidget);
+
+      await _next(tester);
+      expect(player.calls.last, 'seek');
+      expect(player.now.inMilliseconds / 1000, closeTo(_timeline.scenes[3].start, 0.05));
+      expect(find.text('UN RINCÓN, MUCHAS HISTORIAS'), findsOneWidget);
+
+      // Silenciar pone los subtítulos; se pueden quitar.
+      await tester.tap(find.byTooltip('Silenciar'));
+      await tester.pump();
+      expect(player.muted, isTrue);
+      expect(find.text(_timeline.scenes[3].text), findsOneWidget);
+      await tester.tap(find.byTooltip('Quitar los subtítulos'));
+      await tester.pump();
+      expect(find.text(_timeline.scenes[3].text), findsNothing);
+
+      await tester.tap(find.text('Saltar'));
       await tester.pumpAndSettle();
-      for (final t in state.catalog.topics) {
-        expect(find.text(t.name.toUpperCase()), findsOneWidget, reason: t.name);
+      expect(player.calls, containsAllInOrder(['pause', 'dispose']));
+      expect(find.text('Crear mi ruta'), findsOneWidget);
+    });
+
+    testWidgets('sin audio no ofrece silenciar', (tester) async {
+      await _startIntro(tester);
+      expect(find.byTooltip('Silenciar'), findsNothing);
+      expect(find.byTooltip('Quitar los subtítulos'), findsOneWidget);
+    });
+
+    testWidgets('se para al salir de la app y sigue al volver', (tester) async {
+      final player = _FakePlayer();
+      makeIntroPlayer = () => player;
+      await _startIntro(tester);
+      for (final s in [
+        AppLifecycleState.inactive,
+        AppLifecycleState.hidden,
+        AppLifecycleState.paused,
+      ]) {
+        tester.binding.handleAppLifecycleStateChanged(s);
+      }
+      expect(player.calls.last, 'pause');
+      for (final s in [
+        AppLifecycleState.hidden,
+        AppLifecycleState.inactive,
+        AppLifecycleState.resumed,
+      ]) {
+        tester.binding.handleAppLifecycleStateChanged(s);
+      }
+      expect(player.calls.last, 'play');
+    });
+
+    testWidgets('nombra temáticas del catálogo y las rutas que hay de verdad', (tester) async {
+      final (_, state) = await _startIntro(tester, sound: false);
+      while (find.text('UN RINCÓN, MUCHAS HISTORIAS').evaluate().isEmpty) {
+        await _next(tester);
+      }
+      await tester.pump(const Duration(seconds: 7));
+      for (final id in ['misterio', 'amor-y-palabra', 'oficios-y-sabores', 'en-familia']) {
+        final topic = state.catalog.topics.firstWhere((t) => t.id == id);
+        expect(find.text(topic.name.toUpperCase()), findsOneWidget, reason: id);
+      }
+      while (find.text('Empezar a explorar').evaluate().isEmpty) {
+        await _next(tester);
       }
       expect(
-        find.text('En ${state.city!.name}, ${state.playableRoutes.length} rutas para empezar.'),
+        find.text('${state.playableRoutes.length} rutas en ${state.city!.name}'),
         findsOneWidget,
       );
     });
@@ -122,27 +285,29 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.byTooltip('Ajustes'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Ver la bienvenida'));
+      await tester.tap(find.text('Ver la intro'));
       await tester.pumpAndSettle();
       expect(find.text('ANDA, MIRA, ESCUCHA'), findsOneWidget);
       await tester.tap(find.text('Saltar'));
       await tester.pumpAndSettle();
-      expect(find.text('Ver la bienvenida'), findsOneWidget);
+      expect(find.text('Ver la intro'), findsOneWidget);
     });
 
-    testWidgets('con «quitar animaciones», todo se ve quieto desde el principio', (tester) async {
-      _phone(tester);
-      final storage = MemoryStorage()..welcomeSeen = false;
-      await tester.pumpWidget(_app(await _state(storage), reduceMotion: true));
-      await tester.pump();
-      await tester.pump();
-      expect(find.byType(WelcomePage), findsOneWidget);
-      // Ningún sello a medio estampar: sin transparencias ni giros.
-      expect(
-        find.descendant(of: find.byType(StampIn), matching: find.byType(Opacity)),
-        findsNothing,
-      );
-      expect(tester.hasRunningAnimations, isFalse);
+    testWidgets('con «quitar animaciones», cada cosa aparece en su momento sin moverse', (
+      tester,
+    ) async {
+      await _startIntro(tester, sound: false, reduceMotion: true);
+      while (find.text('SABES QUÉ ES VERDAD').evaluate().isEmpty) {
+        await _next(tester);
+      }
+      // Justo después de «lo documentado»: un sello puesto y dos por poner,
+      // ninguno a medias.
+      final verdad = _timeline.scenes.firstWhere((s) => s.id == 'verdad');
+      await tester.pump(_seconds(_timeline.cues['documentado']! - verdad.start));
+      final frames = tester.widgetList<StampFrame>(find.byType(StampFrame)).toList();
+      expect(frames.map((f) => f.progress), everyElement(anyOf(0.0, 1.0)));
+      expect(frames.where((f) => f.progress == 1), hasLength(1));
+      expect(frames.where((f) => f.progress == 0), hasLength(2));
     });
   });
 
@@ -166,6 +331,22 @@ void main() {
       expect(tester.widget<Opacity>(opacity).opacity, 0, reason: 'antes de caer, no se ve');
       await tester.pumpAndSettle();
       expect(opacity, findsNothing, reason: 'al final, el sello tal cual');
+    });
+
+    testWidgets('un sello al ritmo de otro reloj: a medias gira; al final, tal cual', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        host(const StampFrame(progress: 0.5, child: SizedBox.square(dimension: 80))),
+      );
+      expect(find.byType(Transform), findsWidgets);
+      await tester.pumpWidget(
+        host(const StampFrame(progress: 1, child: SizedBox.square(dimension: 80))),
+      );
+      expect(
+        find.descendant(of: find.byType(StampFrame), matching: find.byType(Opacity)),
+        findsNothing,
+      );
     });
 
     testWidgets('las ondas de llegada se apagan solas', (tester) async {

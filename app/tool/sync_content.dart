@@ -10,6 +10,8 @@
 //   content/cities/<ciudad>/<guiones>/audio/X  → assets/content/audio/<guiones>--X
 //   content/cities/<ciudad>/places.json        → assets/content/cities/<ciudad>-places.json
 //   content/photos/X                           → assets/content/photos/X
+//   content/intro/audio/intro.mp3              → assets/content/audio/intro.mp3
+//   content/intro/audio/manifest.json          → assets/content/audio/intro--manifest.json
 // y assets/content/routes/index.json dice qué archivos tiene cada ruta.
 import 'dart:convert';
 import 'dart:io';
@@ -78,6 +80,12 @@ void main() {
         if (name.endsWith('.mp3')) audios++;
       }
     }
+  }
+  // La intro de la primera vez, que se graba como una ruta.
+  final intro = Directory('${content.path}/intro/audio');
+  if (intro.existsSync()) {
+    File('${intro.path}/intro.mp3').copySync('${audio.path}/intro.mp3');
+    File('${intro.path}/manifest.json').copySync('${audio.path}/intro--manifest.json');
   }
   File('${routes.path}/index.json')
       .writeAsStringSync(const JsonEncoder.withIndent('  ').convert(index));

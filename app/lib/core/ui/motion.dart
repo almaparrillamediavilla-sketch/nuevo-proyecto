@@ -9,7 +9,7 @@ import 'package:material_ui/material_ui.dart';
 ///   tinta en un pasaporte.
 /// - **Avisar** ([PulseRings]): el lugar llama con calma, unas ondas que se
 ///   apagan solas.
-/// - **Trazar** (en el plano de la ruta y en la bienvenida): el paseo se
+/// - **Trazar** (en el plano de la ruta y en la intro): el paseo se
 ///   dibuja a ritmo de caminar.
 ///
 /// Todas respetan «quitar animaciones» del móvil: se ve el estado final, sin
@@ -93,8 +93,8 @@ class StampIn extends StatefulWidget {
   /// Color del cerco de tinta al estampar; sin él, no hay cerco.
   final Color? ink;
 
-  /// Mientras es false, espera sin verse (en la bienvenida, hasta que su
-  /// página está a la vista). Al volver a true, se estampa otra vez.
+  /// Mientras es false, espera sin verse. Al volver a true, se estampa otra
+  /// vez.
   final bool play;
 
   @override
@@ -121,24 +121,38 @@ class _StampInState extends State<StampIn> with SingleTickerProviderStateMixin, 
     return AnimatedBuilder(
       animation: controller,
       child: widget.child,
-      builder: (context, child) {
-        final raw = _segment(controller.value, start);
-        if (raw == 1) return child!;
-        final p = Motion.stampCurve.transform(raw);
-        final ring = _segment(raw, 0.45);
-        return CustomPaint(
-          painter: widget.ink == null || ring == 0 || ring == 1
-              ? null
-              : _InkRingPainter(progress: ring, color: widget.ink!),
-          child: Opacity(
-            opacity: (raw * 4).clamp(0.0, 1.0),
-            child: Transform.rotate(
-              angle: (1 - p) * 0.35,
-              child: Transform.scale(scale: 1.7 - 0.7 * p, child: child),
-            ),
-          ),
-        );
-      },
+      builder: (context, child) =>
+          StampFrame(progress: _segment(controller.value, start), ink: widget.ink, child: child!),
+    );
+  }
+}
+
+/// Un fotograma de [StampIn]: el sello en el punto [progress] (de 0 a 1) de
+/// su caída. Sirve para estampar al ritmo de otro reloj (en la intro, el del
+/// audio).
+class StampFrame extends StatelessWidget {
+  const StampFrame({super.key, required this.progress, required this.child, this.ink});
+
+  final double progress;
+  final Widget child;
+  final Color? ink;
+
+  @override
+  Widget build(BuildContext context) {
+    if (progress >= 1) return child;
+    final p = Motion.stampCurve.transform(progress.clamp(0.0, 1.0));
+    final ring = _segment(progress, 0.45);
+    return CustomPaint(
+      painter: ink == null || ring == 0 || ring == 1
+          ? null
+          : _InkRingPainter(progress: ring, color: ink!),
+      child: Opacity(
+        opacity: (progress * 4).clamp(0.0, 1.0),
+        child: Transform.rotate(
+          angle: (1 - p) * 0.35,
+          child: Transform.scale(scale: 1.7 - 0.7 * p, child: child),
+        ),
+      ),
     );
   }
 }
@@ -210,18 +224,39 @@ class _PulseRingsState extends State<PulseRings> with SingleTickerProviderStateM
       dimension: widget.radius * 2,
       child: AnimatedBuilder(
         animation: controller,
-        builder: (context, child) => CustomPaint(
-          painter: _PulsePainter(
-            value: controller.value,
-            pulses: widget.pulses,
-            color: widget.color,
-          ),
-          child: child,
+        builder: (context, child) => PulseFrame(
+          value: controller.value,
+          pulses: widget.pulses,
+          color: widget.color,
+          child: child!,
         ),
         child: Center(child: widget.child),
       ),
     );
   }
+}
+
+/// Un fotograma de [PulseRings]: las ondas en el punto [value] (de 0 a 1) de
+/// sus [pulses] latidos.
+class PulseFrame extends StatelessWidget {
+  const PulseFrame({
+    super.key,
+    required this.value,
+    required this.color,
+    required this.child,
+    this.pulses = 3,
+  });
+
+  final double value;
+  final Color color;
+  final int pulses;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => CustomPaint(
+    painter: _PulsePainter(value: value.clamp(0.0, 1.0), pulses: pulses, color: color),
+    child: child,
+  );
 }
 
 class _PulsePainter extends CustomPainter {
@@ -306,59 +341,26 @@ class _RiseInState extends State<RiseIn> with SingleTickerProviderStateMixin, _P
     return AnimatedBuilder(
       animation: controller,
       child: widget.child,
-      builder: (context, child) {
-        final raw = _segment(controller.value, start);
-        if (raw == 1) return child!;
-        final p = Curves.easeOutCubic.transform(raw);
-        return Opacity(
-          opacity: p,
-          child: Transform.translate(offset: Offset(0, 18 * (1 - p)), child: child),
-        );
-      },
+      builder: (context, child) =>
+          RiseFrame(progress: _segment(controller.value, start), child: child!),
     );
   }
 }
 
-/// Reproduce una animación de [duration] una vez y construye con su avance,
-/// de 0 a 1 (en la bienvenida, cuando su página está a la vista).
-class PlayOnce extends StatefulWidget {
-  const PlayOnce({
-    super.key,
-    required this.duration,
-    required this.builder,
-    this.play = true,
-    this.child,
-  });
+/// Un fotograma de [RiseIn], en el punto [progress] (de 0 a 1).
+class RiseFrame extends StatelessWidget {
+  const RiseFrame({super.key, required this.progress, required this.child});
 
-  final Duration duration;
-  final bool play;
-  final Widget Function(BuildContext context, double t, Widget? child) builder;
-  final Widget? child;
+  final double progress;
+  final Widget child;
 
   @override
-  State<PlayOnce> createState() => _PlayOnceState();
-}
-
-class _PlayOnceState extends State<PlayOnce> with SingleTickerProviderStateMixin, _PlaysOnce {
-  @override
-  Duration get totalDuration => widget.duration;
-
-  @override
-  bool get play => widget.play;
-
-  @override
-  void didUpdateWidget(PlayOnce old) {
-    super.didUpdateWidget(old);
-    replayIf(old.play);
+  Widget build(BuildContext context) {
+    if (progress >= 1) return child;
+    final p = Curves.easeOutCubic.transform(progress.clamp(0.0, 1.0));
+    return Opacity(
+      opacity: p,
+      child: Transform.translate(offset: Offset(0, 18 * (1 - p)), child: child),
+    );
   }
-
-  @override
-  Widget build(BuildContext context) => AnimatedBuilder(
-    animation: controller,
-    child: widget.child,
-    builder: (context, child) => widget.builder(context, controller.value, child),
-  );
 }
-
-/// Avance de 0 a 1 entre [start] y [end] de una animación que va de 0 a 1.
-double interval(double t, double start, [double end = 1]) => _segment(t, start, end);

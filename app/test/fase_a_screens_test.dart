@@ -394,7 +394,7 @@ void main() {
       await tester.pumpAndSettle();
       for (final setting in [
         'Apariencia',
-        'Ver la bienvenida',
+        'Ver la intro',
         'Créditos de las fotos',
         'Acerca de esta versión',
         'Borrar puntos marcados',

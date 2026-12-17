@@ -14,7 +14,7 @@ import 'features/welcome/welcome_page.dart';
 const appName = 'Andamira';
 
 /// La misma que en pubspec.yaml, sin el número de compilación.
-const appVersion = '0.12.0';
+const appVersion = '0.13.0';
 
 class RutaApp extends StatelessWidget {
   const RutaApp({super.key, required this.state});
@@ -53,7 +53,7 @@ class _AppShellState extends State<AppShell> {
   @override
   Widget build(BuildContext context) {
     final state = AppScope.of(context);
-    // La primera vez, la bienvenida; al terminarla, la app aparece con un
+    // La primera vez, la intro; al terminarla, la app aparece con un
     // fundido.
     final welcome = state.loadError == null && state.loaded && state.welcomeSeen == false;
     return AnimatedSwitcher(
