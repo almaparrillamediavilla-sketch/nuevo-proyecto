@@ -165,11 +165,7 @@ class RouteDetailPage extends StatelessWidget {
                 Text('Paradas', style: text.titleLarge),
                 const SizedBox(height: 8),
                 for (final s in content.stops)
-                  _StopRow(
-                    stop: s,
-                    marked: state.points.containsKey(s.id),
-                    heard: state.stamps.containsKey(s.id),
-                  ),
+                  _StopRow(stop: s, heard: state.stamps.containsKey(s.id)),
                 const SizedBox(height: 8),
                 ListTile(
                   contentPadding: EdgeInsets.zero,
@@ -280,10 +276,9 @@ class _Notice extends StatelessWidget {
 }
 
 class _StopRow extends StatelessWidget {
-  const _StopRow({required this.stop, required this.marked, required this.heard});
+  const _StopRow({required this.stop, required this.heard});
 
   final StopContent stop;
-  final bool marked;
 
   /// Tiene sello: se escuchó entera.
   final bool heard;
@@ -326,20 +321,6 @@ class _StopRow extends StatelessWidget {
                         const SizedBox(width: 4),
                         Text(
                           'Escuchada: sello en el pasaporte',
-                          style: TextStyle(fontSize: 12, color: scheme.primary),
-                        ),
-                      ],
-                    ),
-                  ),
-                if (marked)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 4),
-                    child: Row(
-                      children: [
-                        Icon(Icons.my_location, size: 14, color: scheme.primary),
-                        const SizedBox(width: 4),
-                        Text(
-                          'Punto marcado: empezará sola',
                           style: TextStyle(fontSize: 12, color: scheme.primary),
                         ),
                       ],

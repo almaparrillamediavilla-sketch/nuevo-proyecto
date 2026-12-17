@@ -214,12 +214,6 @@ class _PlaceRow extends StatelessWidget {
                     stop.optional ? '${stop.title} (opcional)' : stop.title,
                     style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16),
                   ),
-                  Text(
-                    state.points.containsKey(stop.id)
-                        ? 'Punto marcado en tu móvil'
-                        : 'Punto sin marcar: se busca por el nombre',
-                    style: TextStyle(fontSize: 14, color: context.inkSoft),
-                  ),
                   if (others.isNotEmpty)
                     Padding(
                       padding: const EdgeInsets.only(top: 4),
@@ -251,7 +245,7 @@ class _PlaceRow extends StatelessWidget {
           IconButton(
             tooltip: 'Abrir ${stop.title} en el mapa',
             icon: Icon(Icons.open_in_new, color: context.ink),
-            onPressed: () => openInMaps(stop.title, point: state.points[stop.id], city: city.name),
+            onPressed: () => openInMaps(stop.title, city: city.name),
           ),
         ],
       ),

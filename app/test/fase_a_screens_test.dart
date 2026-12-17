@@ -7,7 +7,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:ruta_app/app.dart';
 import 'package:ruta_app/core/app_state.dart';
-import 'package:ruta_app/core/collection.dart';
 import 'package:ruta_app/core/content/places.dart';
 import 'package:ruta_app/core/services/feedback.dart';
 import 'package:ruta_app/core/services/location.dart';
@@ -266,7 +265,7 @@ void main() {
       for (final s in ['En curso', 'Guardadas', 'Creadas', 'Terminadas']) {
         expect(find.text(s), findsOneWidget);
       }
-      for (final setting in ['Apariencia', 'Créditos de las fotos', 'Borrar puntos marcados']) {
+      for (final setting in ['Apariencia', 'Créditos de las fotos']) {
         expect(find.text(setting), findsNothing);
       }
       expect(find.text('Todavía no has empezado ninguna ruta'), findsOneWidget);
@@ -366,9 +365,12 @@ void main() {
       await tester.tap(find.text('Pasaporte'));
       await tester.pumpAndSettle();
       // El primer sello ya sube de nivel.
+      // El nivel es de la ciudad y se mide con la parte de sus paradas.
+      final cordoba = state.collection().cityOf('cordoba')!;
+      final toCaminante = cordoba.steps[2] - 1;
       expect(find.text('PASEANTE'), findsOneWidget);
-      expect(find.text('NIVEL 2 DE 6'), findsOneWidget);
-      expect(find.text('Te faltan 5 sellos para Caminante.'), findsOneWidget);
+      expect(find.text('CÓRDOBA · NIVEL 2 DE 6'), findsOneWidget);
+      expect(find.text('Te faltan $toCaminante paradas para Caminante.'), findsOneWidget);
       expect(find.text('CÓRDOBA'), findsOneWidget);
       // Un sello de ruta por ruta, también las no empezadas.
       for (final r in state.playableRoutes) {
@@ -412,18 +414,27 @@ void main() {
       expect(find.text('Sello de ruta conseguido el 6 de diciembre de 2026.'), findsOneWidget);
     });
 
-    testWidgets('el nivel explica cómo se sube', (tester) async {
+    testWidgets('el nivel explica cómo se sube, con lo que pide hoy en la ciudad', (tester) async {
       _phone(tester, height: 1600);
-      await tester.pumpWidget(_app(await _state()));
+      final state = await _state();
+      await tester.pumpWidget(_app(state));
       await tester.tap(find.text('Pasaporte'));
       await tester.pumpAndSettle();
       expect(find.text('OYENTE'), findsOneWidget);
       await tester.tap(find.text('OYENTE'));
       await tester.pumpAndSettle();
       expect(find.text('Cómo se sube de nivel'), findsOneWidget);
-      for (final level in ['Paseante · 1 sello', 'Caminante · 6 sellos', 'Leyenda · 50 sellos']) {
+      for (final level in [
+        'Paseante · la primera parada',
+        'Caminante · el 10 % de las paradas',
+        'Leyenda · todas las rutas',
+      ]) {
         expect(find.text(level), findsOneWidget, reason: level);
       }
+      // Lo que pide cada nivel sale de las paradas que tiene hoy la ciudad.
+      final steps = state.collection().cityOf('cordoba')!.steps;
+      expect(find.textContaining('Hoy, ${steps[4]} paradas en Córdoba.'), findsOneWidget);
+      expect(find.textContaining('Lo conseguido no se pierde nunca.'), findsOneWidget);
     });
 
     testWidgets('tocar un sello enseña lugar, ruta, ciudad y fecha', (tester) async {
@@ -457,10 +468,10 @@ void main() {
         'Ver la intro',
         'Créditos de las fotos',
         'Acerca de esta versión',
-        'Borrar puntos marcados',
       ]) {
         expect(find.text(setting), findsOneWidget);
       }
+      expect(find.text('Borrar puntos marcados'), findsNothing, reason: 'ya no se guardan');
       expect(find.text('Versión de prueba $appVersion'), findsOneWidget);
     });
 
@@ -545,8 +556,13 @@ void main() {
       }
       expect(find.text('¡Sello de ruta!'), findsOneWidget);
       expect(find.text('«${route.entry.title}», completa.'), findsOneWidget);
-      final level = levelFor(route.content.mainStops.length);
+      final after = state.collection({
+        for (final st in route.content.mainStops) st.id: DateTime(2026),
+      });
+      final level = after.cityOf('cordoba')!.level;
+      expect(level.rank, greaterThan(0));
       expect(find.text('Nuevo nivel: ${level.name}'), findsOneWidget);
+      expect(find.textContaining('En Córdoba.'), findsOneWidget);
       await tester.pumpWidget(const SizedBox());
     });
   });

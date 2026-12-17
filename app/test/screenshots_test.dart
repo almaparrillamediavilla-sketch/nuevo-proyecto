@@ -16,6 +16,7 @@ import 'package:ruta_app/core/content/catalog.dart';
 import 'package:ruta_app/core/content/content_repository.dart';
 import 'package:ruta_app/core/content/intro.dart';
 import 'package:ruta_app/core/content/photos.dart';
+import 'package:ruta_app/core/content/places.dart';
 import 'package:ruta_app/core/routing/route_builder.dart';
 import 'package:ruta_app/core/services/intro_player.dart';
 import 'package:ruta_app/core/services/location.dart';
@@ -91,7 +92,6 @@ void main() {
     if (withProgress) {
       storage.stamps['pilot-r1/01-torre-de-la-malmuerta'] = t0;
       storage.stamps['pilot-r1/02-plaza-de-capuchinos'] = t0;
-      storage.points['pilot-r1/01-torre-de-la-malmuerta'] = const GeoPoint(37.8890, -4.7740);
     }
     final state = AppState(storage: storage, location: location ?? FakeLocation());
     await state.load(
@@ -281,6 +281,21 @@ void main() {
       await tester.tap(find.text('Créditos de los mapas'));
       await tester.pumpAndSettle();
       await shot(tester, '23-creditos-mapas$tag');
+    }, skip: _dir == null);
+  }
+
+  for (final dark in [false, true]) {
+    final tag = dark ? '-oscuro' : '';
+    testWidgets('niveles del pasaporte$tag', (tester) async {
+      phone(tester);
+      final state = await usedState();
+      await tester.pumpWidget(frame(state, const AppShell(), dark: dark));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Pasaporte'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('PASEANTE'));
+      await tester.pumpAndSettle();
+      await shot(tester, '11-niveles$tag');
     }, skip: _dir == null);
   }
 
@@ -699,7 +714,6 @@ void main() {
     phone(tester);
     final state = await appState();
     const torre = GeoPoint(37.8890, -4.7740);
-    await state.storage.savePoint('pilot-r1/01-torre-de-la-malmuerta', torre);
     final narrator = FakeNarrator(autoComplete: false);
     final location = FakeLocation();
     var now = t0;
@@ -709,6 +723,7 @@ void main() {
       location: location,
       storage: state.storage,
       feedback: FakeFeedback(),
+      places: StopPlaces({'pilot-r1/01-torre-de-la-malmuerta': torre}),
       clock: () => now,
       paragraphGap: Duration.zero,
       segmentGap: Duration.zero,

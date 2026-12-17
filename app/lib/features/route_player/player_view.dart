@@ -382,7 +382,7 @@ class _NextUp extends StatelessWidget {
             ),
           ),
           TextButton.icon(
-            onPressed: () => openInMaps(next.title, point: c.pointOf(next.id)),
+            onPressed: () => openInMaps(next.title),
             icon: const Icon(Icons.map_outlined, size: 18),
             label: const Text('Mapa'),
           ),

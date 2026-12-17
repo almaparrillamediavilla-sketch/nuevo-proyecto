@@ -34,10 +34,11 @@ String longDate(DateTime d) => '${d.day} de ${_months[d.month - 1]} de ${d.year}
 String _missing(int n, String one, String many) =>
     n == 1 ? 'Te falta 1 $one' : 'Te faltan $n $many';
 
-/// Pasaporte: una colección que se llena paseando. Arriba, el nivel; debajo,
-/// lo que está más cerca de completarse, los sellos de ruta de cada ciudad
-/// (en hueco los que faltan) y las temáticas. Todo sale de los sellos de
-/// parada guardados en el móvil (docs/product/gamification.md).
+/// Pasaporte: una colección que se llena paseando. Arriba, el nivel en la
+/// ciudad elegida; debajo, lo que está más cerca de completarse, una página
+/// por ciudad con sus sellos de ruta (en hueco los que faltan) y las
+/// temáticas. Todo sale de los sellos de parada guardados en el móvil
+/// (docs/product/gamification.md).
 class PassportPage extends StatelessWidget {
   const PassportPage({super.key});
 
@@ -47,6 +48,15 @@ class PassportPage extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     final c = state.collection();
     final closest = c.closest;
+    // La ciudad elegida primero; después, las demás por sellos.
+    final pages = [...c.cities]
+      ..sort((a, b) {
+        final chosen = state.city?.id;
+        if (a.city.id == chosen) return -1;
+        if (b.city.id == chosen) return 1;
+        return b.stamps.compareTo(a.stamps);
+      });
+    final top = pages.firstOrNull;
     return SafeArea(
       bottom: false,
       child: ListView(
@@ -65,13 +75,13 @@ class PassportPage extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 14),
-          _LevelCard(collection: c),
-          const SizedBox(height: 10),
+          if (top != null) ...[_LevelCard(city: top), const SizedBox(height: 10)],
           _Stats(
             stats: [
               ('${c.stamps}', 'de ${c.total} sellos de parada'),
               ('${c.completeRoutes}', 'de ${c.seals.length} sellos de ruta'),
               ('${c.earnedTopics}', 'de ${c.topics.length} temáticas'),
+              if (c.cities.length > 1) ('${c.visitedCities}', 'de ${c.cities.length} ciudades'),
             ],
           ),
           if (closest != null) ...[
@@ -81,9 +91,9 @@ class PassportPage extends StatelessWidget {
             const SizedBox(height: 14),
             const _FirstStamp(),
           ],
-          for (final city in c.cities) ...[
+          for (final city in pages) ...[
             const SizedBox(height: 28),
-            _CityHeader(city: city),
+            _CityHeader(city: city, showLevel: city != top),
             const SizedBox(height: 12),
             GridView.count(
               crossAxisCount: 3,
@@ -127,23 +137,28 @@ class PassportPage extends StatelessWidget {
   }
 }
 
-/// El nivel: emblema, nombre, lo que falta para el siguiente y la escalera
-/// de los seis. Al tocarla, cómo se sube.
+/// El nivel en una ciudad: emblema, nombre, lo que falta para el siguiente y
+/// la escalera de los seis. Al tocarla, cómo se sube.
 class _LevelCard extends StatelessWidget {
-  const _LevelCard({required this.collection});
+  const _LevelCard({required this.city});
 
-  final PassportCollection collection;
+  final CityCollection city;
 
   @override
   Widget build(BuildContext context) {
-    final c = collection;
+    final c = city;
     final level = c.level;
     final next = c.nextLevel;
     final (_, color) = levelLook(level);
-    final toGo = next == null ? 0 : next.from - c.stamps;
-    final status = next == null
-        ? 'Has llegado al nivel más alto.'
-        : '${_missing(toGo, 'sello', 'sellos')} para ${next.name}.';
+    final name = c.city.name;
+    final status = switch (next) {
+      final next? => '${_missing(c.toNext, 'parada', 'paradas')} para ${next.name}.',
+      null when c.open == 0 => 'Todas las rutas de $name, con su sello.',
+      null =>
+        c.open == 1
+            ? 'Queda 1 ruta sin sello en $name.'
+            : 'Quedan ${c.open} rutas sin sello en $name.',
+    };
     final big = MediaQuery.textScalerOf(context).scale(10) > 13;
     final statusText = Text(
       status,
@@ -151,7 +166,8 @@ class _LevelCard extends StatelessWidget {
     );
     return Semantics(
       button: true,
-      label: 'Nivel ${level.rank + 1} de ${passportLevels.length}: ${level.name}. $status',
+      label:
+          'Nivel en $name, ${level.rank + 1} de ${passportLevels.length}: ${level.name}. $status',
       hint: 'Ver cómo se sube de nivel',
       excludeSemantics: true,
       child: Material(
@@ -195,7 +211,8 @@ class _LevelCard extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'NIVEL ${level.rank + 1} DE ${passportLevels.length}',
+                                '${name.toUpperCase()} · NIVEL ${level.rank + 1} DE '
+                                '${passportLevels.length}',
                                 style: monoLabel(color: context.inkSoft, weight: FontWeight.w700),
                               ),
                               FittedBox(
@@ -211,8 +228,8 @@ class _LevelCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 14),
                     PopProgress(
-                      value: next == null ? 1 : c.stamps - level.from,
-                      total: next == null ? 1 : next.from - level.from,
+                      value: next == null ? 1 : c.heard - c.levelFloor,
+                      total: next == null ? 1 : c.steps[next.rank] - c.levelFloor,
                       fill: color,
                     ),
                     const SizedBox(height: 8),
@@ -250,8 +267,10 @@ class _LevelCard extends StatelessWidget {
   }
 }
 
-/// Cómo se sube: los seis niveles y lo que cuenta cada colección.
-void _showLevels(BuildContext context, PassportCollection c) {
+/// Cómo se sube: los seis niveles de la ciudad, con lo que pide cada uno
+/// hoy, y lo que cuenta cada colección.
+void _showLevels(BuildContext context, CityCollection c) {
+  final steps = c.steps;
   showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
@@ -265,8 +284,10 @@ void _showLevels(BuildContext context, PassportCollection c) {
           Text('Cómo se sube de nivel', style: Theme.of(sheet).textTheme.headlineSmall),
           const SizedBox(height: 6),
           Text(
-            'Cada parada que escuchas entera es un sello. Los niveles cuentan '
-            'los sellos de todas las ciudades y no se pierden nunca.',
+            'Cada parada que escuchas entera es un sello. Cada ciudad tiene sus '
+            'seis niveles, que se miden con la parte de sus paradas que has '
+            'escuchado: cuando llegan rutas nuevas, lo que pide cada nivel se '
+            'ajusta solo. Lo conseguido no se pierde nunca.',
             style: TextStyle(fontSize: 15, color: sheet.inkSoft),
           ),
           const SizedBox(height: 14),
@@ -282,12 +303,15 @@ void _showLevels(BuildContext context, PassportCollection c) {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          l.from == 0
-                              ? l.name
-                              : '${l.name} · ${l.from} ${l.from == 1 ? 'sello' : 'sellos'}',
+                          l.rank == 0 ? l.name : '${l.name} · ${l.rule}',
                           style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
                         ),
-                        Text(l.line, style: TextStyle(fontSize: 14, color: sheet.inkSoft)),
+                        Text(
+                          l.rank < 2
+                              ? l.line
+                              : 'Hoy, ${steps[l.rank]} paradas en ${c.city.name}. ${l.line}',
+                          style: TextStyle(fontSize: 14, color: sheet.inkSoft),
+                        ),
                       ],
                     ),
                   ),
@@ -297,13 +321,14 @@ void _showLevels(BuildContext context, PassportCollection c) {
             ),
           const SizedBox(height: 14),
           const Text(
-            'Sello de ruta: al escuchar todas las paradas de una ruta (las '
-            'opcionales no hacen falta).',
+            'Sello de ruta: al escuchar todas las paradas de una ruta. Las '
+            'opcionales dan su sello, pero no hacen falta para el de la ruta ni '
+            'cuentan para el nivel.',
             style: TextStyle(fontSize: 15),
           ),
           const SizedBox(height: 6),
           const Text(
-            'Temáticas: con una ruta completa de cada una.',
+            'Temáticas: con una ruta completa de cada una, en cualquier ciudad.',
             style: TextStyle(fontSize: 15),
           ),
           const SizedBox(height: 6),
@@ -465,11 +490,13 @@ class _FirstStamp extends StatelessWidget {
   }
 }
 
-/// Nombre de la ciudad, sus sellos de ruta y sus sellos de parada.
+/// Nombre de la ciudad, sus sellos de ruta y sus sellos de parada; con
+/// [showLevel], también su nivel (el de la ciudad de arriba ya se ve).
 class _CityHeader extends StatelessWidget {
-  const _CityHeader({required this.city});
+  const _CityHeader({required this.city, this.showLevel = false});
 
   final CityCollection city;
+  final bool showLevel;
 
   @override
   Widget build(BuildContext context) {
@@ -503,6 +530,19 @@ class _CityHeader extends StatelessWidget {
           '${city.stamps} de ${city.total} sellos de parada',
           style: TextStyle(fontSize: 13, color: context.inkSoft),
         ),
+        if (showLevel) ...[
+          const SizedBox(height: 8),
+          Row(
+            children: [
+              LevelEmblem(level: city.level, size: 28),
+              const SizedBox(width: 8),
+              Text(
+                'NIVEL: ${city.level.name.toUpperCase()}',
+                style: monoLabel(weight: FontWeight.w700),
+              ),
+            ],
+          ),
+        ],
       ],
     );
   }

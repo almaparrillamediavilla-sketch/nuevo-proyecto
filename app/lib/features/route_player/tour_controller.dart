@@ -37,13 +37,11 @@ enum TourPhase {
 /// sellos del pasaporte. No dibuja nada.
 ///
 /// Las llegadas las detecta el motor de activación (`trigger_engine`) con el
-/// punto marcado de cada parada o, si no tiene, con su punto aproximado
-/// ([places]). Con [autoStart], la parada empieza sola al llegar (vibra y
-/// suena); sin él, vibra y pregunta. Las paradas manuales del guion (pistas
-/// de un juego delante del mismo sitio, paradas que se oyen en cualquier
-/// parte) esperan siempre a «Ya estoy aquí». Al pulsarlo, o al confirmar una
-/// llegada, la posición se guarda como punto de la parada para el siguiente
-/// recorrido.
+/// punto aproximado de cada parada ([places]). Con [autoStart], la parada
+/// empieza sola al llegar (vibra y suena); sin él, vibra y pregunta. Las
+/// paradas manuales del guion (pistas de un juego delante del mismo sitio,
+/// paradas que se oyen en cualquier parte) esperan siempre a «Ya estoy
+/// aquí». La app no guarda la posición de nadie.
 class TourController extends ChangeNotifier {
   TourController({
     required this.route,
@@ -74,12 +72,13 @@ class TourController extends ChangeNotifier {
   final Duration paragraphGap;
   final Duration segmentGap;
 
-  /// Precisión mínima para guardar un punto de vista (metros).
-  static const markAccuracy = 25.0;
-
-  /// Radios de llegada y aviso con un punto aproximado: más anchos que con
-  /// uno marcado (30 y 100 m), porque el punto puede estar en medio del
-  /// monumento y no donde se escucha. Con `near`, el de un lugar cercano.
+  /// Radios de llegada y aviso con el punto aproximado de cada parada:
+  /// anchos, porque el punto puede estar en medio del monumento y no donde
+  /// se escucha. Con `near`, el de un lugar cercano.
+  ///
+  /// La app no guarda dónde estaba el móvil al llegar: con «Ya estoy aquí»
+  /// se puede probar una parada desde casa, y esa posición no sería la del
+  /// lugar.
   static const approxArrival = 50.0, approxApproach = 150.0;
   static const nearArrival = 80.0, nearApproach = 200.0;
 
@@ -94,7 +93,6 @@ class TourController extends ChangeNotifier {
   bool _locating = false;
   LocationAccess? _access;
   GpsReading? _last;
-  Map<String, GeoPoint> _points = {};
   TriggerEngine? _engine;
   StreamSubscription<GpsReading>? _sub;
   Timer? _ticker;
@@ -120,11 +118,10 @@ class TourController extends ChangeNotifier {
   LocationAccess? get locationAccess => _access;
   double? get gpsAccuracy => _last?.fix.accuracy;
   Stream<String> get notices => _notices.stream;
-  bool hasPoint(String stopId) => _points.containsKey(stopId);
 
-  /// La parada no tiene punto marcado, pero sí uno aproximado: se avisa al
-  /// acercarse y se pregunta al llegar.
-  bool isApproximate(String stopId) => !_points.containsKey(stopId) && places.of(stopId) != null;
+  /// La parada tiene punto aproximado: se mide la distancia y se avisa al
+  /// acercarse.
+  bool hasPlace(String stopId) => places.of(stopId) != null;
 
   /// Cómo empieza la parada al llegar: sola, preguntando o solo con «Ya
   /// estoy aquí». `null` si no hay punto con el que detectarla.
@@ -137,15 +134,11 @@ class TourController extends ChangeNotifier {
     return null;
   }
 
-  /// Punto con el que se mide la distancia: el marcado o el aproximado.
-  GeoPoint? _pointFor(String stopId) => _points[stopId] ?? places.of(stopId);
+  /// Punto con el que se mide la distancia: el aproximado del lugar.
+  GeoPoint? _pointFor(String stopId) => places.of(stopId);
 
   /// Paradas escuchadas en este recorrido.
   Set<String> get completed => Set.unmodifiable(_done);
-
-  /// Puntos de vista marcados en el móvil (de este u otros recorridos).
-  int get markedPoints => _points.length;
-  GeoPoint? pointOf(String stopId) => _points[stopId];
 
   /// Paradas de la ruta que se van a hacer: sin la opcional si se descarta.
   int get plannedStops => route.mainStops.length;
@@ -207,7 +200,7 @@ class TourController extends ChangeNotifier {
       Duration(seconds: (words * 60 / wordsPerMinute).round());
 
   /// Distancia en línea recta a la siguiente parada, si se sabe dónde está
-  /// (por su punto marcado o el aproximado).
+  /// (por su punto aproximado).
   double? get distanceToTarget {
     final p = _pointFor(targetStop.id);
     final last = _last;
@@ -228,7 +221,6 @@ class TourController extends ChangeNotifier {
   Future<void> start() async {
     if (_started) return;
     _started = true;
-    _points = await storage.loadPoints();
     _voiceAvailable = await narrator.init();
     _buildEngine();
     _startContent(route.intro.segments);
@@ -298,52 +290,24 @@ class TourController extends ChangeNotifier {
     if (wasPlaying) play();
   }
 
-  /// «Ya estoy aquí»: empieza la parada y, si su punto no estaba marcado y el
-  /// GPS es preciso, lo guarda para la próxima vez.
+  /// «Ya estoy aquí»: empieza la parada, estés donde estés. No guarda la
+  /// posición: puede que solo se esté probando la ruta.
   Future<void> iAmHere() async {
     if (_phase != TourPhase.walking && _phase != TourPhase.arrived) return;
     final stop = targetStop;
-    final now = _clock();
-    await _markHere(stop, now);
-    // Un segundo toque mientras se guardaba no la empieza dos veces.
-    if ((_phase != TourPhase.walking && _phase != TourPhase.arrived) || targetStop != stop) {
-      return;
-    }
-    if (_engineHas(stop.id)) _engine!.manualArrival(stop.id, now);
+    if (_engineHas(stop.id)) _engine!.manualArrival(stop.id, _clock());
     _beginStop();
   }
 
-  /// Confirma una llegada detectada por el GPS. Si la avisó el punto
-  /// aproximado, guarda también la posición como punto de la parada.
+  /// Confirma una llegada detectada por el GPS.
   Future<void> confirmArrival() async {
     if (_phase != TourPhase.arrived) return;
     final stop = targetStop;
     final now = _clock();
-    await _markHere(stop, now);
-    if (_phase != TourPhase.arrived || targetStop != stop) return;
     if (_engineHas(stop.id) && _engine!.statusOf(stop.id) == StopStatus.awaitingConfirmation) {
       _engine!.confirmArrival(stop.id, now);
     }
     _beginStop();
-  }
-
-  /// Guarda la posición como punto de la parada si aún no tenía y el GPS es
-  /// preciso y reciente.
-  Future<void> _markHere(StopContent stop, DateTime now) async {
-    if (_points.containsKey(stop.id)) return;
-    final last = _last;
-    if (last == null ||
-        last.fix.accuracy > markAccuracy ||
-        now.difference(last.fix.timestamp).inSeconds.abs() > 30) {
-      return;
-    }
-    _points[stop.id] = last.fix.position;
-    await storage.savePoint(stop.id, last.fix.position);
-    _notices.add(
-      autoStart
-          ? 'Punto guardado: la próxima vez, la parada empezará justo aquí.'
-          : 'Punto guardado: la próxima vez, esta parada empezará sola.',
-    );
   }
 
   /// «Todavía no»: sigue caminando.
@@ -549,11 +513,7 @@ class TourController extends ChangeNotifier {
     _notify();
     if (_voiceAvailable) {
       final stop = targetStop;
-      unawaited(
-        narrator.speak(
-          isApproximate(stop.id) ? 'Estás cerca: ${stop.title}.' : 'Has llegado: ${stop.title}.',
-        ),
-      );
+      unawaited(narrator.speak('Estás cerca: ${stop.title}.'));
     }
   }
 
@@ -562,36 +522,26 @@ class TourController extends ChangeNotifier {
   void _buildEngine() {
     final stops = [
       for (final s in route.stops)
-        if (_points[s.id] case final p?)
-          StopConfig(
-            id: s.id,
-            title: s.title,
-            position: p,
-            arrivalRadius: 30,
-            approachRadius: 100,
-            mode: _modeFor(s, marked: true),
-          )
-        else if (places.of(s.id) case final p?)
+        if (places.of(s.id) case final p?)
           StopConfig(
             id: s.id,
             title: s.title,
             position: p,
             arrivalRadius: places.near.contains(s.id) ? nearArrival : approxArrival,
             approachRadius: places.near.contains(s.id) ? nearApproach : approxApproach,
-            mode: _modeFor(s, marked: false),
+            mode: _modeFor(s),
           ),
     ];
     _engine = stops.isEmpty ? null : TriggerEngine(stops: stops);
   }
 
   /// Las manuales del guion siguen siendo manuales. Con [autoStart], las
-  /// demás empiezan solas; sin él, las de punto aproximado preguntan (el
-  /// punto puede estar en medio del monumento) y las de punto marcado hacen
-  /// lo que diga su guion.
-  ActivationMode _modeFor(StopContent s, {required bool marked}) {
+  /// demás empiezan solas; sin él, preguntan (el punto es aproximado y
+  /// puede estar en medio del monumento).
+  ActivationMode _modeFor(StopContent s) {
     if (s.mode == ActivationMode.manual) return ActivationMode.manual;
     if (autoStart) return ActivationMode.automatic;
-    return marked ? s.mode : ActivationMode.semiAutomatic;
+    return ActivationMode.semiAutomatic;
   }
 
   bool _engineHas(String id) => _engine?.stops.any((s) => s.id == id) ?? false;

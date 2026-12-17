@@ -181,7 +181,7 @@ void main() {
     expect(c.phase, TourPhase.walking);
     expect(c.targetStop.title, 'Torre de la Malmuerta');
 
-    // En la torre, con buen GPS: se guarda el punto y empieza la parada.
+    // En la torre: empieza la parada y no se guarda dónde estaba el móvil.
     const torre = GeoPoint(37.8890, -4.7740);
     location.controller.add(at(torre));
     await settle();
@@ -189,18 +189,18 @@ void main() {
     final sub = c.notices.listen(notices.add);
     await c.iAmHere();
     await settle();
-    expect(storage.points.keys, ['pilot-r1/01-torre-de-la-malmuerta']);
-    expect(notices.single, startsWith('Punto guardado'));
+    expect(storage.points, isEmpty);
+    expect(notices, isEmpty);
     expect(narrator.spoken, contains(startsWith('Mírala bien')));
     expect(c.phase, TourPhase.walking);
     expect(c.targetIndex, 1);
 
-    // Con GPS impreciso no se guarda el punto, pero la parada suena igual.
-    location.controller.add(at(const GeoPoint(37.8870, -4.7760), accuracy: 60));
+    // Lejos de la parada (probando la ruta desde casa) también empieza.
+    location.controller.add(at(const GeoPoint(37.8700, -4.7900)));
     await settle();
     await c.iAmHere();
     await settle();
-    expect(storage.points, hasLength(1));
+    expect(storage.points, isEmpty);
     expect(c.targetIndex, 2);
 
     await c.iAmHere();
@@ -240,34 +240,7 @@ void main() {
     c.dispose();
   });
 
-  test('llegada detectada por GPS en una parada con confirmación', () async {
-    const torre = GeoPoint(37.8890, -4.7740);
-    storage.points['pilot-r1/01-torre-de-la-malmuerta'] = torre;
-    final c = make();
-    await c.start();
-    await settle();
-    expect(c.phase, TourPhase.walking);
-
-    // Se acerca andando desde 150 m.
-    for (final (meters, seconds) in [(150.0, 0), (60.0, 60), (5.0, 100), (4.0, 102)]) {
-      now = t0.add(Duration(seconds: seconds));
-      location.controller.add(at(torre.offset(meters, 200)));
-      await settle();
-    }
-    expect(feedback.approachingCount, 1);
-    expect(c.phase, TourPhase.arrived);
-    expect(feedback.arrivedCount, 1);
-    expect(narrator.spoken.last, 'Has llegado: Torre de la Malmuerta.');
-    expect(c.distanceToTarget, lessThan(10));
-
-    c.confirmArrival();
-    await settle();
-    expect(narrator.spoken, contains(startsWith('Mírala bien')));
-    expect(c.targetIndex, 1);
-    c.dispose();
-  });
-
-  group('primera vez, con el punto aproximado de places.json', () {
+  group('llegadas con el punto aproximado de places.json', () {
     const torreId = 'pilot-r1/01-torre-de-la-malmuerta';
     const capuchinosId = 'pilot-r1/02-plaza-de-capuchinos';
     const torre = GeoPoint(37.8890, -4.7740);
@@ -281,12 +254,12 @@ void main() {
       }
     }
 
-    test('avisa al acercarse, pregunta al llegar y guarda el punto al empezar', () async {
+    test('avisa al acercarse, pregunta al llegar y empieza sin guardar la posición', () async {
       final c = make(places: StopPlaces({torreId: torre, capuchinosId: capuchinos}));
       await c.start();
       await settle();
       expect(c.phase, TourPhase.walking);
-      expect(c.isApproximate(torreId), isTrue);
+      expect(c.hasPlace(torreId), isTrue);
       final notices = <String>[];
       final sub = c.notices.listen(notices.add);
 
@@ -297,12 +270,11 @@ void main() {
       expect(feedback.arrivedCount, 1);
       expect(c.phase, TourPhase.arrived, reason: 'pregunta: nunca empieza sola');
       expect(narrator.spoken.last, 'Estás cerca: Torre de la Malmuerta.');
-      expect(storage.points, isEmpty);
 
       await c.confirmArrival();
       await settle();
-      expect(storage.points[torreId]!.distanceTo(torre), closeTo(40, 1));
-      expect(notices, [startsWith('Punto guardado')]);
+      expect(storage.points, isEmpty);
+      expect(notices, isEmpty);
       expect(narrator.spoken, contains(startsWith('Mírala bien')));
       expect(c.targetIndex, 1);
       expect(c.phase, TourPhase.walking);
@@ -314,7 +286,7 @@ void main() {
       expect(c.phase, TourPhase.walking);
       await c.iAmHere();
       await settle();
-      expect(storage.points.keys, [torreId, capuchinosId]);
+      expect(storage.points, isEmpty);
       expect(c.targetIndex, 2);
       await sub.cancel();
       c.dispose();
@@ -331,18 +303,16 @@ void main() {
       c.dispose();
     });
 
-    test('el punto marcado manda sobre el aproximado', () async {
-      const lejos = GeoPoint(37.8910, -4.7700); // a unos 400 m de la torre
-      storage.points[torreId] = torre;
-      final c = make(places: StopPlaces({torreId: lejos}));
+    test('un punto guardado por una versión anterior no se usa', () async {
+      const casa = GeoPoint(37.8910, -4.7700); // a unos 400 m de la torre
+      storage.points[torreId] = casa;
+      final c = make(places: StopPlaces({torreId: torre}));
       await c.start();
       await settle();
-      expect(c.isApproximate(torreId), isFalse);
-      await walk(lejos, [(5, 0), (4, 2), (4, 12)]);
-      expect(c.phase, TourPhase.walking, reason: 'el aproximado ya no cuenta');
+      await walk(casa, [(5, 0), (4, 2), (4, 12)]);
+      expect(c.phase, TourPhase.walking, reason: 'ese punto puede no ser el lugar');
       await walk(torre, [(5, 30), (4, 32)]);
-      expect(c.phase, isNot(TourPhase.walking));
-      expect(narrator.spoken, isNot(contains(startsWith('Estás cerca'))));
+      expect(c.phase, TourPhase.arrived);
       c.dispose();
     });
   });
@@ -371,7 +341,7 @@ void main() {
       expect(narrator.spoken, contains(startsWith('Mírala bien')), reason: 'empieza sola');
       expect(storage.stamps.keys, contains(torreId));
       expect(c.targetIndex, 1);
-      expect(storage.points, isEmpty, reason: 'el borde del radio no es el punto de vista');
+      expect(storage.points, isEmpty, reason: 'no se guarda la posición');
       c.dispose();
     });
 
@@ -425,9 +395,8 @@ void main() {
 
   test('una llegada durante la presentación espera a que termine', () async {
     const torre = GeoPoint(37.8890, -4.7740);
-    storage.points['pilot-r1/01-torre-de-la-malmuerta'] = torre;
     narrator.autoComplete = false;
-    final c = make();
+    final c = make(places: StopPlaces({'pilot-r1/01-torre-de-la-malmuerta': torre}));
     await c.start();
     await settle();
     expect(c.phase, TourPhase.intro);

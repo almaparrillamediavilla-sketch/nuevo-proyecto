@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:trigger_engine/trigger_engine.dart';
 
 import 'collection.dart';
 import 'content/catalog.dart';
@@ -90,7 +89,6 @@ class AppState extends ChangeNotifier {
   Map<String, Object> routeErrors = {};
   bool loaded = false;
   Object? loadError;
-  Map<String, GeoPoint> points = {};
   Map<String, DateTime> stamps = {};
 
   /// Dónde está cada parada, para las rutas a medida.
@@ -149,12 +147,38 @@ class AppState extends ChangeNotifier {
   /// Cuánto se ha escuchado de una ruta que se puede recorrer.
   RouteProgress progressOf(LoadedRoute route) => RouteProgress.of(route.content, stamps);
 
+  /// Nivel más alto del pasaporte en cada ciudad: no baja cuando llegan
+  /// rutas nuevas.
+  Map<String, int> levels = {};
+
   /// La colección del pasaporte con los sellos guardados o con [stamps].
   PassportCollection collection([Map<String, DateTime>? stamps]) => PassportCollection.of(
     catalog: catalog,
     routes: [for (final r in playableRoutes) (r.entry, r.content)],
     stamps: stamps ?? this.stamps,
+    held: levels,
   );
+
+  /// Guarda el nivel de cada ciudad si ha subido. La primera vez, quien venía
+  /// de la versión 0.14 conserva el nivel que tenía con los números de antes.
+  Future<void> _keepLevels() async {
+    final saved = await storage.loadLevels();
+    final kept = <String, int>{...?saved};
+    if (saved == null) {
+      for (final c in collection().cities) {
+        kept[c.city.id] = legacyRank(c.stamps);
+      }
+    }
+    levels = kept;
+    var changed = saved == null;
+    for (final MapEntry(:key, :value) in collection().ranks.entries) {
+      if (value > (kept[key] ?? 0)) {
+        kept[key] = value;
+        changed = true;
+      }
+    }
+    if (changed) await storage.saveLevels(kept);
+  }
 
   bool isBookmarked(RouteEntry entry) => bookmarks.contains(entry.id);
 
@@ -236,6 +260,9 @@ class AppState extends ChangeNotifier {
         cityId = saved;
         cityChosen = true;
       }
+      // Las versiones anteriores guardaban dónde estaba el móvil al llegar a
+      // una parada; podía no ser el lugar (se puede probar desde casa).
+      await storage.clearPoints();
       loaded = true;
       await refresh();
       // Sin preguntar nada: solo si el permiso ya estaba concedido.
@@ -247,11 +274,11 @@ class AppState extends ChangeNotifier {
   }
 
   Future<void> refresh() async {
-    points = _migrate(await storage.loadPoints());
     stamps = _migrate(await storage.loadStamps());
     bookmarks = List.of(await storage.loadBookmarks());
     autoStart = await storage.loadAutoStart() ?? true;
     welcomeSeen = await storage.loadWelcomeSeen();
+    if (loaded) await _keepLevels();
     customRoutes = [];
     for (final raw in await storage.loadCustomRoutes()) {
       try {
@@ -365,11 +392,6 @@ class AppState extends ChangeNotifier {
       if (e.key.contains('/')) out[e.key] = e.value;
     }
     return out;
-  }
-
-  Future<void> clearPoints() async {
-    await storage.clearPoints();
-    await refresh();
   }
 }
 

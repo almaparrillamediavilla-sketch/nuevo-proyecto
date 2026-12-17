@@ -5,9 +5,8 @@ import 'package:trigger_engine/trigger_engine.dart';
 
 /// Lo que la app guarda en el móvil. No hay servidor ni cuenta (ADR-002).
 abstract interface class AppStorage {
-  /// Puntos de vista marcados con «Ya estoy aquí», por parada.
-  Future<Map<String, GeoPoint>> loadPoints();
-  Future<void> savePoint(String stopId, GeoPoint point);
+  /// Borra los puntos que guardaban las versiones anteriores (hasta la
+  /// 0.15) al llegar a una parada. La app ya no guarda posiciones.
   Future<void> clearPoints();
 
   /// Sellos del pasaporte: parada y fecha en que se escuchó.
@@ -39,6 +38,11 @@ abstract interface class AppStorage {
   /// prefiere la más cercana a la ubicación.
   Future<String?> loadCity();
   Future<void> saveCity(String? id);
+
+  /// Nivel más alto del pasaporte en cada ciudad (id → 0 a 5), para no
+  /// bajar cuando llegan rutas nuevas; null si aún no se ha guardado nunca.
+  Future<Map<String, int>?> loadLevels();
+  Future<void> saveLevels(Map<String, int> ranks);
 }
 
 class PrefsStorage implements AppStorage {
@@ -50,29 +54,9 @@ class PrefsStorage implements AppStorage {
   static const _autoStartKey = 'tour.autoStart';
   static const _welcomeKey = 'ui.welcomeSeen';
   static const _cityKey = 'ui.city';
+  static const _levelsKey = 'passport.levels';
 
   Future<SharedPreferences> get _prefs => SharedPreferences.getInstance();
-
-  @override
-  Future<Map<String, GeoPoint>> loadPoints() async {
-    final raw = (await _prefs).getString(_pointsKey);
-    if (raw == null) return {};
-    final map = jsonDecode(raw) as Map<String, dynamic>;
-    return {
-      for (final e in map.entries)
-        e.key: GeoPoint.fromJson((e.value as Map).cast<String, Object?>()),
-    };
-  }
-
-  @override
-  Future<void> savePoint(String stopId, GeoPoint point) async {
-    final points = await loadPoints();
-    points[stopId] = point;
-    await (await _prefs).setString(
-      _pointsKey,
-      jsonEncode({for (final e in points.entries) e.key: e.value.toJson()}),
-    );
-  }
 
   @override
   Future<void> clearPoints() async => (await _prefs).remove(_pointsKey);
@@ -133,6 +117,20 @@ class PrefsStorage implements AppStorage {
   Future<void> saveWelcomeSeen() async => (await _prefs).setBool(_welcomeKey, true);
 
   @override
+  Future<Map<String, int>?> loadLevels() async {
+    final raw = (await _prefs).getString(_levelsKey);
+    if (raw == null) return null;
+    return {
+      for (final e in (jsonDecode(raw) as Map<String, dynamic>).entries)
+        if (e.value case final int rank) e.key: rank,
+    };
+  }
+
+  @override
+  Future<void> saveLevels(Map<String, int> ranks) async =>
+      (await _prefs).setString(_levelsKey, jsonEncode(ranks));
+
+  @override
   Future<String?> loadCity() async => (await _prefs).getString(_cityKey);
 
   @override
@@ -148,6 +146,7 @@ class PrefsStorage implements AppStorage {
 
 /// Almacén en memoria, para pruebas.
 class MemoryStorage implements AppStorage {
+  /// Puntos guardados por una versión anterior.
   final points = <String, GeoPoint>{};
   final stamps = <String, DateTime>{};
   final custom = <Map<String, Object?>>[];
@@ -155,16 +154,11 @@ class MemoryStorage implements AppStorage {
   String? theme;
   bool? autoStart;
   String? city;
+  Map<String, int>? levels;
 
   /// Las pruebas empiezan con la intro ya vista; las de la intro
   /// lo ponen a false.
   bool welcomeSeen = true;
-
-  @override
-  Future<Map<String, GeoPoint>> loadPoints() async => Map.of(points);
-
-  @override
-  Future<void> savePoint(String stopId, GeoPoint point) async => points[stopId] = point;
 
   @override
   Future<void> clearPoints() async => points.clear();
@@ -214,4 +208,10 @@ class MemoryStorage implements AppStorage {
 
   @override
   Future<void> saveCity(String? id) async => city = id;
+
+  @override
+  Future<Map<String, int>?> loadLevels() async => levels == null ? null : Map.of(levels!);
+
+  @override
+  Future<void> saveLevels(Map<String, int> ranks) async => levels = Map.of(ranks);
 }

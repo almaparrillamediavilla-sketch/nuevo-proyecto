@@ -24,8 +24,7 @@ class WalkView extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = controller;
     final stop = c.targetStop;
-    final marked = c.hasPoint(stop.id);
-    final approximate = c.isApproximate(stop.id);
+    final hasPlace = c.hasPlace(stop.id);
     final mode = c.arrivalModeOf(stop.id);
     final distance = c.distanceToTarget;
     final access = c.locationAccess;
@@ -45,7 +44,7 @@ class WalkView extends StatelessWidget {
         Text(stop.title, style: Theme.of(context).textTheme.headlineMedium),
         const SizedBox(height: 8),
         Text(
-          _distanceText(distance, marked, approximate, stop),
+          _distanceText(distance, hasPlace, stop),
           style: const TextStyle(fontSize: 15, color: AppColors.claroTenue),
         ),
         const SizedBox(height: 24),
@@ -67,19 +66,13 @@ class WalkView extends StatelessWidget {
               ActivationMode.automatic =>
                 'Al acercarte notarás una vibración y la parada empezará sola al '
                     'llegar. Si no empieza, pulsa «Ya estoy aquí».',
-              ActivationMode.semiAutomatic when approximate =>
-                'Al acercarte notarás una vibración y te preguntaremos si empiezas. '
-                    'Si no te avisa, pulsa «Ya estoy aquí». Guardaremos el punto '
-                    'para que la próxima vez avise justo ahí.',
               ActivationMode.semiAutomatic =>
-                'Al acercarte notarás una vibración y te preguntaremos si empiezas.',
+                'Al acercarte notarás una vibración y te preguntaremos si empiezas. '
+                    'Si no te avisa, pulsa «Ya estoy aquí».',
               ActivationMode.manual =>
                 'Esta parada empieza cuando pulses «Ya estoy aquí», para que vayas '
                     'a tu ritmo.',
-              null when marked => 'Cuando llegues, pulsa «Ya estoy aquí».',
-              null =>
-                'Cuando llegues, pulsa «Ya estoy aquí». Guardaremos el punto '
-                    'para la próxima vez.',
+              null => 'Cuando llegues, pulsa «Ya estoy aquí».',
             },
             textAlign: TextAlign.center,
             style: const TextStyle(color: AppColors.claroTenue),
@@ -105,7 +98,7 @@ class WalkView extends StatelessWidget {
           children: [
             Expanded(
               child: OutlinedButton.icon(
-                onPressed: () => openInMaps(stop.title, point: c.pointOf(stop.id)),
+                onPressed: () => openInMaps(stop.title),
                 icon: const Icon(Icons.map_outlined),
                 label: const Text('Mapa'),
               ),
@@ -135,16 +128,14 @@ class WalkView extends StatelessWidget {
     );
   }
 
-  String _distanceText(double? distance, bool marked, bool approximate, StopContent stop) {
+  String _distanceText(double? distance, bool hasPlace, StopContent stop) {
     if (distance != null) {
       final minutes = (distance / 75).round();
       final time = minutes <= 1 ? 'a un minuto a pie' : 'unos $minutes min a pie';
-      return '${approximate ? 'A unos' : 'A'} ${_meters(distance)} en línea recta · $time';
+      return 'A unos ${_meters(distance)} en línea recta · $time';
     }
     if (stop.walkNote != null) return stop.walkNote!;
-    return marked
-        ? 'Buscando tu posición…'
-        : 'La distancia se medirá cuando marques el punto de esta parada.';
+    return hasPlace ? 'Buscando tu posición…' : 'Esta parada no está en el mapa.';
   }
 
   static String _meters(double d) => d >= 1000
@@ -304,7 +295,6 @@ class ArrivedView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final stop = controller.targetStop;
-    final approximate = controller.isApproximate(stop.id);
     return Padding(
       padding: const EdgeInsets.fromLTRB(24, 24, 24, 24),
       child: Column(
@@ -319,26 +309,19 @@ class ArrivedView extends StatelessWidget {
               child: Icon(Icons.where_to_vote, size: 56, color: AppColors.acento),
             ),
           ),
-          Text(
-            approximate ? 'Ya estás cerca' : 'Has llegado',
-            textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 18),
-          ),
+          const Text('Ya estás cerca', textAlign: TextAlign.center, style: TextStyle(fontSize: 18)),
           const SizedBox(height: 6),
           Text(
             stop.title,
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.headlineMedium,
           ),
-          if (approximate) ...[
-            const SizedBox(height: 12),
-            const Text(
-              'Pulsa «Empezar» cuando estés en el sitio. Guardaremos el punto para '
-              'que la próxima vez avise justo ahí.',
-              textAlign: TextAlign.center,
-              style: TextStyle(color: AppColors.claroTenue),
-            ),
-          ],
+          const SizedBox(height: 12),
+          const Text(
+            'Pulsa «Empezar» cuando estés en el sitio.',
+            textAlign: TextAlign.center,
+            style: TextStyle(color: AppColors.claroTenue),
+          ),
           if (stop.observation != null) ...[
             const SizedBox(height: 16),
             Text(
@@ -433,17 +416,17 @@ List<Widget> _celebration(BuildContext context, PassportGain g, int stamps) {
       Text('¡Sello de ruta!', textAlign: TextAlign.center, style: title),
       Text('«${s.entry.title}», completa.', textAlign: TextAlign.center, style: soft),
     ],
-    if (g.level case final level?) ...[
+    if (g.level case final city?) ...[
       const SizedBox(height: 28),
       Center(
         child: StampIn(
           delay: Duration(milliseconds: delay + 500 * g.completed.length),
-          child: LevelEmblem(level: level, size: 112),
+          child: LevelEmblem(level: city.level, size: 112),
         ),
       ),
       const SizedBox(height: 10),
-      Text('Nuevo nivel: ${level.name}', textAlign: TextAlign.center, style: title),
-      Text(level.line, textAlign: TextAlign.center, style: soft),
+      Text('Nuevo nivel: ${city.level.name}', textAlign: TextAlign.center, style: title),
+      Text('En ${city.city.name}. ${city.level.line}', textAlign: TextAlign.center, style: soft),
     ],
     if (g.isEmpty && g.closest != null) ...[
       const SizedBox(height: 20),
@@ -540,17 +523,6 @@ class FinishedView extends StatelessWidget {
               title: Text(s.title),
             ),
         if (gain case final g?) ..._celebration(context, g, heard.length),
-        if (c.markedPoints > 0) ...[
-          const SizedBox(height: 12),
-          Text(
-            c.markedPoints == 1
-                ? 'Tienes 1 punto marcado: la próxima vez, esa parada avisará justo ahí.'
-                : 'Tienes ${c.markedPoints} puntos marcados: la próxima vez, esas '
-                      'paradas avisarán justo ahí.',
-            textAlign: TextAlign.center,
-            style: const TextStyle(color: AppColors.claroTenue),
-          ),
-        ],
         const SizedBox(height: 32),
         FilledButton(
           onPressed: () => Navigator.of(context).maybePop(),

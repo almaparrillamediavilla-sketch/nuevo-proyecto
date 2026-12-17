@@ -102,7 +102,7 @@ Comprobado el 4 de diciembre de 2026. Las licencias de los paquetes se verificar
 | **v0** | Junta historias enteras de las rutas de autor para encajar la duración (ver abajo) | Hecho en la app 0.7.0 |
 | **v1** | Compone experiencias desde cápsulas de toda la biblioteca | Fase 3 |
 
-**Lo que hace el motor v0** ([`app/lib/core/routing`](../../app/lib/core/routing)): cada ruta de autor es un capítulo que no se parte, porque muchas paradas se apoyan en la anterior («Segunda capa», «El tercero es Maimónides»). Cada capítulo conserva su presentación y su cierre, y sus paradas, sus sellos y sus puntos marcados.
+**Lo que hace el motor v0** ([`app/lib/core/routing`](../../app/lib/core/routing)): cada ruta de autor es un capítulo que no se parte, porque muchas paradas se apoyan en la anterior («Segunda capa», «El tercero es Maimónides»). Cada capítulo conserva su presentación y su cierre, y sus paradas y sus sellos.
 
 1. **Filtra** por temática. «Sorpréndeme» mezcla todas menos En familia y De temporada. Deja fuera las rutas a más de 3,5 km del centro, como Medina Azahara.
 2. **Elige con inserción voraz** la historia y el hueco con más interés por minuto añadido mientras quepa en el tiempo pedido más 5 minutos. Las historias no escuchadas puntúan más, las que repiten sitio (paradas a menos de 60 m) menos, y las ya escuchadas enteras solo entran si no cabe ninguna nueva.

@@ -44,7 +44,7 @@ Una ruta `disponible` se recorre en la app con los guiones de su carpeta `script
 
 ## `cities/<ciudad>/places.json`
 
-Un punto aproximado por parada (`lat`, `lon`), que usa el creador de rutas para medir distancias y tiempos a pie. Sale de las coordenadas del artículo de Wikipedia en español del lugar (`ref`). Si no hay artículo del sitio exacto, lleva `near: true` y las de un lugar cercano que nombra el guion. En el recorrido, una parada sin punto marcado lo usa para avisar al acercarse y preguntar al llegar (radio de 50 m, 80 m con `near`), nunca para empezar sola. Las pruebas comprueban que cada parada de una ruta disponible tiene su punto.
+Un punto aproximado por parada (`lat`, `lon`), que usa el creador de rutas para medir distancias y tiempos a pie. Sale de las coordenadas del artículo de Wikipedia en español del lugar (`ref`). Si no hay artículo del sitio exacto, lleva `near: true` y las de un lugar cercano que nombra el guion. En el recorrido, la app lo usa para avisar al acercarse y, al llegar (radio de 50 m, 80 m con `near`), empezar la parada o preguntar, según el ajuste «Empezar cada parada al llegar». Las pruebas comprueban que cada parada de una ruta disponible tiene su punto.
 
 ## `cities/<ciudad>/map.json`
 

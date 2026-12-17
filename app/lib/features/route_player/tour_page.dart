@@ -97,10 +97,7 @@ class _TourPageState extends State<TourPage> with WidgetsBindingObserver {
       context: context,
       builder: (context) => AlertDialog(
         title: const Text('¿Terminar el recorrido?'),
-        content: const Text(
-          'Las paradas que has escuchado quedan en tu pasaporte y los puntos '
-          'marcados se guardan.',
-        ),
+        content: const Text('Las paradas que has escuchado quedan en tu pasaporte.'),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),

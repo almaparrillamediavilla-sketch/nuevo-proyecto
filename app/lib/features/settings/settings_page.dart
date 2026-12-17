@@ -39,18 +39,13 @@ class SettingsButton extends StatelessWidget {
 }
 
 /// Ajustes: apariencia, paradas que empiezan solas, volver a ver la
-/// intro, créditos, versión y borrar los puntos marcados. Se abre con la rueda
-/// de arriba de cada pestaña.
+/// intro, créditos y versión. Se abre con la rueda de arriba de cada pestaña.
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
 
   @override
   Widget build(BuildContext context) {
     final state = AppScope.of(context);
-    final marked = state.playableRoutes
-        .expand((r) => r.content.stops)
-        .where((s) => state.points.containsKey(s.id))
-        .length;
     return Scaffold(
       appBar: AppBar(),
       body: ListView(
@@ -124,15 +119,6 @@ class SettingsPage extends StatelessWidget {
                   'anuncios y sin enviar datos.',
             ),
           ),
-          _SettingRow(
-            icon: Icons.location_off_outlined,
-            title: 'Borrar puntos marcados',
-            subtitle: marked == 0
-                ? 'No hay ningún punto marcado.'
-                : '${marked == 1 ? '1 punto' : '$marked puntos'}. Las paradas volverán a '
-                      'usar su punto aproximado hasta que las marques de nuevo.',
-            onTap: marked == 0 ? null : () => _confirmClear(context, state),
-          ),
         ],
       ),
     );
@@ -147,23 +133,6 @@ class SettingsPage extends StatelessWidget {
     final credit = recorded.first.credit ?? 'Voz grabada';
     return '$credit. Grabación provisional; lo que no está grabado se lee con '
         'la voz del móvil.';
-  }
-
-  Future<void> _confirmClear(BuildContext context, AppState state) async {
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('¿Borrar los puntos marcados?'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(false),
-            child: const Text('Cancelar'),
-          ),
-          TextButton(onPressed: () => Navigator.of(context).pop(true), child: const Text('Borrar')),
-        ],
-      ),
-    );
-    if (ok == true) await state.clearPoints();
   }
 }
 
