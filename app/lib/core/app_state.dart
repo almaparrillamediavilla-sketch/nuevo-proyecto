@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:trigger_engine/trigger_engine.dart' show GeoPoint;
 
 import 'collection.dart';
 import 'content/catalog.dart';
@@ -223,6 +224,19 @@ class AppState extends ChangeNotifier {
         await storage.saveCity(null);
       }
       return (access, guess);
+    } on Object catch (e) {
+      debugPrint('No se pudo mirar la ubicación: $e');
+      return (null, null);
+    }
+  }
+
+  /// Dónde está el móvil ahora, para «Cerca de ti». Con [ask], pide el
+  /// permiso si aún se puede preguntar. No se guarda en ningún sitio.
+  Future<(LocationAccess?, GeoPoint?)> whereAmI({required bool ask}) async {
+    try {
+      final access = ask ? await location.ensurePermission() : await location.checkPermission();
+      if (access != LocationAccess.granted) return (access, null);
+      return (access, await location.currentPosition());
     } on Object catch (e) {
       debugPrint('No se pudo mirar la ubicación: $e');
       return (null, null);

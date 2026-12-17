@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:trigger_engine/trigger_engine.dart' show GeoPoint;
 
 import '../maps/city_map.dart';
 import '../routing/route_plan.dart';
@@ -35,7 +36,8 @@ class MapLeg {
 }
 
 /// Lo que se dibuja de una ruta encima del mapa: el camino por las calles,
-/// las paradas numeradas y la salida.
+/// las paradas numeradas y la salida. O, con [MapDrawing.places], los
+/// lugares de una ciudad, como puntos.
 class MapDrawing {
   MapDrawing._({
     required this.legs,
@@ -43,7 +45,31 @@ class MapDrawing {
     required this.links,
     required this.start,
     required this.bounds,
+    this.isPlaces = false,
   });
+
+  /// Los lugares de una ciudad, uno por punto, sin camino. Con [here], dónde
+  /// está el móvil ahora (no se guarda). Encuadra los del centro: los que
+  /// quedan a más de 3 km se ven alejando el mapa.
+  factory MapDrawing.places(List<GeoPoint> points, CityMap map, {GeoPoint? here}) {
+    final at = [for (final p in points) map.project(p)];
+    final markers = [for (final p in at) MapMarker(label: '', at: p, optional: false, reach: 0)];
+    MapBox bounds = map.areas.first;
+    if (at.isNotEmpty) {
+      double median(Iterable<double> v) => (v.toList()..sort())[v.length ~/ 2];
+      final mid = (x: median(at.map((p) => p.x)), y: median(at.map((p) => p.y)));
+      final core = at.where((p) => _d(p, mid) <= 3000);
+      bounds = MapBox.around(core.isEmpty ? at : core, minSide: 400);
+    }
+    return MapDrawing._(
+      legs: const [],
+      markers: markers,
+      links: const [],
+      start: here != null && map.covers(here) ? map.project(here) : null,
+      bounds: bounds,
+      isPlaces: true,
+    );
+  }
 
   /// Calcula en el móvil el camino por las calles entre cada parada y la
   /// siguiente (y desde la salida, si está dentro del mapa).
@@ -105,6 +131,9 @@ class MapDrawing {
   final MapXY? start;
   final MapBox bounds;
 
+  /// Lugares de una ciudad, no una ruta: cambia lo que se dice del mapa.
+  final bool isPlaces;
+
   late final double length = legs.fold(0.0, (m, l) => m + _length(l.points));
 
   static String _label(List<int> numbers) {
@@ -141,11 +170,19 @@ class StreetMapView extends StatefulWidget {
     this.height,
     this.animate = true,
     this.fullscreen = false,
+    this.markerRadius,
+    this.onMarkerTap,
   });
 
   final CityMap map;
   final MapDrawing drawing;
   final bool interactive;
+
+  /// Radio de los círculos; sin él, el de siempre.
+  final double? markerRadius;
+
+  /// Al tocar un círculo, su posición en `drawing.markers`.
+  final ValueChanged<int>? onMarkerTap;
 
   /// Pequeño (ficha y propuesta): círculos más pequeños, sin escala.
   final bool compact;
@@ -195,12 +232,50 @@ class _StreetMapViewState extends State<StreetMapView> with SingleTickerProvider
   }
 
   @override
+  void didUpdateWidget(covariant StreetMapView old) {
+    super.didUpdateWidget(old);
+    // Si cambia lo que hay que encuadrar (p. ej. al buscar), se vuelve a
+    // encuadrar.
+    final a = old.drawing.bounds, b = widget.drawing.bounds;
+    final same = a.left == b.left && a.right == b.right && a.bottom == b.bottom && a.top == b.top;
+    if (!same && _size != Size.zero) {
+      final f = _fit(_size);
+      _center = f.center;
+      _scale = f.scale;
+      _moved = false;
+    }
+  }
+
+  @override
   void dispose() {
     _draw.dispose();
     super.dispose();
   }
 
-  double get _markerRadius => widget.compact ? 11 : 14;
+  double get _markerRadius => widget.markerRadius ?? (widget.compact ? 11 : 14);
+
+  /// El círculo más cercano a [pos], si cae encima o casi.
+  int? _markerAt(Offset pos, Size size) {
+    int? best;
+    var bestDistance = double.infinity;
+    for (final (i, m) in widget.drawing.markers.indexed) {
+      final c = Offset(
+        (m.at.x - _center!.x) * _scale! + size.width / 2,
+        (_center!.y - m.at.y) * _scale! + size.height / 2,
+      );
+      final d = (c - pos).distance;
+      if (d < bestDistance) {
+        best = i;
+        bestDistance = d;
+      }
+    }
+    return bestDistance <= _markerRadius + 16 ? best : null;
+  }
+
+  void _tapAt(Offset pos, Size size) {
+    final i = _markerAt(pos, size);
+    if (i != null) widget.onMarkerTap!(i);
+  }
 
   ({MapXY center, double scale}) _fit(Size size) {
     final b = widget.drawing.bounds;
@@ -245,7 +320,12 @@ class _StreetMapViewState extends State<StreetMapView> with SingleTickerProvider
   Future<void> _openFullscreen() => Navigator.of(context).push(
     MaterialPageRoute<void>(
       fullscreenDialog: true,
-      builder: (_) => _FullscreenMap(map: widget.map, drawing: widget.drawing),
+      builder: (_) => _FullscreenMap(
+        map: widget.map,
+        drawing: widget.drawing,
+        markerRadius: widget.markerRadius,
+        onMarkerTap: widget.onMarkerTap,
+      ),
     ),
   );
 
@@ -307,16 +387,22 @@ class _StreetMapViewState extends State<StreetMapView> with SingleTickerProvider
             },
             onDoubleTapDown: (d) => _startFocal = d.localPosition,
             onDoubleTap: () => _zoomAt(_startFocal, 2),
+            onTapUp: widget.onMarkerTap == null ? null : (d) => _tapAt(d.localPosition, size),
             child: map,
           );
+        } else if (widget.onMarkerTap != null) {
+          map = GestureDetector(onTapUp: (d) => _tapAt(d.localPosition, size), child: map);
         }
+        final places = widget.drawing.isPlaces;
         return SizedBox(
           width: size.width,
           height: size.height,
           child: Stack(
             children: [
               Semantics(
-                label: count == 1
+                label: places
+                    ? 'Mapa con $count lugares. Debajo están en una lista.'
+                    : count == 1
                     ? 'Mapa de la ruta: todas las paradas en el mismo lugar'
                     : 'Mapa de la ruta: $count paradas, unidas por las calles en el orden del recorrido',
                 child: ClipRect(child: map),
@@ -342,7 +428,9 @@ class _StreetMapViewState extends State<StreetMapView> with SingleTickerProvider
                         const SizedBox(height: 8),
                         _MapButton(
                           icon: Icons.center_focus_strong,
-                          tooltip: 'Volver a ver toda la ruta',
+                          tooltip: places
+                              ? 'Volver a ver todos los lugares'
+                              : 'Volver a ver toda la ruta',
                           onTap: _recenter,
                         ),
                       ],
@@ -370,16 +458,23 @@ class _StreetMapViewState extends State<StreetMapView> with SingleTickerProvider
 }
 
 class _FullscreenMap extends StatelessWidget {
-  const _FullscreenMap({required this.map, required this.drawing});
+  const _FullscreenMap({
+    required this.map,
+    required this.drawing,
+    this.markerRadius,
+    this.onMarkerTap,
+  });
 
   final CityMap map;
   final MapDrawing drawing;
+  final double? markerRadius;
+  final ValueChanged<int>? onMarkerTap;
 
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(
       title: Text(
-        'MAPA DE LA RUTA',
+        drawing.isPlaces ? 'MAPA DE LOS LUGARES' : 'MAPA DE LA RUTA',
         style: monoLabel(size: 12, color: context.ink, weight: FontWeight.w700),
       ),
     ),
@@ -391,6 +486,8 @@ class _FullscreenMap extends StatelessWidget {
         interactive: true,
         animate: false,
         fullscreen: true,
+        markerRadius: markerRadius,
+        onMarkerTap: onMarkerTap,
       ),
     ),
   );

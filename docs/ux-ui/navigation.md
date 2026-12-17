@@ -10,7 +10,7 @@ Tu propuesta inicial tenía cinco secciones: Inicio, Crear, Mapa, Biblioteca y P
 | Pestaña | Contenido | Por qué |
 |---|---|---|
 | **Explorar** | Experiencias destacadas, temáticas, «de temporada», «cerca de ti», acceso a **Crear una experiencia** | Es la puerta de entrada y el lugar natural para empezar a crear |
-| **Lugares** (antes «Mapa») | Lugares de la ciudad elegida, por ruta, con filtros por temática; en cada lugar, «qué otras rutas pasan por aquí». El mapa propio llegará después | Expresa el concepto de capas: un lugar, varias historias |
+| **Lugares** (antes «Mapa») | Los sitios de la ciudad elegida en un mapa de calles y en una lista, cada uno con las rutas que se cuentan en él; «Cerca de ti» los ordena por distancia | Expresa el concepto de capas: un lugar, varias historias |
 | **Mis rutas** | Descargadas, en curso, guardadas, creadas por mí y terminadas | Es lo que el usuario consulta durante el viaje |
 | **Pasaporte** | Nivel, sellos de parada, sellos de ruta y temáticas: una colección ([gamificación](../product/gamification.md)) | Da identidad a la parte de juego sin ocupar una pestaña técnica («Perfil») |
 
@@ -30,8 +30,8 @@ App
 │   │   └── Descargar → Preparación → Modo recorrido
 │   └── Crear experiencia (asistente de 3 pasos + opciones) → Propuesta → Ajustes
 ├── Lugares
-│   ├── Lugares por ruta, con «aquí o muy cerca pasa también…» → app de mapas del móvil
-│   └── Ficha de lugar (más adelante)
+│   ├── Mapa de los lugares y lista (con más historias primero, o «Cerca de ti»)
+│   └── Lugar: las rutas y paradas que pasan por él → ficha de la ruta o app de mapas del móvil
 ├── Mis rutas
 │   ├── En curso → Continuar (abre la ficha)
 │   ├── Guardadas
@@ -52,10 +52,10 @@ App
 | Pantalla | MVP | Más adelante |
 |---|---|---|
 | Explorar, Ficha, Preparación, Modo recorrido, Mis rutas, Ajustes | Sí | — |
-| Lugares (lista por ruta, sin mapa) | Sí | Mapa sin conexión, capas históricas |
+| Lugares (mapa de calles y lista por lugar) | Sí | Capas históricas |
 | Crear experiencia | Sí (motor v0: ajustar ruta de autor) | Motor v1 |
 | Pasaporte | Sí (nivel, sellos de parada y de ruta, temáticas) | Compartir una imagen del pasaporte |
-| Ficha de lugar | Deseable | — |
+| Ficha de lugar (hoja con sus rutas, 0.16.0) | Sí | Foto y texto propio del lugar |
 
 ## 3. Modo recorrido
 
@@ -98,6 +98,7 @@ Lo que ya se ve en el móvil, para no confundirlo con lo diseñado:
 - **Ajustes (0.14.0):** una rueda redonda con borde, arriba a la derecha de las cuatro pestañas, siempre en el mismo sitio (`SettingsButton`). Antes solo estaba en Pasaporte.
 - **Pasaporte (0.14.0):** una colección. Arriba, el nivel en la ciudad elegida (emblema, ciudad, nombre, las paradas que faltan para el siguiente y la escalera de los seis; al tocarlo, cómo se sube y lo que pide hoy cada nivel en esa ciudad); tres cifras (sellos de parada, sellos de ruta y temáticas); «Casi lo tienes», la ruta empezada a la que menos le falta; por ciudad, una casilla por ruta con su sello de ruta, en hueco y con su avance mientras falte alguna parada (al tocarla, sus sellos de parada y «Ver la ruta»), y las seis temáticas, en color las que ya tienen una ruta completa. Al terminar un recorrido, la pantalla final estampa el sello de ruta y el nivel nuevo si los hay; si no, dice cuánto falta. Las reglas y su porqué están en [gamification.md](../product/gamification.md).
 - **Explorar**, de arriba abajo: ciudad (con «Usar mi ubicación» y «Próximamente» dentro del selector) y la rueda de Ajustes; buscador (título, frase, temática y lugares); «Continuar donde lo dejaste» si hay una ruta de esa ciudad a medias; cabecera de la ciudad con tres fotos reales de sus rutas en formas orgánicas, su nombre y su frase; si la ciudad salió de la ubicación y queda lejos, un aviso con la más cercana y su distancia; «Crear mi ruta · Dime cuánto tiempo tienes»; filtros por temática (tarjetas con una foto y el número de rutas) y duración total, con recuento y «Quitar filtros»; tarjetas de ruta comparables; «Cómo se comprueba cada historia». Al escribir, la cabecera se oculta y los resultados suben. No hay ruta destacada: no hay un motivo real en los datos para destacar una.
+- **Lugares (0.16.0):** antes repetía las paradas de cada ruta y no se veía para qué servía. Ahora es «un rincón, muchas historias»: las paradas se agrupan por el sitio donde ocurren (la clave `ref` de `places.json`), así que la Torre de la Malmuerta es un lugar con tres rutas y cinco paradas. Arriba, un mapa de calles con un punto por lugar (al tocarlo, se abre); al buscar, el mapa enseña y encuadra solo los que coinciden. Debajo, buscador (lugar, ruta o parada), «Con más historias» (los lugares con más rutas primero) y «Cerca de ti», que mira la ubicación una sola vez, no la guarda y ordena por distancia; si estás lejos de la ciudad o sin permiso, lo explica. Cada tarjeta dice cuántas rutas y paradas tiene, a qué distancia está si se sabe y qué rutas pasan; al tocarla, una hoja con cada ruta y sus paradas allí (marcadas si ya se escucharon), que abre la ficha de la ruta, y «Abrir en la app de mapas». Los puntos son aproximados y la pantalla lo dice.
 - **Continuar** abre la ficha de la ruta con las paradas escuchadas marcadas: el recorrido aún no se reanuda a mitad (empieza por la presentación y se pueden saltar paradas).
 - **Sin colecciones** («de temporada», «de noche»…): el contenido aún no tiene esos datos y repetirían los filtros.
 - Las piezas en código están descritas en [design-system.md](design-system.md#componentes-de-navegación-y-listas).

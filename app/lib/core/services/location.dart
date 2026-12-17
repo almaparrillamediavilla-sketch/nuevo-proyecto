@@ -33,6 +33,11 @@ abstract interface class LocationSource {
   /// que conoce el sistema o, si no hay, una nueva de poca precisión. Null si
   /// no se sabe en unos segundos. Necesita el permiso ya concedido.
   Future<GeoPoint?> roughPosition();
+
+  /// Dónde está el móvil ahora, con la precisión del GPS, una sola vez (para
+  /// «Cerca de ti»). Si no llega en unos segundos, la de [roughPosition].
+  /// Necesita el permiso ya concedido. No se guarda.
+  Future<GeoPoint?> currentPosition();
 }
 
 /// Ubicación precisa solo «mientras se usa la app». Durante el recorrido, un
@@ -71,6 +76,21 @@ class GeolocatorLocationSource implements LocationSource {
       await Geolocator.openLocationSettings();
     } else {
       await Geolocator.openAppSettings();
+    }
+  }
+
+  @override
+  Future<GeoPoint?> currentPosition() async {
+    try {
+      final now = await Geolocator.getCurrentPosition(
+        locationSettings: const LocationSettings(
+          accuracy: LocationAccuracy.high,
+          timeLimit: Duration(seconds: 10),
+        ),
+      );
+      return GeoPoint(now.latitude, now.longitude);
+    } on Object {
+      return roughPosition();
     }
   }
 

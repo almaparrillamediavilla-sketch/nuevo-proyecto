@@ -5,9 +5,10 @@ import '../maps/city_map.dart';
 /// Dónde está cada parada, aproximadamente, para que el motor de rutas a
 /// medida mida distancias. Sale de `content/cities/<ciudad>/places.json`.
 ///
-/// En el recorrido, una parada sin punto marcado lo usa para avisar al
-/// acercarse y preguntar al llegar, con radios más anchos; nunca empieza sola.
-/// Empezar solas solo lo hacen las paradas con un punto marcado en la calle.
+/// En el recorrido, cada parada lo usa para avisar al acercarse y preguntar
+/// o empezar al llegar, con radios anchos porque el punto es aproximado. La
+/// app no guarda la posición del móvil. En Lugares, `refs` agrupa las paradas
+/// que ocurren en el mismo sitio.
 class StopPlaces {
   const StopPlaces(
     this._points, {

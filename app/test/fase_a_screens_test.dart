@@ -13,11 +13,14 @@ import 'package:ruta_app/core/services/location.dart';
 import 'package:ruta_app/core/services/storage.dart';
 import 'package:ruta_app/core/ui/controls.dart';
 import 'package:ruta_app/core/ui/route_card.dart';
+import 'package:ruta_app/core/ui/street_map.dart';
 import 'package:ruta_app/core/ui/theme.dart';
 import 'package:ruta_app/features/route_player/tour_controller.dart';
 import 'package:ruta_app/features/route_player/tour_page.dart';
+import 'package:trigger_engine/trigger_engine.dart' show GeoPoint;
 
 import 'catalog_test.dart' show loadRealCatalog;
+import 'city_map_test.dart' show placesWithMap;
 import 'content_test.dart' show loadRealRoute;
 import 'tour_controller_test.dart' show FakeFeedback, FakeLocation, FakeNarrator;
 
@@ -568,7 +571,7 @@ void main() {
   });
 
   group('Lugares', () {
-    testWidgets('sin promesa de mapa: lugares por ruta, compartidos y abribles', (tester) async {
+    testWidgets('un rincón, muchas historias: cada lugar con las rutas que pasan', (tester) async {
       _phone(tester, height: 2400);
       final opened = <Uri>[];
       final original = openExternal;
@@ -582,36 +585,122 @@ void main() {
       await tester.tap(find.text('Lugares'));
       await tester.pumpAndSettle();
       expect(find.text('lugares'), findsOneWidget);
-      expect(find.textContaining('está en «Ver la ruta»'), findsOneWidget);
+      expect(find.textContaining('Un rincón, muchas historias'), findsOneWidget);
       expect(find.textContaining('en preparación'), findsNothing);
       expect(find.textContaining('sin conexión'), findsNothing);
-      expect(find.byType(ChoiceChip), findsNothing);
-      final route = state.playableRoutes.first;
-      await tester.tap(find.text(route.entry.title));
+      expect(find.textContaining('marcado'), findsNothing);
+      // Arriba, los lugares por los que pasan más rutas, sin «(Córdoba)».
+      expect(find.text('Torre de la Malmuerta'), findsOneWidget);
+      expect(find.text('3 rutas · 5 paradas'), findsWidgets);
+      await tester.tap(find.text('Torre de la Malmuerta'));
       await tester.pumpAndSettle();
-      final stop = route.content.stops.first;
-      expect(find.textContaining('Aquí o muy cerca pasa también'), findsWidgets);
-      await tester.tap(find.byTooltip('Abrir ${stop.title} en el mapa'));
+      expect(find.text('Aquí o muy cerca pasan 3 rutas'), findsOneWidget);
+      expect(find.text('Parada 1: Torre de la Malmuerta'), findsWidgets);
+      await tester.tap(find.text('Abrir en la app de mapas'));
       await tester.pumpAndSettle();
+      final torre = _places.of('pilot-r1/01-torre-de-la-malmuerta')!;
       expect(opened.single.scheme, 'geo');
-      expect(opened.single.toString(), contains(Uri.encodeComponent(stop.title)));
+      expect(opened.single.toString(), contains('${torre.latitude}'));
+      // Cada ruta abre su ficha.
+      await tester.tap(find.text('Crónica negra').last);
+      await tester.pumpAndSettle();
+      expect(find.text('Ver la ruta'), findsWidgets);
     });
 
-    testWidgets('buscar un lugar abre las rutas que pasan por él', (tester) async {
+    testWidgets('se busca por el lugar, por una parada o por una ruta', (tester) async {
       _phone(tester, height: 2400);
-      final state = await _state();
-      await tester.pumpWidget(_app(state));
+      await tester.pumpWidget(_app(await _state()));
       await tester.tap(find.text('Lugares'));
       await tester.pumpAndSettle();
       await tester.enterText(find.byType(TextField), 'corredera');
       await tester.pumpAndSettle();
-      expect(find.textContaining('Corredera'), findsWidgets);
+      expect(find.text('Plaza de la Corredera'), findsOneWidget);
+      expect(find.text('Torre de la Malmuerta'), findsNothing);
+      await tester.enterText(find.byType(TextField), 'cronica negra');
+      await tester.pumpAndSettle();
+      expect(find.text('Torre de la Malmuerta'), findsOneWidget, reason: 'por la ruta');
+      await tester.enterText(find.byType(TextField), 'zzzz');
+      await tester.pumpAndSettle();
+      expect(find.text('Ningún lugar coincide'), findsOneWidget);
+      await tester.tap(find.text('Ver todos los lugares'));
+      await tester.pumpAndSettle();
+      expect(find.text('Torre de la Malmuerta'), findsOneWidget);
+    });
+
+    testWidgets('«Cerca de ti» ordena por distancia y no guarda la posición', (tester) async {
+      _phone(tester, height: 9000);
+      final torre = _places.of('pilot-r1/01-torre-de-la-malmuerta')!;
+      final location = FakeLocation()..position = torre.offset(100, 90);
+      final storage = MemoryStorage();
+      await tester.pumpWidget(_app(await _state(storage, location)));
+      await tester.tap(find.text('Lugares'));
+      await tester.pumpAndSettle();
+      double top(String name) => tester.getTopLeft(find.text(name)).dy;
+      // Con el mismo número de rutas, por orden alfabético.
+      expect(top('Plaza de la Corredera'), lessThan(top('Torre de la Malmuerta')));
+      await tester.tap(find.text('Cerca de ti'));
+      await tester.pumpAndSettle();
+      expect(top('Torre de la Malmuerta'), lessThan(top('Plaza de la Corredera')));
+      expect(find.textContaining('a 100 m'), findsWidgets);
+      expect(storage.points, isEmpty);
+      await tester.tap(find.text('Con más historias'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('a 100 m'), findsNothing);
+    });
+
+    testWidgets('«Cerca de ti» lejos de la ciudad o sin permiso lo explica', (tester) async {
+      _phone(tester, height: 2400);
+      final far = FakeLocation()..position = const GeoPoint(37.1773, -3.5986); // Granada
+      await tester.pumpWidget(_app(await _state(null, far)));
+      await tester.tap(find.text('Lugares'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Cerca de ti'));
+      await tester.pumpAndSettle();
       expect(
-        find.byWidgetPredicate((w) => w is Tooltip && (w.message ?? '').contains('Corredera')),
-        findsWidgets,
-        reason: 'las rutas con resultados se abren solas',
+        find.text('Estás lejos de Córdoba. Cuando estés allí, verás qué tienes más cerca.'),
+        findsOneWidget,
       );
-      expect(find.text('Quitar filtros'), findsOneWidget);
+
+      final blocked = FakeLocation(access: LocationAccess.deniedForever);
+      await tester.pumpWidget(_app(await _state(null, blocked)));
+      await tester.tap(find.text('Lugares'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Cerca de ti'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Sin la ubicación'), findsOneWidget);
+      await tester.tap(find.text('Abrir ajustes'));
+      expect(blocked.opened, [LocationAccess.deniedForever]);
+    });
+
+    testWidgets('con mapa de calles, cada punto abre su lugar', (tester) async {
+      _phone(tester, height: 2400);
+      final state = AppState(storage: MemoryStorage(), location: FakeLocation());
+      await state.load(
+        catalog: () async => loadRealCatalog(),
+        route: (entry) async => loadRealRoute(entry.scripts!),
+        places: (_) async => placesWithMap,
+      );
+      await tester.pumpWidget(_app(state));
+      await tester.tap(find.text('Lugares'));
+      await tester.pumpAndSettle();
+      final map = tester.widget<StreetMapView>(find.byType(StreetMapView));
+      expect(map.drawing.isPlaces, isTrue);
+      expect(map.drawing.markers, hasLength(greaterThan(30)));
+      map.onMarkerTap!(0);
+      await tester.pumpAndSettle();
+      expect(find.text('Abrir en la app de mapas'), findsOneWidget);
+      Navigator.of(tester.element(find.text('Abrir en la app de mapas'))).pop();
+      await tester.pumpAndSettle();
+
+      // Al buscar, el mapa enseña solo los lugares que coinciden.
+      await tester.enterText(find.byType(TextField), 'corredera');
+      await tester.pumpAndSettle();
+      final found = tester.widget<StreetMapView>(find.byType(StreetMapView));
+      expect(found.drawing.markers, hasLength(1));
+      found.onMarkerTap!(0);
+      await tester.pumpAndSettle();
+      expect(find.text('Plaza de la Corredera'), findsWidgets);
+      expect(find.text('Abrir en la app de mapas'), findsOneWidget);
     });
   });
 }

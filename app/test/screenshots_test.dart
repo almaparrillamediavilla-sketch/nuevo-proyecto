@@ -190,18 +190,24 @@ void main() {
       await tester.tap(find.text('Lugares'));
       await tester.pumpAndSettle();
       await shot(tester, '07-lugares$tag');
-      await tester.tap(find.text(state.playableRoutes.first.entry.title).last);
+      await tester.drag(find.byType(ListView).first, const Offset(0, -560));
       await tester.pumpAndSettle();
-      await tester.drag(find.byType(ListView).first, const Offset(0, -420));
+      await shot(tester, '07-lugares-lista$tag');
+      await tester.tap(find.text('Torre de la Malmuerta'));
       await tester.pumpAndSettle();
       await shot(tester, '07-lugares-abierta$tag');
+      Navigator.of(tester.element(find.text('Abrir en la app de mapas'))).pop();
+      await tester.pumpAndSettle();
       await tester.drag(find.byType(ListView).first, const Offset(0, 4000));
       await tester.pumpAndSettle();
       await tester.enterText(find.byType(TextField).first, 'corredera');
       await tester.pumpAndSettle();
-      await tester.drag(find.byType(ListView).first, const Offset(0, -320));
+      await tester.drag(find.byType(ListView).first, const Offset(0, -420));
       await tester.pumpAndSettle();
       await shot(tester, '07-lugares-busqueda$tag');
+      await tester.enterText(find.byType(TextField).first, '');
+      await tester.pumpAndSettle();
+      FocusManager.instance.primaryFocus?.unfocus();
 
       await tester.tap(find.text('Mis rutas'));
       await tester.pumpAndSettle();
@@ -281,6 +287,25 @@ void main() {
       await tester.tap(find.text('Créditos de los mapas'));
       await tester.pumpAndSettle();
       await shot(tester, '23-creditos-mapas$tag');
+    }, skip: _dir == null);
+  }
+
+  for (final dark in [false, true]) {
+    final tag = dark ? '-oscuro' : '';
+    testWidgets('lugares cerca de ti$tag', (tester) async {
+      phone(tester);
+      // Cerca de la Torre de la Malmuerta.
+      final location = FakeLocation()..position = const GeoPoint(37.8885, -4.7745);
+      final state = await appState(location: location);
+      await tester.pumpWidget(frame(state, const AppShell(), dark: dark));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Lugares'));
+      await tester.pumpAndSettle();
+      await tester.drag(find.byType(ListView).first, const Offset(0, -380));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Cerca de ti'));
+      await tester.pumpAndSettle();
+      await shot(tester, '07-lugares-cerca$tag');
     }, skip: _dir == null);
   }
 
