@@ -42,25 +42,41 @@
    "id": "cordoba",
    "name": "Córdoba",
    "region": "Andalucía",
-   "status": "activa"
+   "status": "activa",
+   "center": {
+    "lat": 37.89,
+    "lon": -4.78
+   }
   },
   {
    "id": "toledo",
    "name": "Toledo",
    "region": "Castilla-La Mancha",
-   "status": "propuesta"
+   "status": "propuesta",
+   "center": {
+    "lat": 39.8667,
+    "lon": -4.0333
+   }
   },
   {
    "id": "granada",
    "name": "Granada",
    "region": "Andalucía",
-   "status": "propuesta"
+   "status": "propuesta",
+   "center": {
+    "lat": 37.175,
+    "lon": -3.6
+   }
   },
   {
    "id": "sevilla",
    "name": "Sevilla",
    "region": "Andalucía",
-   "status": "propuesta"
+   "status": "propuesta",
+   "center": {
+    "lat": 37.3886,
+    "lon": -5.995
+   }
   }
  ]
 }

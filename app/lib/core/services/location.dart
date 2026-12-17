@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:geolocator/geolocator.dart';
@@ -27,6 +28,11 @@ abstract interface class LocationSource {
   Future<void> openSettings(LocationAccess access);
 
   Stream<GpsReading> readings();
+
+  /// Dónde está el móvil, a grandes rasgos, una sola vez: la última posición
+  /// que conoce el sistema o, si no hay, una nueva de poca precisión. Null si
+  /// no se sabe en unos segundos. Necesita el permiso ya concedido.
+  Future<GeoPoint?> roughPosition();
 }
 
 /// Ubicación precisa solo «mientras se usa la app». Durante el recorrido, un
@@ -65,6 +71,23 @@ class GeolocatorLocationSource implements LocationSource {
       await Geolocator.openLocationSettings();
     } else {
       await Geolocator.openAppSettings();
+    }
+  }
+
+  @override
+  Future<GeoPoint?> roughPosition() async {
+    try {
+      final last = await Geolocator.getLastKnownPosition();
+      if (last != null) return GeoPoint(last.latitude, last.longitude);
+      final now = await Geolocator.getCurrentPosition(
+        locationSettings: const LocationSettings(
+          accuracy: LocationAccuracy.low,
+          timeLimit: Duration(seconds: 10),
+        ),
+      );
+      return GeoPoint(now.latitude, now.longitude);
+    } on Object {
+      return null;
     }
   }
 

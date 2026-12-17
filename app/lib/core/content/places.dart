@@ -1,5 +1,7 @@
 import 'package:trigger_engine/trigger_engine.dart' show GeoPoint;
 
+import '../maps/city_map.dart';
+
 /// Dónde está cada parada, aproximadamente, para que el motor de rutas a
 /// medida mida distancias. Sale de `content/cities/<ciudad>/places.json`.
 ///
@@ -7,7 +9,12 @@ import 'package:trigger_engine/trigger_engine.dart' show GeoPoint;
 /// acercarse y preguntar al llegar, con radios más anchos; nunca empieza sola.
 /// Empezar solas solo lo hacen las paradas con un punto marcado en la calle.
 class StopPlaces {
-  const StopPlaces(this._points, {this.near = const {}, this.refs = const {}});
+  const StopPlaces(
+    this._points, {
+    this.near = const {},
+    this.refs = const {},
+    this.maps = const [],
+  });
 
   static const empty = StopPlaces({});
 
@@ -19,7 +26,21 @@ class StopPlaces {
   /// Artículo de Wikipedia de donde sale el punto de cada parada («ref»).
   final Map<String, String> refs;
 
+  /// Mapas de calles de las ciudades que lo tienen (`map.json`).
+  final List<CityMap> maps;
+
   bool get isEmpty => _points.isEmpty;
+
+  /// El mapa de la ciudad de una parada, si lo hay.
+  CityMap? mapOf(String stopId) {
+    for (final m in maps) {
+      if (m.hasStop(stopId)) return m;
+    }
+    return null;
+  }
+
+  StopPlaces withMap(CityMap map) =>
+      StopPlaces(_points, near: near, refs: refs, maps: [...maps, map]);
 
   GeoPoint? of(String stopId) => _points[stopId];
 
@@ -53,5 +74,6 @@ class StopPlaces {
     {..._points, ...other._points},
     near: {...near, ...other.near},
     refs: {...refs, ...other.refs},
+    maps: [...maps, ...other.maps],
   );
 }

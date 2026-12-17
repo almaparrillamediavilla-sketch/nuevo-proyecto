@@ -97,18 +97,22 @@ class RouteOverviewPage extends StatelessWidget {
           GoogleMapsButtons(plan: plan),
           const SizedBox(height: 10),
           Text(
-            'Plano aproximado, sin calles: cada número es una parada y la línea '
-            'marca el orden. Las distancias se calculan en línea recta y se les '
-            'suma un tercio por las vueltas de las calles. Google Maps dibuja el '
-            'camino por las calles, con su propia distancia.',
+            streetMapFor(context, plan) != null
+                ? 'El camino más corto a pie por las calles, calculado en el móvil con el '
+                      'mapa de OpenStreetMap. Cada número es una parada. Google Maps puede '
+                      'proponer otro camino, con su propia distancia.'
+                : 'Plano aproximado, sin calles: cada número es una parada y la línea '
+                      'marca el orden. Las distancias se calculan en línea recta y se les '
+                      'suma un tercio por las vueltas de las calles. Google Maps dibuja el '
+                      'camino por las calles, con su propia distancia.',
             style: TextStyle(fontSize: 13, height: 1.4, color: scheme.onSurfaceVariant),
           ),
           if (plan.unlocated > 0) ...[
             const SizedBox(height: 6),
             Text(
               plan.unlocated == 1
-                  ? 'Una parada aún no tiene su punto: no sale en el plano.'
-                  : '${plan.unlocated} paradas aún no tienen su punto: no salen en el plano.',
+                  ? 'Una parada aún no tiene su punto: no sale en el mapa.'
+                  : '${plan.unlocated} paradas aún no tienen su punto: no salen en el mapa.',
               style: TextStyle(fontSize: 13, color: scheme.error),
             ),
           ],
@@ -197,7 +201,7 @@ class RoutePlanTeaser extends StatelessWidget {
                         Text('Ver la ruta', style: Theme.of(context).textTheme.titleMedium),
                         Text(
                           '${formatMeters(plan.meters + (plan.startMeters ?? 0))} a pie · '
-                          'el plano y el camino de parada en parada',
+                          'el mapa y el camino de parada en parada',
                           style: TextStyle(
                             fontSize: 13,
                             color: Theme.of(context).colorScheme.onSurfaceVariant,
@@ -305,7 +309,7 @@ class _StopLine extends StatelessWidget {
     final where = switch (stop.source) {
       PointSource.place => null,
       PointSource.near => 'punto aproximado',
-      PointSource.unknown => 'sin punto en el plano',
+      PointSource.unknown => 'sin punto en el mapa',
     };
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),

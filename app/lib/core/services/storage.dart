@@ -34,6 +34,11 @@ abstract interface class AppStorage {
   /// Si ya se ha visto la intro de la primera vez.
   Future<bool> loadWelcomeSeen();
   Future<void> saveWelcomeSeen();
+
+  /// Ciudad elegida a mano en la lista; null si no se ha elegido o si se
+  /// prefiere la más cercana a la ubicación.
+  Future<String?> loadCity();
+  Future<void> saveCity(String? id);
 }
 
 class PrefsStorage implements AppStorage {
@@ -44,6 +49,7 @@ class PrefsStorage implements AppStorage {
   static const _bookmarksKey = 'routes.saved';
   static const _autoStartKey = 'tour.autoStart';
   static const _welcomeKey = 'ui.welcomeSeen';
+  static const _cityKey = 'ui.city';
 
   Future<SharedPreferences> get _prefs => SharedPreferences.getInstance();
 
@@ -125,6 +131,19 @@ class PrefsStorage implements AppStorage {
 
   @override
   Future<void> saveWelcomeSeen() async => (await _prefs).setBool(_welcomeKey, true);
+
+  @override
+  Future<String?> loadCity() async => (await _prefs).getString(_cityKey);
+
+  @override
+  Future<void> saveCity(String? id) async {
+    final prefs = await _prefs;
+    if (id == null) {
+      await prefs.remove(_cityKey);
+    } else {
+      await prefs.setString(_cityKey, id);
+    }
+  }
 }
 
 /// Almacén en memoria, para pruebas.
@@ -135,6 +154,7 @@ class MemoryStorage implements AppStorage {
   final bookmarks = <String>[];
   String? theme;
   bool? autoStart;
+  String? city;
 
   /// Las pruebas empiezan con la intro ya vista; las de la intro
   /// lo ponen a false.
@@ -188,4 +208,10 @@ class MemoryStorage implements AppStorage {
 
   @override
   Future<void> saveWelcomeSeen() async => welcomeSeen = true;
+
+  @override
+  Future<String?> loadCity() async => city;
+
+  @override
+  Future<void> saveCity(String? id) async => city = id;
 }

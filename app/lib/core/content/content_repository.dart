@@ -1,7 +1,9 @@
 import 'dart:convert';
+import 'dart:isolate';
 
 import 'package:flutter/services.dart';
 
+import '../maps/city_map.dart';
 import 'catalog.dart';
 import 'models.dart';
 import 'places.dart';
@@ -43,13 +45,24 @@ class ContentRepository {
   Future<StopPlaces> loadPlaces(Catalog catalog) async {
     var places = StopPlaces.empty;
     for (final city in catalog.activeCities) {
+      StopPlaces cityPlaces;
       try {
-        places = places.merge(
-          StopPlaces.parse(await _json('assets/content/cities/${city.id}-places.json')),
-        );
+        cityPlaces = StopPlaces.parse(await _json('assets/content/cities/${city.id}-places.json'));
       } on Object {
         // Ciudad sin coordenadas: no entra en las rutas a medida.
+        continue;
       }
+      try {
+        final text = await _bundle.loadString('assets/content/cities/${city.id}-map.json');
+        // Un mega de JSON: se lee fuera del hilo de la pantalla.
+        final map = await Isolate.run(
+          () => CityMap.parse(jsonDecode(text) as Map<String, Object?>),
+        );
+        cityPlaces = cityPlaces.withMap(map);
+      } on Object {
+        // Sin mapa de calles: plano esquemático y distancias estimadas.
+      }
+      places = places.merge(cityPlaces);
     }
     return places;
   }

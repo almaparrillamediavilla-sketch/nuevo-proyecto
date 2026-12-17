@@ -1,7 +1,7 @@
 # Dirección artística y sistema de diseño
 
 > Estado: **versión 2, «pop editorial»**, a partir de las dos referencias que enviaste el 5 de diciembre de 2026 (titulares grandes en minúscula, formas orgánicas, píldoras con contador y fondo de puntos; rosa pastel, mayúsculas condensadas, etiquetas monoespaciadas y pegatinas giradas). Se toma el estilo, no las marcas de las referencias. Sustituye a la versión 1 (cal, almagre y serifa) · Última actualización: 2026-12-17
-> Aplicada en la app 0.3.0 ([`theme.dart`](../../app/lib/core/ui/theme.dart) y [`pop.dart`](../../app/lib/core/ui/pop.dart)). Componentes de navegación y listas añadidos en la 0.10.0 (Fase A de UX, 2026-12-13); movimiento, en la 0.12.0; intro narrada, en la 0.13.0.
+> Aplicada en la app 0.3.0 ([`theme.dart`](../../app/lib/core/ui/theme.dart) y [`pop.dart`](../../app/lib/core/ui/pop.dart)). Componentes de navegación y listas añadidos en la 0.10.0 (Fase A de UX, 2026-12-13); movimiento, en la 0.12.0; intro narrada, en la 0.13.0; mapa de calles y cabecera de ciudad con fotos, en la 0.15.0.
 
 ## 1. Concepto: «una identidad, dos registros, un tinte por temática»
 
@@ -108,7 +108,7 @@ Para las reconstrucciones 3D y AR hay un sello paralelo con el **nivel de eviden
 2. Sello editorial y sello de nivel de evidencia.
 3. Reproductor: mini, completo y pantalla bloqueada.
 4. Panel de próximo destino (flecha, distancia, tiempo).
-5. Mapa: estilo editorial, estilo nocturno y marcadores propios.
+5. Mapa: estilo editorial, estilo nocturno y marcadores propios. Hecho en la 0.15.0: `StreetMapView` (ver la tabla de abajo).
 6. Indicador de mirada («mira hacia arriba a tu izquierda»), con brújula cuando sea fiable.
 7. Comparador pasado/presente (deslizador o fundido).
 8. Tarjeta de reto con pistas escalonadas y alternativa.
@@ -133,6 +133,9 @@ Añadidos en la 0.10.0 para la Fase A de UX. Todos usan los colores del tema (fu
 | `EmptyNote` | `controls.dart` | Estado vacío con icono, título, explicación y una acción. |
 | `CityPill` | `controls.dart` | Ciudad elegida y botón para cambiarla. |
 | `TopicDot` y `SectionLabel` | `controls.dart` | Punto con el tinte de la temática y título de sección en mono. |
+| `StreetMapView` y `MapPalette` | [`street_map.dart`](../../app/lib/core/ui/street_map.dart) | Mapa de la ruta dibujado en el móvil. En claro: tierra rosa pálido, edificios rosa, parques verde menta, río celeste, calles blancas con borde, la ruta en lila con borde de tinta y las paradas numeradas en lila. En oscuro, lo mismo sobre negro. Traza el camino al abrirse (sin animación con «quitar animaciones»), con zoom de dos dedos, pantalla completa, volver a centrar, escala y «© OpenStreetMap». |
+| `CityHero` | [`explore_hero.dart`](../../app/lib/features/explore/explore_hero.dart) | Cabecera de Explorar: tres fotos reales de rutas de la ciudad, una por temática, recortadas en formas orgánicas con el borde de su color, y el nombre de la ciudad en mayúsculas condensadas. |
+| `TopicStrip` | `explore_hero.dart` | Filtro por temática en tarjetas desplazables: foto de una ruta de esa temática (o su dibujo), nombre y «N RUTAS»; la elegida, rellena y con ✓. «Todas» lleva el total en una flor lila. |
 | `RouteCard` y `RouteFactsLine` | [`route_card.dart`](../../app/lib/core/ui/route_card.dart) | Tarjeta de ruta comparable: temática y ciudad, título, frase, duración total, paradas, lugar de salida, progreso y botón de guardar. |
 
 ## 8. Sonido y háptica como parte del sistema

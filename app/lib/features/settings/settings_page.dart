@@ -104,6 +104,13 @@ class SettingsPage extends StatelessWidget {
             subtitle: 'Autoría y licencia de cada foto',
             onTap: () => showPhotoCredits(context),
           ),
+          if (state.places.maps.isNotEmpty)
+            _SettingRow(
+              icon: Icons.map_outlined,
+              title: 'Créditos de los mapas',
+              subtitle: 'De dónde salen las calles, el río y los edificios',
+              onTap: () => showMapCredits(context),
+            ),
           _SettingRow(
             icon: Icons.info_outline,
             title: 'Acerca de esta versión',
@@ -275,6 +282,45 @@ void showPhotoCredits(BuildContext context) {
               ),
             ),
         ],
+      ),
+    ),
+  );
+}
+
+/// De dónde salen los datos de los mapas y su licencia (la ODbL pide citar
+/// a OpenStreetMap donde se usan).
+void showMapCredits(BuildContext context) {
+  final credits = {for (final m in AppScope.of(context).places.maps) m.attribution};
+  showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    builder: (context) => SafeArea(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(24, 0, 24, 32),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('mapas', style: Theme.of(context).textTheme.displayMedium),
+            const SizedBox(height: 8),
+            const Text(
+              'Las calles, el río, los parques y los edificios salen de datos '
+              'abiertos, sin claves ni pagos. El camino a pie entre paradas se '
+              'calcula en el propio móvil con esas calles.',
+            ),
+            const SizedBox(height: 16),
+            for (final c in credits)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: Text(c, style: const TextStyle(fontWeight: FontWeight.w700)),
+              ),
+            Text(
+              'OpenStreetMap: opendatacommons.org/licenses/odbl · '
+              'Overture Maps: overturemaps.org',
+              style: monoLabel(size: 12),
+            ),
+          ],
+        ),
       ),
     ),
   );

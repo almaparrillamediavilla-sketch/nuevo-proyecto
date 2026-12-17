@@ -39,10 +39,11 @@ class PlanStop {
 }
 
 /// La ruta vista antes de empezar: dónde está cada parada y cuánto se camina
-/// entre ellas. Sale de `places.json`, sin conexión, igual que las cuentas
-/// del motor de rutas a medida; las distancias son estimaciones
-/// ([walkingMeters]), no caminos por calles. Los puntos marcados en la calle
-/// no entran, para que las cifras coincidan en todas las pantallas.
+/// entre ellas. Sale de `places.json` y del mapa de calles de la ciudad,
+/// igual que las cuentas del motor de rutas a medida: metros por las calles
+/// ([walkingBetween]) o, sin mapa, estimados ([walkingMeters]). Los puntos
+/// marcados en la calle no entran, para que las cifras coincidan en todas
+/// las pantallas.
 class RoutePlan {
   const RoutePlan._({
     required this.stops,
@@ -61,6 +62,7 @@ class RoutePlan {
   }) {
     final stops = <PlanStop>[];
     GeoPoint? previous = start;
+    String? previousId;
     for (final s in route.stops) {
       final point = places.of(s.id);
       final source = point == null
@@ -68,7 +70,11 @@ class RoutePlan {
           : places.near.contains(s.id)
           ? PointSource.near
           : PointSource.place;
-      final meters = previous != null && point != null ? walkingMeters(previous, point) : null;
+      final meters = point == null || previous == null
+          ? null
+          : previousId != null
+          ? walkingBetween(places, previousId, s.id)
+          : walkingFrom(places, previous, s.id);
       stops.add(
         PlanStop(
           stop: s,
@@ -80,6 +86,7 @@ class RoutePlan {
       );
       // Sin punto no se puede medir el tramo siguiente.
       previous = point;
+      previousId = point == null ? null : s.id;
     }
     return RoutePlan._(stops: stops, pace: pace, start: start, startLabel: startLabel);
   }

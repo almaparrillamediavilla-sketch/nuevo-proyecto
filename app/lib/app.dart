@@ -14,7 +14,7 @@ import 'features/welcome/welcome_page.dart';
 const appName = 'Andamira';
 
 /// La misma que en pubspec.yaml, sin el número de compilación.
-const appVersion = '0.14.0';
+const appVersion = '0.15.0';
 
 class RutaApp extends StatelessWidget {
   const RutaApp({super.key, required this.state});

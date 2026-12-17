@@ -173,7 +173,8 @@ class RouteBuilder {
   /// Paradas ya escuchadas (sellos del pasaporte).
   final Set<String> heard;
 
-  /// Las distancias en línea recta se alargan este tanto por las calles.
+  /// Sin mapa de la ciudad, las distancias en línea recta se alargan este
+  /// tanto por las calles.
   static const detour = 1.35;
 
   /// Minutos para mirar en cada parada.
@@ -203,14 +204,14 @@ class RouteBuilder {
   bool walkable(Candidate c) =>
       c.content.stops.every((s) => _at(s).distanceTo(_center) <= walkableRadius);
 
-  double _walkMeters(GeoPoint a, GeoPoint b) => walkingMeters(a, b);
+  double _walkMeters(StopContent a, StopContent b) => walkingBetween(places, a.id, b.id);
 
   /// Metros a pie dentro de la historia.
   double inner(Chapter c) {
     var m = 0.0;
     final stops = c.stops;
     for (var i = 1; i < stops.length; i++) {
-      m += _walkMeters(_at(stops[i - 1]), _at(stops[i]));
+      m += _walkMeters(stops[i - 1], stops[i]);
     }
     return m;
   }
@@ -226,9 +227,9 @@ class RouteBuilder {
     for (var i = 0; i < seq.length; i++) {
       final c = seq[i];
       if (i == 0) {
-        if (start != null) startMeters = _walkMeters(start, _at(c.stops.first));
+        if (start != null) startMeters = walkingFrom(places, start, c.stops.first.id);
       } else {
-        meters += _walkMeters(_at(seq[i - 1].stops.last), _at(c.stops.first));
+        meters += _walkMeters(seq[i - 1].stops.last, c.stops.first);
       }
       meters += inner(c);
       listen += c.listen;
@@ -496,9 +497,13 @@ class RouteBuilder {
         'rutas de temporada: esas se eligen aparte.',
       );
     }
+    final pace = r.pace.label.toLowerCase();
     notes.add(
-      'Los tiempos a pie son estimados: la distancia en línea recta, más un '
-      '35 % por las calles, a ritmo ${r.pace.label.toLowerCase()}.',
+      places.maps.isEmpty
+          ? 'Los tiempos a pie son estimados: la distancia en línea recta, más un '
+                '35 % por las calles, a ritmo $pace.'
+          : 'Los metros a pie son los del camino más corto por las calles, con el '
+                'mapa de OpenStreetMap; los minutos, a ritmo $pace.',
     );
     return notes;
   }
@@ -515,6 +520,26 @@ class RouteBuilder {
 /// Metros a pie entre dos puntos: la línea recta y un tercio más por las
 /// calles ([RouteBuilder.detour]). Es una estimación, no un camino real.
 double walkingMeters(GeoPoint a, GeoPoint b) => a.distanceTo(b) * RouteBuilder.detour;
+
+/// Metros a pie entre dos paradas: por las calles, si su ciudad tiene mapa
+/// ([CityMap.stopMeters]); si no, la estimación de [walkingMeters].
+double walkingBetween(StopPlaces places, String from, String to) {
+  for (final m in places.maps) {
+    if (m.stopMeters(from, to) case final meters?) return meters;
+  }
+  return walkingMeters(places.of(from)!, places.of(to)!);
+}
+
+/// Metros a pie de un punto cualquiera (la salida) a una parada: por las
+/// calles si el punto está dentro del mapa de su ciudad; si no, estimados.
+double walkingFrom(StopPlaces places, GeoPoint from, String to) {
+  final at = places.of(to)!;
+  final map = places.mapOf(to);
+  if (map != null && map.covers(from)) {
+    if (map.meters(from, at) case final meters?) return meters;
+  }
+  return walkingMeters(from, at);
+}
 
 /// Lo que se tarda en andar esos metros a ese ritmo.
 Duration walkingTime(double meters, Pace pace) =>

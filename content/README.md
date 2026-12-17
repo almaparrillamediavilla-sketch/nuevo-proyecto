@@ -16,7 +16,7 @@ content/
 ## `catalog.json`
 
 - **`themes`**: las temáticas, iguales en todas las ciudades. Cada una tiene `id`, `name`, `pitch` (una frase) y `color` (un tinte de la paleta: `lila`, `amarillo`, `coral`, `lima`, `celeste` o `menta`; ver el [sistema de diseño](../docs/ux-ui/design-system.md#4-color)).
-- **`cities`**: `id` (el nombre de su carpeta), `name`, `region` y `status`:
+- **`cities`**: `id` (el nombre de su carpeta), `name`, `region`, `center` (`lat` y `lon` del centro de la ciudad, de su artículo de Wikipedia en español, para elegir la más cercana a quien usa la app) y `status`:
   - `activa`: tiene `city.json` y aparece en la app;
   - `propuesta`: candidata sin contenido; la app la enseña como «próxima ciudad, por decidir».
 
@@ -45,6 +45,10 @@ Una ruta `disponible` se recorre en la app con los guiones de su carpeta `script
 ## `cities/<ciudad>/places.json`
 
 Un punto aproximado por parada (`lat`, `lon`), que usa el creador de rutas para medir distancias y tiempos a pie. Sale de las coordenadas del artículo de Wikipedia en español del lugar (`ref`). Si no hay artículo del sitio exacto, lleva `near: true` y las de un lugar cercano que nombra el guion. En el recorrido, una parada sin punto marcado lo usa para avisar al acercarse y preguntar al llegar (radio de 50 m, 80 m con `near`), nunca para empezar sola. Las pruebas comprueban que cada parada de una ruta disponible tiene su punto.
+
+## `cities/<ciudad>/map.json`
+
+Mapa de calles de la zona de las rutas, para dibujarlas y medir el camino a pie. No se edita a mano: lo escribe [`tools/maps/build_city_map.py`](../tools/maps/build_city_map.py), que explica el formato, con datos abiertos de [Overture Maps](https://overturemaps.org) leídos sin cuenta ni clave: calles, río y usos del suelo de OpenStreetMap (ODbL) y edificios de OpenStreetMap y del IGN (CC BY 4.0). Lleva las calles por las que se puede andar (sin autovías ni tramos prohibidos a pie), el agua, las zonas verdes, las plazas, los edificios y los metros a pie entre todas las paradas de `places.json`. El móvil calcula con las mismas reglas el camino desde una salida cualquiera; [`city_map_test.dart`](../app/test/city_map_test.dart) comprueba que los dos dan lo mismo. Hay que volver a generarlo cuando cambia `places.json`.
 
 ## `photos/`
 

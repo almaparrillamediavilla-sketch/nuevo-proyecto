@@ -9,6 +9,7 @@
 //   content/cities/<ciudad>/<guiones>/X.md     → assets/content/routes/<guiones>--X.md
 //   content/cities/<ciudad>/<guiones>/audio/X  → assets/content/audio/<guiones>--X
 //   content/cities/<ciudad>/places.json        → assets/content/cities/<ciudad>-places.json
+//   content/cities/<ciudad>/map.json           → assets/content/cities/<ciudad>-map.json
 //   content/photos/X                           → assets/content/photos/X
 //   content/intro/audio/intro.mp3              → assets/content/audio/intro.mp3
 //   content/intro/audio/manifest.json          → assets/content/audio/intro--manifest.json
@@ -48,6 +49,8 @@ void main() {
     cityFile.copySync('${cities.path}/$cityId.json');
     final placesFile = File('${dir.path}/places.json');
     if (placesFile.existsSync()) placesFile.copySync('${cities.path}/$cityId-places.json');
+    final mapFile = File('${dir.path}/map.json');
+    if (mapFile.existsSync()) mapFile.copySync('${cities.path}/$cityId-map.json');
     final city = jsonDecode(cityFile.readAsStringSync()) as Map<String, Object?>;
     for (final r in city['routes'] as List) {
       final key = (r as Map<String, Object?>)['scripts'] as String?;

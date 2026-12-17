@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:trigger_engine/trigger_engine.dart';
 
@@ -70,8 +72,16 @@ class AppState extends ChangeNotifier {
   Catalog catalog = Catalog.empty;
   PhotoIndex photos = PhotoIndex.empty;
 
-  /// Ciudad elegida en Explorar (la primera activa si no se ha elegido).
+  /// Ciudad que se enseña en Explorar (la primera activa si no hay otra).
   String? cityId;
+
+  /// La ciudad se eligió a mano en la lista y queda guardada. Si no, se usa
+  /// la más cercana a la ubicación, cuando ya hay permiso.
+  bool cityChosen = false;
+
+  /// Lo que salió al mirar la ubicación, para explicar por qué se enseña esa
+  /// ciudad. Null si la ciudad se eligió a mano o no se ha mirado.
+  CityGuess? cityGuess;
 
   /// Rutas que se pueden recorrer, por id del catálogo.
   Map<String, LoadedRoute> routes = {};
@@ -160,9 +170,39 @@ class AppState extends ChangeNotifier {
     await storage.saveBookmarks(bookmarks);
   }
 
-  void selectCity(String id) {
+  /// Ciudad elegida a mano: se guarda y ya no cambia sola con la ubicación.
+  Future<void> selectCity(String id) async {
     cityId = id;
+    cityChosen = true;
+    cityGuess = null;
     notifyListeners();
+    await storage.saveCity(id);
+  }
+
+  /// Enseña la ciudad con rutas más cercana al móvil. Con [ask], pide el
+  /// permiso si aún se puede preguntar y deja de usar la ciudad guardada;
+  /// sin él, solo mira si el permiso ya estaba concedido y no cambia una
+  /// ciudad elegida a mano. Devuelve el permiso (null si algo falló) y lo
+  /// calculado (null si no se supo dónde está el móvil).
+  Future<(LocationAccess?, CityGuess?)> locateCity({required bool ask}) async {
+    try {
+      final access = ask ? await location.ensurePermission() : await location.checkPermission();
+      if (access != LocationAccess.granted) return (access, null);
+      final at = await location.roughPosition();
+      final guess = at == null ? null : CityGuess.of(catalog, at);
+      if (guess == null || (!ask && cityChosen)) return (access, guess);
+      cityId = guess.city.id;
+      cityGuess = guess;
+      notifyListeners();
+      if (cityChosen) {
+        cityChosen = false;
+        await storage.saveCity(null);
+      }
+      return (access, guess);
+    } on Object catch (e) {
+      debugPrint('No se pudo mirar la ubicación: $e');
+      return (null, null);
+    }
   }
 
   Future<void> load({
@@ -191,8 +231,15 @@ class AppState extends ChangeNotifier {
         }
       }
       if (routes.isEmpty && routeErrors.isNotEmpty) loadError = routeErrors.values.first;
+      final saved = await storage.loadCity();
+      if (saved != null && this.catalog.loaded.containsKey(saved)) {
+        cityId = saved;
+        cityChosen = true;
+      }
       loaded = true;
       await refresh();
+      // Sin preguntar nada: solo si el permiso ya estaba concedido.
+      if (!cityChosen) unawaited(locateCity(ask: false));
     } catch (e) {
       loadError = e;
       notifyListeners();

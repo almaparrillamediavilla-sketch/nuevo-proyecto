@@ -10,8 +10,8 @@ import '../../core/ui/theme.dart';
 import '../explore/explore_page.dart';
 import '../settings/settings_page.dart';
 
-/// Lugares de la ciudad elegida, por ruta. Aún no hay mapa propio: cada
-/// lugar se abre en la app de mapas del móvil.
+/// Lugares de la ciudad elegida, por ruta. Cada lugar se abre en la app de
+/// mapas del móvil; el mapa con calles está en «Ver la ruta».
 class PlacesPage extends StatefulWidget {
   const PlacesPage({super.key});
 
@@ -81,8 +81,8 @@ class _PlacesPageState extends State<PlacesPage> {
           Text('lugares', style: text.displayMedium),
           const SizedBox(height: 8),
           Text(
-            'El mapa está en preparación; mientras, cada lugar se abre en la '
-            'app de mapas del móvil.',
+            'Cada lugar se abre en la app de mapas del móvil. El mapa de cada '
+            'ruta, con sus calles, está en «Ver la ruta».',
             style: TextStyle(color: context.inkSoft),
           ),
           const SizedBox(height: 16),

@@ -84,6 +84,12 @@ class FakeLocation implements LocationSource {
 
   @override
   Stream<GpsReading> readings() => controller.stream;
+
+  /// Lo que contesta [roughPosition] (por defecto, que no se sabe).
+  GeoPoint? position;
+
+  @override
+  Future<GeoPoint?> roughPosition() async => position;
 }
 
 class FakeFeedback implements TourFeedback {

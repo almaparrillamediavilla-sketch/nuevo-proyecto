@@ -2,13 +2,25 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/app_state.dart';
+import '../../core/maps/city_map.dart';
 import '../../core/routing/route_plan.dart';
 import '../../core/ui/motion.dart';
+import '../../core/ui/street_map.dart';
 import '../../core/ui/theme.dart';
 
-/// Plano esquemático de la ruta: cada parada en su sitio aproximado, con su
-/// número, y una línea en el orden del recorrido. Se dibuja en el móvil con
-/// los puntos de las paradas, sin mapa de calles y sin conexión.
+/// El mapa de calles de la ciudad de la ruta, si lo hay.
+CityMap? streetMapFor(BuildContext context, RoutePlan plan) {
+  final places = AppScope.of(context).places;
+  for (final s in plan.stops) {
+    if (places.mapOf(s.stop.id) case final map?) return map;
+  }
+  return null;
+}
+
+/// La ruta en un mapa: con el mapa de calles de la ciudad, el camino a pie
+/// por las calles ([StreetMapView]); sin él, un plano esquemático con cada
+/// parada en su sitio aproximado y una línea en el orden del recorrido.
 class RoutePlanView extends StatefulWidget {
   const RoutePlanView({super.key, required this.plan, this.compact = false});
 
@@ -49,10 +61,28 @@ class _RoutePlanViewState extends State<RoutePlanView> with SingleTickerProvider
     super.dispose();
   }
 
+  MapDrawing? _drawing;
+  RoutePlan? _drawingOf;
+
   @override
   Widget build(BuildContext context) {
     final plan = widget.plan;
     final compact = widget.compact;
+    if (streetMapFor(context, plan) case final map?) {
+      if (_drawingOf != plan) {
+        _drawing = MapDrawing.of(plan, map);
+        _drawingOf = plan;
+      }
+      return LayoutBuilder(
+        builder: (context, box) => StreetMapView(
+          map: map,
+          drawing: _drawing!,
+          compact: compact,
+          interactive: !compact,
+          height: compact ? 170 : math.min(box.maxWidth * 1.1, 480),
+        ),
+      );
+    }
     final scheme = Theme.of(context).colorScheme;
     final colors = _PlanColors(
       paper: context.card,

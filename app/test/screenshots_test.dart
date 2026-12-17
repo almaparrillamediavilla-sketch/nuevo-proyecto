@@ -16,7 +16,6 @@ import 'package:ruta_app/core/content/catalog.dart';
 import 'package:ruta_app/core/content/content_repository.dart';
 import 'package:ruta_app/core/content/intro.dart';
 import 'package:ruta_app/core/content/photos.dart';
-import 'package:ruta_app/core/content/places.dart';
 import 'package:ruta_app/core/routing/route_builder.dart';
 import 'package:ruta_app/core/services/intro_player.dart';
 import 'package:ruta_app/core/services/location.dart';
@@ -31,6 +30,7 @@ import 'package:ruta_app/features/route_player/tour_page.dart';
 import 'package:ruta_app/features/welcome/welcome_page.dart';
 import 'package:trigger_engine/trigger_engine.dart';
 
+import 'city_map_test.dart' show placesWithMap;
 import 'catalog_test.dart' show loadRealCatalog;
 import 'content_test.dart' show loadRealRoute;
 import 'tour_controller_test.dart' show FakeFeedback, FakeLocation, FakeNarrator;
@@ -102,10 +102,7 @@ void main() {
             as Map<String, Object?>,
         dir: ContentRepository.photosDir,
       ),
-      places: (_) async => StopPlaces.parse(
-        jsonDecode(File('../content/cities/cordoba/places.json').readAsStringSync())
-            as Map<String, Object?>,
-      ),
+      places: (_) async => placesWithMap,
     );
     return state;
   }
@@ -249,6 +246,41 @@ void main() {
       await tester.tap(find.byTooltip('Ajustes'));
       await tester.pumpAndSettle();
       await shot(tester, '09-ajustes$tag');
+    }, skip: _dir == null);
+  }
+
+  for (final dark in [false, true]) {
+    final tag = dark ? '-oscuro' : '';
+    testWidgets('ciudad por la ubicación$tag', (tester) async {
+      phone(tester);
+      // En Granada, que aún no tiene rutas: se enseña la más cercana.
+      final location = FakeLocation()..position = const GeoPoint(37.1773, -3.5986);
+      final state = await appState(location: location);
+      for (var i = 0; i < 20; i++) {
+        await Future<void>.value();
+      }
+      await tester.pumpWidget(frame(state, const AppShell(), dark: dark));
+      await tester.pumpAndSettle();
+      await tester.drag(find.byType(ListView).first, const Offset(0, -330));
+      await tester.pumpAndSettle();
+      await shot(tester, '03-ciudad-cercana$tag');
+      await tester.drag(find.byType(ListView).first, const Offset(0, 4000));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byType(CityPill));
+      await tester.pumpAndSettle();
+      await shot(tester, '03-ciudades-ubicacion$tag');
+      Navigator.of(tester.element(find.text('ciudades'))).pop();
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Ajustes'));
+      await tester.pumpAndSettle();
+      await tester.dragUntilVisible(
+        find.text('Créditos de los mapas'),
+        find.byType(ListView).first,
+        const Offset(0, -200),
+      );
+      await tester.tap(find.text('Créditos de los mapas'));
+      await tester.pumpAndSettle();
+      await shot(tester, '23-creditos-mapas$tag');
     }, skip: _dir == null);
   }
 

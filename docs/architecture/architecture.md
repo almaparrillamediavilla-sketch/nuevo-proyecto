@@ -110,7 +110,7 @@ Comprobado el 4 de diciembre de 2026. Las licencias de los paquetes se verificar
 4. **Añade las paradas opcionales** si queda tiempo.
 5. **Explica** con plantillas qué eligió, desde dónde empieza, qué dejó fuera y por qué.
 
-**Cómo estima el tiempo:** suma la escucha (lo que duran las grabaciones o, sin ellas, 150 palabras por minuto), un minuto para mirar en cada parada y el camino. El camino es la distancia en línea recta entre los puntos de [`places.json`](../../content/README.md#citiesciudadplacesjson), más un 35 % por las calles, a 3,5, 4,3 o 5 km/h según el ritmo. La matriz con el callejero (ADR-009) sigue pendiente.
+**Cómo estima el tiempo:** suma la escucha (lo que duran las grabaciones o, sin ellas, 150 palabras por minuto), un minuto para mirar en cada parada y el camino. El camino es el más corto a pie por las calles entre los puntos de [`places.json`](../../content/README.md#citiesciudadplacesjson): los metros entre paradas vienen precalculados en [`map.json`](../../content/README.md#citiesciudadmapjson) y el tramo desde la salida se calcula en el móvil con el mismo mapa (ADR-019). Sin mapa, la distancia en línea recta más un 35 %. Se anda a 3,5, 4,3 o 5 km/h según el ritmo.
 | v2 (opcional) | IA generativa externa **opcional** para redactar transiciones o explicaciones, nunca necesaria para funcionar | Futuro, con tu aprobación y coste evaluado |
 
 ## 6. Estrategia offline-first

@@ -566,7 +566,8 @@ void main() {
       await tester.tap(find.text('Lugares'));
       await tester.pumpAndSettle();
       expect(find.text('lugares'), findsOneWidget);
-      expect(find.textContaining('mapa está en preparación'), findsOneWidget);
+      expect(find.textContaining('está en «Ver la ruta»'), findsOneWidget);
+      expect(find.textContaining('en preparación'), findsNothing);
       expect(find.textContaining('sin conexión'), findsNothing);
       expect(find.byType(ChoiceChip), findsNothing);
       final route = state.playableRoutes.first;

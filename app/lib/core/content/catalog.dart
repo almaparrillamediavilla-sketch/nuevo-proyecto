@@ -5,6 +5,8 @@
 /// rutas. Nada de una ciudad concreta está en el código.
 library;
 
+import 'package:trigger_engine/trigger_engine.dart';
+
 /// Temática común a todas las ciudades (Misterio, Capas…).
 class Topic {
   const Topic({required this.id, required this.name, required this.pitch, required this.color});
@@ -30,12 +32,21 @@ enum CityStatus {
 
 /// Ciudad del índice del catálogo.
 class CityRef {
-  const CityRef({required this.id, required this.name, required this.region, required this.status});
+  const CityRef({
+    required this.id,
+    required this.name,
+    required this.region,
+    required this.status,
+    this.center,
+  });
 
   final String id;
   final String name;
   final String region;
   final CityStatus status;
+
+  /// Centro de la ciudad, para elegir la más cercana a quien usa la app.
+  final GeoPoint? center;
 }
 
 enum RouteStatus {
@@ -190,6 +201,13 @@ class Catalog {
             name: c['name'] as String,
             region: c['region'] as String,
             status: _enum(CityStatus.values, c['status'], (s) => s.key, 'estado de ciudad'),
+            center: switch (c['center']) {
+              {'lat': final num lat, 'lon': final num lon} => GeoPoint(
+                lat.toDouble(),
+                lon.toDouble(),
+              ),
+              _ => null,
+            },
           ),
     ];
     final loaded = <String, City>{};
@@ -250,4 +268,49 @@ class Catalog {
         (v) => keyOf(v) == key,
         orElse: () => throw FormatException('Valor desconocido para $what: $key'),
       );
+}
+
+/// La ciudad que toca según dónde está el móvil. Se calcula en el propio
+/// móvil con el centro de cada ciudad del catálogo; no se consulta ningún
+/// servicio.
+class CityGuess {
+  const CityGuess({required this.city, required this.km, this.upcoming});
+
+  /// A menos de esta distancia del centro, se está en la ciudad.
+  static const nearKm = 30.0;
+
+  /// La ciudad con rutas más cercana y a cuántos km en línea recta.
+  final City city;
+  final double km;
+
+  /// La ciudad del catálogo en la que se está, si aún no tiene rutas.
+  final CityRef? upcoming;
+
+  /// Se está en [city] o en sus alrededores.
+  bool get inCity => km <= nearKm;
+
+  /// Distancia redondeada para decirla («a unos 130 km»).
+  int get roundedKm => km < 100 ? (km / 5).round() * 5 : (km / 10).round() * 10;
+
+  /// Null si ninguna ciudad con rutas tiene centro.
+  static CityGuess? of(Catalog catalog, GeoPoint at) {
+    City? best;
+    var bestKm = double.infinity;
+    for (final c in catalog.activeCities) {
+      final center = c.ref.center;
+      if (center == null) continue;
+      final km = center.distanceTo(at) / 1000;
+      if (km < bestKm) (best, bestKm) = (c, km);
+    }
+    if (best == null) return null;
+    CityRef? upcoming;
+    var upcomingKm = nearKm;
+    for (final c in catalog.cities) {
+      final center = c.center;
+      if (c.status == CityStatus.active || center == null) continue;
+      final km = center.distanceTo(at) / 1000;
+      if (km <= upcomingKm && km < bestKm) (upcoming, upcomingKm) = (c, km);
+    }
+    return CityGuess(city: best, km: bestKm, upcoming: upcoming);
+  }
 }

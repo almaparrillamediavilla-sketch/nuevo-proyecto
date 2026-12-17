@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/app_state.dart';
 import '../../core/content/catalog.dart';
 import '../../core/routing/route_facts.dart';
+import '../../core/services/location.dart';
 import '../../core/ui/controls.dart';
 import '../../core/ui/pop.dart';
 import '../../core/ui/route_card.dart';
@@ -11,6 +12,7 @@ import '../create/create_route_page.dart';
 import '../route_detail/route_detail_page.dart';
 import '../route_detail/route_preview_page.dart';
 import '../settings/settings_page.dart';
+import 'explore_hero.dart';
 
 class ExplorePage extends StatefulWidget {
   const ExplorePage({super.key, required this.onOpenTab});
@@ -24,6 +26,9 @@ class ExplorePage extends StatefulWidget {
 class _ExplorePageState extends State<ExplorePage> {
   final _search = TextEditingController();
   RouteFilter _filter = RouteFilter.none;
+
+  /// Se cerró el aviso de la ciudad más cercana.
+  bool _nearestClosed = false;
 
   @override
   void dispose() {
@@ -64,6 +69,10 @@ class _ExplorePageState extends State<ExplorePage> {
     // Mientras se escribe, los resultados suben arriba del todo.
     final searching = f.hasText;
     final resume = searching ? null : _resumeIn(state, city);
+    final guess = switch (state.cityGuess) {
+      final g? when !g.inCity && g.city.id == city.id && !_nearestClosed => g,
+      _ => null,
+    };
     return SafeArea(
       bottom: false,
       child: ListView(
@@ -92,14 +101,12 @@ class _ExplorePageState extends State<ExplorePage> {
               const SizedBox(height: 16),
               _ResumeCard(route: resume, city: city.name),
             ],
-            const SizedBox(height: 22),
-            FittedBox(
-              fit: BoxFit.scaleDown,
-              alignment: Alignment.centerLeft,
-              child: Text(city.name.toUpperCase(), style: posterStyle(64)),
-            ),
-            const SizedBox(height: 6),
-            Text(city.tagline, style: text.bodyMedium),
+            const SizedBox(height: 18),
+            CityHero(city: city),
+            if (guess != null) ...[
+              const SizedBox(height: 14),
+              _NearestNote(guess: guess, onClose: () => setState(() => _nearestClosed = true)),
+            ],
             const SizedBox(height: 18),
             const _CreateCard(),
           ],
@@ -115,25 +122,12 @@ class _ExplorePageState extends State<ExplorePage> {
             ],
           ),
           const SizedBox(height: 14),
-          const SectionLabel('Temática'),
-          PillRow(
-            children: [
-              PopPill(
-                label: 'Todas',
-                count: countWith(f.withTopic(null)),
-                selected: f.topicId == null,
-                onTap: () => setState(() => _filter = f.withTopic(null)),
-              ),
-              for (final t in topics)
-                PopPill(
-                  label: t.name,
-                  dot: AppColors.tint(t.color),
-                  count: countWith(f.withTopic(t.id)),
-                  selected: f.topicId == t.id,
-                  onTap: () =>
-                      setState(() => _filter = f.withTopic(f.topicId == t.id ? null : t.id)),
-                ),
-            ],
+          TopicStrip(
+            city: city,
+            topics: topics,
+            selected: f.topicId,
+            countOf: (id) => countWith(f.withTopic(id)),
+            onSelect: (id) => setState(() => _filter = f.withTopic(id)),
           ),
           if (topic != null) ...[
             const SizedBox(height: 8),
@@ -141,7 +135,7 @@ class _ExplorePageState extends State<ExplorePage> {
           ],
           if (bands.isNotEmpty) ...[
             const SizedBox(height: 16),
-            const SectionLabel('Duración total'),
+            const SectionLabel('Duración total · escuchar, mirar y caminar'),
             PillRow(
               children: [
                 PopPill(
@@ -159,11 +153,6 @@ class _ExplorePageState extends State<ExplorePage> {
                         setState(() => _filter = f.withDuration(f.duration == b ? null : b)),
                   ),
               ],
-            ),
-            const SizedBox(height: 8),
-            Text(
-              'Escuchar, mirar y caminar entre paradas a ritmo normal.',
-              style: TextStyle(fontSize: 14, color: context.inkSoft),
             ),
           ],
           const SizedBox(height: 16),
@@ -264,33 +253,128 @@ class _ExplorePageState extends State<ExplorePage> {
   }
 }
 
-/// Elegir ciudad: las que se pueden abrir y, aparte, las que vendrán.
-/// Devuelve si ha cambiado.
+/// Elegir ciudad: la más cercana con «Usar mi ubicación», las que se pueden
+/// abrir y, aparte, las que vendrán. Devuelve si ha cambiado.
 Future<bool> showCityPicker(BuildContext context) async {
   final state = AppScope.of(context);
-  final upcoming = state.catalog.upcoming;
-  final picked = await showModalBottomSheet<String>(
+  final before = state.city?.id;
+  await showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
-    builder: (sheet) => SafeArea(
+    builder: (_) => _CityPicker(state: state),
+  );
+  return state.city?.id != before;
+}
+
+class _CityPicker extends StatefulWidget {
+  const _CityPicker({required this.state});
+
+  final AppState state;
+
+  @override
+  State<_CityPicker> createState() => _CityPickerState();
+}
+
+class _CityPickerState extends State<_CityPicker> {
+  bool _locating = false;
+
+  /// Por qué no se pudo usar la ubicación, si se intentó.
+  String? _problem;
+  LocationAccess? _fixable;
+
+  Future<void> _locate() async {
+    setState(() {
+      _locating = true;
+      _problem = null;
+      _fixable = null;
+    });
+    final (access, guess) = await widget.state.locateCity(ask: true);
+    if (!mounted) return;
+    if (guess != null) {
+      Navigator.pop(context);
+      return;
+    }
+    setState(() {
+      _locating = false;
+      _problem = switch (access) {
+        LocationAccess.denied => 'Sin permiso de ubicación. Elige la ciudad en la lista.',
+        LocationAccess.deniedForever =>
+          'El permiso de ubicación está desactivado para la app. Puedes activarlo en los '
+              'ajustes del móvil o elegir la ciudad en la lista.',
+        LocationAccess.serviceDisabled =>
+          'La ubicación del móvil está apagada. Puedes encenderla o elegir la ciudad en '
+              'la lista.',
+        _ => 'No se ha podido saber dónde estás. Elige la ciudad en la lista.',
+      };
+      if (access == LocationAccess.deniedForever || access == LocationAccess.serviceDisabled) {
+        _fixable = access;
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final state = widget.state;
+    final upcoming = state.catalog.upcoming;
+    final yours = state.cityGuess?.upcoming?.id;
+    return SafeArea(
       child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('ciudades', style: Theme.of(sheet).textTheme.displayMedium),
-            const SizedBox(height: 16),
+            Text('ciudades', style: Theme.of(context).textTheme.displayMedium),
+            const SizedBox(height: 12),
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              minTileHeight: 56,
+              leading: _locating
+                  ? const SizedBox.square(
+                      dimension: 24,
+                      child: CircularProgressIndicator(strokeWidth: 2.5),
+                    )
+                  : const Icon(Icons.near_me_outlined),
+              title: const Text('Usar mi ubicación'),
+              subtitle: Text(
+                state.cityChosen || state.cityGuess == null
+                    ? 'La ciudad con rutas más cercana. Se calcula en el móvil.'
+                    : 'En uso: la ciudad con rutas más cercana.',
+              ),
+              trailing: !state.cityChosen && state.cityGuess != null
+                  ? const Icon(Icons.check, semanticLabel: 'En uso')
+                  : null,
+              onTap: _locating ? null : _locate,
+            ),
+            if (_problem case final problem?)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(problem, style: TextStyle(fontSize: 14, color: context.inkSoft)),
+                    if (_fixable case final access?)
+                      TextButton(
+                        onPressed: () => state.location.openSettings(access),
+                        child: const Text('Abrir ajustes'),
+                      ),
+                  ],
+                ),
+              ),
+            const Divider(height: 16),
             for (final c in state.catalog.activeCities)
               ListTile(
                 contentPadding: EdgeInsets.zero,
                 minTileHeight: 56,
                 title: Text(c.name),
                 subtitle: Text('${c.ref.region} · ${c.routes.length} rutas'),
-                trailing: c.id == state.city?.id
+                trailing: c.id == state.city?.id && state.cityChosen
                     ? const Icon(Icons.check, semanticLabel: 'Elegida')
                     : null,
-                onTap: () => Navigator.pop(sheet, c.id),
+                onTap: () {
+                  state.selectCity(c.id);
+                  Navigator.pop(context);
+                },
               ),
             if (upcoming.isNotEmpty) ...[
               const SizedBox(height: 20),
@@ -303,10 +387,10 @@ Future<bool> showCityPicker(BuildContext context) async {
                       Expanded(
                         child: Text(
                           '${c.name} · ${c.region}',
-                          style: TextStyle(color: sheet.inkSoft, fontSize: 16),
+                          style: TextStyle(color: context.inkSoft, fontSize: 16),
                         ),
                       ),
-                      const Sticker(label: 'Propuesta', angle: 0.04),
+                      Sticker(label: c.id == yours ? 'Tu zona' : 'Propuesta', angle: 0.04),
                     ],
                   ),
                 ),
@@ -314,17 +398,59 @@ Future<bool> showCityPicker(BuildContext context) async {
               Text(
                 'Las temáticas son las mismas en todas las ciudades: cada ciudad '
                 'nueva añade sus rutas sin cambiar la app.',
-                style: TextStyle(fontSize: 14, color: sheet.inkSoft),
+                style: TextStyle(fontSize: 14, color: context.inkSoft),
               ),
             ],
           ],
         ),
       ),
-    ),
-  );
-  if (picked == null || picked == state.city?.id) return false;
-  state.selectCity(picked);
-  return true;
+    );
+  }
+}
+
+/// Por qué se enseña esta ciudad cuando la ubicación queda lejos: la tuya
+/// aún no tiene rutas y esta es la más cercana que sí.
+class _NearestNote extends StatelessWidget {
+  const _NearestNote({required this.guess, required this.onClose});
+
+  final CityGuess guess;
+  final VoidCallback onClose;
+
+  @override
+  Widget build(BuildContext context) {
+    final city = guess.city.name;
+    final km = guess.roundedKm;
+    final text = switch (guess.upcoming) {
+      final upcoming? =>
+        '${upcoming.name} llegará pronto. Mientras, la ciudad con rutas más cercana es '
+            '$city, a unos $km km.',
+      null =>
+        'Todavía no hay rutas donde estás. La ciudad con rutas más cercana es $city, '
+            'a unos $km km.',
+    };
+    return Container(
+      padding: const EdgeInsets.fromLTRB(16, 12, 4, 12),
+      decoration: BoxDecoration(
+        color: context.card,
+        borderRadius: BorderRadius.circular(22),
+        border: Border.all(color: context.chosenEdge, width: 1.5),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(top: 2),
+            child: Icon(Icons.near_me_outlined, color: context.ink, size: 22),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(text, style: TextStyle(color: context.ink, fontSize: 15)),
+          ),
+          IconButton(onPressed: onClose, icon: const Icon(Icons.close), tooltip: 'Cerrar el aviso'),
+        ],
+      ),
+    );
+  }
 }
 
 /// Abre la ficha de una ruta: la del recorrido si se puede hacer, si no, la
