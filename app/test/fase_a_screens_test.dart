@@ -386,7 +386,7 @@ void main() {
     });
 
     testWidgets('la rueda abre los ajustes que salieron de Mis rutas', (tester) async {
-      _phone(tester);
+      _phone(tester, height: 1200);
       await tester.pumpWidget(_app(await _state()));
       await tester.tap(find.text('Pasaporte'));
       await tester.pumpAndSettle();
@@ -394,6 +394,7 @@ void main() {
       await tester.pumpAndSettle();
       for (final setting in [
         'Apariencia',
+        'Ver la bienvenida',
         'Créditos de las fotos',
         'Acerca de esta versión',
         'Borrar puntos marcados',

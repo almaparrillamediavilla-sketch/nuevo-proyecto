@@ -93,6 +93,7 @@ Es la pantalla más importante del producto. Se abre a pantalla completa, por en
 
 Lo que ya se ve en el móvil, para no confundirlo con lo diseñado:
 
+- **Bienvenida (0.12.0):** la primera vez que se abre la app, cinco páginas antes de Explorar: qué es, en qué se distingue de otras formas de conocer una ciudad, cómo funciona una ruta, qué hay en cada pestaña y el pasaporte. Se puede saltar en cualquier página y volver a ver en *Pasaporte → Ajustes → Ver la bienvenida*.
 - **Barra de pestañas:** píldora flotante con las cuatro pestañas y su nombre siempre a la vista; la elegida se rellena (fondo e icono relleno). Cada pestaña mide al menos 48 × 56 px; con el texto del sistema muy grande, los nombres se encogen en vez de cortarse.
 - **Explorar**, de arriba abajo: ciudad (con «Próximamente» dentro del selector) y «Funciona sin conexión»; buscador (título, frase, temática y lugares, sin conexión); «Continuar donde lo dejaste» si hay una ruta de esa ciudad a medias; cabecera corta de la ciudad; «Crear mi ruta · Dime cuánto tiempo tienes»; filtros por temática y duración total, con recuento y «Quitar filtros»; tarjetas de ruta comparables; «Cómo se comprueba cada historia». Al escribir, la cabecera se oculta y los resultados suben. No hay ruta destacada: no hay un motivo real en los datos para destacar una.
 - **Continuar** abre la ficha de la ruta con las paradas escuchadas marcadas: el recorrido aún no se reanuda a mitad (empieza por la presentación y se pueden saltar paradas).

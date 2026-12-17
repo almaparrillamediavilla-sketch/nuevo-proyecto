@@ -3,12 +3,13 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/routing/route_plan.dart';
+import '../../core/ui/motion.dart';
 import '../../core/ui/theme.dart';
 
 /// Plano esquemático de la ruta: cada parada en su sitio aproximado, con su
 /// número, y una línea en el orden del recorrido. Se dibuja en el móvil con
 /// los puntos de las paradas, sin mapa de calles y sin conexión.
-class RoutePlanView extends StatelessWidget {
+class RoutePlanView extends StatefulWidget {
   const RoutePlanView({super.key, required this.plan, this.compact = false});
 
   final RoutePlan plan;
@@ -17,7 +18,41 @@ class RoutePlanView extends StatelessWidget {
   final bool compact;
 
   @override
+  State<RoutePlanView> createState() => _RoutePlanViewState();
+}
+
+/// El plano grande dibuja el camino al abrirse, de la primera parada a la
+/// última, a ritmo de paseo; cada parada aparece cuando el trazo llega a
+/// ella. El pequeño sale ya dibujado.
+class _RoutePlanViewState extends State<RoutePlanView> with SingleTickerProviderStateMixin {
+  late final AnimationController _draw = AnimationController(
+    vsync: this,
+    duration: Motion.draw,
+    value: widget.compact ? 1 : 0,
+  );
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_draw.value == 0 && !_draw.isAnimating) {
+      if (Motion.reduced(context)) {
+        _draw.value = 1;
+      } else {
+        _draw.forward();
+      }
+    }
+  }
+
+  @override
+  void dispose() {
+    _draw.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final plan = widget.plan;
+    final compact = widget.compact;
     final scheme = Theme.of(context).colorScheme;
     final colors = _PlanColors(
       paper: context.card,
@@ -36,14 +71,18 @@ class RoutePlanView extends StatelessWidget {
         final h = compact ? 170.0 : (w * layout.aspect).clamp(w * 0.62, w * 0.95);
         return Semantics(
           label: 'Plano de la ruta: $located paradas, unidas en el orden del recorrido',
-          child: CustomPaint(
-            size: Size(w, h),
-            painter: _PlanPainter(
-              layout: layout,
-              colors: colors,
-              font: font,
-              numbers: numbers,
-              compact: compact,
+          child: AnimatedBuilder(
+            animation: _draw,
+            builder: (context, _) => CustomPaint(
+              size: Size(w, h),
+              painter: _PlanPainter(
+                layout: layout,
+                colors: colors,
+                font: font,
+                numbers: numbers,
+                compact: compact,
+                progress: Motion.drawCurve.transform(_draw.value),
+              ),
             ),
           ),
         );
@@ -124,7 +163,11 @@ class _PlanPainter extends CustomPainter {
     required this.font,
     required this.numbers,
     required this.compact,
+    this.progress = 1,
   });
+
+  /// Cuánto del camino está dibujado, de 0 a 1.
+  final double progress;
 
   final _Layout layout;
   final _PlanColors colors;
@@ -177,11 +220,17 @@ class _PlanPainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round;
-    final path = Path()..addPolygon(order, false);
+    // Longitud del camino hasta cada parada, para dibujarlo poco a poco.
+    final reach = <double>[0];
+    for (var i = 1; i < order.length; i++) {
+      reach.add(reach.last + (order[i] - order[i - 1]).distance);
+    }
+    final drawn = reach.last * progress;
+    final path = partialPath(Path()..addPolygon(order, false), progress);
     canvas
       ..drawPath(path, halo)
       ..drawPath(path, line);
-    if (at[-1] case final s?) {
+    if (at[-1] case final s? when progress > 0) {
       _dashed(canvas, s, order.first, line..strokeWidth = compact ? 2 : 2.5);
       canvas
         ..drawCircle(s, r * 0.55, Paint()..color = colors.paper)
@@ -196,9 +245,19 @@ class _PlanPainter extends CustomPainter {
     }
 
     // Las paradas, de la última a la primera para que la 1 quede encima.
-    for (final k in layout.stops.keys.toList().reversed) {
+    final keysInOrder = layout.stops.keys.toList();
+    for (var i = keysInOrder.length - 1; i >= 0; i--) {
+      final k = keysInOrder[i];
       final stop = layout.plan.stops[k].stop;
       final c = at[k]!;
+      // Cada parada aparece, con un pequeño rebote, cuando llega el trazo.
+      final pop = progress >= 1 ? 1.0 : ((drawn - reach[i]) / (r * 4) + 0.35).clamp(0.0, 1.0);
+      if (pop == 0) continue;
+      canvas
+        ..save()
+        ..translate(c.dx, c.dy)
+        ..scale(Curves.easeOutBack.transform(pop))
+        ..translate(-c.dx, -c.dy);
       final fill = stop.optional ? colors.paper : colors.stop;
       canvas
         ..drawCircle(c, r, Paint()..color = fill)
@@ -221,6 +280,7 @@ class _PlanPainter extends CustomPainter {
           height: 1,
         ),
       );
+      canvas.restore();
     }
 
     if (!compact) {
@@ -335,5 +395,6 @@ class _PlanPainter extends CustomPainter {
       old.colors != colors ||
       old.font != font ||
       old.numbers != numbers ||
-      old.compact != compact;
+      old.compact != compact ||
+      old.progress != progress;
 }

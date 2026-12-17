@@ -1,18 +1,20 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'core/app_state.dart';
+import 'core/ui/motion.dart';
 import 'core/ui/pop.dart';
 import 'core/ui/theme.dart';
 import 'features/explore/explore_page.dart';
 import 'features/library/library_page.dart';
 import 'features/passport/passport_page.dart';
 import 'features/places/places_page.dart';
+import 'features/welcome/welcome_page.dart';
 
 /// Nombre provisional: el definitivo está pendiente (D-06).
 const appName = 'Andamira';
 
 /// La misma que en pubspec.yaml, sin el número de compilación.
-const appVersion = '0.11.0';
+const appVersion = '0.12.0';
 
 class RutaApp extends StatelessWidget {
   const RutaApp({super.key, required this.state});
@@ -51,10 +53,27 @@ class _AppShellState extends State<AppShell> {
   @override
   Widget build(BuildContext context) {
     final state = AppScope.of(context);
+    // La primera vez, la bienvenida; al terminarla, la app aparece con un
+    // fundido.
+    final welcome = state.loadError == null && state.loaded && state.welcomeSeen == false;
+    return AnimatedSwitcher(
+      duration: Motion.reduced(context) ? Duration.zero : const Duration(milliseconds: 450),
+      switchInCurve: Curves.easeOutCubic,
+      transitionBuilder: (child, a) => FadeTransition(
+        opacity: a,
+        child: ScaleTransition(scale: Tween(begin: 0.97, end: 1.0).animate(a), child: child),
+      ),
+      child: welcome
+          ? WelcomePage(key: const ValueKey('welcome'), onDone: state.markWelcomeSeen)
+          : KeyedSubtree(key: const ValueKey('app'), child: _app(context, state)),
+    );
+  }
+
+  Widget _app(BuildContext context, AppState state) {
     final Widget body;
     if (state.loadError != null) {
       body = _LoadError(error: state.loadError!);
-    } else if (!state.loaded) {
+    } else if (!state.loaded || state.welcomeSeen == null) {
       body = const Center(child: CircularProgressIndicator());
     } else {
       body = IndexedStack(

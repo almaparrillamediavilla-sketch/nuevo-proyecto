@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/app_state.dart';
 import '../../core/content/models.dart';
 import '../../core/ui/controls.dart';
+import '../../core/ui/motion.dart';
 import '../../core/ui/stamp.dart';
 import '../../core/ui/theme.dart';
 import '../explore/explore_page.dart';
@@ -346,11 +347,16 @@ void _showStamp(BuildContext context, LoadedRoute route, StopContent stop, int i
                     borderRadius: BorderRadius.circular(24),
                     border: Border.all(color: sheet.ink, width: 1.5),
                   ),
-                  child: StampArt(
-                    design: design,
-                    number: stop.number,
-                    footer: _footer(city, date),
-                    got: date != null,
+                  child: StampIn(
+                    play: date != null,
+                    ink: design.ink,
+                    delay: const Duration(milliseconds: 120),
+                    child: StampArt(
+                      design: design,
+                      number: stop.number,
+                      footer: _footer(city, date),
+                      got: date != null,
+                    ),
                   ),
                 ),
               ),

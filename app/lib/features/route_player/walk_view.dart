@@ -6,6 +6,7 @@ import 'package:trigger_engine/trigger_engine.dart';
 import '../../core/content/models.dart';
 import '../../core/services/feedback.dart';
 import '../../core/services/location.dart';
+import '../../core/ui/motion.dart';
 import '../../core/ui/seal.dart';
 import '../../core/ui/stamp.dart';
 import '../../core/ui/theme.dart';
@@ -67,7 +68,7 @@ class WalkView extends StatelessWidget {
               ActivationMode.semiAutomatic when approximate =>
                 'Al acercarte notarás una vibración y te preguntaremos si empiezas. '
                     'Si no te avisa, pulsa «Ya estoy aquí». Guardaremos el punto '
-                    'para que la próxima vez empiece sola.',
+                    'para que la próxima vez avise justo ahí.',
               ActivationMode.semiAutomatic =>
                 'Al acercarte notarás una vibración y te preguntaremos si empiezas.',
               ActivationMode.manual =>
@@ -308,8 +309,14 @@ class ArrivedView extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           const Spacer(),
-          const Icon(Icons.where_to_vote, size: 56, color: AppColors.acento),
-          const SizedBox(height: 16),
+          // El lugar avisa: unas ondas que salen del punto y se calman.
+          const Center(
+            child: PulseRings(
+              color: AppColors.acento,
+              radius: 72,
+              child: Icon(Icons.where_to_vote, size: 56, color: AppColors.acento),
+            ),
+          ),
           Text(
             approximate ? 'Ya estás cerca' : 'Has llegado',
             textAlign: TextAlign.center,
@@ -325,7 +332,7 @@ class ArrivedView extends StatelessWidget {
             const SizedBox(height: 12),
             const Text(
               'Pulsa «Empezar» cuando estés en el sitio. Guardaremos el punto para '
-              'que la próxima vez la parada empiece sola.',
+              'que la próxima vez avise justo ahí.',
               textAlign: TextAlign.center,
               style: TextStyle(color: AppColors.claroTenue),
             ),
@@ -439,19 +446,23 @@ class FinishedView extends StatelessWidget {
             spacing: 12,
             runSpacing: 12,
             children: [
-              for (final s in heard)
+              for (final (i, s) in heard.indexed)
                 if (designOf!(s) case final design?)
-                  Container(
-                    width: 132,
-                    padding: const EdgeInsets.all(8),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                    child: StampArt(
-                      design: design,
-                      number: int.tryParse(s.id.split('/').last.split('-').first) ?? s.number,
-                      footer: city.toUpperCase(),
+                  StampIn(
+                    delay: Duration(milliseconds: 350 + 260 * math.min(i, 8)),
+                    ink: design.ink,
+                    child: Container(
+                      width: 132,
+                      padding: const EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      child: StampArt(
+                        design: design,
+                        number: int.tryParse(s.id.split('/').last.split('-').first) ?? s.number,
+                        footer: city.toUpperCase(),
+                      ),
                     ),
                   ),
             ],
@@ -466,9 +477,9 @@ class FinishedView extends StatelessWidget {
           const SizedBox(height: 12),
           Text(
             c.markedPoints == 1
-                ? 'Tienes 1 punto marcado: esa parada empezará sola la próxima vez.'
-                : 'Tienes ${c.markedPoints} puntos marcados: esas paradas '
-                      'empezarán solas la próxima vez.',
+                ? 'Tienes 1 punto marcado: la próxima vez, esa parada avisará justo ahí.'
+                : 'Tienes ${c.markedPoints} puntos marcados: la próxima vez, esas '
+                      'paradas avisarán justo ahí.',
             textAlign: TextAlign.center,
             style: const TextStyle(color: AppColors.claroTenue),
           ),

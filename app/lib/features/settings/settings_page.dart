@@ -3,10 +3,11 @@ import 'package:material_ui/material_ui.dart';
 import '../../app.dart' show appName, appVersion;
 import '../../core/app_state.dart';
 import '../../core/ui/theme.dart';
+import '../welcome/welcome_page.dart';
 import 'appearance_sheet.dart';
 
-/// Ajustes: apariencia, paradas que empiezan solas, créditos, versión y
-/// borrar los puntos marcados. Se abre con la rueda del Pasaporte.
+/// Ajustes: apariencia, paradas que empiezan solas, volver a ver la
+/// bienvenida, créditos, versión y borrar los puntos marcados. Se abre con la rueda del Pasaporte.
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
 
@@ -51,6 +52,17 @@ class SettingsPage extends StatelessWidget {
                 child: Switch(value: state.autoStart, onChanged: state.setAutoStart),
               ),
               toggled: state.autoStart,
+            ),
+          ),
+          _SettingRow(
+            icon: Icons.waving_hand_outlined,
+            title: 'Ver la bienvenida',
+            subtitle: 'Qué es $appName y cómo se usa, en cinco pasos',
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                fullscreenDialog: true,
+                builder: (page) => WelcomePage(onDone: () => Navigator.of(page).pop()),
+              ),
             ),
           ),
           _SettingRow(

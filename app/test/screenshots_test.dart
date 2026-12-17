@@ -25,6 +25,7 @@ import 'package:ruta_app/features/route_detail/route_detail_page.dart';
 import 'package:ruta_app/features/route_detail/route_preview_page.dart';
 import 'package:ruta_app/features/route_player/tour_controller.dart';
 import 'package:ruta_app/features/route_player/tour_page.dart';
+import 'package:ruta_app/features/welcome/welcome_page.dart';
 import 'package:trigger_engine/trigger_engine.dart';
 
 import 'catalog_test.dart' show loadRealCatalog;
@@ -454,6 +455,30 @@ void main() {
     await shot(tester, '02b-ficha-paradas');
   }, skip: _dir == null);
 
+  testWidgets('bienvenida', (tester) async {
+    for (final (dark, tag) in [(false, ''), (true, '-oscuro')]) {
+      phone(tester);
+      final state = await appState();
+      await tester.pumpWidget(frame(state, WelcomePage(onDone: () {}), dark: dark));
+      Future<void> wait(int ms) async {
+        for (var t = 0; t < ms; t += 50) {
+          await tester.pump(const Duration(milliseconds: 50));
+        }
+      }
+
+      for (var i = 0; i < WelcomePage.pages; i++) {
+        // Al final de la animación de cada página.
+        await wait(7000);
+        await shot(tester, '18-bienvenida-${i + 1}$tag');
+        if (i < WelcomePage.pages - 1) {
+          await tester.tap(find.text('Siguiente'));
+          await wait(600);
+        }
+      }
+      await tester.pumpWidget(const SizedBox());
+    }
+  }, skip: _dir == null);
+
   testWidgets('antes de empezar: permiso de ubicación', (tester) async {
     for (final (dark, tag) in [(false, ''), (true, '-oscuro')]) {
       for (final (access, name) in [
@@ -575,6 +600,10 @@ void main() {
     c.chooseOptional(false);
     finishContent(); // cierre
     await tester.pump();
+    // Los sellos caen uno tras otro.
+    for (var t = 0; t < 2500; t += 50) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
     await shot(tester, '06b-final');
     await tester.pumpWidget(const SizedBox());
     c.dispose();

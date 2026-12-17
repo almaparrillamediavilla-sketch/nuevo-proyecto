@@ -1,7 +1,7 @@
 # Dirección artística y sistema de diseño
 
-> Estado: **versión 2, «pop editorial»**, a partir de las dos referencias que enviaste el 5 de diciembre de 2026 (titulares grandes en minúscula, formas orgánicas, píldoras con contador y fondo de puntos; rosa pastel, mayúsculas condensadas, etiquetas monoespaciadas y pegatinas giradas). Se toma el estilo, no las marcas de las referencias. Sustituye a la versión 1 (cal, almagre y serifa) · Última actualización: 2026-12-14
-> Aplicada en la app 0.3.0 ([`theme.dart`](../../app/lib/core/ui/theme.dart) y [`pop.dart`](../../app/lib/core/ui/pop.dart)). Componentes de navegación y listas añadidos en la 0.10.0 (Fase A de UX, 2026-12-13).
+> Estado: **versión 2, «pop editorial»**, a partir de las dos referencias que enviaste el 5 de diciembre de 2026 (titulares grandes en minúscula, formas orgánicas, píldoras con contador y fondo de puntos; rosa pastel, mayúsculas condensadas, etiquetas monoespaciadas y pegatinas giradas). Se toma el estilo, no las marcas de las referencias. Sustituye a la versión 1 (cal, almagre y serifa) · Última actualización: 2026-12-17
+> Aplicada en la app 0.3.0 ([`theme.dart`](../../app/lib/core/ui/theme.dart) y [`pop.dart`](../../app/lib/core/ui/pop.dart)). Componentes de navegación y listas añadidos en la 0.10.0 (Fase A de UX, 2026-12-13); movimiento y bienvenida, en la 0.12.0.
 
 ## 1. Concepto: «una identidad, dos registros, un tinte por temática»
 
@@ -138,7 +138,22 @@ Añadidos en la 0.10.0 para la Fase A de UX. Todos usan los colores del tema (fu
 - Patrones de vibración distintos para «llegando» y «has llegado».
 - Normalización de volumen para que voz, música y ambiente no obliguen a tocar el volumen.
 
-## 9. Accesibilidad (principios; el detalle irá en `accessibility.md`, Fase 1)
+## 9. Movimiento
+
+Pocas animaciones, cortas, que suenan una vez y se quedan quietas; ninguna se repite sin fin. Cada una cuenta algo de la experiencia, no adorna (desde la 0.12.0, en [`motion.dart`](../../app/lib/core/ui/motion.dart)):
+
+| Gesto | Qué transmite | Dónde |
+|---|---|---|
+| **Estampar** (`StampIn`): el sello cae girado, aprieta con un rebote pequeño y deja un cerco de tinta | Lo vivido se queda, como en un pasaporte de verdad | Sellos al terminar el recorrido, uno tras otro; sello grande del pasaporte; sellos y capas de la bienvenida |
+| **Avisar** (`PulseRings`): tres ondas que salen del punto y se apagan | El lugar llama con calma, sin insistir | «Ya estás cerca» al llegar a una parada |
+| **Trazar**: el camino se dibuja de la primera parada a la última y cada parada aparece cuando llega el trazo | El paseo, a ritmo de caminar | Plano de «Ver la ruta» (el pequeño de la ficha sale ya dibujado) |
+| **Aparecer** (`RiseIn`) y fundido | Calma, sin sobresaltos | Pegatinas de la bienvenida; paso de la bienvenida a la app |
+
+- **Duraciones:** 220 ms para cambios pequeños, 560 ms para estampar, 1,5 s para trazar y 1,4 s por latido de onda. Curvas: `easeOutBack` al estampar y `easeInOutCubic` al trazar.
+- **Quitar animaciones:** con la opción del móvil activada, todo aparece ya en su estado final y no hay nada en movimiento (`Motion.reduced`).
+- **Bienvenida de la primera vez** (`features/welcome`): cinco páginas que se pueden saltar y volver a ver desde Ajustes. Cada una reproduce su animación al llegar a ella: las temáticas caen como capas y un camino las cruza; los cinco sellos de veracidad se estampan en arco; un punto camina por el modo recorrido hasta la parada, que avisa con ondas; la píldora de la barra salta de pestaña en pestaña mientras se resalta su explicación; tres sellos reales se estampan sobre papel. Todo con piezas de la app (manchas, sellos, pegatinas, retícula de puntos), sin imágenes generadas.
+
+## 10. Accesibilidad (principios; el detalle irá en `accessibility.md`, Fase 1)
 
 - WCAG 2.2 nivel AA como mínimo; tamaño de texto dinámico sin romper la composición.
 - Compatible con TalkBack y VoiceOver en todas las pantallas.
@@ -148,7 +163,7 @@ Añadidos en la 0.10.0 para la Fase A de UX. Todos usan los colores del tema (fu
 - Respeto a «reducir movimiento»; información nunca transmitida solo por color.
 - Uso con una mano: controles principales en la mitad inferior.
 
-## 10. Qué evitar
+## 11. Qué evitar
 
 - Todo oscuro «porque es inmersivo».
 - Sepia, pergaminos, papiros y fuentes «antiguas» de disfraz.

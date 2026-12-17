@@ -56,6 +56,16 @@ class AppState extends ChangeNotifier {
     await storage.saveAutoStart(value);
   }
 
+  /// La bienvenida de la primera vez ya se ha visto (o saltado). Null hasta
+  /// que se lee del móvil.
+  bool? welcomeSeen;
+
+  Future<void> markWelcomeSeen() async {
+    welcomeSeen = true;
+    notifyListeners();
+    await storage.saveWelcomeSeen();
+  }
+
   Catalog catalog = Catalog.empty;
   PhotoIndex photos = PhotoIndex.empty;
 
@@ -186,6 +196,7 @@ class AppState extends ChangeNotifier {
     stamps = _migrate(await storage.loadStamps());
     bookmarks = List.of(await storage.loadBookmarks());
     autoStart = await storage.loadAutoStart() ?? true;
+    welcomeSeen = await storage.loadWelcomeSeen();
     customRoutes = [];
     for (final raw in await storage.loadCustomRoutes()) {
       try {
