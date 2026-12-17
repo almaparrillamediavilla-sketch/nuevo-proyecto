@@ -55,7 +55,7 @@ Contraste calculado con la fórmula de WCAG 2.2 (no medido en pantalla): tinta s
 
 ### 4.1. Modo oscuro
 
-Explorar, Lugares, Mis rutas, Pasaporte, Ajustes, las fichas y el creador de rutas tienen una versión oscura. Se elige en *Pasaporte → Ajustes (rueda) → Apariencia*: **según el móvil** (por defecto), **siempre claro** o **siempre oscuro**. La elección se guarda en el móvil y se aplica al momento. Al abrir la app con el móvil en oscuro, el fondo de arranque ya es ciruela. El recorrido no cambia: sigue siendo negro con puntos en los dos modos, para que se note la entrada en la historia.
+Explorar, Lugares, Mis rutas, Pasaporte, Ajustes, las fichas y el creador de rutas tienen una versión oscura. Se elige en *Ajustes (la rueda de cada pestaña) → Apariencia*: **según el móvil** (por defecto), **siempre claro** o **siempre oscuro**. La elección se guarda en el móvil y se aplica al momento. Al abrir la app con el móvil en oscuro, el fondo de arranque ya es ciruela. El recorrido no cambia: sigue siendo negro con puntos en los dos modos, para que se note la entrada en la historia.
 
 | Token | Claro | Oscuro | Uso |
 |---|---|---|---|
@@ -126,7 +126,10 @@ Añadidos en la 0.10.0 para la Fase A de UX. Todos usan los colores del tema (fu
 | `PopPill` y `PillRow` | [`controls.dart`](../../app/lib/core/ui/controls.dart) | Píldora de filtro o de opción, con marca ✓ al elegirla, contador y punto de color opcionales. Sustituye a los chips de Material en Explorar, Lugares, Mis rutas y el creador. |
 | `PopSearchField` | `controls.dart` | Buscador en forma de píldora con botón para borrar. |
 | `PopProgress` | `controls.dart` | Barra de progreso «x de y» con valor para el lector de pantalla. |
-| `FoldSection` | `controls.dart` | Tarjeta plegable (Lugares, Pasaporte) que anuncia si está abierta o cerrada. |
+| `FoldSection` | `controls.dart` | Tarjeta plegable (Lugares) que anuncia si está abierta o cerrada. |
+| `SettingsButton` | [`settings_page.dart`](../../app/lib/features/settings/settings_page.dart) | Rueda redonda con borde que abre Ajustes, arriba a la derecha de las cuatro pestañas. |
+| `RouteSealArt` | [`route_seal.dart`](../../app/lib/core/ui/route_seal.dart) | Sello de ruta: escarapela del color de la temática con cintas y el dibujo de la temática. Sin completar, en hueco (contorno discontinuo del color apagado de su temática) con un arco que se llena con las paradas escuchadas. Distinto a propósito de los sellos de parada, que son tinta sobre papel. |
+| `LevelEmblem` | `route_seal.dart` | Emblema octogonal de un nivel, con su icono, su color y tantos puntos como nivel; en hueco si aún no se ha alcanzado. |
 | `EmptyNote` | `controls.dart` | Estado vacío con icono, título, explicación y una acción. |
 | `CityPill` | `controls.dart` | Ciudad elegida y botón para cambiarla. |
 | `TopicDot` y `SectionLabel` | `controls.dart` | Punto con el tinte de la temática y título de sección en mono. |
@@ -144,7 +147,7 @@ Pocas animaciones, cortas, que suenan una vez y se quedan quietas; ninguna se re
 
 | Gesto | Qué transmite | Dónde |
 |---|---|---|
-| **Estampar** (`StampIn`): el sello cae girado, aprieta con un rebote pequeño y deja un cerco de tinta | Lo vivido se queda, como en un pasaporte de verdad | Sellos al terminar el recorrido, uno tras otro; sello grande del pasaporte; nombre de la app en la portada de la intro y todo lo que aparece en sus escenas |
+| **Estampar** (`StampIn`): el sello cae girado, aprieta con un rebote pequeño y deja un cerco de tinta | Lo vivido se queda, como en un pasaporte de verdad | Sellos al terminar el recorrido, uno tras otro, y después el sello de ruta y el nivel nuevo si se consiguen; emblema del nivel al abrir el pasaporte; sello grande del pasaporte; nombre de la app en la portada de la intro y todo lo que aparece en sus escenas |
 | **Avisar** (`PulseRings`): tres ondas que salen del punto y se apagan | El lugar llama con calma, sin insistir | «Ya estás cerca» al llegar a una parada |
 | **Trazar**: el camino se dibuja de la primera parada a la última y cada parada aparece cuando llega el trazo | El paseo, a ritmo de caminar | Plano de «Ver la ruta» (el pequeño de la ficha sale ya dibujado) |
 | **Aparecer** (`RiseIn`) y fundido | Calma, sin sobresaltos | Duraciones de la intro; paso de la intro a la app |
@@ -152,7 +155,7 @@ Pocas animaciones, cortas, que suenan una vez y se quedan quietas; ninguna se re
 - **Duraciones:** 220 ms para cambios pequeños, 560 ms para estampar, 1,5 s para trazar y 1,4 s por latido de onda. Curvas: `easeOutBack` al estampar y `easeInOutCubic` al trazar.
 - **Quitar animaciones:** con la opción del móvil activada, todo aparece ya en su estado final y no hay nada en movimiento (`Motion.reduced`).
 - **Al ritmo de otro reloj:** `StampFrame`, `RiseFrame` y `PulseFrame` dibujan un fotograma de estampar, aparecer y avisar a partir de un avance de 0 a 1. `StampIn`, `RiseIn` y `PulseRings` los usan con su propio reloj; la intro, con el del audio.
-- **Intro de la primera vez** (`features/welcome`): un minuto narrado (voz, ambiente, música y efectos), en oscuro como el modo recorrido. La pantalla lee en cada fotograma dónde va el audio y cada cosa aparece cuando el narrador la nombra: las historias de una calle salen a lo largo de su camino; un punto camina hasta la parada, que avisa con ondas; «escenas, voces, sonido» se pegan alrededor de unos auriculares que laten; cuatro temáticas del catálogo caen como capas y un camino elige una; los tres sellos de veracidad se estampan con el sonido de un sello; se tachan los horarios, los grupos y la conexión y aparecen las duraciones; y tres sellos reales caen sobre papel. Poco texto: dos o tres palabras grandes y una línea corta por escena; lo que dice la voz va en subtítulos, que se ponen solos al verla sin sonido. Sin audio, la intro lleva el tiempo ella misma. Todo con piezas de la app (manchas, sellos, pegatinas, retícula de puntos), sin imágenes generadas.
+- **Intro de la primera vez** (`features/welcome`): un minuto narrado (voz, ambiente, música y efectos), en oscuro como el modo recorrido o, con la app en claro, en rosa, papel y tinta, con el lila más oscuro en los trazos finos. La pantalla lee en cada fotograma dónde va el audio y cada cosa aparece cuando el narrador la nombra: las historias de una calle salen a lo largo de su camino; un punto camina hasta la parada, que avisa con ondas; «escenas, voces, sonido» se pegan alrededor de unos auriculares que laten; cuatro temáticas del catálogo caen como capas y un camino elige una; los tres sellos de veracidad se estampan con el sonido de un sello; se tachan los horarios y los grupos y aparecen las duraciones; y tres sellos reales caen sobre papel, con el nombre de la app en el pie y no el de una ciudad. Poco texto: dos o tres palabras grandes y una línea corta por escena; lo que dice la voz va en subtítulos, que se ponen solos al verla sin sonido. Sin audio, la intro lleva el tiempo ella misma. Todo con piezas de la app (manchas, sellos, pegatinas, retícula de puntos), sin imágenes generadas.
 
 ## 10. Accesibilidad (principios; el detalle irá en `accessibility.md`, Fase 1)
 

@@ -12,7 +12,7 @@ Tu propuesta inicial tenía cinco secciones: Inicio, Crear, Mapa, Biblioteca y P
 | **Explorar** | Experiencias destacadas, temáticas, «de temporada», «cerca de ti», acceso a **Crear una experiencia** | Es la puerta de entrada y el lugar natural para empezar a crear |
 | **Lugares** (antes «Mapa») | Lugares de la ciudad elegida, por ruta, con filtros por temática; en cada lugar, «qué otras rutas pasan por aquí». El mapa propio llegará después | Expresa el concepto de capas: un lugar, varias historias |
 | **Mis rutas** | Descargadas, en curso, guardadas, creadas por mí y terminadas | Es lo que el usuario consulta durante el viaje |
-| **Pasaporte** | Progreso, sellos, logros y, dentro, Ajustes y preferencias | Da identidad a la parte de juego sin ocupar una pestaña técnica («Perfil») |
+| **Pasaporte** | Nivel, sellos de parada, sellos de ruta y temáticas: una colección ([gamificación](../product/gamification.md)) | Da identidad a la parte de juego sin ocupar una pestaña técnica («Perfil») |
 
 **Regla de producto.** Explorar y Lugares enseñan **la ciudad elegida** (la misma píldora de ciudad en las dos). Mis rutas y Pasaporte son **de la persona y globales**: no cambian al cambiar de ciudad y llevan la ciudad en cada tarjeta o agrupan por ciudad. La **temática** es un filtro transversal, nunca una carpeta. **Crear** es la acción destacada de Explorar, no una quinta pestaña.
 
@@ -39,8 +39,8 @@ App
 │   ├── Terminadas → ficha o Repetir
 │   └── Descargadas (gestionar espacio; más adelante)
 ├── Pasaporte
-│   ├── Resumen, ciudades y todas las rutas con sus sellos → detalle del sello
-│   └── Ajustes (rueda): apariencia, créditos de las fotos, versión, borrar puntos marcados; más adelante idioma, accesibilidad, almacenamiento
+│   └── Nivel (→ cómo se sube), cifras, «casi lo tienes», sellos de ruta por ciudad (→ ruta con sus sellos de parada → detalle del sello) y temáticas
+├── Ajustes (la rueda de arriba de cada pestaña): apariencia, empezar cada parada al llegar, ver la intro, créditos de las fotos, versión, borrar puntos marcados; más adelante idioma, accesibilidad, almacenamiento
 └── Modo recorrido (pantalla completa, fuera de las pestañas)
     ├── Tramo / Aproximación / Parada
     ├── Observación y alternativa
@@ -54,7 +54,7 @@ App
 | Explorar, Ficha, Preparación, Modo recorrido, Mis rutas, Ajustes | Sí | — |
 | Lugares (lista por ruta, sin mapa) | Sí | Mapa sin conexión, capas históricas |
 | Crear experiencia | Sí (motor v0: ajustar ruta de autor) | Motor v1 |
-| Pasaporte | Sí (sellos) | Logros, coleccionables |
+| Pasaporte | Sí (nivel, sellos de parada y de ruta, temáticas) | Compartir una imagen del pasaporte |
 | Ficha de lugar | Deseable | — |
 
 ## 3. Modo recorrido
@@ -93,9 +93,11 @@ Es la pantalla más importante del producto. Se abre a pantalla completa, por en
 
 Lo que ya se ve en el móvil, para no confundirlo con lo diseñado:
 
-- **Intro (0.13.0):** la primera vez que se abre la app, antes de Explorar, una portada que invita a ponerse los auriculares y un minuto narrado, con voz, ambiente, música y efectos, como las rutas. Siete escenas con dos o tres palabras grandes y una animación al ritmo de lo que se dice: las calles tienen historias; guarda el móvil y camina; historias, no fechas; un rincón, muchas historias; sabes qué es verdad; a tu ritmo, y «¿empezamos?». Se puede ver sin sonido (con subtítulos), silenciar, poner o quitar subtítulos, tocar para pasar de escena, saltar y volver a ver en *Pasaporte → Ajustes → Ver la intro*. Sustituye a la bienvenida de cinco páginas de la 0.12.0: cómo se usa cada pestaña ya no se explica ahí.
+- **Intro (0.13.0):** la primera vez que se abre la app, antes de Explorar, una portada que invita a ponerse los auriculares y un minuto narrado, con voz, ambiente, música y efectos, como las rutas. Siete escenas con dos o tres palabras grandes y una animación al ritmo de lo que se dice: las calles tienen historias; guarda el móvil y camina; historias, no fechas; un rincón, muchas historias; sabes qué es verdad; a tu ritmo, y «¿empezamos?». Se puede ver sin sonido (con subtítulos), silenciar, poner o quitar subtítulos, tocar para pasar de escena, saltar y volver a ver en *Ajustes → Ver la intro*. Sustituye a la bienvenida de cinco páginas de la 0.12.0: cómo se usa cada pestaña ya no se explica ahí. Desde la 0.14.0 sigue el modo claro u oscuro de la app, no nombra ninguna ciudad (la app irá sumando ciudades) y no promete que funcione sin conexión: eso solo será así con la app publicada y el paquete de la ciudad descargado.
 - **Barra de pestañas:** píldora flotante con las cuatro pestañas y su nombre siempre a la vista; la elegida se rellena (fondo e icono relleno). Cada pestaña mide al menos 48 × 56 px; con el texto del sistema muy grande, los nombres se encogen en vez de cortarse.
-- **Explorar**, de arriba abajo: ciudad (con «Próximamente» dentro del selector) y «Funciona sin conexión»; buscador (título, frase, temática y lugares, sin conexión); «Continuar donde lo dejaste» si hay una ruta de esa ciudad a medias; cabecera corta de la ciudad; «Crear mi ruta · Dime cuánto tiempo tienes»; filtros por temática y duración total, con recuento y «Quitar filtros»; tarjetas de ruta comparables; «Cómo se comprueba cada historia». Al escribir, la cabecera se oculta y los resultados suben. No hay ruta destacada: no hay un motivo real en los datos para destacar una.
+- **Ajustes (0.14.0):** una rueda redonda con borde, arriba a la derecha de las cuatro pestañas, siempre en el mismo sitio (`SettingsButton`). Antes solo estaba en Pasaporte.
+- **Pasaporte (0.14.0):** una colección. Arriba, el nivel (emblema, nombre, lo que falta para el siguiente y la escalera de los seis; al tocarlo, cómo se sube); tres cifras (sellos de parada, sellos de ruta y temáticas); «Casi lo tienes», la ruta empezada a la que menos le falta; por ciudad, una casilla por ruta con su sello de ruta, en hueco y con su avance mientras falte alguna parada (al tocarla, sus sellos de parada y «Ver la ruta»), y las seis temáticas, en color las que ya tienen una ruta completa. Al terminar un recorrido, la pantalla final estampa el sello de ruta y el nivel nuevo si los hay; si no, dice cuánto falta. Las reglas y su porqué están en [gamification.md](../product/gamification.md).
+- **Explorar**, de arriba abajo: ciudad (con «Próximamente» dentro del selector) y la rueda de Ajustes; buscador (título, frase, temática y lugares); «Continuar donde lo dejaste» si hay una ruta de esa ciudad a medias; cabecera corta de la ciudad; «Crear mi ruta · Dime cuánto tiempo tienes»; filtros por temática y duración total, con recuento y «Quitar filtros»; tarjetas de ruta comparables; «Cómo se comprueba cada historia». Al escribir, la cabecera se oculta y los resultados suben. No hay ruta destacada: no hay un motivo real en los datos para destacar una.
 - **Continuar** abre la ficha de la ruta con las paradas escuchadas marcadas: el recorrido aún no se reanuda a mitad (empieza por la presentación y se pueden saltar paradas).
 - **Sin colecciones** («de temporada», «de noche»…): el contenido aún no tiene esos datos y repetirían los filtros.
 - Las piezas en código están descritas en [design-system.md](design-system.md#componentes-de-navegación-y-listas).

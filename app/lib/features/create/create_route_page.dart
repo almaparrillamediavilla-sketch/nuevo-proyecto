@@ -158,7 +158,7 @@ class _CreateRoutePageState extends State<CreateRoutePage> {
       children: [
         Text(
           'La app junta historias ya escritas para que quepan en tu tiempo, '
-          'con poco camino entre ellas. Sin conexión.',
+          'con poco camino entre ellas.',
           style: TextStyle(color: scheme.onSurfaceVariant),
         ),
         const SizedBox(height: 24),

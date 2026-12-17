@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/app_state.dart';
+import '../../core/collection.dart';
 import '../../core/services/feedback.dart';
 import '../../core/services/narrator.dart';
 import '../../core/services/recorded_narrator.dart';
@@ -28,6 +29,10 @@ class TourPage extends StatefulWidget {
 class _TourPageState extends State<TourPage> with WidgetsBindingObserver {
   TourController? _c;
   ClipPlayer? _player;
+
+  /// La colección del pasaporte al empezar, para ver al final qué se ha
+  /// conseguido.
+  PassportCollection? _before;
   StreamSubscription<String>? _notices;
 
   @override
@@ -35,6 +40,7 @@ class _TourPageState extends State<TourPage> with WidgetsBindingObserver {
     super.didChangeDependencies();
     if (_c != null) return;
     final state = AppScope.of(context);
+    _before = state.collection();
     final c =
         widget.controller ??
         TourController(
@@ -144,6 +150,17 @@ class _TourPageState extends State<TourPage> with WidgetsBindingObserver {
     );
   }
 
+  /// Lo conseguido en este recorrido: los sellos de antes más los de las
+  /// paradas escuchadas ahora.
+  PassportGain? _gain(TourController c) {
+    final before = _before;
+    if (before == null) return null;
+    final state = AppScope.of(context);
+    final now = DateTime.now();
+    final stamps = {...state.stamps, for (final id in c.completed) id: state.stamps[id] ?? now};
+    return PassportGain.between(before, state.collection(stamps));
+  }
+
   Widget _body(TourController c) => switch (c.phase) {
     TourPhase.intro ||
     TourPhase.atStop ||
@@ -155,6 +172,7 @@ class _TourPageState extends State<TourPage> with WidgetsBindingObserver {
       controller: c,
       designOf: (stop) => AppScope.of(context).stampDesignOf(stop.id),
       city: AppScope.of(context).city?.name ?? '',
+      gain: _gain(c),
     ),
   };
 }

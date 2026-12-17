@@ -89,6 +89,13 @@
       "gap": 1.0
     }
   ],
+  "remove": [
+    {
+      "from": 35.2,
+      "to": 36.24,
+      "why": "«sin conexión»: la app publicada solo funcionará sin conexión con el paquete de la ciudad descargado (17 de diciembre de 2026)"
+    }
+  ],
   "beds": [
     {
       "src": "ambiente",
@@ -234,13 +241,6 @@
       "id": "grupos",
       "word": [
         "grupos",
-        1
-      ]
-    },
-    {
-      "id": "conexion",
-      "word": [
-        "conexión",
         1
       ]
     },

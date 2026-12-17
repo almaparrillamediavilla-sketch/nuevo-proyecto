@@ -3,10 +3,12 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 import 'package:trigger_engine/trigger_engine.dart';
 
+import '../../core/collection.dart';
 import '../../core/content/models.dart';
 import '../../core/services/feedback.dart';
 import '../../core/services/location.dart';
 import '../../core/ui/motion.dart';
+import '../../core/ui/route_seal.dart';
 import '../../core/ui/seal.dart';
 import '../../core/ui/stamp.dart';
 import '../../core/ui/theme.dart';
@@ -402,11 +404,75 @@ class OptionalView extends StatelessWidget {
   }
 }
 
+/// Lo que el recorrido ha dado al pasaporte: cada sello de ruta y el nivel
+/// nuevo se estampan después de los sellos de parada. Si no hay nada, lo que
+/// queda más cerca.
+List<Widget> _celebration(BuildContext context, PassportGain g, int stamps) {
+  final delay = 650 + 260 * math.min<int>(stamps, 8);
+  const soft = TextStyle(fontSize: 16, color: AppColors.claroTenue);
+  final title = Theme.of(context).textTheme.titleLarge;
+  return [
+    for (final (i, s) in g.completed.indexed) ...[
+      const SizedBox(height: 28),
+      Center(
+        child: StampIn(
+          delay: Duration(milliseconds: delay + 500 * i),
+          ink: stampInk(s.entry.topic.color),
+          child: SizedBox.square(
+            dimension: 150,
+            child: RouteSealArt(
+              topic: s.entry.topic,
+              heard: s.progress.heard,
+              total: s.progress.total,
+              complete: true,
+            ),
+          ),
+        ),
+      ),
+      const SizedBox(height: 10),
+      Text('¡Sello de ruta!', textAlign: TextAlign.center, style: title),
+      Text('«${s.entry.title}», completa.', textAlign: TextAlign.center, style: soft),
+    ],
+    if (g.level case final level?) ...[
+      const SizedBox(height: 28),
+      Center(
+        child: StampIn(
+          delay: Duration(milliseconds: delay + 500 * g.completed.length),
+          child: LevelEmblem(level: level, size: 112),
+        ),
+      ),
+      const SizedBox(height: 10),
+      Text('Nuevo nivel: ${level.name}', textAlign: TextAlign.center, style: title),
+      Text(level.line, textAlign: TextAlign.center, style: soft),
+    ],
+    if (g.isEmpty && g.closest != null) ...[
+      const SizedBox(height: 20),
+      Text(
+        g.closest!.missing == 1
+            ? 'Te falta 1 parada para el sello de «${g.closest!.entry.title}».'
+            : 'Te faltan ${g.closest!.missing} paradas para el sello de '
+                  '«${g.closest!.entry.title}».',
+        textAlign: TextAlign.center,
+        style: soft,
+      ),
+    ],
+  ];
+}
+
 /// Fin del recorrido.
 class FinishedView extends StatelessWidget {
-  const FinishedView({super.key, required this.controller, this.designOf, this.city = ''});
+  const FinishedView({
+    super.key,
+    required this.controller,
+    this.designOf,
+    this.city = '',
+    this.gain,
+  });
 
   final TourController controller;
+
+  /// Lo conseguido para el pasaporte: sellos de ruta y nivel nuevo.
+  final PassportGain? gain;
 
   /// Sello de cada parada, con el diseño de su ruta de origen.
   final StampDesign? Function(StopContent stop)? designOf;
@@ -473,6 +539,7 @@ class FinishedView extends StatelessWidget {
               leading: const Icon(Icons.check_circle, color: AppColors.acento),
               title: Text(s.title),
             ),
+        if (gain case final g?) ..._celebration(context, g, heard.length),
         if (c.markedPoints > 0) ...[
           const SizedBox(height: 12),
           Text(

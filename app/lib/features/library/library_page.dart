@@ -9,6 +9,7 @@ import '../../core/ui/theme.dart';
 import '../create/create_route_page.dart';
 import '../explore/explore_page.dart';
 import '../route_detail/route_detail_page.dart';
+import '../settings/settings_page.dart';
 
 /// Los apartados de Mis rutas.
 enum LibrarySegment {
@@ -158,9 +159,20 @@ class _LibraryPageState extends State<LibraryPage> {
     return SafeArea(
       bottom: false,
       child: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
+        padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
         children: [
-          Text('mis rutas', style: text.displayMedium),
+          Row(
+            children: [
+              Expanded(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Text('mis rutas', style: text.displayMedium),
+                ),
+              ),
+              const SettingsButton(),
+            ],
+          ),
           const SizedBox(height: 6),
           Text(
             'Las tuyas, de todas las ciudades. Se guardan en este móvil.',

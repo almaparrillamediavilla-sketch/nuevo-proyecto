@@ -1,0 +1,61 @@
+# Gamificación: el pasaporte como colección
+
+> Estado: investigación y diseño aplicados en la app 0.14.0 · 17 de diciembre de 2026
+
+El encargo: un pasaporte que motive a completar rutas, una colección que a una persona adulta le parezca que vale la pena llenar, quizá con niveles, y pensada para un público familiar o general. Aquí está lo que dice la investigación publicada, lo que hacen las colecciones de sellos que ya funcionan fuera de las apps y cómo se aplica en Andamira. La [visión](vision.md#5-lo-que-el-producto-no-es) ya decía que la gamificación es una capa opcional: nada de esto bloquea una ruta ni cambia lo que se cuenta.
+
+## 1. Lo que dice la investigación
+
+### Que funciona, con matices
+
+- **Revisiones de estudios empíricos.** La primera revisión de estudios con datos encontró que la gamificación suele tener efectos positivos, con tres salvedades: el contexto, cómo son las personas que la usan y el efecto de la novedad, que se gasta ([Hamari, Koivisto y Sarsa, 2014](https://ieeexplore.ieee.org/abstract/document/6758978)). La revisión ampliada de 2019 analiza 273 estudios empíricos ([Koivisto y Hamari, 2019](https://webpages.tuni.fi/gamification/2019/06/24/the-rise-of-motivational-information-systems-a-review-of-gamification-research/)).
+- **Insignias.** En un experimento de campo de un año en un mercado de intercambio, quienes tenían insignias publicaron, comerciaron y comentaron más que quienes no las tenían ([Hamari, 2017](https://research.utu.fi/converis/portal/detail/Publication/27336812?lang=en_US)). En un estudio anterior en el mismo servicio, el aumento solo se vio en quienes miraban sus insignias. **Consecuencia:** la colección tiene que verse nada más entrar al pasaporte, no esconderse.
+- **Metaanálisis en aprendizaje.** Efectos pequeños y positivos en lo cognitivo, en la motivación y en la conducta. Para la conducta, ayudan dos cosas: una ficción de juego (un relato que da sentido a los puntos) y combinar competición con colaboración ([Sailer y Homner, 2020](https://link.springer.com/article/10.1007/s10648-019-09498-w)). Los propios autores avisan de que la muestra es pequeña.
+
+### Por qué engancha completar una tarjeta de sellos
+
+- **Progreso dotado.** En un lavado de coches se dieron 300 tarjetas de fidelidad: unas pedían 8 sellos y otras 10 con 2 ya puestos, así que había que hacer lo mismo. Completaron la tarjeta el 34 % de quienes tenían la de 10 con 2 sellos y el 19 % de quienes empezaban de cero ([Nunes y Drèze, 2006](https://msbfile03.usc.edu/digitalmeasures/jnunes/intellcont/Endowed%20Progress%20Effect-1.pdf)). El efecto depende de cómo se presente: con compras, el adelanto necesita un motivo. **Consecuencia:** enseñar siempre los huecos que faltan junto a los sellos que ya se tienen, para que se vea lo andado. No se regalan sellos falsos: cada uno es una parada escuchada.
+- **Gradiente de meta.** En una cafetería con tarjeta de «diez cafés, uno gratis», la clientela compraba más a menudo cuanto más cerca estaba del premio: un 20 % menos de tiempo entre compras del primer sello al último ([Kivetz, Urminsky y Zheng, 2006](https://business.columbia.edu/faculty/research/goal-gradient-hypothesis-resurrected-purchase-acceleration-illusionary-goal)). **Consecuencia:** el pasaporte señala lo que está más cerca de completarse («te falta 1 sello para el sello de la ruta»).
+- **Las necesidades que cubre un buen juego.** Según la teoría de la autodeterminación, los juegos atraen sobre todo cuando dan sensación de **competencia** (mejorar), **autonomía** (elegir) y **relación** con otras personas ([Ryan, Rigby y Przybylski, 2006](https://link.springer.com/content/pdf/10.1007%2Fs11031-006-9051-8.pdf)). **Consecuencia:** niveles que suben con lo vivido (competencia), varias colecciones para que cada cual elija qué completar (autonomía) y nada que enfrente a unas personas con otras (relación).
+
+### Lo que conviene evitar
+
+- **Premios materiales.** Un metaanálisis de 128 experimentos encontró que los premios tangibles que se esperan reducen las ganas de hacer algo por el gusto de hacerlo ([Deci, Koestner y Ryan, 1999](https://pubmed.ncbi.nlm.nih.gov/10589297/)). Es una conclusión discutida, pero apunta a lo mismo que el resto: el sello vale como recuerdo y como prueba de lo vivido, no como moneda. **Nada de descuentos ni premios.**
+- **Clasificaciones.** Los puestos bajos de una tabla desmotivan a muchas personas, sobre todo a las poco competitivas ([revisión en Internet Research, 2022](https://www.emerald.com/insight/content/doi/10.1108/INTR-12-2021-0897/full/html)). En un producto familiar y de paseo, **sin rankings**.
+- **Presión.** El código de diseño para menores del regulador británico pide no usar «empujones» que exploten sesgos y sí los que favorecen el bienestar, como tomarse descansos ([ICO, norma 13](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/childrens-information/childrens-code-guidance-and-resources/age-appropriate-design-a-code-of-practice-for-online-services/13-nudge-techniques/)). Una racha que se pierde por no salir un día casa mal con eso (es deducción nuestra, el código no habla de rachas). **Sin rachas, sin cuentas atrás, sin avisos que insistan y sin perder sellos.**
+
+### Público familiar
+
+- Las familias que jugaban juntas a Pokémon GO contaron más ejercicio, más tiempo al aire libre y más ratos en común; también, que el juego enganchaba y que pedían jugar a todas horas ([Universidad de Washington, CHI 2017](https://www.washington.edu/news/2017/03/28/parents-who-play-pokemon-go-with-kids-it-wasnt-really-about-the-pokemon/)). Con pulseras de actividad, quienes empezaron a jugar dieron unos 1.473 pasos más al día, más de un 25 %, y el juego llegó a gente poco activa ([Althoff, White y Horvitz, 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC5174727)). Son efectos a corto plazo y en buena parte autodeclarados.
+- **Consecuencia:** un pasaporte por móvil, que se llena en compañía; las rutas «En familia» cuentan como cualquier otra y entran en la colección de temáticas.
+
+## 2. Colecciones de sellos que ya funcionan
+
+- **Pasaporte de los parques nacionales de Estados Unidos (desde 1986).** Cada parque tiene su sello de goma con el nombre y la fecha de la visita; es gratis y la gente adulta lo colecciona durante años ([Passport To Your National Parks](https://en.wikipedia.org/wiki/Passport_to_Your_National_Parks)).
+- **Sellos de estación en Japón (desde 1931).** Casi todas las estaciones con personal tienen el suyo, gratis; las compañías organizan «rallies» temáticos con cuadernillo, y hay uno de los 100 castillos famosos desde 2007 ([Eki stamp](https://en.wikipedia.org/wiki/Eki_stamp), [Stamp rally](https://en.wikipedia.org/wiki/Stamp_rally)).
+- **Credencial del peregrino.** Dos sellos al día en los últimos 100 km a pie dan derecho a la Compostela ([Oficina del Peregrino](https://oficinadelperegrino.com/en/?p=292)).
+- **Local Guides de Google Maps.** Diez niveles con umbrales que crecen (15, 75, 250, 500… puntos) y una insignia distinta para cada nivel a partir del cuarto ([ayuda de Google](https://support.google.com/maps/answer/6225851?hl=en)).
+
+Lo que tienen en común las tres primeras, que son de adultos: **el sello prueba que estuviste allí**, lleva el lugar y la fecha, cada uno es distinto y completar un conjunto (un parque, una línea, un camino) tiene nombre propio. No hay premio aparte del propio sello.
+
+## 3. Cómo se aplica en Andamira
+
+| Pieza | Qué es | Por qué |
+|---|---|---|
+| **Sellos de parada** | Uno por parada escuchada entera, con su lugar, su forma y su fecha (ya existían; 68 en Córdoba) | La prueba de haber estado, como en los pasaportes reales |
+| **Sellos de ruta** | Uno por ruta completa (todas sus paradas no opcionales), más grande, con el color de la temática; los que faltan se ven en hueco, con el color apagado de su temática y un arco con su avance | Un conjunto con nombre propio que completar; los huecos y el avance aprovechan el progreso dotado y el gradiente de meta |
+| **Colección de temáticas** | Una insignia por temática en cuanto se completa una ruta de ella (seis) | Autonomía y variedad: invita a probar algo distinto sin obligar a hacerlo todo |
+| **Niveles** | Seis, por número de sellos: Oyente (0), Paseante (1), Caminante (6), Cronista (15), Guía (30) y Leyenda (50). Nombres que no cambian con el género | Competencia que se nota pronto (el primer sello ya sube de nivel) y metas lejanas para quien quiera más. Reglas a la vista, sin sorpresas |
+| **«Casi lo tienes»** | Lo más cercano a completarse: el siguiente sello y cuántos faltan para el sello de la ruta | Gradiente de meta |
+| **Celebración al acabar** | Al terminar una ruta, si se completa o se sube de nivel, se estampa en la pantalla final | El momento en que se consigue es cuando más se disfruta |
+
+**Lo que no se hace:** rankings, rachas, cuentas atrás, avisos para volver, premios o descuentos, sellos regalados y perder lo conseguido. Los sellos se guardan solo en el móvil.
+
+**En el código:** las reglas están en [`collection.dart`](../../app/lib/core/collection.dart) y se calculan con los sellos de parada que ya se guardaban, así que no cambia lo guardado en el móvil ni se pierde nada al actualizar; el dibujo del sello de ruta y de los niveles, en [`route_seal.dart`](../../app/lib/core/ui/route_seal.dart). Las pruebas están en `collection_test.dart` y `fase_a_screens_test.dart`.
+
+**Con más ciudades:** cada ciudad tiene su apartado con sus sellos de ruta, y los niveles cuentan los sellos de todas. Los umbrales se pensaron para que con Córdoba sola (68 sellos) se pueda llegar a Leyenda; con más ciudades se podrán añadir niveles por encima.
+
+## 4. Lo que falta
+
+- **Probarlo con personas.** Nada de esto se ha probado con público. La app no mide uso, así que la prueba de contenido es la ocasión: ¿se entiende qué falta?, ¿apetece completar?, ¿a alguien le agobia?
+- **Ideas para después, sin decidir:** compartir una imagen del pasaporte; un sello físico en algún lugar colaborador; rutas de temporada con su propio sello, que se pueden hacer cualquier día.

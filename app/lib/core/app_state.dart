@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:trigger_engine/trigger_engine.dart';
 
+import 'collection.dart';
 import 'content/catalog.dart';
 import 'content/models.dart';
 import 'content/photos.dart';
@@ -137,6 +138,13 @@ class AppState extends ChangeNotifier {
 
   /// Cuánto se ha escuchado de una ruta que se puede recorrer.
   RouteProgress progressOf(LoadedRoute route) => RouteProgress.of(route.content, stamps);
+
+  /// La colección del pasaporte con los sellos guardados o con [stamps].
+  PassportCollection collection([Map<String, DateTime>? stamps]) => PassportCollection.of(
+    catalog: catalog,
+    routes: [for (final r in playableRoutes) (r.entry, r.content)],
+    stamps: stamps ?? this.stamps,
+  );
 
   bool isBookmarked(RouteEntry entry) => bookmarks.contains(entry.id);
 

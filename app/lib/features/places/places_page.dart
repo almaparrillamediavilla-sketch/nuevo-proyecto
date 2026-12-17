@@ -8,6 +8,7 @@ import '../../core/services/feedback.dart';
 import '../../core/ui/controls.dart';
 import '../../core/ui/theme.dart';
 import '../explore/explore_page.dart';
+import '../settings/settings_page.dart';
 
 /// Lugares de la ciudad elegida, por ruta. Aún no hay mapa propio: cada
 /// lugar se abre en la app de mapas del móvil.
@@ -72,14 +73,16 @@ class _PlacesPageState extends State<PlacesPage> {
                   if (await showCityPicker(context)) _clear();
                 },
               ),
+              const Spacer(),
+              const SettingsButton(),
             ],
           ),
           const SizedBox(height: 16),
           Text('lugares', style: text.displayMedium),
           const SizedBox(height: 8),
           Text(
-            'El mapa sin conexión está en preparación; mientras, cada lugar se '
-            'abre en la app de mapas del móvil.',
+            'El mapa está en preparación; mientras, cada lugar se abre en la '
+            'app de mapas del móvil.',
             style: TextStyle(color: context.inkSoft),
           ),
           const SizedBox(height: 16),

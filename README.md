@@ -13,6 +13,7 @@ Aplicación móvil que convierte los paseos por una ciudad en experiencias narra
 | [Personas](docs/product/personas.md) | Proto-personas por validar |
 | [Flujos de usuario](docs/product/user-journeys.md) | Descubrir, recorrer, observar, crear, recuperarse de interrupciones, terminar |
 | [Hoja de ruta](docs/product/roadmap.md) | Fases 0 a 5 con criterios de aceptación |
+| [Gamificación](docs/product/gamification.md) | Investigación y diseño del pasaporte como colección: sellos de ruta, temáticas y niveles |
 | [Navegación](docs/ux-ui/navigation.md) | Arquitectura de información y modo recorrido |
 | [Sistema de diseño](docs/ux-ui/design-system.md) | Dirección artística, tokens, paletas, tipografía, accesibilidad |
 | [Arquitectura](docs/architecture/architecture.md) | Pila gratuita, módulos, motor de rutas, offline, viabilidad, privacidad |

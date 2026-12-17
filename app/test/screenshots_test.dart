@@ -225,13 +225,23 @@ void main() {
       await tester.drag(find.byType(ListView).first, const Offset(0, -600));
       await tester.pumpAndSettle();
       await shot(tester, '09-pasaporte-1$tag');
-      final r1 = state.playableRoutes.firstWhere((r) => r.content.key == 'pilot-r1');
-      final stamp = find.text(r1.content.stops.first.title).last;
-      await tester.dragUntilVisible(stamp, find.byType(ListView).first, const Offset(0, -200));
+      await tester.drag(find.byType(ListView).first, const Offset(0, -600));
       await tester.pumpAndSettle();
-      await tester.tap(stamp);
+      await shot(tester, '09-pasaporte-2$tag');
+      final r1 = state.playableRoutes.firstWhere((r) => r.content.key == 'pilot-r1');
+      final seal = find.text(r1.entry.title).last;
+      await tester.drag(find.byType(ListView).first, const Offset(0, 4000));
+      await tester.pumpAndSettle();
+      await tester.dragUntilVisible(seal, find.byType(ListView).first, const Offset(0, -200));
+      await tester.pumpAndSettle();
+      await tester.tap(seal);
+      await tester.pumpAndSettle();
+      await shot(tester, '09-ruta$tag');
+      await tester.tap(find.text(r1.content.stops.first.title).last);
       await tester.pumpAndSettle();
       await shot(tester, '09-sello$tag');
+      Navigator.of(tester.element(find.text('Ver la ruta'))).pop();
+      await tester.pumpAndSettle();
       Navigator.of(tester.element(find.text('Ver la ruta'))).pop();
       await tester.pumpAndSettle();
       await tester.drag(find.byType(ListView).first, const Offset(0, 4000));
@@ -280,11 +290,19 @@ void main() {
     await tester.tap(find.text('Pasaporte'));
     await tester.pumpAndSettle();
     await shot(tester, '10-pasaporte-lleno-0');
-    await tester.tap(find.text(state.playableRoutes.first.entry.title).last);
+    for (final i in [1, 2]) {
+      await tester.drag(find.byType(ListView).first, const Offset(0, -700));
+      await tester.pumpAndSettle();
+      await shot(tester, '10-pasaporte-lleno-$i');
+    }
+    await tester.drag(find.byType(ListView).first, const Offset(0, 4000));
     await tester.pumpAndSettle();
-    await tester.drag(find.byType(ListView).first, const Offset(0, -700));
+    final first = find.text(state.playableRoutes.first.entry.title).last;
+    await tester.dragUntilVisible(first, find.byType(ListView).first, const Offset(0, -200));
     await tester.pumpAndSettle();
-    await shot(tester, '10-pasaporte-lleno-1');
+    await tester.tap(first);
+    await tester.pumpAndSettle();
+    await shot(tester, '10-pasaporte-lleno-ruta');
   }, skip: _dir == null);
 
   testWidgets('crear ruta', (tester) async {
@@ -464,7 +482,6 @@ void main() {
     addTearDown(() => makeIntroPlayer = JustAudioIntroPlayer.new);
     phone(tester);
     final state = await appState();
-    await tester.pumpWidget(frame(state, WelcomePage(onDone: () {})));
     final timeline = IntroTimeline.parse(File(IntroTimeline.manifest).readAsStringSync());
     var now = 0.0;
     Future<void> wait(double seconds) async {
@@ -474,29 +491,36 @@ void main() {
       }
     }
 
-    await wait(1.5);
-    await shot(tester, '18-intro-0-portada');
-    await tester.tap(find.text('Escuchar la intro'));
-    await tester.pump();
-    now = 0;
-    // Como suena con audio: sin subtítulos.
-    await tester.tap(find.byTooltip('Quitar los subtítulos'));
-    for (final (i, scene) in timeline.scenes.indexed) {
-      if (i > 0) {
-        await tester.tap(find.text('Siguiente'));
-        await tester.pump();
-        now = scene.start + 0.02;
-      }
-      // Cuando el narrador termina: todo lo de la escena ya ha salido.
-      final end = math.min(scene.speech.$2 + 0.4, timeline.sceneEnd(i) - 0.4);
-      await wait(end - now);
-      await shot(tester, '18-intro-${i + 1}-${scene.id}');
-      if (scene.id == 'verdad') {
-        await tester.tap(find.byTooltip('Poner subtítulos'));
-        await tester.pump();
-        await shot(tester, '18-intro-${i + 1}-${scene.id}-subtitulos');
-        await tester.tap(find.byTooltip('Quitar los subtítulos'));
-        await tester.pump();
+    // En claro y en oscuro, según el modo de la app.
+    for (final dark in [false, true]) {
+      final mode = dark ? '-oscuro' : '';
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpWidget(frame(state, WelcomePage(onDone: () {}), dark: dark));
+      now = 0;
+      await wait(1.5);
+      await shot(tester, '18-intro$mode-0-portada');
+      await tester.tap(find.text('Escuchar la intro'));
+      await tester.pump();
+      now = 0;
+      // Como suena con audio: sin subtítulos.
+      await tester.tap(find.byTooltip('Quitar los subtítulos'));
+      for (final (i, scene) in timeline.scenes.indexed) {
+        if (i > 0) {
+          await tester.tap(find.text('Siguiente'));
+          await tester.pump();
+          now = scene.start + 0.02;
+        }
+        // Cuando el narrador termina: todo lo de la escena ya ha salido.
+        final end = math.min(scene.speech.$2 + 0.4, timeline.sceneEnd(i) - 0.4);
+        await wait(end - now);
+        await shot(tester, '18-intro$mode-${i + 1}-${scene.id}');
+        if (scene.id == 'verdad') {
+          await tester.tap(find.byTooltip('Poner subtítulos'));
+          await tester.pump();
+          await shot(tester, '18-intro$mode-${i + 1}-${scene.id}-subtitulos');
+          await tester.tap(find.byTooltip('Quitar los subtítulos'));
+          await tester.pump();
+        }
       }
     }
     await tester.pumpWidget(const SizedBox());
@@ -628,6 +652,13 @@ void main() {
       await tester.pump(const Duration(milliseconds: 50));
     }
     await shot(tester, '06b-final');
+    // Después, el sello de ruta y el nivel nuevo.
+    for (var t = 0; t < 3000; t += 50) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+    await tester.drag(find.byType(ListView).first, const Offset(0, -500));
+    await tester.pumpAndSettle();
+    await shot(tester, '06c-final-sello-de-ruta');
     await tester.pumpWidget(const SizedBox());
     c.dispose();
   }, skip: _dir == null);

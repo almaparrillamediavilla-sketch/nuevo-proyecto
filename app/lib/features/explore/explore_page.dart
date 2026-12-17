@@ -10,6 +10,7 @@ import '../../core/ui/theme.dart';
 import '../create/create_route_page.dart';
 import '../route_detail/route_detail_page.dart';
 import '../route_detail/route_preview_page.dart';
+import '../settings/settings_page.dart';
 
 class ExplorePage extends StatefulWidget {
   const ExplorePage({super.key, required this.onOpenTab});
@@ -76,23 +77,8 @@ class _ExplorePageState extends State<ExplorePage> {
                   if (await showCityPicker(context)) _clear();
                 },
               ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    Icon(Icons.offline_pin_outlined, size: 16, color: context.inkSoft),
-                    const SizedBox(width: 4),
-                    Flexible(
-                      child: Text(
-                        'FUNCIONA SIN CONEXIÓN',
-                        textAlign: TextAlign.end,
-                        style: text.labelSmall,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+              const Spacer(),
+              const SettingsButton(),
             ],
           ),
           const SizedBox(height: 14),

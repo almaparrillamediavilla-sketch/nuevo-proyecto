@@ -45,47 +45,43 @@ class _SceneLook {
   const _SceneLook(this.headline, this.line, this.art);
 
   final String headline;
-  final String? Function(AppState state) line;
+  final String? line;
   final Widget Function(_Beat beat, AppState state) art;
 }
 
 final _looks = <String, _SceneLook>{
   'escucha': _SceneLook(
     'Escucha',
-    (_) => 'Las calles tienen historias',
+    'Las calles tienen historias',
     (beat, _) => _StreetArt(beat: beat),
   ),
   'camina': _SceneLook(
     'Guarda el móvil y camina',
-    (_) => 'Al llegar, la historia empieza sola',
+    'Al llegar, la historia empieza sola',
     (beat, _) => _WalkArt(beat: beat),
   ),
   'historias': _SceneLook(
     'Historias, no fechas',
-    (_) => 'Como un pódcast, donde estás',
+    'Como un pódcast, donde estás',
     (beat, _) => _PodcastArt(beat: beat),
   ),
   'rincon': _SceneLook(
     'Un rincón, muchas historias',
-    (_) => 'Tú eliges cuál',
+    'Tú eliges cuál',
     (beat, state) => _LayersArt(beat: beat, topics: state.catalog.topics),
   ),
   'verdad': _SceneLook(
     'Sabes qué es verdad',
-    (_) => 'Cada historia lleva su sello',
+    'Cada historia lleva su sello',
     (beat, _) => _SealsArt(beat: beat),
   ),
-  'ritmo': _SceneLook(
-    'A tu ritmo',
-    (_) => 'Con el tiempo que tengas',
-    (beat, _) => _FreeArt(beat: beat),
+  'ritmo': _SceneLook('A tu ritmo', 'Con el tiempo que tengas', (beat, _) => _FreeArt(beat: beat)),
+  // Sin nombrar ciudad: la app irá sumando ciudades.
+  'sello': _SceneLook(
+    '¿Empezamos?',
+    'Cada parada, un sello',
+    (beat, state) => _PassportArt(beat: beat, state: state),
   ),
-  'sello': _SceneLook('¿Empezamos?', (state) {
-    final city = state.city;
-    final routes = state.playableRoutes.length;
-    if (city == null || routes == 0) return 'Cada parada, un sello';
-    return '${routes == 1 ? 'Una ruta' : '$routes rutas'} en ${city.name}';
-  }, (beat, state) => _PassportArt(beat: beat, state: state)),
 };
 
 /// Si no se puede leer la grabación: las mismas escenas, en silencio, unos
@@ -100,8 +96,9 @@ final _silentTimeline = IntroTimeline(
   cues: const {},
 );
 
-/// La intro va en oscuro, como el modo recorrido, con los botones en lila.
-final ThemeData _theme = () {
+/// En oscuro, la intro va como el modo recorrido, en negro con los botones en
+/// lila; en claro, con los colores de la app (ver [_Palette]).
+final ThemeData _darkTheme = () {
   final base = buildTourTheme();
   return base.copyWith(
     colorScheme: base.colorScheme.copyWith(
@@ -258,10 +255,11 @@ class _WelcomePageState extends State<WelcomePage>
   @override
   Widget build(BuildContext context) {
     final reduced = Motion.reduced(context);
+    final brightness = Theme.of(context).brightness;
     return Theme(
-      data: _theme,
+      data: brightness == Brightness.dark ? _darkTheme : Theme.of(context),
       child: AnnotatedRegion(
-        value: statusBarFor(Brightness.dark),
+        value: statusBarFor(brightness),
         child: Scaffold(
           body: SafeArea(
             child: AnimatedSwitcher(
@@ -305,6 +303,7 @@ class _Cover extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
+    final c = _Palette.of(context);
     return Column(
       children: [
         Align(
@@ -327,7 +326,7 @@ class _Cover extends StatelessWidget {
                 children: [
                   ExcludeSemantics(
                     child: PulseRings(
-                      color: AppColors.acento,
+                      color: c.trail,
                       radius: 92,
                       child: Container(
                         width: 104,
@@ -335,9 +334,9 @@ class _Cover extends StatelessWidget {
                         decoration: BoxDecoration(
                           color: AppColors.acento,
                           shape: BoxShape.circle,
-                          border: Border.all(color: AppColors.claro, width: 1.5),
+                          border: Border.all(color: c.ink, width: 1.5),
                         ),
-                        child: const Icon(Icons.headphones, size: 52, color: AppColors.noche),
+                        child: Icon(Icons.headphones, size: 52, color: c.onAccent),
                       ),
                     ),
                   ),
@@ -430,7 +429,8 @@ class _Scenes extends StatelessWidget {
     final look = _looks[current.id];
     final last = scene == timeline.scenes.length - 1;
     final text = Theme.of(context).textTheme;
-    final line = look?.line(state);
+    final c = _Palette.of(context);
+    final line = look?.line;
     return Column(
       children: [
         Padding(
@@ -556,14 +556,11 @@ class _Scenes extends StatelessWidget {
             margin: const EdgeInsets.fromLTRB(16, 0, 16, 4),
             padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
             decoration: BoxDecoration(
-              color: AppColors.nocheAlta,
+              color: c.card,
               borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: AppColors.nocheBorde),
+              border: Border.all(color: c.edge),
             ),
-            child: Text(
-              current.text,
-              style: const TextStyle(fontSize: 15.5, height: 1.35, color: AppColors.claro),
-            ),
+            child: Text(current.text, style: TextStyle(fontSize: 15.5, height: 1.35, color: c.ink)),
           ),
         Padding(
           padding: const EdgeInsets.fromLTRB(24, 8, 24, 12),
@@ -574,10 +571,10 @@ class _Scenes extends StatelessWidget {
                 : OutlinedButton(
                     onPressed: onNext,
                     style: OutlinedButton.styleFrom(
-                      foregroundColor: AppColors.claro,
+                      foregroundColor: c.ink,
                       minimumSize: const Size(64, 56),
                       shape: const StadiumBorder(),
-                      side: const BorderSide(color: AppColors.claro, width: 1.5),
+                      side: BorderSide(color: c.ink, width: 1.5),
                     ),
                     child: const Text('Siguiente'),
                   ),
@@ -597,6 +594,7 @@ class _Progress extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final c = _Palette.of(context);
     return Row(
       children: [
         for (var i = 0; i < timeline.scenes.length; i++) ...[
@@ -610,8 +608,8 @@ class _Progress extends StatelessWidget {
                             (timeline.sceneEnd(i) - timeline.scenes[i].start))
                         .clamp(0.0, 1.0),
                 minHeight: 4,
-                color: AppColors.claro,
-                backgroundColor: AppColors.nocheBorde,
+                color: c.ink,
+                backgroundColor: c.track,
               ),
             ),
           ),
@@ -667,6 +665,7 @@ class _StreetArt extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final pop = beat.at('historias', 3.4) - 0.5;
+    final c = _Palette.of(context);
     return _Panel(
       child: LayoutBuilder(
         builder: (context, box) {
@@ -681,8 +680,8 @@ class _StreetArt extends StatelessWidget {
                   painter: _DotTrailPainter(
                     path: street,
                     progress: Motion.drawCurve.transform(beat.p(0.2, 2.2)),
-                    ink: AppColors.claroApagado,
-                    band: AppColors.nocheTenue,
+                    ink: c.faint,
+                    band: c.street,
                   ),
                 ),
               ),
@@ -736,12 +735,13 @@ class _WalkArt extends StatelessWidget {
     final setOff = beat.at('camina', 3.6) - 0.5;
     final arrive = beat.at('empieza', 6.2) - 0.3;
     final walk = Motion.drawCurve.transform(beat.p(setOff, math.max(0.5, arrive - setOff)));
+    final c = _Palette.of(context);
     return _Panel(
       child: Stack(
         children: [
           Positioned.fill(
             child: CustomPaint(
-              painter: _WalkPainter(walk: walk, ring: beat.p(arrive, 2.8)),
+              painter: _WalkPainter(walk: walk, ring: beat.p(arrive, 2.8), colors: c),
             ),
           ),
           Positioned(
@@ -772,13 +772,14 @@ class _WalkArt extends StatelessWidget {
 }
 
 class _WalkPainter extends CustomPainter {
-  _WalkPainter({required this.walk, required this.ring});
+  _WalkPainter({required this.walk, required this.ring, required this.colors});
 
   /// Cuánto se ha caminado (0 a 1).
   final double walk;
 
   /// Ondas de la llegada (0 a 1).
   final double ring;
+  final _Palette colors;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -794,7 +795,7 @@ class _WalkPainter extends CustomPainter {
     canvas.drawPath(
       path,
       Paint()
-        ..color = AppColors.nocheBorde
+        ..color = colors.track
         ..style = PaintingStyle.stroke
         ..strokeWidth = 3
         ..strokeCap = StrokeCap.round,
@@ -803,18 +804,14 @@ class _WalkPainter extends CustomPainter {
     canvas.drawPath(
       done,
       Paint()
-        ..color = AppColors.acento
+        ..color = colors.trail
         ..style = PaintingStyle.stroke
         ..strokeWidth = 4
         ..strokeCap = StrokeCap.round,
     );
     // La parada, que se enciende al llegar.
-    canvas.drawCircle(
-      to,
-      12,
-      Paint()..color = ring > 0 ? AppColors.acento : AppColors.claroApagado,
-    );
-    canvas.drawCircle(to, 5, Paint()..color = AppColors.noche);
+    canvas.drawCircle(to, 12, Paint()..color = ring > 0 ? AppColors.acento : colors.faint);
+    canvas.drawCircle(to, 5, Paint()..color = colors.onAccent);
     // Ondas al llegar: dos latidos que se apagan.
     if (ring > 0 && ring < 1) {
       for (final offset in [0.0, 0.5]) {
@@ -825,7 +822,7 @@ class _WalkPainter extends CustomPainter {
           to,
           15 + 50 * Curves.easeOutCubic.transform(phase),
           Paint()
-            ..color = AppColors.acento.withValues(alpha: 0.75 * (1 - phase))
+            ..color = colors.trail.withValues(alpha: 0.75 * (1 - phase))
             ..style = PaintingStyle.stroke
             ..strokeWidth = 2.5,
         );
@@ -839,12 +836,12 @@ class _WalkPainter extends CustomPainter {
       );
       final at = tip ?? from;
       canvas
-        ..drawCircle(at, 9, Paint()..color = AppColors.claro)
+        ..drawCircle(at, 9, Paint()..color = colors.walker)
         ..drawCircle(
           at,
           9,
           Paint()
-            ..color = AppColors.acento
+            ..color = colors.trail
             ..style = PaintingStyle.stroke
             ..strokeWidth = 3,
         );
@@ -852,7 +849,8 @@ class _WalkPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_WalkPainter old) => old.walk != walk || old.ring != ring;
+  bool shouldRepaint(_WalkPainter old) =>
+      old.walk != walk || old.ring != ring || old.colors != colors;
 }
 
 // ----- 3. Historias, no fechas: como un pódcast -----
@@ -865,6 +863,7 @@ class _PodcastArt extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final speech = beat.at('escenas', 1.6) - 1.2;
+    final c = _Palette.of(context);
     final stickers = [
       (
         'escenas',
@@ -892,7 +891,7 @@ class _PodcastArt extends StatelessWidget {
           children: [
             PulseFrame(
               value: beat.p(speech, 5.6),
-              color: AppColors.acento,
+              color: c.trail,
               child: SizedBox.square(dimension: size * 1.3),
             ),
             StampFrame(
@@ -907,16 +906,12 @@ class _PodcastArt extends StatelessWidget {
                       child: ColoredBox(color: AppColors.acento),
                     ),
                     CustomPaint(
-                      painter: _BlobEdgePainter(
-                        kind: BlobKind.flower,
-                        seed: 3,
-                        color: AppColors.claro,
-                      ),
+                      painter: _BlobEdgePainter(kind: BlobKind.flower, seed: 3, color: c.ink),
                     ),
                     FractionallySizedBox(
                       widthFactor: 0.46,
                       heightFactor: 0.46,
-                      child: const FittedBox(child: Icon(Icons.headphones, color: AppColors.noche)),
+                      child: FittedBox(child: Icon(Icons.headphones, color: c.onAccent)),
                     ),
                   ],
                 ),
@@ -965,6 +960,7 @@ class _LayersArt extends StatelessWidget {
       shown.add((cue, topic));
     }
     final choose = beat.at('eliges', 6) - 0.2;
+    final c = _Palette.of(context);
     return LayoutBuilder(
       builder: (context, box) {
         final w = box.maxWidth;
@@ -988,7 +984,7 @@ class _LayersArt extends StatelessWidget {
                 height: spots[i].$2,
                 child: StampFrame(
                   progress: beat.p(beat.at(cue, 0.6 + 1.0 * i) - 0.25),
-                  ink: AppColors.claro,
+                  ink: c.ink,
                   child: Stack(
                     clipBehavior: Clip.none,
                     fit: StackFit.expand,
@@ -1025,8 +1021,8 @@ class _LayersArt extends StatelessWidget {
                     ..moveTo(w * 0.02, h * 0.56)
                     ..cubicTo(w * 0.24, h * 0.7, w * 0.3, h * 0.36, center.dx, center.dy),
                   progress: Motion.drawCurve.transform(beat.p(choose, 1.0)),
-                  ink: AppColors.claro,
-                  band: AppColors.noche,
+                  ink: c.ink,
+                  band: c.band,
                 ),
               ),
             ),
@@ -1035,7 +1031,7 @@ class _LayersArt extends StatelessWidget {
               top: center.dy - 40,
               child: StampFrame(
                 progress: beat.p(choose + 0.9),
-                child: const Icon(Icons.where_to_vote, size: 44, color: AppColors.claro),
+                child: Icon(Icons.where_to_vote, size: 44, color: c.ink),
               ),
             ),
           ],
@@ -1060,7 +1056,7 @@ class _OutlinedBlob extends StatelessWidget {
       children: [
         TopicArt(topic: topic, kind: kind, seed: seed),
         CustomPaint(
-          painter: _BlobEdgePainter(kind: kind, seed: seed, color: AppColors.claro),
+          painter: _BlobEdgePainter(kind: kind, seed: seed, color: _Palette.of(context).ink),
         ),
       ],
     );
@@ -1105,6 +1101,7 @@ class _SealsArt extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final c = _Palette.of(context);
     return LayoutBuilder(
       builder: (context, box) {
         final size = math.min(box.maxWidth / 3.5, box.maxHeight * 0.5);
@@ -1118,7 +1115,7 @@ class _SealsArt extends StatelessWidget {
                 padding: EdgeInsets.only(bottom: i == 1 ? size * 0.4 : 0),
                 child: StampFrame(
                   progress: beat.p(beat.at(cue, 2.0 + 0.9 * i) - 0.33),
-                  ink: AppColors.claro,
+                  ink: c.ink,
                   child: SizedBox(
                     width: size * 1.1,
                     child: Column(
@@ -1133,7 +1130,7 @@ class _SealsArt extends StatelessWidget {
                             decoration: BoxDecoration(
                               color: AppColors.papel,
                               shape: BoxShape.circle,
-                              border: Border.all(color: AppColors.claro, width: 1.5),
+                              border: Border.all(color: c.ink, width: 1.5),
                             ),
                             child: Seal(nature, size: size * 0.74, color: AppColors.tinta),
                           ),
@@ -1143,7 +1140,7 @@ class _SealsArt extends StatelessWidget {
                           nature.label.toUpperCase(),
                           textAlign: TextAlign.center,
                           maxLines: 2,
-                          style: monoLabel(size: 11, color: AppColors.claro),
+                          style: monoLabel(size: 11, color: c.ink),
                         ),
                       ],
                     ),
@@ -1164,15 +1161,12 @@ class _FreeArt extends StatelessWidget {
 
   final _Beat beat;
 
-  static const _without = [
-    ('horarios', Icons.schedule),
-    ('grupos', Icons.groups_outlined),
-    ('conexion', Icons.wifi),
-  ];
+  static const _without = [('horarios', Icons.schedule), ('grupos', Icons.groups_outlined)];
 
   @override
   Widget build(BuildContext context) {
     final time = beat.at('tiempo', 4.0) - 0.3;
+    final c = _Palette.of(context);
     return LayoutBuilder(
       builder: (context, box) {
         final size = math.min(box.maxWidth / 4, box.maxHeight * 0.4);
@@ -1194,14 +1188,14 @@ class _FreeArt extends StatelessWidget {
                         ),
                         child: Container(
                           decoration: BoxDecoration(
-                            color: AppColors.nocheAlta,
+                            color: c.card,
                             shape: BoxShape.circle,
-                            border: Border.all(color: AppColors.claro, width: 1.5),
+                            border: Border.all(color: c.ink, width: 1.5),
                           ),
                           child: FractionallySizedBox(
                             widthFactor: 0.5,
                             heightFactor: 0.5,
-                            child: FittedBox(child: Icon(icon, color: AppColors.claro)),
+                            child: FittedBox(child: Icon(icon, color: c.ink)),
                           ),
                         ),
                       ),
@@ -1256,7 +1250,8 @@ class _StrikePainter extends CustomPainter {
 // ----- 7. Cada parada, un sello. ¿Empezamos? -----
 
 /// Tres sellos de verdad, de rutas de tres temáticas, sobre papel; el último
-/// cae cuando el narrador dice «un sello más».
+/// cae cuando el narrador dice «un sello más». El pie lleva el nombre de la
+/// app y no el de la ciudad: la intro vale para todas.
 class _PassportArt extends StatelessWidget {
   const _PassportArt({required this.beat, required this.state});
 
@@ -1265,7 +1260,8 @@ class _PassportArt extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final city = (state.city?.name ?? '').toUpperCase();
+    final footer = appName.toUpperCase();
+    final c = _Palette.of(context);
     final picks = <(StampDesign, StopContent)>[];
     final seen = <String>{};
     for (final r in state.playableRoutes) {
@@ -1301,9 +1297,9 @@ class _PassportArt extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: AppColors.papel,
                       borderRadius: BorderRadius.circular(18),
-                      border: Border.all(color: AppColors.claro, width: 1.5),
+                      border: Border.all(color: c.ink, width: 1.5),
                     ),
-                    child: StampArt(design: design, number: stop.number, footer: city),
+                    child: StampArt(design: design, number: stop.number, footer: footer),
                   ),
                 ),
               ),
@@ -1316,6 +1312,90 @@ class _PassportArt extends StatelessWidget {
 
 // ----- Piezas comunes -----
 
+/// Los colores de la intro. En oscuro, los del modo recorrido: negro, tinta
+/// clara y lila. En claro, los de la app: rosa, papel blanco, tinta y el lila
+/// más oscuro para los trazos finos, que el lila claro apenas se ve sobre
+/// blanco. Las pegatinas, los sellos y las temáticas no cambian.
+class _Palette {
+  const _Palette({
+    required this.ink,
+    required this.faint,
+    required this.card,
+    required this.edge,
+    required this.dot,
+    required this.track,
+    required this.band,
+    required this.street,
+    required this.trail,
+    required this.walker,
+    required this.onAccent,
+  });
+
+  /// Textos, iconos, bordes y trazos principales.
+  final Color ink;
+
+  /// Lo apagado: la calle de puntos, la parada sin encender.
+  final Color faint;
+
+  /// Fondo de los recuadros, de los subtítulos y de los círculos.
+  final Color card;
+
+  /// Borde de los recuadros y de los subtítulos.
+  final Color edge;
+
+  /// Puntos de la retícula de los recuadros.
+  final Color dot;
+
+  /// Lo que falta: el avance por llenar y el camino por andar.
+  final Color track;
+
+  /// Franja bajo el camino de «tú eliges», del color del fondo.
+  final Color band;
+
+  /// Franja bajo la calle de puntos, dentro del recuadro.
+  final Color street;
+
+  /// Lo andado, las ondas y los latidos.
+  final Color trail;
+
+  /// Quien camina.
+  final Color walker;
+
+  /// Iconos y huecos sobre el lila.
+  final Color onAccent;
+
+  static const dark = _Palette(
+    ink: AppColors.claro,
+    faint: AppColors.claroApagado,
+    card: AppColors.nocheAlta,
+    edge: AppColors.nocheBorde,
+    dot: AppColors.punto,
+    track: AppColors.nocheBorde,
+    band: AppColors.noche,
+    street: AppColors.nocheTenue,
+    trail: AppColors.acento,
+    walker: AppColors.claro,
+    onAccent: AppColors.noche,
+  );
+
+  static const light = _Palette(
+    ink: AppColors.tinta,
+    faint: AppColors.tintaSuave,
+    card: AppColors.papel,
+    edge: AppColors.linea,
+    dot: AppColors.rosaSombra,
+    track: AppColors.rosaSombra,
+    band: AppColors.rosa,
+    street: AppColors.rosa,
+    trail: AppColors.acentoBorde,
+    walker: AppColors.papel,
+    onAccent: AppColors.tinta,
+  );
+
+  static _Palette of(BuildContext context) =>
+      Theme.of(context).brightness == Brightness.dark ? dark : light;
+}
+
 /// Recuadro de retícula de puntos, como el modo recorrido.
 class _Panel extends StatelessWidget {
   const _Panel({required this.child});
@@ -1324,15 +1404,16 @@ class _Panel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final c = _Palette.of(context);
     return DecoratedBox(
       position: DecorationPosition.foreground,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(28),
-        border: Border.all(color: AppColors.nocheBorde, width: 1.5),
+        border: Border.all(color: c.edge, width: 1.5),
       ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(28),
-        child: DotGrid(color: AppColors.nocheAlta, child: child),
+        child: DotGrid(color: c.card, dot: c.dot, child: child),
       ),
     );
   }

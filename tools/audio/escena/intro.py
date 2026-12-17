@@ -4,6 +4,9 @@ Uso: python3 tools/audio/escena/intro.py <planes/intro.json> <carpeta>
 
 En la carpeta: voz/intro.mp3 (la toma de ElevenLabs), voz/intro.json (sus
 palabras con tiempos, `words`) y, en sonido/, los archivos que nombra el plan.
+Con "remove", quita de la toma un tramo entre dos silencios (una frase que ya
+no vale) sin tocar nada más.
+
 Escribe out/intro.mp3 y out/escenas.json. Van a content/intro/audio/: el
 audio tal cual y escenas.json en la clave «intro» de manifest.json, que es lo
 que lee la app:
@@ -59,6 +62,46 @@ os.chdir(sys.argv[2])
 take = 'voz/intro.mp3'
 words = [w for w in json.load(open('voz/intro.json'))['words'] if not w['text'].startswith('[')]
 src = plan['sources']
+os.makedirs('out', exist_ok=True)
+
+# "remove": tramos de la toma que se quitan, en segundos de la toma, siempre de
+# un silencio de verdad a otro (las palabras de dentro se van y las de después
+# se adelantan). La puntuación con que acababa lo quitado pasa a la palabra de
+# antes, para los subtítulos.
+cutouts = sorted((r['from'], r['to']) for r in plan.get('remove', []))
+if cutouts:
+    short = silences(take, noise='-50dB', d=0.03)
+    for a, b in cutouts:
+        for x in (a, b):
+            assert any(p <= x <= q for p, q in short), f'el corte en {x} no cae en silencio'
+    raw0 = duration(take)
+    keep, t0 = [], 0.0
+    for a, b in cutouts:
+        keep.append((t0, a))
+        t0 = b
+    keep.append((t0, raw0))
+    filters = [f'[0:a]asplit={len(keep)}' + ''.join(f'[k{i}]' for i in range(len(keep)))]
+    for i, (a, b) in enumerate(keep):
+        filters.append(f'[k{i}]atrim={a:.3f}:{b:.3f},asetpts=PTS-STARTPTS,'
+                       f'afade=t=in:d=0.01,afade=t=out:st={b - a - 0.01:.3f}:d=0.01[c{i}]')
+    filters.append(''.join(f'[c{i}]' for i in range(len(keep))) + f'concat=n={len(keep)}:v=0:a=1[out]')
+    run(['ffmpeg', '-y', '-hide_banner', '-loglevel', 'error', '-i', take,
+         '-filter_complex', ';'.join(filters), '-map', '[out]', 'out/toma-editada.wav'])
+    take = 'out/toma-editada.wav'
+
+    def shift(t):
+        return t - sum(b - a for a, b in cutouts if t >= b)
+
+    kept = []
+    for w in words:
+        inside = [(a, b) for a, b in cutouts if a <= w['start'] < b]
+        if inside:
+            end = re.search(r'[.?!…]+$', w['text'])
+            if end and kept:
+                kept[-1]['text'] = re.sub(r'[,;:]?$', end.group(0), kept[-1]['text'], count=1)
+            continue
+        kept.append(dict(w, start=shift(w['start']), end=shift(w['end'])))
+    words = kept
 
 
 def find(spec):
@@ -91,8 +134,6 @@ def at(t):
 
 speech_end = max(w['end'] for w in words)
 total = at(speech_end) + tail
-
-os.makedirs('out', exist_ok=True)
 
 # Voz con los silencios abiertos.
 bounds = [0.0] + cuts + [raw]

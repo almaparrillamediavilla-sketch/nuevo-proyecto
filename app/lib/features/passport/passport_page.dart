@@ -1,9 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/app_state.dart';
+import '../../core/collection.dart';
 import '../../core/content/models.dart';
 import '../../core/ui/controls.dart';
 import '../../core/ui/motion.dart';
+import '../../core/ui/pop.dart';
+import '../../core/ui/route_seal.dart';
 import '../../core/ui/stamp.dart';
 import '../../core/ui/theme.dart';
 import '../explore/explore_page.dart';
@@ -27,8 +30,14 @@ const _months = [
 /// «3 de mayo de 2026».
 String longDate(DateTime d) => '${d.day} de ${_months[d.month - 1]} de ${d.year}';
 
-/// Pasaporte: un sello por parada escuchada, de todas las ciudades. Por
-/// ciudad y por ruta, también las que aún no se han empezado.
+/// «Te falta 1 sello» / «Te faltan 4 sellos».
+String _missing(int n, String one, String many) =>
+    n == 1 ? 'Te falta 1 $one' : 'Te faltan $n $many';
+
+/// Pasaporte: una colección que se llena paseando. Arriba, el nivel; debajo,
+/// lo que está más cerca de completarse, los sellos de ruta de cada ciudad
+/// (en hueco los que faltan) y las temáticas. Todo sale de los sellos de
+/// parada guardados en el móvil (docs/product/gamification.md).
 class PassportPage extends StatelessWidget {
   const PassportPage({super.key});
 
@@ -36,106 +45,309 @@ class PassportPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final state = AppScope.of(context);
     final text = Theme.of(context).textTheme;
-    final routes = state.playableRoutes;
-    bool got(StopContent s) => state.stamps.containsKey(s.id);
-    final all = [for (final r in routes) ...r.content.stops];
-    final count = all.where(got).length;
-    final cities = [
-      for (final c in state.catalog.activeCities)
-        if (routes.any((r) => state.catalog.cityOf(r.entry)?.id == c.id)) c,
-    ];
-    final citiesStarted = cities
-        .where(
-          (c) => routes.any(
-            (r) => state.catalog.cityOf(r.entry)?.id == c.id && r.content.stops.any(got),
-          ),
-        )
-        .length;
-    final progress = {for (final r in routes) r: state.progressOf(r)};
-    final finished = progress.values.where((p) => p.finished).length;
-    // Sugerencia: la siguiente parada de la ruta empezada más reciente.
-    final resume =
-        (progress.entries.where((e) => e.value.inProgress).toList()
-              ..sort((a, b) => b.value.last!.compareTo(a.value.last!)))
-            .firstOrNull;
+    final c = state.collection();
+    final closest = c.closest;
     return SafeArea(
       bottom: false,
       child: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 8, 12, 32),
+        padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
         children: [
           Row(
             children: [
-              Expanded(child: Text('pasaporte', style: text.displayMedium)),
-              IconButton(
-                tooltip: 'Ajustes',
-                icon: Icon(Icons.settings_outlined, color: context.ink),
-                onPressed: () =>
-                    Navigator.of(context)
-                        .push(MaterialPageRoute<void>(builder: (_) => const SettingsPage())),
+              Expanded(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Text('pasaporte', style: text.displayMedium),
+                ),
+              ),
+              const SettingsButton(),
+            ],
+          ),
+          const SizedBox(height: 14),
+          _LevelCard(collection: c),
+          const SizedBox(height: 10),
+          _Stats(
+            stats: [
+              ('${c.stamps}', 'de ${c.total} sellos de parada'),
+              ('${c.completeRoutes}', 'de ${c.seals.length} sellos de ruta'),
+              ('${c.earnedTopics}', 'de ${c.topics.length} temáticas'),
+            ],
+          ),
+          if (closest != null) ...[
+            const SizedBox(height: 14),
+            _Closest(seal: closest),
+          ] else if (c.stamps == 0) ...[
+            const SizedBox(height: 14),
+            const _FirstStamp(),
+          ],
+          for (final city in c.cities) ...[
+            const SizedBox(height: 28),
+            _CityHeader(city: city),
+            const SizedBox(height: 12),
+            GridView.count(
+              crossAxisCount: 3,
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              mainAxisSpacing: 10,
+              crossAxisSpacing: 10,
+              childAspectRatio: 0.66,
+              children: [for (final s in city.seals) _SealTile(seal: s)],
+            ),
+          ],
+          if (c.topics.isNotEmpty) ...[
+            const SizedBox(height: 28),
+            Semantics(header: true, child: Text('TEMÁTICAS', style: posterStyle(32))),
+            const SizedBox(height: 2),
+            Text(
+              'Una ruta completa de cada una. Tú eliges por dónde empezar.',
+              style: TextStyle(fontSize: 14, color: context.inkSoft),
+            ),
+            const SizedBox(height: 12),
+            GridView.count(
+              crossAxisCount: 3,
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              mainAxisSpacing: 14,
+              crossAxisSpacing: 10,
+              childAspectRatio: 0.74,
+              children: [for (final t in c.topics) _TopicTile(badge: t)],
+            ),
+          ],
+          const SizedBox(height: 24),
+          Text(
+            'Los sellos se guardan solo en este móvil. Sin rankings ni rachas: '
+            'nada se pierde por no salir un día.',
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 13, color: context.inkSoft),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// El nivel: emblema, nombre, lo que falta para el siguiente y la escalera
+/// de los seis. Al tocarla, cómo se sube.
+class _LevelCard extends StatelessWidget {
+  const _LevelCard({required this.collection});
+
+  final PassportCollection collection;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = collection;
+    final level = c.level;
+    final next = c.nextLevel;
+    final (_, color) = levelLook(level);
+    final toGo = next == null ? 0 : next.from - c.stamps;
+    final status = next == null
+        ? 'Has llegado al nivel más alto.'
+        : '${_missing(toGo, 'sello', 'sellos')} para ${next.name}.';
+    final big = MediaQuery.textScalerOf(context).scale(10) > 13;
+    final statusText = Text(
+      status,
+      style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+    );
+    return Semantics(
+      button: true,
+      label: 'Nivel ${level.rank + 1} de ${passportLevels.length}: ${level.name}. $status',
+      hint: 'Ver cómo se sube de nivel',
+      excludeSemantics: true,
+      child: Material(
+        color: context.card,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(28),
+          side: BorderSide(color: context.ink, width: 1.5),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: () => _showLevels(context, c),
+          child: Stack(
+            children: [
+              // Un toque del color del nivel, como una esquina de papel.
+              Positioned(
+                right: -40,
+                top: -40,
+                child: Container(
+                  width: 140,
+                  height: 140,
+                  decoration: BoxDecoration(
+                    color: color.withValues(alpha: 0.35),
+                    shape: BoxShape.circle,
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 16, 16, 14),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Row(
+                      children: [
+                        StampIn(
+                          delay: const Duration(milliseconds: 150),
+                          child: LevelEmblem(level: level, size: 88),
+                        ),
+                        const SizedBox(width: 14),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'NIVEL ${level.rank + 1} DE ${passportLevels.length}',
+                                style: monoLabel(color: context.inkSoft, weight: FontWeight.w700),
+                              ),
+                              FittedBox(
+                                fit: BoxFit.scaleDown,
+                                alignment: Alignment.centerLeft,
+                                child: Text(level.name.toUpperCase(), style: posterStyle(46)),
+                              ),
+                              Text(level.line, style: const TextStyle(fontSize: 15)),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 14),
+                    PopProgress(
+                      value: next == null ? 1 : c.stamps - level.from,
+                      total: next == null ? 1 : next.from - level.from,
+                      fill: color,
+                    ),
+                    const SizedBox(height: 8),
+                    // Con el texto grande, la escalera va debajo de la frase.
+                    Flex(
+                      direction: big ? Axis.vertical : Axis.horizontal,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        if (big) statusText else Expanded(child: statusText),
+                        if (big) const SizedBox(height: 8),
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            for (final l in passportLevels)
+                              Padding(
+                                padding: const EdgeInsets.only(left: 3),
+                                child: LevelEmblem(
+                                  level: l,
+                                  size: 24,
+                                  reached: l.rank <= level.rank,
+                                ),
+                              ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
               ),
             ],
           ),
-          Padding(
-            padding: const EdgeInsets.only(right: 8),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                const SizedBox(height: 12),
-                IntrinsicHeight(
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Expanded(
-                        child: _Stat(value: '$count', label: 'de ${all.length} sellos'),
-                      ),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: _Stat(
-                          value: '$citiesStarted',
-                          label: citiesStarted == 1 ? 'ciudad con sellos' : 'ciudades con sellos',
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: _Stat(
-                          value: '$finished',
-                          label: finished == 1 ? 'ruta terminada' : 'rutas terminadas',
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 16),
-                if (resume != null && resume.value.next != null)
-                  _NextStamp(route: resume.key, stop: resume.value.next!)
-                else if (count == 0)
-                  Text(
-                    'Escucha una parada entera para conseguir su sello.',
-                    style: TextStyle(color: context.inkSoft),
-                  ),
-                for (final c in cities) ...[
-                  const SizedBox(height: 24),
-                  _CityHeader(
-                    name: c.name,
-                    got: [
-                      for (final r in routes)
-                        if (state.catalog.cityOf(r.entry)?.id == c.id) ...r.content.stops,
-                    ].where(got).length,
-                    total: [
-                      for (final r in routes)
-                        if (state.catalog.cityOf(r.entry)?.id == c.id) ...r.content.stops,
-                    ].length,
-                  ),
-                  const SizedBox(height: 10),
-                  for (final r in routes)
-                    if (state.catalog.cityOf(r.entry)?.id == c.id) ...[
-                      _RouteStamps(route: r, city: c.name, open: r == resume?.key),
-                      const SizedBox(height: 10),
-                    ],
-                ],
-              ],
-            ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Cómo se sube: los seis niveles y lo que cuenta cada colección.
+void _showLevels(BuildContext context, PassportCollection c) {
+  showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    useSafeArea: true,
+    builder: (sheet) => SingleChildScrollView(
+      padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text('Cómo se sube de nivel', style: Theme.of(sheet).textTheme.headlineSmall),
+          const SizedBox(height: 6),
+          Text(
+            'Cada parada que escuchas entera es un sello. Los niveles cuentan '
+            'los sellos de todas las ciudades y no se pierden nunca.',
+            style: TextStyle(fontSize: 15, color: sheet.inkSoft),
           ),
+          const SizedBox(height: 14),
+          for (final l in passportLevels)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 6),
+              child: Row(
+                children: [
+                  LevelEmblem(level: l, size: 44, reached: l.rank <= c.level.rank),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          l.from == 0
+                              ? l.name
+                              : '${l.name} · ${l.from} ${l.from == 1 ? 'sello' : 'sellos'}',
+                          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+                        ),
+                        Text(l.line, style: TextStyle(fontSize: 14, color: sheet.inkSoft)),
+                      ],
+                    ),
+                  ),
+                  if (l.rank == c.level.rank) Icon(Icons.arrow_back, color: sheet.ink, size: 20),
+                ],
+              ),
+            ),
+          const SizedBox(height: 14),
+          const Text(
+            'Sello de ruta: al escuchar todas las paradas de una ruta (las '
+            'opcionales no hacen falta).',
+            style: TextStyle(fontSize: 15),
+          ),
+          const SizedBox(height: 6),
+          const Text(
+            'Temáticas: con una ruta completa de cada una.',
+            style: TextStyle(fontSize: 15),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            'Sin rankings, sin rachas y sin premios: es tu colección, a tu ritmo.',
+            style: TextStyle(fontSize: 15, color: sheet.inkSoft),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+/// Las tres cifras, en fila; con el texto grande, una debajo de otra para
+/// que no se partan las palabras.
+class _Stats extends StatelessWidget {
+  const _Stats({required this.stats});
+
+  final List<(String, String)> stats;
+
+  @override
+  Widget build(BuildContext context) {
+    final big = MediaQuery.textScalerOf(context).scale(10) > 13;
+    if (big) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (final (i, (value, label)) in stats.indexed) ...[
+            if (i > 0) const SizedBox(height: 8),
+            _Stat(value: value, label: label),
+          ],
+        ],
+      );
+    }
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (final (i, (value, label)) in stats.indexed) ...[
+            if (i > 0) const SizedBox(width: 8),
+            Expanded(
+              child: _Stat(value: value, label: label),
+            ),
+          ],
         ],
       ),
     );
@@ -161,9 +373,9 @@ class _Stat extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(value, style: posterStyle(40)),
-            const SizedBox(height: 4),
-            Text(label, style: TextStyle(fontSize: 14, color: context.inkSoft)),
+            Text(value, style: posterStyle(36)),
+            const SizedBox(height: 2),
+            Text(label, style: TextStyle(fontSize: 13, color: context.inkSoft)),
           ],
         ),
       ),
@@ -171,21 +383,21 @@ class _Stat extends StatelessWidget {
   }
 }
 
-/// «Tu siguiente sello»: la parada que falta en la ruta empezada.
-class _NextStamp extends StatelessWidget {
-  const _NextStamp({required this.route, required this.stop});
+/// «Casi lo tienes»: la ruta empezada a la que menos le falta.
+class _Closest extends StatelessWidget {
+  const _Closest({required this.seal});
 
-  final LoadedRoute route;
-  final StopContent stop;
+  final RouteSeal seal;
 
   @override
   Widget build(BuildContext context) {
+    final next = seal.progress.next;
     return Material(
-      color: AppColors.tint(route.entry.topic.color),
+      color: AppColors.tint(seal.entry.topic.color),
       borderRadius: BorderRadius.circular(24),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
-        onTap: () => openRoute(context, route.entry),
+        onTap: () => openRoute(context, seal.entry),
         child: Container(
           padding: const EdgeInsets.fromLTRB(16, 14, 12, 14),
           decoration: BoxDecoration(
@@ -201,18 +413,24 @@ class _NextStamp extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'TU SIGUIENTE SELLO',
+                      'CASI LO TIENES',
                       style: monoLabel(color: AppColors.tinta, weight: FontWeight.w700),
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      '${stop.title}, en «${route.entry.title}»',
+                      '${_missing(seal.missing, 'parada', 'paradas')} para el sello de '
+                      '«${seal.entry.title}»',
                       style: const TextStyle(
                         fontWeight: FontWeight.w700,
                         fontSize: 16,
                         color: AppColors.tinta,
                       ),
                     ),
+                    if (next != null)
+                      Text(
+                        'La siguiente: ${next.title}',
+                        style: const TextStyle(fontSize: 14, color: AppColors.tinta),
+                      ),
                   ],
                 ),
               ),
@@ -225,13 +443,33 @@ class _NextStamp extends StatelessWidget {
   }
 }
 
-/// Nombre de la ciudad y cuántos sellos tiene.
-class _CityHeader extends StatelessWidget {
-  const _CityHeader({required this.name, required this.got, required this.total});
+/// Antes del primer sello.
+class _FirstStamp extends StatelessWidget {
+  const _FirstStamp();
 
-  final String name;
-  final int got;
-  final int total;
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+      decoration: BoxDecoration(
+        color: context.card,
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(color: context.ink, width: 1.5),
+      ),
+      child: Text(
+        'Tu primer sello llega al escuchar una parada entera de cualquier ruta. '
+        'Con él subes a ${passportLevels[1].name}.',
+        style: const TextStyle(fontSize: 15),
+      ),
+    );
+  }
+}
+
+/// Nombre de la ciudad, sus sellos de ruta y sus sellos de parada.
+class _CityHeader extends StatelessWidget {
+  const _CityHeader({required this.city});
+
+  final CityCollection city;
 
   @override
   Widget build(BuildContext context) {
@@ -242,74 +480,90 @@ class _CityHeader extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
             Expanded(
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: Alignment.centerLeft,
-                child: Text(name.toUpperCase(), style: posterStyle(40)),
+              child: Semantics(
+                header: true,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Text(city.city.name.toUpperCase(), style: posterStyle(40)),
+                ),
               ),
             ),
             const SizedBox(width: 8),
-            Text('$got/$total SELLOS', style: Theme.of(context).textTheme.labelSmall),
+            Text(
+              '${city.complete}/${city.seals.length} RUTAS',
+              style: Theme.of(context).textTheme.labelSmall,
+            ),
           ],
         ),
         const SizedBox(height: 8),
-        PopProgress(value: got, total: total),
+        PopProgress(value: city.complete, total: city.seals.length),
+        const SizedBox(height: 6),
+        Text(
+          '${city.stamps} de ${city.total} sellos de parada',
+          style: TextStyle(fontSize: 13, color: context.inkSoft),
+        ),
       ],
     );
   }
 }
 
-/// Una ruta del pasaporte, plegable: sus sellos, conseguidos o no.
-class _RouteStamps extends StatelessWidget {
-  const _RouteStamps({required this.route, required this.city, required this.open});
+/// Una casilla de la colección: el sello de una ruta, conseguido o en hueco.
+class _SealTile extends StatelessWidget {
+  const _SealTile({required this.seal});
 
-  final LoadedRoute route;
-  final String city;
-  final bool open;
+  final RouteSeal seal;
 
   @override
   Widget build(BuildContext context) {
-    final state = AppScope.of(context);
-    final stops = route.content.stops;
-    final got = stops.where((s) => state.stamps.containsKey(s.id)).length;
-    final p = state.progressOf(route);
-    return Container(
-      padding: const EdgeInsets.fromLTRB(14, 2, 10, 6),
-      decoration: BoxDecoration(color: context.card, borderRadius: BorderRadius.circular(24)),
-      child: FoldSection(
-        initiallyOpen: open,
-        leading: TopicDot(color: AppColors.tint(route.entry.topic.color), size: 14),
-        title: route.entry.title,
-        subtitle: [
-          route.entry.topic.name,
-          '$got de ${stops.length} sellos',
-          if (p.finished) 'terminada' else if (got == 0) 'sin empezar',
-        ].join(' · '),
-        child: Padding(
-          padding: const EdgeInsets.only(top: 4, bottom: 8),
-          child: GridView.count(
-            crossAxisCount: 2,
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            mainAxisSpacing: 12,
-            crossAxisSpacing: 12,
-            childAspectRatio: 0.82,
-            children: [
-              for (final (i, s) in stops.indexed)
-                _Stamp(
-                  design: StampDesign.of(
-                    routeKey: route.content.key,
-                    topic: route.entry.topic,
-                    stop: s,
-                    index: i,
+    final p = seal.progress;
+    final status = seal.complete
+        ? 'completa'
+        : p.heard == 0
+        ? 'sin empezar'
+        : '${p.heard} de ${p.total} paradas';
+    final done = seal.completedAt;
+    return Semantics(
+      button: true,
+      label: done != null
+          ? 'Sello de la ruta ${seal.entry.title}, conseguido el ${longDate(done)}'
+          : 'Sello de la ruta ${seal.entry.title}, $status',
+      excludeSemantics: true,
+      child: Material(
+        color: context.card,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+          side: seal.complete
+              ? BorderSide(color: context.ink, width: 1.5)
+              : BorderSide(color: Theme.of(context).colorScheme.outlineVariant),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: () => _showRoute(context, seal),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(8, 10, 8, 10),
+            child: Column(
+              children: [
+                Expanded(
+                  child: RouteSealArt(
+                    topic: seal.entry.topic,
+                    heard: p.heard,
+                    total: p.total,
+                    complete: seal.complete,
                   ),
-                  city: city,
-                  number: s.number,
-                  title: s.title,
-                  date: state.stamps[s.id],
-                  onTap: () => _showStamp(context, route, s, i, city),
                 ),
-            ],
+                const SizedBox(height: 6),
+                Text(
+                  seal.entry.title,
+                  maxLines: 2,
+                  textAlign: TextAlign.center,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, height: 1.15),
+                ),
+                const SizedBox(height: 2),
+                Text(status, maxLines: 1, style: TextStyle(fontSize: 12, color: context.inkSoft)),
+              ],
+            ),
           ),
         ),
       ),
@@ -317,12 +571,178 @@ class _RouteStamps extends StatelessWidget {
   }
 }
 
+/// Una ruta del pasaporte: su sello de ruta y los de sus paradas.
+void _showRoute(BuildContext context, RouteSeal seal) {
+  final state = AppScope.of(context);
+  final city = seal.city?.name ?? '';
+  final stops = seal.content.stops;
+  final p = seal.progress;
+  final done = seal.completedAt;
+  showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    useSafeArea: true,
+    builder: (sheet) => SingleChildScrollView(
+      padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Center(
+            child: SizedBox.square(
+              dimension: 150,
+              child: seal.complete
+                  ? StampIn(
+                      ink: stampInk(seal.entry.topic.color),
+                      delay: const Duration(milliseconds: 120),
+                      child: RouteSealArt(
+                        topic: seal.entry.topic,
+                        heard: p.heard,
+                        total: p.total,
+                        complete: true,
+                      ),
+                    )
+                  : RouteSealArt(topic: seal.entry.topic, heard: p.heard, total: p.total),
+            ),
+          ),
+          const SizedBox(height: 12),
+          Text(seal.entry.title, style: Theme.of(sheet).textTheme.headlineSmall),
+          const SizedBox(height: 4),
+          Text(
+            [seal.entry.topic.name, if (city.isNotEmpty) city].join(' · '),
+            style: TextStyle(fontSize: 15, color: sheet.inkSoft),
+          ),
+          const SizedBox(height: 10),
+          Text(
+            done != null
+                ? 'Sello de ruta conseguido el ${longDate(done)}.'
+                : p.heard == 0
+                ? 'Escucha sus ${p.total} paradas para conseguir el sello de la ruta.'
+                : '${_missing(seal.missing, 'parada', 'paradas')} para el sello de la ruta.',
+            style: const TextStyle(fontSize: 16),
+          ),
+          const SizedBox(height: 18),
+          Text(
+            'SELLOS DE PARADA · ${seal.stopStamps}/${stops.length}',
+            style: monoLabel(color: sheet.inkSoft, weight: FontWeight.w700),
+          ),
+          const SizedBox(height: 10),
+          GridView.count(
+            crossAxisCount: 3,
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            mainAxisSpacing: 10,
+            crossAxisSpacing: 10,
+            childAspectRatio: 0.78,
+            children: [
+              for (final (i, s) in stops.indexed)
+                _Stamp(
+                  design: StampDesign.of(
+                    routeKey: seal.content.key,
+                    topic: seal.entry.topic,
+                    stop: s,
+                    index: i,
+                  ),
+                  city: city,
+                  number: s.number,
+                  title: s.title,
+                  date: state.stamps[s.id],
+                  onTap: () => _showStamp(sheet, seal, s, i, city),
+                ),
+            ],
+          ),
+          const SizedBox(height: 18),
+          OutlinedButton.icon(
+            onPressed: () {
+              Navigator.pop(sheet);
+              openRoute(context, seal.entry);
+            },
+            icon: const Icon(Icons.arrow_forward),
+            label: const Text('Ver la ruta'),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+/// Una temática: su ilustración en color si ya tiene una ruta completa; si
+/// no, apagada.
+class _TopicTile extends StatelessWidget {
+  const _TopicTile({required this.badge});
+
+  final TopicBadge badge;
+
+  static const _grey = ColorFilter.matrix([
+    0.2126, 0.7152, 0.0722, 0, 0, //
+    0.2126, 0.7152, 0.0722, 0, 0, //
+    0.2126, 0.7152, 0.0722, 0, 0, //
+    0, 0, 0, 1, 0, //
+  ]);
+
+  @override
+  Widget build(BuildContext context) {
+    final n = badge.seals.length;
+    final status = badge.earned
+        ? 'Conseguida'
+        : n == 1
+        ? 'Completa su ruta'
+        : 'Completa una de sus $n rutas';
+    final art = ClipOval(child: TopicArt(topic: badge.topic, clip: false));
+    return Semantics(
+      label: 'Temática ${badge.topic.name}: $status',
+      excludeSemantics: true,
+      child: Column(
+        children: [
+          Expanded(
+            child: AspectRatio(
+              aspectRatio: 1,
+              child: Container(
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                    color: badge.earned
+                        ? context.ink
+                        : Theme.of(context).colorScheme.outlineVariant,
+                    width: badge.earned ? 2 : 1.5,
+                  ),
+                ),
+                padding: const EdgeInsets.all(3),
+                child: badge.earned
+                    ? art
+                    : Opacity(
+                        opacity: 0.4,
+                        child: ColorFiltered(colorFilter: _grey, child: art),
+                      ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            badge.topic.name,
+            maxLines: 2,
+            textAlign: TextAlign.center,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, height: 1.15),
+          ),
+          Text(
+            status,
+            maxLines: 2,
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 11.5, color: context.inkSoft, height: 1.15),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 /// Detalle de un sello: lugar, ruta, ciudad y, si se consiguió, cuándo.
-void _showStamp(BuildContext context, LoadedRoute route, StopContent stop, int index, String city) {
+void _showStamp(BuildContext context, RouteSeal seal, StopContent stop, int index, String city) {
   final date = AppScope.of(context).stamps[stop.id];
   final design = StampDesign.of(
-    routeKey: route.content.key,
-    topic: route.entry.topic,
+    routeKey: seal.content.key,
+    topic: seal.entry.topic,
     stop: stop,
     index: index,
   );
@@ -365,7 +785,7 @@ void _showStamp(BuildContext context, LoadedRoute route, StopContent stop, int i
             Text(stop.title, style: Theme.of(sheet).textTheme.headlineSmall),
             const SizedBox(height: 6),
             Text(
-              '${route.entry.title} · $city',
+              '${seal.entry.title} · $city',
               style: TextStyle(fontSize: 15, color: sheet.inkSoft),
             ),
             const SizedBox(height: 10),
@@ -374,15 +794,6 @@ void _showStamp(BuildContext context, LoadedRoute route, StopContent stop, int i
                   ? 'Aún sin conseguir: escucha esta parada entera durante la ruta.'
                   : 'Conseguido el ${longDate(date)}.',
               style: const TextStyle(fontSize: 16),
-            ),
-            const SizedBox(height: 18),
-            OutlinedButton.icon(
-              onPressed: () {
-                Navigator.pop(sheet);
-                openRoute(context, route.entry);
-              },
-              icon: const Icon(Icons.arrow_forward),
-              label: const Text('Ver la ruta'),
             ),
           ],
         ),
@@ -430,7 +841,7 @@ class _Stamp extends StatelessWidget {
         child: InkWell(
           onTap: onTap,
           child: Container(
-            padding: const EdgeInsets.all(10),
+            padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(18),
               border: Border.all(color: scheme.outline),
@@ -442,14 +853,14 @@ class _Stamp extends StatelessWidget {
                     child: StampArt(design: design, number: number, footer: footer, got: got),
                   ),
                 ),
-                const SizedBox(height: 8),
+                const SizedBox(height: 6),
                 Text(
                   title,
                   maxLines: 2,
                   textAlign: TextAlign.center,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    fontSize: 13,
+                    fontSize: 12,
                     fontWeight: FontWeight.w600,
                     // El sello conseguido va en papel blanco también en oscuro.
                     color: got ? AppColors.tinta : scheme.onSurfaceVariant,

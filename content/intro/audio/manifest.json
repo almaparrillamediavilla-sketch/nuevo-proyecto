@@ -17,7 +17,8 @@
   "session": "dZAbmfgr8ynu8HbcNXk5",
   "generation": "QkylItP0TBa3AirQX8j7",
   "credits": 328,
-  "note": "una de dos tomas (656 créditos las dos); la otra, clDQDYPmA0EYapxZjFtv, no se usa"
+  "note": "una de dos tomas (656 créditos las dos); la otra, clDQDYPmA0EYapxZjFtv, no se usa",
+  "edit": "cortado «sin conexión» (35,20–36,24 s de la toma) en dos silencios, sin grabar de nuevo y sin gastar créditos: la app publicada solo funcionará sin conexión con el paquete de la ciudad descargado"
  },
  "sound": [
   {
@@ -66,7 +67,7 @@
  "mix": "voz a -19 LUFS (la primera escena, dicha en voz baja, +4 dB), ambiente y música atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
  "intro": {
   "file": "intro.mp3",
-  "duration": 55.667,
+  "duration": 54.648,
   "scenes": [
    {
     "id": "escucha",
@@ -118,16 +119,16 @@
     "start": 39.805,
     "speech": [
      41.0,
-     45.983
+     44.943
     ],
-    "text": "Sin horarios, sin grupos, sin conexión. A tu ritmo, con el tiempo que tengas."
+    "text": "Sin horarios, sin grupos. A tu ritmo, con el tiempo que tengas."
    },
    {
     "id": "sello",
-    "start": 45.984,
+    "start": 44.944,
     "speech": [
-     47.189,
-     51.44
+     46.149,
+     50.4
     ],
     "text": "Cada parada que vivas, un sello más en tu pasaporte… ¿Empezamos?"
    }
@@ -206,24 +207,20 @@
     "at": 42.04
    },
    {
-    "id": "conexion",
-    "at": 42.92
-   },
-   {
     "id": "ritmo",
-    "at": 44.12
+    "at": 43.08
    },
    {
     "id": "tiempo",
-    "at": 44.92
+    "at": 43.88
    },
    {
     "id": "pasaporte",
-    "at": 48.64
+    "at": 47.6
    },
    {
     "id": "empezamos",
-    "at": 50.613
+    "at": 49.573
    }
   ]
  }

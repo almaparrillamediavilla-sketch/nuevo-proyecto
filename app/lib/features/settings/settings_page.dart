@@ -6,8 +6,41 @@ import '../../core/ui/theme.dart';
 import '../welcome/welcome_page.dart';
 import 'appearance_sheet.dart';
 
+/// La rueda de los ajustes, en la esquina de arriba de cada pestaña: redonda
+/// y con borde para que se vea.
+class SettingsButton extends StatelessWidget {
+  const SettingsButton({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Tooltip(
+      message: 'Ajustes',
+      child: Semantics(
+        button: true,
+        label: 'Ajustes',
+        excludeSemantics: true,
+        child: Material(
+          color: context.card,
+          shape: CircleBorder(side: BorderSide(color: context.ink, width: 1.5)),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: () =>
+                Navigator.of(context)
+                    .push(MaterialPageRoute<void>(builder: (_) => const SettingsPage())),
+            child: SizedBox.square(
+              dimension: 48,
+              child: Icon(Icons.settings_outlined, color: context.ink, size: 24),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 /// Ajustes: apariencia, paradas que empiezan solas, volver a ver la
-/// intro, créditos, versión y borrar los puntos marcados. Se abre con la rueda del Pasaporte.
+/// intro, créditos, versión y borrar los puntos marcados. Se abre con la rueda
+/// de arriba de cada pestaña.
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
 

@@ -14,6 +14,7 @@ import 'package:ruta_app/core/services/intro_player.dart';
 import 'package:ruta_app/core/services/storage.dart';
 import 'package:ruta_app/core/ui/motion.dart';
 import 'package:ruta_app/core/ui/theme.dart';
+import 'package:ruta_app/features/welcome/welcome_page.dart';
 
 import 'catalog_test.dart' show loadRealCatalog;
 import 'content_test.dart' show loadRealRoute;
@@ -34,13 +35,19 @@ Future<AppState> _state(MemoryStorage storage) async {
   return state;
 }
 
-Widget _app(AppState state, {bool reduceMotion = false}) => MediaQuery(
-  data: MediaQueryData(size: const Size(390, 900), disableAnimations: reduceMotion),
-  child: AppScope(
-    state: state,
-    child: MaterialApp(theme: buildLightTheme(), home: const AppShell()),
-  ),
-);
+Widget _app(AppState state, {bool reduceMotion = false, ThemeMode mode = ThemeMode.light}) =>
+    MediaQuery(
+      data: MediaQueryData(size: const Size(390, 900), disableAnimations: reduceMotion),
+      child: AppScope(
+        state: state,
+        child: MaterialApp(
+          theme: buildLightTheme(),
+          darkTheme: buildDarkTheme(),
+          themeMode: mode,
+          home: const AppShell(),
+        ),
+      ),
+    );
 
 void _phone(WidgetTester tester) {
   tester.view.physicalSize = const Size(390, 900);
@@ -103,11 +110,12 @@ Future<(MemoryStorage, AppState)> _startIntro(
   WidgetTester tester, {
   bool sound = true,
   bool reduceMotion = false,
+  ThemeMode mode = ThemeMode.light,
 }) async {
   _phone(tester);
   final storage = MemoryStorage()..welcomeSeen = false;
   final state = await _state(storage);
-  await tester.pumpWidget(_app(state, reduceMotion: reduceMotion));
+  await tester.pumpWidget(_app(state, reduceMotion: reduceMotion, mode: mode));
   await tester.pumpAndSettle();
   await tester.tap(find.text(sound ? 'Escuchar la intro' : 'Verla sin sonido'));
   await tester.pump();
@@ -257,7 +265,7 @@ void main() {
       expect(player.calls.last, 'play');
     });
 
-    testWidgets('nombra temáticas del catálogo y las rutas que hay de verdad', (tester) async {
+    testWidgets('nombra temáticas del catálogo y no se ata a ninguna ciudad', (tester) async {
       final (_, state) = await _startIntro(tester, sound: false);
       while (find.text('UN RINCÓN, MUCHAS HISTORIAS').evaluate().isEmpty) {
         await _next(tester);
@@ -270,10 +278,33 @@ void main() {
       while (find.text('Empezar a explorar').evaluate().isEmpty) {
         await _next(tester);
       }
-      expect(
-        find.text('${state.playableRoutes.length} rutas en ${state.city!.name}'),
-        findsOneWidget,
-      );
+      // La app irá sumando ciudades: el final no nombra la de ahora.
+      expect(find.text('Cada parada, un sello'), findsOneWidget);
+      expect(find.textContaining(state.city!.name), findsNothing);
+    });
+
+    testWidgets('sigue el modo claro u oscuro de la app', (tester) async {
+      Color background() {
+        final scaffold = find.descendant(
+          of: find.byType(WelcomePage),
+          matching: find.byType(Scaffold),
+        );
+        return Theme.of(tester.element(scaffold)).scaffoldBackgroundColor;
+      }
+
+      await _startIntro(tester, sound: false);
+      expect(background(), AppColors.rosa);
+      expect(tester.takeException(), isNull);
+
+      await tester.pumpWidget(const SizedBox());
+      await _startIntro(tester, sound: false, mode: ThemeMode.dark);
+      expect(background(), AppColors.noche);
+      // Todas las escenas se pintan en los dos modos.
+      while (find.text('Empezar a explorar').evaluate().isEmpty) {
+        await _next(tester);
+        await tester.pump(const Duration(seconds: 3));
+      }
+      expect(tester.takeException(), isNull);
     });
 
     testWidgets('se vuelve a ver desde Ajustes y «Saltar» vuelve a Ajustes', (tester) async {

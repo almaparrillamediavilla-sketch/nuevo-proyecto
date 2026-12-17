@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:ruta_app/app.dart';
 import 'package:ruta_app/core/app_state.dart';
+import 'package:ruta_app/core/collection.dart';
 import 'package:ruta_app/core/content/places.dart';
 import 'package:ruta_app/core/services/feedback.dart';
 import 'package:ruta_app/core/services/location.dart';
@@ -14,10 +15,12 @@ import 'package:ruta_app/core/services/storage.dart';
 import 'package:ruta_app/core/ui/controls.dart';
 import 'package:ruta_app/core/ui/route_card.dart';
 import 'package:ruta_app/core/ui/theme.dart';
+import 'package:ruta_app/features/route_player/tour_controller.dart';
+import 'package:ruta_app/features/route_player/tour_page.dart';
 
 import 'catalog_test.dart' show loadRealCatalog;
 import 'content_test.dart' show loadRealRoute;
-import 'tour_controller_test.dart' show FakeLocation;
+import 'tour_controller_test.dart' show FakeFeedback, FakeLocation, FakeNarrator;
 
 final _places = StopPlaces.parse(
   jsonDecode(File('../content/cities/cordoba/places.json').readAsStringSync())
@@ -174,7 +177,9 @@ void main() {
         expect(find.text(r.title), findsOneWidget, reason: r.title);
       }
       expect(find.text('DISPONIBLE'), findsNothing);
-      expect(find.text('FUNCIONA SIN CONEXIÓN'), findsOneWidget);
+      // Solo funcionará sin conexión con el paquete de la ciudad descargado,
+      // cuando la app esté publicada: de momento no se promete.
+      expect(find.textContaining('SIN CONEXIÓN'), findsNothing);
       final create = tester.getTopLeft(find.text('Dime cuánto tiempo tienes'));
       final firstCard = tester.getTopLeft(find.byType(RouteCard).first);
       expect(create.dy, lessThan(firstCard.dy));
@@ -351,21 +356,74 @@ void main() {
   });
 
   group('Pasaporte', () {
-    testWidgets('agrupa por ciudad y ruta, también las no empezadas', (tester) async {
+    testWidgets('es una colección: nivel, sellos de ruta en hueco y temáticas', (tester) async {
       _phone(tester, height: 9000);
       final state = await _state();
       final first = state.playableRoutes.first;
-      await state.storage.addStamp(first.content.stops.first.id, _t0);
+      await state.storage.addStamp(first.content.mainStops.first.id, _t0);
       await state.refresh();
       await tester.pumpWidget(_app(state));
       await tester.tap(find.text('Pasaporte'));
       await tester.pumpAndSettle();
+      // El primer sello ya sube de nivel.
+      expect(find.text('PASEANTE'), findsOneWidget);
+      expect(find.text('NIVEL 2 DE 6'), findsOneWidget);
+      expect(find.text('Te faltan 5 sellos para Caminante.'), findsOneWidget);
       expect(find.text('CÓRDOBA'), findsOneWidget);
+      // Un sello de ruta por ruta, también las no empezadas.
       for (final r in state.playableRoutes) {
         expect(find.text(r.entry.title), findsOneWidget, reason: r.entry.title);
       }
-      expect(find.textContaining('sin empezar'), findsWidgets);
-      expect(find.text('TU SIGUIENTE SELLO'), findsOneWidget);
+      expect(find.text('sin empezar'), findsWidgets);
+      expect(find.text('0/${state.playableRoutes.length} RUTAS'), findsOneWidget);
+      // Lo más cercano a completarse.
+      expect(find.text('CASI LO TIENES'), findsOneWidget);
+      final missing = first.content.mainStops.length - 1;
+      expect(
+        find.text(
+          '${missing == 1 ? 'Te falta 1 parada' : 'Te faltan $missing paradas'} '
+          'para el sello de «${first.entry.title}»',
+        ),
+        findsOneWidget,
+      );
+      // Las seis temáticas, sin ninguna conseguida aún.
+      for (final t in state.catalog.topics) {
+        expect(find.text(t.name), findsOneWidget, reason: t.name);
+      }
+      expect(find.text('Conseguida'), findsNothing);
+    });
+
+    testWidgets('una ruta completa da su sello de ruta y su temática', (tester) async {
+      _phone(tester, height: 9000);
+      final state = await _state();
+      final route = state.playableRoutes.first;
+      for (final stop in route.content.mainStops) {
+        await state.storage.addStamp(stop.id, _t0);
+      }
+      await state.refresh();
+      await tester.pumpWidget(_app(state));
+      await tester.tap(find.text('Pasaporte'));
+      await tester.pumpAndSettle();
+      expect(find.text('completa'), findsOneWidget);
+      expect(find.text('Conseguida'), findsOneWidget);
+      expect(find.text('1/${state.playableRoutes.length} RUTAS'), findsOneWidget);
+      await tester.tap(find.text(route.entry.title));
+      await tester.pumpAndSettle();
+      expect(find.text('Sello de ruta conseguido el 6 de diciembre de 2026.'), findsOneWidget);
+    });
+
+    testWidgets('el nivel explica cómo se sube', (tester) async {
+      _phone(tester, height: 1600);
+      await tester.pumpWidget(_app(await _state()));
+      await tester.tap(find.text('Pasaporte'));
+      await tester.pumpAndSettle();
+      expect(find.text('OYENTE'), findsOneWidget);
+      await tester.tap(find.text('OYENTE'));
+      await tester.pumpAndSettle();
+      expect(find.text('Cómo se sube de nivel'), findsOneWidget);
+      for (final level in ['Paseante · 1 sello', 'Caminante · 6 sellos', 'Leyenda · 50 sellos']) {
+        expect(find.text(level), findsOneWidget, reason: level);
+      }
     });
 
     testWidgets('tocar un sello enseña lugar, ruta, ciudad y fecha', (tester) async {
@@ -378,11 +436,13 @@ void main() {
       await tester.pumpWidget(_app(state));
       await tester.tap(find.text('Pasaporte'));
       await tester.pumpAndSettle();
+      await tester.tap(find.text(first.entry.title));
+      await tester.pumpAndSettle();
+      expect(find.text('Ver la ruta'), findsOneWidget);
       await tester.tap(find.text(stop.title).last);
       await tester.pumpAndSettle();
       expect(find.text('Conseguido el 6 de diciembre de 2026.'), findsOneWidget);
       expect(find.text('${first.entry.title} · Córdoba'), findsOneWidget);
-      expect(find.text('Ver la ruta'), findsOneWidget);
     });
 
     testWidgets('la rueda abre los ajustes que salieron de Mis rutas', (tester) async {
@@ -402,6 +462,24 @@ void main() {
         expect(find.text(setting), findsOneWidget);
       }
       expect(find.text('Versión de prueba $appVersion'), findsOneWidget);
+    });
+
+    testWidgets('la rueda de Ajustes está arriba en todas las pestañas', (tester) async {
+      _phone(tester, height: 1200);
+      await tester.pumpWidget(_app(await _state()));
+      await tester.pumpAndSettle();
+      for (final tab in ['Explorar', 'Lugares', 'Mis rutas', 'Pasaporte']) {
+        await tester.tap(find.text(tab).last);
+        await tester.pumpAndSettle();
+        final gear = find.byTooltip('Ajustes');
+        expect(gear, findsOneWidget, reason: tab);
+        expect(tester.getTopLeft(gear).dy, lessThan(120), reason: '$tab: arriba');
+        await tester.tap(gear);
+        await tester.pumpAndSettle();
+        expect(find.text('Ver la intro'), findsOneWidget, reason: tab);
+        await tester.pageBack();
+        await tester.pumpAndSettle();
+      }
     });
 
     testWidgets('«Empezar cada parada al llegar» viene encendido y se guarda', (tester) async {
@@ -424,6 +502,55 @@ void main() {
     });
   });
 
+  group('Fin de ruta', () {
+    testWidgets('se estampan el sello de ruta y el nivel nuevo', (tester) async {
+      _phone(tester, height: 3000);
+      final state = await _state();
+      final route = state.playableRoutes.first;
+      final c = TourController(
+        route: route.content,
+        narrator: FakeNarrator(autoComplete: false),
+        location: FakeLocation(),
+        storage: state.storage,
+        feedback: FakeFeedback(),
+        paragraphGap: Duration.zero,
+        segmentGap: Duration.zero,
+      );
+      addTearDown(c.dispose);
+      await tester.pumpWidget(
+        AppScope(
+          state: state,
+          child: MaterialApp(
+            theme: buildLightTheme(),
+            home: TourPage(route: route, controller: c),
+          ),
+        ),
+      );
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+      // Todas las paradas, sin las opcionales.
+      for (var i = 0; i < 500 && c.phase != TourPhase.finished; i++) {
+        switch (c.phase) {
+          case TourPhase.walking || TourPhase.arrived:
+            await tester.runAsync(c.iAmHere);
+          case TourPhase.askOptional:
+            c.chooseOptional(false);
+          default:
+            c.nextPart();
+        }
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 2)));
+      }
+      expect(c.phase, TourPhase.finished);
+      for (var t = 0; t < 8000; t += 100) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      expect(find.text('¡Sello de ruta!'), findsOneWidget);
+      expect(find.text('«${route.entry.title}», completa.'), findsOneWidget);
+      final level = levelFor(route.content.mainStops.length);
+      expect(find.text('Nuevo nivel: ${level.name}'), findsOneWidget);
+      await tester.pumpWidget(const SizedBox());
+    });
+  });
+
   group('Lugares', () {
     testWidgets('sin promesa de mapa: lugares por ruta, compartidos y abribles', (tester) async {
       _phone(tester, height: 2400);
@@ -439,7 +566,8 @@ void main() {
       await tester.tap(find.text('Lugares'));
       await tester.pumpAndSettle();
       expect(find.text('lugares'), findsOneWidget);
-      expect(find.textContaining('mapa sin conexión está en preparación'), findsOneWidget);
+      expect(find.textContaining('mapa está en preparación'), findsOneWidget);
+      expect(find.textContaining('sin conexión'), findsNothing);
       expect(find.byType(ChoiceChip), findsNothing);
       final route = state.playableRoutes.first;
       await tester.tap(find.text(route.entry.title));
