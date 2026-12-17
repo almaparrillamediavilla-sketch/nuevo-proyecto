@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
-import 'package:geolocator/geolocator.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:trigger_engine/trigger_engine.dart';
 
 import '../../core/content/models.dart';
 import '../../core/services/feedback.dart';
@@ -23,6 +23,7 @@ class WalkView extends StatelessWidget {
     final stop = c.targetStop;
     final marked = c.hasPoint(stop.id);
     final approximate = c.isApproximate(stop.id);
+    final mode = c.arrivalModeOf(stop.id);
     final distance = c.distanceToTarget;
     final access = c.locationAccess;
     return ListView(
@@ -50,7 +51,7 @@ class WalkView extends StatelessWidget {
         ),
         const SizedBox(height: 24),
         if (access != null && access != LocationAccess.granted)
-          _LocationProblem(access: access)
+          _LocationProblem(controller: c, access: access)
         else ...[
           Text(
             c.approaching ? 'Ya casi estás' : 'Puedes guardar el móvil',
@@ -59,14 +60,24 @@ class WalkView extends StatelessWidget {
           ),
           const SizedBox(height: 6),
           Text(
-            marked
-                ? 'Al acercarte notarás una vibración, y la parada empezará al llegar.'
-                : approximate
-                ? 'Al acercarte notarás una vibración y te preguntaremos si empiezas. '
-                      'Si no te avisa, pulsa «Ya estoy aquí». Guardaremos el punto '
-                      'para que la próxima vez empiece sola.'
-                : 'Cuando llegues, pulsa «Ya estoy aquí». Guardaremos el punto '
-                      'para la próxima vez.',
+            switch (mode) {
+              ActivationMode.automatic =>
+                'Al acercarte notarás una vibración y la parada empezará sola al '
+                    'llegar. Si no empieza, pulsa «Ya estoy aquí».',
+              ActivationMode.semiAutomatic when approximate =>
+                'Al acercarte notarás una vibración y te preguntaremos si empiezas. '
+                    'Si no te avisa, pulsa «Ya estoy aquí». Guardaremos el punto '
+                    'para que la próxima vez empiece sola.',
+              ActivationMode.semiAutomatic =>
+                'Al acercarte notarás una vibración y te preguntaremos si empiezas.',
+              ActivationMode.manual =>
+                'Esta parada empieza cuando pulses «Ya estoy aquí», para que vayas '
+                    'a tu ritmo.',
+              null when marked => 'Cuando llegues, pulsa «Ya estoy aquí».',
+              null =>
+                'Cuando llegues, pulsa «Ya estoy aquí». Guardaremos el punto '
+                    'para la próxima vez.',
+            },
             textAlign: TextAlign.center,
             style: const TextStyle(color: AppColors.claroTenue),
           ),
@@ -235,23 +246,32 @@ class _Compass extends StatelessWidget {
 }
 
 class _LocationProblem extends StatelessWidget {
-  const _LocationProblem({required this.access});
+  const _LocationProblem({required this.controller, required this.access});
 
+  final TourController controller;
   final LocationAccess access;
 
   @override
   Widget build(BuildContext context) {
     final (text, action, open) = switch (access) {
       LocationAccess.serviceDisabled => (
-        'La ubicación del móvil está desactivada. Sin ella no puedo avisarte al llegar.',
+        'La ubicación del móvil está desactivada. Sin ella no puedo empezar las '
+            'paradas al llegar.',
         'Activar ubicación',
-        Geolocator.openLocationSettings,
+        controller.openLocationSettings,
+      ),
+      LocationAccess.deniedForever => (
+        'El permiso de ubicación está bloqueado. Actívalo en los ajustes del móvil '
+            '(Permisos › Ubicación › «Mientras se usa la app»), o sigue con «Ya '
+            'estoy aquí» en cada parada.',
+        'Abrir ajustes',
+        controller.openLocationSettings,
       ),
       _ => (
-        'Sin permiso de ubicación no puedo avisarte al llegar. Puedes seguir '
-            'con «Ya estoy aquí» en cada parada.',
+        'Sin permiso de ubicación no puedo empezar las paradas al llegar. Puedes '
+            'seguir con «Ya estoy aquí» en cada parada.',
         'Dar permiso',
-        Geolocator.openAppSettings,
+        controller.retryLocation,
       ),
     };
     return Container(

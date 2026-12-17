@@ -26,6 +26,10 @@ abstract interface class AppStorage {
   /// Apariencia elegida: `system`, `light` o `dark`; null si no se ha elegido.
   Future<String?> loadThemeMode();
   Future<void> saveThemeMode(String mode);
+
+  /// Si las paradas empiezan solas al llegar; null si no se ha elegido.
+  Future<bool?> loadAutoStart();
+  Future<void> saveAutoStart(bool value);
 }
 
 class PrefsStorage implements AppStorage {
@@ -34,6 +38,7 @@ class PrefsStorage implements AppStorage {
   static const _customKey = 'custom.routes';
   static const _themeKey = 'ui.theme';
   static const _bookmarksKey = 'routes.saved';
+  static const _autoStartKey = 'tour.autoStart';
 
   Future<SharedPreferences> get _prefs => SharedPreferences.getInstance();
 
@@ -103,6 +108,12 @@ class PrefsStorage implements AppStorage {
   @override
   Future<void> saveBookmarks(List<String> routeIds) async =>
       (await _prefs).setStringList(_bookmarksKey, routeIds);
+
+  @override
+  Future<bool?> loadAutoStart() async => (await _prefs).getBool(_autoStartKey);
+
+  @override
+  Future<void> saveAutoStart(bool value) async => (await _prefs).setBool(_autoStartKey, value);
 }
 
 /// Almacén en memoria, para pruebas.
@@ -112,6 +123,7 @@ class MemoryStorage implements AppStorage {
   final custom = <Map<String, Object?>>[];
   final bookmarks = <String>[];
   String? theme;
+  bool? autoStart;
 
   @override
   Future<Map<String, GeoPoint>> loadPoints() async => Map.of(points);
@@ -149,4 +161,10 @@ class MemoryStorage implements AppStorage {
   Future<void> saveBookmarks(List<String> routeIds) async => bookmarks
     ..clear()
     ..addAll(routeIds);
+
+  @override
+  Future<bool?> loadAutoStart() async => autoStart;
+
+  @override
+  Future<void> saveAutoStart(bool value) async => autoStart = value;
 }

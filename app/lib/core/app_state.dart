@@ -9,6 +9,7 @@ import 'content/recordings.dart';
 import 'routing/custom_route.dart';
 import 'routing/route_builder.dart';
 import 'routing/route_facts.dart';
+import 'services/location.dart';
 import 'services/storage.dart';
 import 'ui/stamp.dart';
 
@@ -37,9 +38,23 @@ class LoadedRoute {
 /// Estado compartido por las pestañas: el catálogo, las rutas cargadas y lo
 /// guardado en el móvil (puntos marcados y sellos).
 class AppState extends ChangeNotifier {
-  AppState({required this.storage});
+  AppState({required this.storage, LocationSource? location})
+    : location = location ?? GeolocatorLocationSource();
 
   final AppStorage storage;
+
+  /// GPS y permiso de ubicación del móvil (en las pruebas, uno simulado).
+  final LocationSource location;
+
+  /// Las paradas empiezan solas al llegar (por defecto). Si no, el móvil
+  /// vibra y pregunta.
+  bool autoStart = true;
+
+  Future<void> setAutoStart(bool value) async {
+    autoStart = value;
+    notifyListeners();
+    await storage.saveAutoStart(value);
+  }
 
   Catalog catalog = Catalog.empty;
   PhotoIndex photos = PhotoIndex.empty;
@@ -170,6 +185,7 @@ class AppState extends ChangeNotifier {
     points = _migrate(await storage.loadPoints());
     stamps = _migrate(await storage.loadStamps());
     bookmarks = List.of(await storage.loadBookmarks());
+    autoStart = await storage.loadAutoStart() ?? true;
     customRoutes = [];
     for (final raw in await storage.loadCustomRoutes()) {
       try {

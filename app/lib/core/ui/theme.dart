@@ -261,6 +261,18 @@ ThemeData _base(ColorScheme scheme) {
         ),
       ).copyWith(side: _chosenSide(scheme)),
     ),
+    // Interruptores sin negro en claro: encendido, lila con bolita de tinta.
+    switchTheme: SwitchThemeData(
+      thumbColor: WidgetStateProperty.resolveWith(
+        (s) => s.contains(WidgetState.selected) ? scheme.onPrimaryContainer : null,
+      ),
+      trackColor: WidgetStateProperty.resolveWith(
+        (s) => s.contains(WidgetState.selected) ? scheme.primaryContainer : null,
+      ),
+      trackOutlineColor: WidgetStateProperty.resolveWith(
+        (s) => s.contains(WidgetState.selected) ? chosenEdgeOf(scheme) : null,
+      ),
+    ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
         minimumSize: const Size(64, 52),

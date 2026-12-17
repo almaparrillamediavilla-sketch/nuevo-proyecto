@@ -5,8 +5,8 @@ import '../../core/app_state.dart';
 import '../../core/ui/theme.dart';
 import 'appearance_sheet.dart';
 
-/// Ajustes: apariencia, créditos, versión y borrar los puntos marcados. Se
-/// abre con la rueda del Pasaporte.
+/// Ajustes: apariencia, paradas que empiezan solas, créditos, versión y
+/// borrar los puntos marcados. Se abre con la rueda del Pasaporte.
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
 
@@ -38,6 +38,21 @@ class SettingsPage extends StatelessWidget {
               onTap: () => showAppearance(context),
             ),
           ),
+          ListenableBuilder(
+            listenable: state,
+            builder: (context, _) => _SettingRow(
+              icon: Icons.near_me_outlined,
+              title: 'Empezar cada parada al llegar',
+              subtitle: state.autoStart
+                  ? 'Con la ubicación, la parada empieza sola: el móvil vibra y suena.'
+                  : 'El móvil vibra al llegar y te pregunta si empiezas.',
+              onTap: () => state.setAutoStart(!state.autoStart),
+              trailing: ExcludeSemantics(
+                child: Switch(value: state.autoStart, onChanged: state.setAutoStart),
+              ),
+              toggled: state.autoStart,
+            ),
+          ),
           _SettingRow(
             icon: Icons.photo_library_outlined,
             title: 'Créditos de las fotos',
@@ -63,7 +78,7 @@ class SettingsPage extends StatelessWidget {
             subtitle: marked == 0
                 ? 'No hay ningún punto marcado.'
                 : '${marked == 1 ? '1 punto' : '$marked puntos'}. Las paradas volverán a '
-                      'empezar con «Ya estoy aquí» hasta que las marques de nuevo.',
+                      'usar su punto aproximado hasta que las marques de nuevo.',
             onTap: marked == 0 ? null : () => _confirmClear(context, state),
           ),
         ],
@@ -107,6 +122,8 @@ class _SettingRow extends StatelessWidget {
     required this.title,
     required this.subtitle,
     required this.onTap,
+    this.trailing,
+    this.toggled,
   });
 
   final IconData icon;
@@ -114,10 +131,16 @@ class _SettingRow extends StatelessWidget {
   final String subtitle;
   final VoidCallback? onTap;
 
+  /// En lugar de la flecha (un interruptor, por ejemplo).
+  final Widget? trailing;
+
+  /// Si la fila es un interruptor, su estado, para el lector de pantalla.
+  final bool? toggled;
+
   @override
   Widget build(BuildContext context) {
     final ink = onTap == null ? context.inkSoft : context.ink;
-    return Padding(
+    final row = Padding(
       padding: const EdgeInsets.only(bottom: 10),
       child: Material(
         color: context.card,
@@ -154,7 +177,10 @@ class _SettingRow extends StatelessWidget {
                       ],
                     ),
                   ),
-                  if (onTap != null) Icon(Icons.chevron_right, color: ink),
+                  if (trailing != null)
+                    trailing!
+                  else if (onTap != null)
+                    Icon(Icons.chevron_right, color: ink),
                 ],
               ),
             ),
@@ -162,6 +188,11 @@ class _SettingRow extends StatelessWidget {
         ),
       ),
     );
+    return toggled == null
+        ? row
+        : MergeSemantics(
+            child: Semantics(toggled: toggled, child: row),
+          );
   }
 }
 

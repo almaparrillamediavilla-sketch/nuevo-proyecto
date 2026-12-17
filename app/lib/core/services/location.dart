@@ -16,7 +16,16 @@ class GpsReading {
 }
 
 abstract interface class LocationSource {
+  /// Estado del permiso y de la ubicación del móvil, sin preguntar nada.
+  Future<LocationAccess> checkPermission();
+
+  /// Pide el permiso «mientras se usa la app» si aún se puede preguntar.
   Future<LocationAccess> ensurePermission();
+
+  /// Abre los ajustes del móvil que lo resuelven: la ubicación, si está
+  /// apagada, o los permisos de la app, si se denegó para siempre.
+  Future<void> openSettings(LocationAccess access);
+
   Stream<GpsReading> readings();
 }
 
@@ -24,6 +33,14 @@ abstract interface class LocationSource {
 /// servicio en primer plano con notificación mantiene el GPS con la pantalla
 /// apagada (ADR-006), igual que en GPS Lab.
 class GeolocatorLocationSource implements LocationSource {
+  @override
+  Future<LocationAccess> checkPermission() async {
+    if (!await Geolocator.isLocationServiceEnabled()) {
+      return LocationAccess.serviceDisabled;
+    }
+    return _access(await Geolocator.checkPermission());
+  }
+
   @override
   Future<LocationAccess> ensurePermission() async {
     if (!await Geolocator.isLocationServiceEnabled()) {
@@ -33,11 +50,22 @@ class GeolocatorLocationSource implements LocationSource {
     if (permission == LocationPermission.denied) {
       permission = await Geolocator.requestPermission();
     }
-    return switch (permission) {
-      LocationPermission.whileInUse || LocationPermission.always => LocationAccess.granted,
-      LocationPermission.deniedForever => LocationAccess.deniedForever,
-      _ => LocationAccess.denied,
-    };
+    return _access(permission);
+  }
+
+  static LocationAccess _access(LocationPermission permission) => switch (permission) {
+    LocationPermission.whileInUse || LocationPermission.always => LocationAccess.granted,
+    LocationPermission.deniedForever => LocationAccess.deniedForever,
+    _ => LocationAccess.denied,
+  };
+
+  @override
+  Future<void> openSettings(LocationAccess access) async {
+    if (access == LocationAccess.serviceDisabled) {
+      await Geolocator.openLocationSettings();
+    } else {
+      await Geolocator.openAppSettings();
+    }
   }
 
   @override

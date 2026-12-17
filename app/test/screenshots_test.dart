@@ -82,14 +82,14 @@ void main() {
     });
   }
 
-  Future<AppState> appState({bool withProgress = false}) async {
+  Future<AppState> appState({bool withProgress = false, LocationSource? location}) async {
     final storage = MemoryStorage();
     if (withProgress) {
       storage.stamps['pilot-r1/01-torre-de-la-malmuerta'] = t0;
       storage.stamps['pilot-r1/02-plaza-de-capuchinos'] = t0;
       storage.points['pilot-r1/01-torre-de-la-malmuerta'] = const GeoPoint(37.8890, -4.7740);
     }
-    final state = AppState(storage: storage);
+    final state = AppState(storage: storage, location: location ?? FakeLocation());
     await state.load(
       catalog: () async => catalog,
       route: (entry) async => loadRealRoute(entry.scripts!),
@@ -452,6 +452,27 @@ void main() {
     await tester.drag(find.byType(CustomScrollView), const Offset(0, -520));
     await tester.pumpAndSettle();
     await shot(tester, '02b-ficha-paradas');
+  }, skip: _dir == null);
+
+  testWidgets('antes de empezar: permiso de ubicación', (tester) async {
+    for (final (dark, tag) in [(false, ''), (true, '-oscuro')]) {
+      for (final (access, name) in [
+        (LocationAccess.denied, 'sin-permiso'),
+        (LocationAccess.granted, 'con-permiso'),
+        (LocationAccess.deniedForever, 'bloqueado'),
+      ]) {
+        if (dark && access != LocationAccess.denied) continue;
+        phone(tester);
+        final state = await appState(location: FakeLocation(access: access));
+        await tester.pumpWidget(
+          frame(state, RouteDetailPage(route: state.playableRoutes.first), dark: dark),
+        );
+        await tester.tap(find.widgetWithText(FilledButton, 'Empezar').first);
+        await tester.pumpAndSettle();
+        await shot(tester, '17-antes-de-empezar-$name$tag');
+        await tester.pumpWidget(const SizedBox());
+      }
+    }
   }, skip: _dir == null);
 
   testWidgets('llegada con el punto aproximado', (tester) async {

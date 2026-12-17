@@ -208,7 +208,7 @@ class _SaveButton extends StatelessWidget {
           ?..hideCurrentSnackBar()
           ..showSnackBar(
             SnackBar(
-              content: Text(saved ? 'Quitada de guardadas.' : 'Guardada en Mis rutas → Guardadas.'),
+              content: Text(saved ? 'Quitada de guardadas.' : 'Guardada en Mis rutas › Guardadas.'),
             ),
           );
       },

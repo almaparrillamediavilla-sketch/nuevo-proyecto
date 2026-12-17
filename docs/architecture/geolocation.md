@@ -1,6 +1,6 @@
 # Geolocalización y activación de audio
 
-> Estado: el motor de la sección 3 está **Implementado** en [`packages/trigger_engine`](../../packages/trigger_engine) y **Probado** solo con trazas sintéticas; el resto está **Diseñado (borrador)**, pendiente de la prueba de campo de la Fase 0.5 · Última actualización: 2026-12-04
+> Estado: el motor de la sección 3 está **Implementado** en [`packages/trigger_engine`](../../packages/trigger_engine) y **Probado** solo con trazas sintéticas; el resto está **Diseñado (borrador)**, pendiente de la prueba de campo de la Fase 0.5 · Última actualización: 2026-12-17
 > Los valores numéricos (radios, tiempos, umbrales) son **hipótesis iniciales** que se ajustarán con trazas reales.
 
 ## 1. Principios
@@ -22,7 +22,8 @@ Cada **punto de experiencia** define:
 - **Punto de vista:** dónde debe situarse el usuario (no el monumento en sí).
 - **Radio de llegada:** propuesta de 25 a 40 m según el entorno (más amplio en la Judería).
 - **Radio de aproximación:** propuesta de 80 a 120 m.
-- **Sin punto marcado (primer recorrido):** la app usa el punto aproximado de `places.json` (coordenadas de Wikipedia) con radios de 50 m de llegada y 150 m de aviso, o 80 y 200 m si es el de un lugar cercano, y siempre pide confirmación. Al confirmar, guarda la posición como punto de la parada. Hipótesis pendiente de trazas reales.
+- **Sin punto marcado (primer recorrido):** la app usa el punto aproximado de `places.json` (coordenadas de Wikipedia) con radios de 50 m de llegada y 150 m de aviso, o 80 y 200 m si es el de un lugar cercano. Con el ajuste «Empezar cada parada al llegar» (encendido por defecto, desde la 0.11.0) la parada empieza sola al llegar y no se guarda el punto, porque el borde del radio no es el punto de vista; con el ajuste apagado, pregunta, y al confirmar guarda la posición como punto de la parada. Hipótesis pendiente de trazas reales.
+- **Paradas manuales del guion:** las que el guion marca como «Manual» (las pistas de los juegos en familia, que se oyen todas delante del mismo monumento, y las que se pueden escuchar en cualquier sitio) esperan siempre a «Ya estoy aquí», con el ajuste encendido o apagado.
 - **Dirección de la mirada** (rumbo) para las instrucciones de observación.
 - **Modo de activación recomendado:** automático o semiautomático.
 
@@ -49,7 +50,7 @@ stateDiagram-v2
 4. **Sin repeticiones:** una parada completada no se vuelve a activar sola. Con histéresis, el estado solo se rearma tras salir de 1,5 veces el radio.
 5. **Velocidad:** por encima de ~2,5 m/s sostenidos (vehículo o bicicleta) no hay activaciones automáticas.
 6. **Arbitraje con el audio en curso:** si llega una parada mientras suena otro episodio, **no se interrumpe**. Se avisa con un earcon y la parada queda en cola; el audio de los tramos sí puede atenuarse y cerrarse con un fundido.
-7. **Modos para el usuario:** automático, semiautomático (earcon y *play* en los auriculares o la pantalla bloqueada) y manual. **Por defecto:** automático en los tramos y semiautomático en las paradas con observación.
+7. **Modos para el usuario:** automático, semiautomático (earcon y *play* en los auriculares o la pantalla bloqueada) y manual. **Por defecto en la app:** automático en todas las paradas salvo las manuales del guion; el ajuste «Empezar cada parada al llegar» vuelve al modo del guion (semiautomático en las que dicen «Con confirmación»).
 
 **Primer hallazgo (trazas sintéticas):** con estos valores la activación llega unos 30–40 s antes de alcanzar el punto de vista, porque la regla 2 suma la precisión al radio. Se decidirá con trazas reales si se reduce ese margen o se exige permanencia en las paradas de observación (detalle en el [protocolo de campo](../development/field-test-protocol.md#8-hallazgo-previo-con-trazas-sintéticas)).
 

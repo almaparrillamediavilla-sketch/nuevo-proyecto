@@ -4,7 +4,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/app_state.dart';
 import '../../core/services/feedback.dart';
-import '../../core/services/location.dart';
 import '../../core/services/narrator.dart';
 import '../../core/services/recorded_narrator.dart';
 import '../../core/ui/pop.dart';
@@ -26,7 +25,7 @@ class TourPage extends StatefulWidget {
   State<TourPage> createState() => _TourPageState();
 }
 
-class _TourPageState extends State<TourPage> {
+class _TourPageState extends State<TourPage> with WidgetsBindingObserver {
   TourController? _c;
   ClipPlayer? _player;
   StreamSubscription<String>? _notices;
@@ -41,10 +40,11 @@ class _TourPageState extends State<TourPage> {
         TourController(
           route: widget.route.content,
           narrator: _narrator(widget.route),
-          location: GeolocatorLocationSource(),
+          location: state.location,
           storage: state.storage,
           feedback: HapticTourFeedback(),
           places: state.places,
+          autoStart: state.autoStart,
         );
     _c = c;
     _notices = c.notices.listen((message) {
@@ -53,6 +53,7 @@ class _TourPageState extends State<TourPage> {
         ..hideCurrentSnackBar()
         ..showSnackBar(SnackBar(content: Text(message)));
     });
+    WidgetsBinding.instance.addObserver(this);
     unawaited(c.start());
   }
 
@@ -65,8 +66,15 @@ class _TourPageState extends State<TourPage> {
     );
   }
 
+  /// Al volver de los ajustes del móvil, mira si ya hay permiso o ubicación.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) unawaited(_c?.retryLocation(ask: false));
+  }
+
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _notices?.cancel();
     if (widget.controller == null) _c?.dispose();
     _player?.dispose();

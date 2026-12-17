@@ -11,8 +11,8 @@ import '../../core/routing/route_plan.dart';
 import '../../core/services/location.dart';
 import '../../core/ui/controls.dart';
 import '../../core/ui/theme.dart';
+import '../route_detail/route_detail_page.dart' show startTour;
 import '../route_overview/route_overview_page.dart';
-import '../route_player/tour_page.dart';
 
 /// Lugares conocidos desde los que empezar, con el punto de una parada que
 /// está en ellos (o a su lado).
@@ -448,9 +448,7 @@ class _CreateRoutePageState extends State<CreateRoutePage> {
   Future<void> _start(BuildContext context, Proposal p) async {
     final state = AppScope.of(context);
     final route = state.customRoute(p.chapters, title: _title(p));
-    await Navigator.of(context)
-        .push(MaterialPageRoute<void>(builder: (_) => TourPage(route: route)));
-    if (context.mounted) await state.refresh();
+    await startTour(context, route);
   }
 
   Future<void> _save(BuildContext context, Proposal p) async {
@@ -536,8 +534,7 @@ Future<void> startSavedRoute(BuildContext context, SavedRoute saved) async {
     return;
   }
   final route = state.customRoute(chapters, title: saved.title, id: saved.id);
-  await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TourPage(route: route)));
-  if (context.mounted) await state.refresh();
+  await startTour(context, route);
 }
 
 /// «Ver la ruta» de una ruta guardada; «Empezar» la abre en el reproductor.

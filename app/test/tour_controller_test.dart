@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ruta_app/core/content/models.dart';
 import 'package:ruta_app/core/content/places.dart';
 import 'package:ruta_app/core/services/feedback.dart';
 import 'package:ruta_app/core/services/location.dart';
@@ -54,10 +55,32 @@ class FakeNarrator implements Narrator {
 }
 
 class FakeLocation implements LocationSource {
+  FakeLocation({this.access = LocationAccess.granted, this.afterAsking});
+
   final controller = StreamController<GpsReading>.broadcast();
 
+  /// Estado del permiso que ve la app.
+  LocationAccess access;
+
+  /// Lo que contesta la persona si se le pregunta (por defecto, que sí).
+  LocationAccess? afterAsking;
+  int asked = 0;
+  final opened = <LocationAccess>[];
+
   @override
-  Future<LocationAccess> ensurePermission() async => LocationAccess.granted;
+  Future<LocationAccess> checkPermission() async => access;
+
+  @override
+  Future<LocationAccess> ensurePermission() async {
+    if (access == LocationAccess.denied) {
+      asked++;
+      access = afterAsking ?? LocationAccess.granted;
+    }
+    return access;
+  }
+
+  @override
+  Future<void> openSettings(LocationAccess access) async => opened.add(access);
 
   @override
   Stream<GpsReading> readings() => controller.stream;
@@ -85,13 +108,18 @@ void main() {
   late MemoryStorage storage;
   late FakeFeedback feedback;
 
-  TourController make({StopPlaces places = StopPlaces.empty}) => TourController(
-    route: route,
+  TourController make({
+    StopPlaces places = StopPlaces.empty,
+    bool autoStart = false,
+    RouteContent? content,
+  }) => TourController(
+    route: content ?? route,
     narrator: narrator,
     location: location,
     storage: storage,
     feedback: feedback,
     places: places,
+    autoStart: autoStart,
     clock: () => now,
     paragraphGap: Duration.zero,
     segmentGap: Duration.zero,
@@ -309,6 +337,82 @@ void main() {
       await walk(torre, [(5, 30), (4, 32)]);
       expect(c.phase, isNot(TourPhase.walking));
       expect(narrator.spoken, isNot(contains(startsWith('Estás cerca'))));
+      c.dispose();
+    });
+  });
+
+  group('paradas que empiezan solas al llegar (ajuste por defecto de la app)', () {
+    const torreId = 'pilot-r1/01-torre-de-la-malmuerta';
+    const torre = GeoPoint(37.8890, -4.7740);
+
+    Future<void> walk(GeoPoint p, List<(double, int)> steps, {int from = 0}) async {
+      for (final (meters, seconds) in steps) {
+        now = t0.add(Duration(seconds: from + seconds));
+        location.controller.add(at(p.offset(meters, 200)));
+        await settle();
+      }
+    }
+
+    test('con el punto aproximado, vibra y la parada suena sin preguntar', () async {
+      final c = make(places: StopPlaces({torreId: torre}), autoStart: true);
+      await c.start();
+      await settle();
+      expect(c.arrivalModeOf(torreId), ActivationMode.automatic);
+      await walk(torre, [(400, 0), (140, 60), (45, 100), (40, 102)]);
+      expect(feedback.approachingCount, 1);
+      expect(feedback.arrivedCount, 1);
+      expect(narrator.spoken, isNot(contains(startsWith('Estás cerca'))));
+      expect(narrator.spoken, contains(startsWith('Mírala bien')), reason: 'empieza sola');
+      expect(storage.stamps.keys, contains(torreId));
+      expect(c.targetIndex, 1);
+      expect(storage.points, isEmpty, reason: 'el borde del radio no es el punto de vista');
+      c.dispose();
+    });
+
+    test('las pistas manuales de un juego esperan a «Ya estoy aquí»', () async {
+      final game = loadRealRoute('mision-malmuerta');
+      final first = game.stops.first;
+      expect(first.mode, ActivationMode.manual);
+      final c = make(content: game, places: StopPlaces({first.id: torre}), autoStart: true);
+      await c.start();
+      await settle();
+      expect(c.arrivalModeOf(first.id), ActivationMode.manual);
+      await walk(torre, [(10, 0), (5, 2), (4, 12), (4, 30)]);
+      expect(c.phase, TourPhase.walking, reason: 'no empieza sola');
+      await c.iAmHere();
+      await settle();
+      expect(storage.stamps.keys, contains(first.id));
+      c.dispose();
+    });
+
+    test('al empezar no vuelve a preguntar; «Dar permiso» pregunta una vez', () async {
+      location = FakeLocation(access: LocationAccess.denied);
+      final c = make(places: StopPlaces({torreId: torre}), autoStart: true);
+      await c.start();
+      await settle();
+      expect(c.locationAccess, LocationAccess.denied);
+      expect(location.asked, 0, reason: 'ya se preguntó en «Antes de empezar»');
+
+      await c.retryLocation();
+      expect(location.asked, 1);
+      expect(c.locationAccess, LocationAccess.granted);
+      await walk(torre, [(300, 0)]);
+      expect(c.distanceToTarget, closeTo(300, 5), reason: 'ya llegan posiciones');
+      c.dispose();
+    });
+
+    test('bloqueado: abre los ajustes y, al volver con permiso, sigue', () async {
+      location = FakeLocation(access: LocationAccess.deniedForever);
+      final c = make(places: StopPlaces({torreId: torre}), autoStart: true);
+      await c.start();
+      await settle();
+      await c.openLocationSettings();
+      expect(location.opened, [LocationAccess.deniedForever]);
+
+      location.access = LocationAccess.granted; // lo activa en los ajustes
+      await c.retryLocation(ask: false);
+      expect(location.asked, 0);
+      expect(c.locationAccess, LocationAccess.granted);
       c.dispose();
     });
   });

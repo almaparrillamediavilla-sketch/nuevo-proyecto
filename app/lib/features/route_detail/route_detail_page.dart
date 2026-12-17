@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/app_state.dart';
 import '../../core/content/models.dart';
 import '../../core/routing/route_plan.dart';
+import '../../core/services/location.dart';
 import '../../core/ui/controls.dart';
 import '../../core/ui/cover.dart';
 import '../../core/ui/pop.dart';
@@ -377,12 +378,67 @@ String describeNatures(List<Nature> natures) {
   return '${labels.sublist(0, labels.length - 1).join(', ')}$joiner$last';
 }
 
-class _BeforeStartSheet extends StatelessWidget {
+/// «Antes de empezar»: los consejos y el permiso de ubicación, pedido aquí y
+/// explicado, para que cada parada pueda empezar sola al llegar.
+class _BeforeStartSheet extends StatefulWidget {
   const _BeforeStartSheet();
 
   @override
+  State<_BeforeStartSheet> createState() => _BeforeStartSheetState();
+}
+
+class _BeforeStartSheetState extends State<_BeforeStartSheet> with WidgetsBindingObserver {
+  LocationAccess? _access;
+  bool _asking = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _check());
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  /// Al volver de los ajustes del móvil, se mira otra vez.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) _check();
+  }
+
+  Future<void> _check() async {
+    if (!mounted) return;
+    final location = AppScope.of(context).location;
+    LocationAccess access;
+    try {
+      access = await location.checkPermission();
+    } on Object {
+      access = LocationAccess.denied;
+    }
+    if (mounted) setState(() => _access = access);
+  }
+
+  /// Pide el permiso (la ventana del sistema) y empieza, lo conceda o no.
+  Future<void> _askAndStart() async {
+    setState(() => _asking = true);
+    try {
+      await AppScope.of(context).location.ensurePermission();
+    } on Object {
+      // Sin permiso, el recorrido sigue con «Ya estoy aquí».
+    }
+    if (mounted) Navigator.of(context).pop(true);
+  }
+
+  @override
   Widget build(BuildContext context) {
-    Widget tip(IconData icon, String title, String body) => Padding(
+    final state = AppScope.of(context);
+    final access = _access;
+    final granted = access == LocationAccess.granted;
+    Widget tip(IconData icon, String title, String body, {Widget? extra}) => Padding(
       padding: const EdgeInsets.only(bottom: 16),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -396,14 +452,32 @@ class _BeforeStartSheet extends StatelessWidget {
                 Text(title, style: Theme.of(context).textTheme.titleMedium),
                 const SizedBox(height: 2),
                 Text(body),
+                ?extra,
               ],
             ),
           ),
         ],
       ),
     );
+    final status = switch (access) {
+      null => null,
+      LocationAccess.granted => const _AccessLine(icon: Icons.check_circle, text: 'Permiso dado'),
+      LocationAccess.denied => null,
+      LocationAccess.deniedForever => const _AccessLine(
+        icon: Icons.block,
+        text:
+            'Está bloqueado: actívalo en Ajustes del móvil › Permisos › Ubicación › '
+            '«Mientras se usa la app».',
+      ),
+      LocationAccess.serviceDisabled => const _AccessLine(
+        icon: Icons.location_disabled,
+        text: 'La ubicación del móvil está apagada.',
+      ),
+    };
+    final fixInSettings =
+        access == LocationAccess.deniedForever || access == LocationAccess.serviceDisabled;
     return SafeArea(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(24, 0, 24, 16),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -418,24 +492,78 @@ class _BeforeStartSheet extends StatelessWidget {
             ),
             tip(
               Icons.near_me_outlined,
-              'Ubicación mientras dura el recorrido',
-              'Sirve para avisarte al llegar a cada parada. No se envía a '
-                  'ningún sitio; se queda en el móvil.',
+              'Tu ubicación, mientras dura el recorrido',
+              state.autoStart
+                  ? 'Así cada parada empieza sola al llegar: el móvil vibra y empieza '
+                        'la historia, sin sacarlo del bolsillo. No se envía a ningún '
+                        'sitio; se queda en el móvil.'
+                  : 'Así el móvil vibra al llegar a cada parada y te pregunta si '
+                        'empiezas. No se envía a ningún sitio; se queda en el móvil.',
+              extra: status,
             ),
             tip(
-              Icons.vibration,
-              'Te avisa al llegar',
-              'La primera vez, el móvil vibra al acercarte a cada parada y te '
-                  'pregunta si empiezas; si no avisa, pulsa «Ya estoy aquí». Guarda '
-                  'ese punto y la próxima vez la parada empezará sola.',
+              Icons.where_to_vote_outlined,
+              'Si no avisa, «Ya estoy aquí»',
+              'Empieza la parada a mano y guarda el punto para la próxima vez. Las '
+                  'pistas de los juegos en familia esperan siempre a ese botón, para '
+                  'ir a vuestro ritmo.',
             ),
             const SizedBox(height: 8),
-            FilledButton(
-              onPressed: () => Navigator.of(context).pop(true),
-              child: const Text('Empezar'),
-            ),
+            if (granted || access == null)
+              FilledButton(
+                onPressed: access == null ? null : () => Navigator.of(context).pop(true),
+                child: const Text('Empezar'),
+              )
+            else if (fixInSettings) ...[
+              FilledButton(
+                onPressed: () => state.location.openSettings(access),
+                child: Text(
+                  access == LocationAccess.serviceDisabled ? 'Activar ubicación' : 'Abrir ajustes',
+                ),
+              ),
+              const SizedBox(height: 8),
+              OutlinedButton(
+                onPressed: () => Navigator.of(context).pop(true),
+                child: const Text('Empezar sin ubicación'),
+              ),
+            ] else ...[
+              FilledButton.icon(
+                onPressed: _asking ? null : _askAndStart,
+                icon: const Icon(Icons.near_me_outlined),
+                label: const Text('Permitir ubicación y empezar'),
+              ),
+              const SizedBox(height: 8),
+              OutlinedButton(
+                onPressed: _asking ? null : () => Navigator.of(context).pop(true),
+                child: const Text('Empezar sin ubicación'),
+              ),
+            ],
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _AccessLine extends StatelessWidget {
+  const _AccessLine({required this.icon, required this.text});
+
+  final IconData icon;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(top: 6),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, size: 18),
+          const SizedBox(width: 6),
+          Expanded(
+            child: Text(text, style: const TextStyle(fontWeight: FontWeight.w700)),
+          ),
+        ],
       ),
     );
   }

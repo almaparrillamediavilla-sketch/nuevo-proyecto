@@ -9,6 +9,7 @@ import 'package:ruta_app/app.dart';
 import 'package:ruta_app/core/app_state.dart';
 import 'package:ruta_app/core/content/places.dart';
 import 'package:ruta_app/core/services/feedback.dart';
+import 'package:ruta_app/core/services/location.dart';
 import 'package:ruta_app/core/services/storage.dart';
 import 'package:ruta_app/core/ui/controls.dart';
 import 'package:ruta_app/core/ui/route_card.dart';
@@ -16,6 +17,7 @@ import 'package:ruta_app/core/ui/theme.dart';
 
 import 'catalog_test.dart' show loadRealCatalog;
 import 'content_test.dart' show loadRealRoute;
+import 'tour_controller_test.dart' show FakeLocation;
 
 final _places = StopPlaces.parse(
   jsonDecode(File('../content/cities/cordoba/places.json').readAsStringSync())
@@ -23,8 +25,8 @@ final _places = StopPlaces.parse(
 );
 final _t0 = DateTime(2026, 12, 6, 18, 30);
 
-Future<AppState> _state([MemoryStorage? storage]) async {
-  final state = AppState(storage: storage ?? MemoryStorage());
+Future<AppState> _state([MemoryStorage? storage, LocationSource? location]) async {
+  final state = AppState(storage: storage ?? MemoryStorage(), location: location ?? FakeLocation());
   final catalog = loadRealCatalog();
   await state.load(
     catalog: () async => catalog,
@@ -296,6 +298,58 @@ void main() {
     });
   });
 
+  group('Antes de empezar: permiso de ubicación', () {
+    Future<void> openSheet(WidgetTester tester, FakeLocation location) async {
+      _phone(tester, height: 1600);
+      final storage = MemoryStorage();
+      final state = await _state(storage, location);
+      final done = state.playableRoutes.first;
+      for (final s in done.content.mainStops) {
+        await storage.addStamp(s.id, _t0);
+      }
+      await state.refresh();
+      await tester.pumpWidget(_app(state));
+      await tester.tap(find.text('Mis rutas'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Terminadas'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(OutlinedButton, 'Repetir'));
+      await tester.pumpAndSettle();
+      expect(find.text('Antes de empezar'), findsOneWidget);
+    }
+
+    testWidgets('sin permiso, lo explica y ofrece pedirlo o seguir sin él', (tester) async {
+      final location = FakeLocation(access: LocationAccess.denied);
+      await openSheet(tester, location);
+      expect(find.textContaining('cada parada empieza sola al llegar'), findsOneWidget);
+      expect(find.text('Permitir ubicación y empezar'), findsOneWidget);
+      expect(find.text('Empezar sin ubicación'), findsOneWidget);
+      expect(location.asked, 0, reason: 'la ventana del sistema sale al pulsar, no antes');
+    });
+
+    testWidgets('con permiso, solo «Empezar»', (tester) async {
+      await openSheet(tester, FakeLocation());
+      expect(find.text('Permiso dado'), findsOneWidget);
+      expect(find.widgetWithText(FilledButton, 'Empezar'), findsOneWidget);
+      expect(find.text('Permitir ubicación y empezar'), findsNothing);
+    });
+
+    testWidgets('bloqueado o con la ubicación apagada, lleva a los ajustes', (tester) async {
+      final location = FakeLocation(access: LocationAccess.deniedForever);
+      await openSheet(tester, location);
+      await tester.tap(find.text('Abrir ajustes'));
+      await tester.pump();
+      expect(location.opened, [LocationAccess.deniedForever]);
+
+      // Al volver de los ajustes con el permiso dado, se actualiza.
+      location.access = LocationAccess.granted;
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pumpAndSettle();
+      expect(find.text('Permiso dado'), findsOneWidget);
+    });
+  });
+
   group('Pasaporte', () {
     testWidgets('agrupa por ciudad y ruta, también las no empezadas', (tester) async {
       _phone(tester, height: 9000);
@@ -347,6 +401,25 @@ void main() {
         expect(find.text(setting), findsOneWidget);
       }
       expect(find.text('Versión de prueba $appVersion'), findsOneWidget);
+    });
+
+    testWidgets('«Empezar cada parada al llegar» viene encendido y se guarda', (tester) async {
+      _phone(tester);
+      final storage = MemoryStorage();
+      final state = await _state(storage);
+      await state.refresh();
+      expect(state.autoStart, isTrue, reason: 'por defecto');
+      await tester.pumpWidget(_app(state));
+      await tester.tap(find.text('Pasaporte'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Ajustes'));
+      await tester.pumpAndSettle();
+      expect(tester.widget<Switch>(find.byType(Switch)).value, isTrue);
+      await tester.tap(find.text('Empezar cada parada al llegar'));
+      await tester.pumpAndSettle();
+      expect(tester.widget<Switch>(find.byType(Switch)).value, isFalse);
+      expect(storage.autoStart, isFalse);
+      expect(find.textContaining('te pregunta si empiezas'), findsOneWidget);
     });
   });
 
