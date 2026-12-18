@@ -115,10 +115,10 @@ Cada página ya tiene una escena dibujada por la app según la temática: cielo 
 
 1. Entra en Flow, crea un proyecto («Andamira · álbum») y elige **imagen**.
 2. El estilo ya está elegido (§3) y va en cada prompt. Si Flow deja añadir una imagen de referencia, añade `mm-01` a todos los demás, para que salgan de la misma colección.
-3. **Cromos, en vertical,** ruta por ruta en el orden de `album-prompts.md`, saltando los marcados como «ya está en la app».
+3. **Cromos, en vertical,** ruta por ruta en el orden de `album-prompts.md`, saltando los marcados como «ya está en la app». Para ir copiando uno detrás de otro, `python3 tools/album/prompts.py --pendientes prompts-que-faltan.txt` escribe en texto plano solo los que faltan, numerados, con el nombre y el formato de cada uno; ese archivo se deja en la carpeta de Drive.
 4. **Pegatinas, en cuadrado.** Comprueba que el fondo ha salido liso, de un solo color y sin sombra. Si Flow pinta además un borde blanco alrededor del dibujo, vale: al prepararla se quita, y la app le pone el suyo.
 5. Si una imagen no cumple el §1 (letras, caras de verdad, algo que el guion no dice, oro pintado), se repite o se corrige en Flow. No se borran marcas de agua.
-6. Descárgalas con el nombre de su archivo (`mm-01.png`, `sitio-malmuerta.png`), súbelas a una carpeta de Google Drive (por ejemplo, «Andamira álbum») y avisa. Yo las preparo (§9), las reviso en la app y te enseño cómo quedan.
+6. Descárgalas con el nombre de su archivo (`mm-01.png`, `sitio-malmuerta.png`), súbelas a una carpeta de Google Drive (por ejemplo, «Andamira álbum»), mejor en un `.zip` por tanda, y avisa. Yo las preparo (§9), las reviso en la app y te enseño cómo quedan.
 
 ## 9. Cómo entra en la app
 
