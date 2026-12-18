@@ -6,7 +6,7 @@ Cada bloque es un prompt entero: se copia y se pega en Flow tal cual. Llevan el 
 
 Al descargar cada imagen, se le pone el nombre del archivo que va delante de su prompt (`mm-01.png`). El acabado lo pinta la app encima: la imagen de Flow va sin brillos, sin oro y sin marco.
 
-En total: 68 cromos, 24 pegatinas y 1 fondo. Ya están en la app: 5 cromos y 1 pegatina. Van marcados, y su prompt se queda por si hay que repetirlos.
+En total: 68 cromos, 24 pegatinas y 1 fondo. Ya están en la app: 29 cromos y 1 pegatina. Van marcados, y su prompt se queda por si hay que repetirlos.
 
 ## Cromos
 
@@ -26,7 +26,7 @@ Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin n�
 Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
-**`r1-02` · Plaza de Capuchinos y Cristo de los Faroles** · escena · cromo con brillo
+**`r1-02` · Plaza de Capuchinos y Cristo de los Faroles** · escena · cromo con brillo · **ya está en la app**
 
 Ojo: No se dibuja el Cristo: es una imagen de devoción. Se distingue del cromo de «A la luz de los faroles», que es de noche.
 
@@ -38,7 +38,7 @@ Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin n�
 Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
-**`r1-03` · Cuesta del Bailío** · escena · cromo con brillo
+**`r1-03` · Cuesta del Bailío** · escena · cromo con brillo · **ya está en la app**
 
 ```
 Una escalinata ancha de treinta y dos escalones de piedra vista desde abajo, que une dos ciudades: arriba, casas antiguas dentro de una muralla; abajo, otra ciudad de casas blancas. Al lado de los escalones, una fuente de piedra negra pulida que brilla. Arriba del todo, la portada de piedra de una casa noble.
@@ -48,7 +48,7 @@ Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin n�
 Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
-**`r1-04` · Plaza del Potro** · objeto · cromo con brillo
+**`r1-04` · Plaza del Potro** · objeto · cromo con brillo · **ya está en la app**
 
 ```
 Un libro antiguo abierto, de páginas sin letras, del que sale de un salto un potrillo pequeño de piedra con las patas delanteras en alto, como el de lo alto de una fuente. Alrededor del libro, gotas de agua de la fuente.
@@ -72,7 +72,7 @@ Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin n�
 Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
-**`cn-02` · Alcázar de los Reyes Cristianos: las celdas** · objeto · cromo con brillo
+**`cn-02` · Alcázar de los Reyes Cristianos: las celdas** · objeto · cromo con brillo · **ya está en la app**
 
 Ojo: Tema sensible (la Inquisición): ni hogueras, ni presos, ni tormento. Solo el encierro.
 
@@ -84,7 +84,7 @@ Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin n�
 Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
-**`cn-03` · Del lado del río: la huida** · escena · cromo plateado
+**`cn-03` · Del lado del río: la huida** · escena · cromo plateado · **ya está en la app**
 
 Ojo: No se sabe dónde estaba la puerta: se dibuja una puerta cualquiera en la muralla, sin señalar ninguna.
 
@@ -110,7 +110,7 @@ Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin n�
 Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
-**`cl-02` · Calle Cabezas** · objeto · cromo con brillo
+**`cl-02` · Calle Cabezas** · objeto · cromo con brillo · **ya está en la app**
 
 Ojo: La leyenda es durísima: no se dibujan las cabezas ni nada violento. Solo la carta y quien la lleva sin saber lo que dice.
 
@@ -122,7 +122,7 @@ Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin n�
 Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
-**`cl-03` · Arco del Portillo** · objeto · cromo con brillo
+**`cl-03` · Arco del Portillo** · objeto · cromo con brillo · **ya está en la app**
 
 ```
 Un arco abierto en una muralla y, colgados bajo el arco como en el escaparate de una tienda muy antigua, manojos de cordones de colores: trenzados, con borlas, enrollados en madejas. Por el arco asoma la rueda de un carruaje.
@@ -132,7 +132,7 @@ Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin n�
 Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
-**`cl-04` · Las Siete Revueltas** · escena · cromo holográfico
+**`cl-04` · Las Siete Revueltas** · escena · cromo holográfico · **ya está en la app**
 
 ```
 Un laberinto de siete callejas blancas que se retuercen, visto un poco desde arriba, de noche. En un rincón, un solo farol encendido junto a una hornacina, la única luz del barrio. De una alcantarilla sale un humo perfumado, de remolinos suaves y transparentes, como un aroma que nadie sabe explicar.
@@ -144,7 +144,7 @@ Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos 
 
 ### Tras el ángel custodio
 
-**`ac-01` · Iglesia del Juramento de San Rafael** · personaje · cromo con brillo
+**`ac-01` · Iglesia del Juramento de San Rafael** · personaje · cromo con brillo · **ya está en la app**
 
 Ojo: Es tradición: los jinetes, con línea clara, como un sueño.
 
@@ -156,7 +156,7 @@ Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin n�
 Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
-**`ac-02` · Basílica de San Pedro** · objeto · cromo con brillo
+**`ac-02` · Basílica de San Pedro** · objeto · cromo con brillo · **ya está en la app**
 
 Ojo: No se dibujan los huesos: solo la arqueta cerrada.
 
@@ -168,7 +168,7 @@ Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin n�
 Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
-**`ac-03` · Triunfo de San Rafael, junto a la Puerta del Puente** · objeto · cromo holográfico
+**`ac-03` · Triunfo de San Rafael, junto a la Puerta del Puente** · objeto · cromo holográfico · **ya está en la app**
 
 Ojo: La cartela va en blanco: las palabras del juramento no se dibujan, son letras.
 
@@ -182,7 +182,7 @@ Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos 
 
 ### Tesoros y enigmas
 
-**`te-01` · Puerta de Gallegos** · escena · cromo holográfico
+**`te-01` · Puerta de Gallegos** · escena · cromo holográfico · **ya está en la app**
 
 Ojo: Sin sangre ni heridas: la mano invisible es leyenda y va transparente.
 
@@ -206,7 +206,7 @@ Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin n�
 Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
-**`te-03` · Calle del Tesoro y plaza de la Trinidad** · objeto · cromo dorado
+**`te-03` · Calle del Tesoro y plaza de la Trinidad** · objeto · cromo dorado · **ya está en la app**
 
 ```
 Un cofre antiguo medio escondido en un hueco de la pared de una casa, entreabierto, que brilla por dentro. Delante, unas cadenas rotas en el suelo, como de cautivos que quedan libres.
@@ -218,7 +218,7 @@ Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos 
 
 ### A la luz de los faroles
 
-**`fa-01` · Plaza de Don Gome** · escena · cromo plateado
+**`fa-01` · Plaza de Don Gome** · escena · cromo plateado · **ya está en la app**
 
 ```
 Una plaza oscurísima de noche, de fachadas nobles. Muy arriba, en lo alto de una fachada, una hornacina con un farolito encendido tan alto y tan pequeño que parece una estrella; abajo, la plaza sigue a oscuras.
@@ -228,7 +228,7 @@ Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin n�
 Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
-**`fa-02` · Calle Osario** · personaje · cromo holográfico
+**`fa-02` · Calle Osario** · personaje · cromo holográfico · **ya está en la app**
 
 Ojo: La ternera es leyenda y va transparente, de cuento, sin dar miedo. Sin cabeza cortada: se dibuja como una sombra borrosa.
 
@@ -240,7 +240,7 @@ Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin n�
 Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
-**`fa-03` · Plaza de Capuchinos, de noche** · objeto · cromo dorado
+**`fa-03` · Plaza de Capuchinos, de noche** · objeto · cromo dorado · **ya está en la app**
 
 Ojo: No se dibuja el Cristo: es una imagen de devoción. Solo los faroles.
 
@@ -254,7 +254,7 @@ Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos 
 
 ### De Corduba a Qurtuba
 
-**`cq-01` · Templo romano** · escena · cromo con brillo
+**`cq-01` · Templo romano** · escena · cromo con brillo · **ya está en la app**
 
 ```
 Un corte del suelo, como una tarta de capas: arriba, la calle de hoy con una acera; debajo, capas de tierra de colores; y desde abajo asoman columnas romanas blancas con sus capiteles, que estuvieron enterradas, sobre un podio de piedra.
@@ -264,7 +264,7 @@ Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin n�
 Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
-**`cq-02` · Mezquita-Catedral, por fuera** · objeto · cromo con brillo
+**`cq-02` · Mezquita-Catedral, por fuera** · objeto · cromo con brillo · **ya está en la app**
 
 ```
 Un campanario alto dibujado como en una radiografía: por fuera, la torre de campanas; por dentro, transparente, se ve la forma de un alminar más antiguo que quedó guardado dentro de ella.
@@ -284,7 +284,7 @@ Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin n�
 Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
-**`cq-04` · Puente Romano y Molino de la Albolafia** · personaje · cromo dorado
+**`cq-04` · Puente Romano y Molino de la Albolafia** · personaje · cromo dorado · **ya está en la app**
 
 Ojo: La reina es un personaje pequeño, sin retrato.
 
@@ -298,7 +298,7 @@ Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos 
 
 ### Qurtuba, capital omeya
 
-**`qu-01` · La ciudad brillante** · escena · cromo dorado
+**`qu-01` · La ciudad brillante** · escena · cromo dorado · **ya está en la app**
 
 Ojo: La estatua es leyenda: va transparente, con línea clara.
 
@@ -310,7 +310,7 @@ Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin n�
 Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
-**`qu-02` · Casa de Yafar** · objeto · cromo con brillo
+**`qu-02` · Casa de Yafar** · objeto · cromo con brillo · **ya está en la app**
 
 ```
 Una portada de tres arcos de herradura con decoración vegetal tallada en piedra: la mitad izquierda, antigua y desgastada; la mitad derecha, reconstruida, más limpia y nueva, con un andamio pequeño y unas herramientas de cantero al pie.
@@ -320,7 +320,7 @@ Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin n�
 Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
-**`qu-03` · Salón Rico** · escena · cromo holográfico
+**`qu-03` · Salón Rico** · escena · cromo holográfico · **ya está en la app**
 
 Ojo: El estanque de mercurio solo está en un texto antiguo: va como leyenda, con brillo de sueño.
 
@@ -344,7 +344,7 @@ Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos 
 
 ### La ciudad después de 1236
 
-**`ci-01` · Iglesia de Santa Marina** · objeto · cromo con brillo
+**`ci-01` · Iglesia de Santa Marina** · objeto · cromo con brillo · **ya está en la app**
 
 Ojo: Lo de antes es sospecha: va como fantasma, transparente.
 
@@ -356,7 +356,7 @@ Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin n�
 Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
-**`ci-02` · Iglesia de San Lorenzo** · objeto · cromo con brillo
+**`ci-02` · Iglesia de San Lorenzo** · objeto · cromo con brillo · **ya está en la app**
 
 ```
 Una mano con una espátula que levanta una capa de yeso blanco de una pared curva, y debajo aparecen pinturas murales antiguas de colores. Arriba, un rosetón de piedra calada como un encaje.

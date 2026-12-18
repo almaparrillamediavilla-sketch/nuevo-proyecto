@@ -3,36 +3,79 @@
   "made": "Google Flow",
   "cromos": [
     {
+      "stop": "angel-custodio/01-iglesia-del-juramento",
+      "file": "ac-01.webp"
+    },
+    {
+      "stop": "angel-custodio/02-san-pedro",
+      "file": "ac-02.webp"
+    },
+    {
       "stop": "angel-custodio/03-triunfo-puerta-del-puente",
-      "finish": "holo"
+      "finish": "holo",
+      "file": "ac-03.webp"
+    },
+    {
+      "stop": "calles-con-leyenda/02-calle-cabezas",
+      "file": "cl-02.webp"
+    },
+    {
+      "stop": "calles-con-leyenda/03-arco-del-portillo",
+      "file": "cl-03.webp"
     },
     {
       "stop": "calles-con-leyenda/04-siete-revueltas",
-      "finish": "holo"
+      "finish": "holo",
+      "file": "cl-04.webp"
+    },
+    {
+      "stop": "ciudad-1236/01-santa-marina",
+      "file": "ci-01.webp"
+    },
+    {
+      "stop": "ciudad-1236/02-san-lorenzo",
+      "file": "ci-02.webp"
+    },
+    {
+      "stop": "corduba-qurtuba/01-templo-romano",
+      "file": "cq-01.webp"
+    },
+    {
+      "stop": "corduba-qurtuba/02-mezquita-catedral",
+      "file": "cq-02.webp"
     },
     {
       "stop": "corduba-qurtuba/04-puente-romano",
-      "finish": "oro"
+      "finish": "oro",
+      "file": "cq-04.webp"
     },
     {
       "stop": "cronica-negra/01-torre-de-la-malmuerta",
       "file": "cn-01.webp"
     },
     {
+      "stop": "cronica-negra/02-alcazar",
+      "file": "cn-02.webp"
+    },
+    {
       "stop": "cronica-negra/03-la-puerta-del-rio",
-      "finish": "plata"
+      "finish": "plata",
+      "file": "cn-03.webp"
     },
     {
       "stop": "faroles/01-plaza-de-don-gome",
-      "finish": "plata"
+      "finish": "plata",
+      "file": "fa-01.webp"
     },
     {
       "stop": "faroles/02-calle-osario",
-      "finish": "holo"
+      "finish": "holo",
+      "file": "fa-02.webp"
     },
     {
       "stop": "faroles/03-capuchinos-de-noche",
-      "finish": "oro"
+      "finish": "oro",
+      "file": "fa-03.webp"
     },
     {
       "stop": "guardianes-del-puente/02-el-puente",
@@ -85,6 +128,18 @@
       "file": "r1-01.webp"
     },
     {
+      "stop": "pilot-r1/02-plaza-de-capuchinos",
+      "file": "r1-02.webp"
+    },
+    {
+      "stop": "pilot-r1/03-cuesta-del-bailio",
+      "file": "r1-03.webp"
+    },
+    {
+      "stop": "pilot-r1/04-plaza-del-potro",
+      "file": "r1-04.webp"
+    },
+    {
       "stop": "poetas/01-calle-lucano",
       "finish": "oro"
     },
@@ -94,11 +149,17 @@
     },
     {
       "stop": "qurtuba/01-la-ciudad-brillante",
-      "finish": "oro"
+      "finish": "oro",
+      "file": "qu-01.webp"
+    },
+    {
+      "stop": "qurtuba/02-casa-de-yafar",
+      "file": "qu-02.webp"
     },
     {
       "stop": "qurtuba/03-salon-rico",
-      "finish": "holo"
+      "finish": "holo",
+      "file": "qu-03.webp"
     },
     {
       "stop": "rio-y-molinos/02-las-riadas",
@@ -114,11 +175,13 @@
     },
     {
       "stop": "tesoros-y-enigmas/01-puerta-de-gallegos",
-      "finish": "holo"
+      "finish": "holo",
+      "file": "te-01.webp"
     },
     {
       "stop": "tesoros-y-enigmas/03-calle-del-tesoro",
-      "finish": "oro"
+      "finish": "oro",
+      "file": "te-03.webp"
     }
   ],
   "stickers": [

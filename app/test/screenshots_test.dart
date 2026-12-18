@@ -458,11 +458,20 @@ void main() {
       await shot(tester, '10-pasaporte-lleno-ruta$tag');
       // Los acabados: una página con un cromo de plata, uno holográfico (a
       // lápiz, sin acabado todavía) y uno de oro; el de oro, en grande.
+      // Pasa páginas hacia delante y, si llega al final, hacia atrás.
       Future<void> goTo(String title) async {
-        for (var i = 0; i < 30 && find.text(title).evaluate().isEmpty; i++) {
-          await tester.tap(find.byTooltip('Página siguiente'));
-          await tester.pumpAndSettle();
+        for (final tip in ['Página siguiente', 'Página anterior']) {
+          for (var i = 0; i < 40 && find.text(title).evaluate().isEmpty; i++) {
+            final button = find.ancestor(
+              of: find.byTooltip(tip),
+              matching: find.byType(IconButton),
+            );
+            if (tester.widget<IconButton>(button).onPressed == null) break;
+            await tester.tap(button);
+            await tester.pumpAndSettle();
+          }
         }
+        expect(find.text(title), findsWidgets);
       }
 
       await goTo('Plaza de Capuchinos, de noche');
@@ -484,6 +493,11 @@ void main() {
       await shot(tester, '10-flow-cromo$tag');
       Navigator.of(tester.element(find.text('Ver la ruta'))).pop();
       await tester.pumpAndSettle();
+      // La segunda tanda de Flow: otras dos páginas con sus dibujos.
+      await goTo('Puente Romano y Molino de la Albolafia');
+      await shot(tester, '10-flow-pagina-2$tag');
+      await goTo('Salón Rico');
+      await shot(tester, '10-flow-pagina-3$tag');
       await goTo('PEGATINAS');
       await shot(tester, '10-acabados-pegatinas$tag');
       await tester.drag(find.text('PEGATINAS'), const Offset(0, -900));
