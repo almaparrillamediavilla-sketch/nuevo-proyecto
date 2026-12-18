@@ -83,11 +83,12 @@
     {
       "id": "album",
       "from": [
-        "Empezamos",
+        "Cada",
         1
       ],
-      "gap": 3.0,
-      "fx": "brillo"
+      "gap": 1.2,
+      "fx": "brillo",
+      "voice_gain": 1
     }
   ],
   "remove": [
@@ -98,8 +99,15 @@
     },
     {
       "from": 38.6,
-      "to": 42.1,
-      "why": "«Cada parada que vivas, un sello más en tu pasaporte»: ya no hay un sello por parada, sino un cromo, y pegatinas; la escena lo enseña sin voz hasta que se grabe la frase nueva (18 de diciembre de 2026)"
+      "to": 42.95,
+      "why": "«Cada parada que vivas, un sello más en tu pasaporte… ¿Empezamos?»: ya no hay un sello por parada, sino un cromo, y pegatinas; en su lugar va la frase nueva de «append» (18 de diciembre de 2026)"
+    }
+  ],
+  "append": [
+    {
+      "take": "voz/album.mp3",
+      "words": "voz/album.json",
+      "why": "«Cada parada que escuches, un cromo para tu álbum: en color, si la escuchas allí. Y por el camino, pegatinas… ¿Empezamos?», grabada aparte con la misma voz y el mismo modelo (18 de diciembre de 2026)"
     }
   ],
   "beds": [
@@ -261,6 +269,34 @@
       "id": "tiempo",
       "word": [
         "tiempo",
+        1
+      ]
+    },
+    {
+      "id": "escuches",
+      "word": [
+        "escuches",
+        1
+      ]
+    },
+    {
+      "id": "cromo",
+      "word": [
+        "cromo",
+        1
+      ]
+    },
+    {
+      "id": "color",
+      "word": [
+        "color",
+        1
+      ]
+    },
+    {
+      "id": "pegatinas",
+      "word": [
+        "pegatinas",
         1
       ]
     },

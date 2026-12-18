@@ -5,7 +5,8 @@ Uso: python3 tools/audio/escena/intro.py <planes/intro.json> <carpeta>
 En la carpeta: voz/intro.mp3 (la toma de ElevenLabs), voz/intro.json (sus
 palabras con tiempos, `words`) y, en sonido/, los archivos que nombra el plan.
 Con "remove", quita de la toma un tramo entre dos silencios (una frase que ya
-no vale) sin tocar nada más.
+no vale) sin tocar nada más. Con "append", pega detrás una frase grabada
+aparte con la misma voz (su mp3 y su json de palabras, también en voz/).
 
 Escribe out/intro.mp3 y out/escenas.json. Van a content/intro/audio/: el
 audio tal cual y escenas.json en la clave «intro» de manifest.json, que es lo
@@ -102,6 +103,29 @@ if cutouts:
             continue
         kept.append(dict(w, start=shift(w['start']), end=shift(w['end'])))
     words = kept
+
+# "append": tomas sueltas de la misma voz (una frase nueva grabada aparte) que
+# se pegan detrás de la toma, ya cortada, con la misma sonoridad que ella; sus
+# palabras siguen a las de la toma.
+extra = plan.get('append', [])
+if extra:
+    base = loudness(take)
+    t = duration(take)
+    filters = ['[0:a]aformat=sample_rates=44100:channel_layouts=mono[a0]']
+    for i, x in enumerate(extra, 1):
+        filters.append(f'[{i}:a]aformat=sample_rates=44100:channel_layouts=mono,'
+                       f'volume={base - loudness(x["take"]):.2f}dB[a{i}]')
+        for w in json.load(open(x['words']))['words']:
+            if not w['text'].startswith('['):
+                words.append(dict(w, start=w['start'] + t, end=w['end'] + t))
+        t += duration(x['take'])
+    filters.append(''.join(f'[a{i}]' for i in range(len(extra) + 1)) +
+                   f'concat=n={len(extra) + 1}:v=0:a=1[out]')
+    cmd = ['ffmpeg', '-y', '-hide_banner', '-loglevel', 'error', '-i', take]
+    for x in extra:
+        cmd += ['-i', x['take']]
+    run(cmd + ['-filter_complex', ';'.join(filters), '-map', '[out]', 'out/toma-unida.wav'])
+    take = 'out/toma-unida.wav'
 
 
 def find(spec):

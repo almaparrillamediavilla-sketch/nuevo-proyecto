@@ -18,7 +18,16 @@
   "generation": "QkylItP0TBa3AirQX8j7",
   "credits": 328,
   "note": "una de dos tomas (656 créditos las dos); la otra, clDQDYPmA0EYapxZjFtv, no se usa",
-  "edit": "cortado «sin conexión» (35,20–36,24 s de la toma) en dos silencios, sin grabar de nuevo y sin gastar créditos: la app publicada solo funcionará sin conexión con el paquete de la ciudad descargado; y cortado «Cada parada que vivas, un sello más en tu pasaporte» (38,60–42,10 s de la toma), también en dos silencios y sin gastar créditos, porque ya no hay un sello por parada: la última escena enseña los cromos y las pegatinas sin voz hasta que se grabe una frase nueva (18 de diciembre de 2026)"
+  "edit": "cortado «sin conexión» (35,20–36,24 s de la toma) en dos silencios, sin grabar de nuevo y sin gastar créditos: la app publicada solo funcionará sin conexión con el paquete de la ciudad descargado; y cortado el final, «Cada parada que vivas, un sello más en tu pasaporte… ¿Empezamos?» (38,60–42,95 s de la toma), también en dos silencios, porque ya no hay un sello por parada: en su lugar va la frase de «pickup» (18 de diciembre de 2026)"
+ },
+ "pickup": {
+  "text": "Cada parada que escuches, un cromo para tu álbum: en color, si la escuchas allí. Y por el camino, pegatinas… ¿Empezamos?",
+  "prompt": "[warmly] Cada parada que escuches, un cromo para tu álbum: en color, si la escuchas allí. Y por el camino, pegatinas… ¿Empezamos?",
+  "session": "06G3pOMZ5BC4RPz5AKYT",
+  "generation": "JlmHid1fpvu37F42lV84",
+  "credits": 64,
+  "generated": "2026-12-18",
+  "note": "la misma voz y el mismo modelo que la toma; una de dos tomas (129 créditos las dos); la otra, cgBBOtPxDLixjRegJ2Ep, no se usa. Va pegada detrás de la toma cortada, con su misma sonoridad y +1 dB en la escena, para igualarla con las de antes"
  },
  "sound": [
   {
@@ -64,10 +73,10 @@
    "note": "una de cuatro variantes (8 créditos las cuatro, según el saldo: 664 la intro entera), recortada al primer golpe"
   }
  ],
- "mix": "voz a -19 LUFS (la primera escena, dicha en voz baja, +4 dB), ambiente y música atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+ "mix": "voz a -19 LUFS (la primera escena, dicha en voz baja, +4 dB; la última, grabada aparte, +1 dB), ambiente y música atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
  "intro": {
   "file": "intro.mp3",
-  "duration": 53.133,
+  "duration": 58.645,
   "scenes": [
    {
     "id": "escucha",
@@ -119,18 +128,18 @@
     "start": 39.805,
     "speech": [
      41.0,
-     44.928
+     44.912
     ],
     "text": "Sin horarios, sin grupos. A tu ritmo, con el tiempo que tengas."
    },
    {
     "id": "album",
-    "start": 44.929,
+    "start": 44.913,
     "speech": [
-     48.073,
-     48.9
+     46.25,
+     54.41
     ],
-    "text": "¿Empezamos?"
+    "text": "Cada parada que escuches, un cromo para tu álbum: en color, si la escuchas allí. Y por el camino, pegatinas… ¿Empezamos?"
    }
   ],
   "cues": [
@@ -215,8 +224,24 @@
     "at": 43.88
    },
    {
+    "id": "escuches",
+    "at": 46.97
+   },
+   {
+    "id": "cromo",
+    "at": 47.93
+   },
+   {
+    "id": "color",
+    "at": 49.61
+   },
+   {
+    "id": "pegatinas",
+    "at": 52.41
+   },
+   {
     "id": "empezamos",
-    "at": 48.073
+    "at": 53.583
    }
   ]
  }

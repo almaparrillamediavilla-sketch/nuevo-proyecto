@@ -1298,9 +1298,13 @@ class _AlbumArt extends StatelessWidget {
     final sticker =
         album?.stickers.where((s) => s.art != null).firstOrNull ?? album?.stickers.firstOrNull;
 
-    final colorAt = 1.5;
-    final stickAt = beat.at('empezamos', 3.2) - 1.1;
-    final lands = [0.15, 0.55, 0.9];
+    // Al ritmo de la frase: el primer cromo, a lápiz, en «parada que
+    // escuches»; los otros dos, en «un cromo para tu álbum»; el primero se
+    // colorea en «en color» y la pegatina se pega en «pegatinas».
+    final cromo = beat.at('cromo', 3.0);
+    final lands = [beat.at('escuches', 2.0) - 0.5, cromo - 0.25, cromo + 0.35];
+    final colorAt = beat.at('color', 4.7) - 0.15;
+    final stickAt = beat.at('pegatinas', 7.5) - 0.25;
     return LayoutBuilder(
       builder: (context, box) {
         final w = box.maxWidth;
