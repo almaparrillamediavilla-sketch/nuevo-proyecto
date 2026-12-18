@@ -320,7 +320,7 @@ class _StopRow extends StatelessWidget {
                         Icon(Icons.approval, size: 14, color: scheme.primary),
                         const SizedBox(width: 4),
                         Text(
-                          'Escuchada: sello en el pasaporte',
+                          'Escuchada: cromo en tu álbum',
                           style: TextStyle(fontSize: 12, color: scheme.primary),
                         ),
                       ],

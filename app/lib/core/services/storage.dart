@@ -13,6 +13,11 @@ abstract interface class AppStorage {
   Future<Map<String, DateTime>> loadStamps();
   Future<void> addStamp(String stopId, DateTime at);
 
+  /// Cromos en color del álbum: parada y fecha en que se escuchó estando
+  /// allí (el GPS detectó la llegada). Solo eso: nunca dónde estaba el móvil.
+  Future<Map<String, DateTime>> loadCromos();
+  Future<void> addCromo(String stopId, DateTime at);
+
   /// Rutas creadas con «Crear mi propia ruta», en JSON.
   Future<List<Map<String, Object?>>> loadCustomRoutes();
   Future<void> saveCustomRoutes(List<Map<String, Object?>> routes);
@@ -55,6 +60,7 @@ class PrefsStorage implements AppStorage {
   static const _welcomeKey = 'ui.welcomeSeen';
   static const _cityKey = 'ui.city';
   static const _levelsKey = 'passport.levels';
+  static const _cromosKey = 'passport.cromos';
 
   Future<SharedPreferences> get _prefs => SharedPreferences.getInstance();
 
@@ -62,20 +68,32 @@ class PrefsStorage implements AppStorage {
   Future<void> clearPoints() async => (await _prefs).remove(_pointsKey);
 
   @override
-  Future<Map<String, DateTime>> loadStamps() async {
-    final raw = (await _prefs).getString(_stampsKey);
+  Future<Map<String, DateTime>> loadStamps() => _loadDated(_stampsKey);
+
+  @override
+  Future<void> addStamp(String stopId, DateTime at) => _addDated(_stampsKey, stopId, at);
+
+  @override
+  Future<Map<String, DateTime>> loadCromos() => _loadDated(_cromosKey);
+
+  @override
+  Future<void> addCromo(String stopId, DateTime at) => _addDated(_cromosKey, stopId, at);
+
+  Future<Map<String, DateTime>> _loadDated(String key) async {
+    final raw = (await _prefs).getString(key);
     if (raw == null) return {};
     final map = jsonDecode(raw) as Map<String, dynamic>;
     return {for (final e in map.entries) e.key: DateTime.parse(e.value as String)};
   }
 
-  @override
-  Future<void> addStamp(String stopId, DateTime at) async {
-    final stamps = await loadStamps();
-    stamps.putIfAbsent(stopId, () => at);
+  /// Guarda la primera fecha de cada parada; las siguientes no la cambian.
+  Future<void> _addDated(String key, String stopId, DateTime at) async {
+    final dated = await _loadDated(key);
+    if (dated.containsKey(stopId)) return;
+    dated[stopId] = at;
     await (await _prefs).setString(
-      _stampsKey,
-      jsonEncode({for (final e in stamps.entries) e.key: e.value.toIso8601String()}),
+      key,
+      jsonEncode({for (final e in dated.entries) e.key: e.value.toIso8601String()}),
     );
   }
 
@@ -149,6 +167,7 @@ class MemoryStorage implements AppStorage {
   /// Puntos guardados por una versión anterior.
   final points = <String, GeoPoint>{};
   final stamps = <String, DateTime>{};
+  final cromos = <String, DateTime>{};
   final custom = <Map<String, Object?>>[];
   final bookmarks = <String>[];
   String? theme;
@@ -168,6 +187,12 @@ class MemoryStorage implements AppStorage {
 
   @override
   Future<void> addStamp(String stopId, DateTime at) async => stamps.putIfAbsent(stopId, () => at);
+
+  @override
+  Future<Map<String, DateTime>> loadCromos() async => Map.of(cromos);
+
+  @override
+  Future<void> addCromo(String stopId, DateTime at) async => cromos.putIfAbsent(stopId, () => at);
 
   @override
   Future<List<Map<String, Object?>>> loadCustomRoutes() async => List.of(custom);

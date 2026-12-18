@@ -10,6 +10,8 @@
 //   content/cities/<ciudad>/<guiones>/audio/X  → assets/content/audio/<guiones>--X
 //   content/cities/<ciudad>/places.json        → assets/content/cities/<ciudad>-places.json
 //   content/cities/<ciudad>/map.json           → assets/content/cities/<ciudad>-map.json
+//   content/cities/<ciudad>/album/album.json   → assets/content/album/<ciudad>.json
+//   content/cities/<ciudad>/album/X.webp       → assets/content/album/<ciudad>--X.webp
 //   content/photos/X                           → assets/content/photos/X
 //   content/intro/audio/intro.mp3              → assets/content/audio/intro.mp3
 //   content/intro/audio/manifest.json          → assets/content/audio/intro--manifest.json
@@ -38,6 +40,7 @@ void main() {
   final routes = fresh('assets/content/routes');
   final audio = fresh('assets/content/audio');
   final photos = fresh('assets/content/photos');
+  final album = fresh('assets/content/album');
   File('${content.path}/catalog.json').copySync('assets/content/catalog.json');
 
   final index = <String, List<String>>{};
@@ -51,6 +54,17 @@ void main() {
     if (placesFile.existsSync()) placesFile.copySync('${cities.path}/$cityId-places.json');
     final mapFile = File('${dir.path}/map.json');
     if (mapFile.existsSync()) mapFile.copySync('${cities.path}/$cityId-map.json');
+    // Ilustraciones del álbum: album.json y sus imágenes, como <ciudad>--X.
+    final albumSource = Directory('${dir.path}/album');
+    if (File('${albumSource.path}/album.json').existsSync()) {
+      File('${albumSource.path}/album.json').copySync('${album.path}/$cityId.json');
+      for (final f in albumSource.listSync().whereType<File>()) {
+        final name = f.uri.pathSegments.last;
+        if (name.endsWith('.webp') || name.endsWith('.png') || name.endsWith('.jpg')) {
+          f.copySync('${album.path}/$cityId--$name');
+        }
+      }
+    }
     final city = jsonDecode(cityFile.readAsStringSync()) as Map<String, Object?>;
     for (final r in city['routes'] as List) {
       final key = (r as Map<String, Object?>)['scripts'] as String?;

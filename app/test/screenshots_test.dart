@@ -92,6 +92,8 @@ void main() {
     if (withProgress) {
       storage.stamps['pilot-r1/01-torre-de-la-malmuerta'] = t0;
       storage.stamps['pilot-r1/02-plaza-de-capuchinos'] = t0;
+      // La primera, escuchada allí: su cromo, en color.
+      storage.cromos['pilot-r1/01-torre-de-la-malmuerta'] = t0;
     }
     final state = AppState(storage: storage, location: location ?? FakeLocation());
     await state.load(
@@ -232,20 +234,35 @@ void main() {
       await tester.pumpAndSettle();
       await shot(tester, '09-pasaporte-2$tag');
       final r1 = state.playableRoutes.firstWhere((r) => r.content.key == 'pilot-r1');
-      final seal = find.text(r1.entry.title).last;
+      final seal = find.text(r1.entry.title);
       await tester.drag(find.byType(ListView).first, const Offset(0, 4000));
       await tester.pumpAndSettle();
       await tester.dragUntilVisible(seal, find.byType(ListView).first, const Offset(0, -200));
       await tester.pumpAndSettle();
-      await tester.tap(seal);
+      await tester.tap(seal.last);
       await tester.pumpAndSettle();
-      await shot(tester, '09-ruta$tag');
-      await tester.tap(find.text(r1.content.stops.first.title).last);
+      // El álbum se abre por la página de la ruta: un cromo en color, uno a
+      // lápiz y los huecos.
+      await shot(tester, '09-album-pagina$tag');
+      await tester.tap(find.text('1. ${r1.content.stops.first.title}'));
       await tester.pumpAndSettle();
-      await shot(tester, '09-sello$tag');
+      await shot(tester, '09-cromo$tag');
       Navigator.of(tester.element(find.text('Ver la ruta'))).pop();
       await tester.pumpAndSettle();
+      await tester.tap(find.text('2. ${r1.content.stops[1].title}'));
+      await tester.pumpAndSettle();
+      await shot(tester, '09-cromo-lapiz$tag');
       Navigator.of(tester.element(find.text('Ver la ruta'))).pop();
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Página anterior'));
+      await tester.pumpAndSettle();
+      await shot(tester, '09-album-portada$tag');
+      for (var i = 0; i < 30 && find.text('PEGATINAS').evaluate().isEmpty; i++) {
+        await tester.tap(find.byTooltip('Página siguiente'));
+        await tester.pumpAndSettle();
+      }
+      await shot(tester, '09-album-pegatinas$tag');
+      await tester.tap(find.byTooltip('Cerrar el álbum'));
       await tester.pumpAndSettle();
       await tester.drag(find.byType(ListView).first, const Offset(0, 4000));
       await tester.pumpAndSettle();
@@ -353,8 +370,10 @@ void main() {
     phone(tester);
     final state = await appState();
     for (final r in state.playableRoutes) {
-      for (final s in r.content.stops) {
+      for (final (i, s) in r.content.stops.indexed) {
         await state.storage.addStamp(s.id, t0);
+        // Unas escuchadas allí y otras desde otro sitio.
+        if (i.isEven) await state.storage.addCromo(s.id, t0);
       }
     }
     await state.refresh();

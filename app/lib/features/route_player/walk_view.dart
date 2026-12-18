@@ -3,10 +3,12 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 import 'package:trigger_engine/trigger_engine.dart';
 
+import '../../core/album.dart';
 import '../../core/collection.dart';
 import '../../core/content/models.dart';
 import '../../core/services/feedback.dart';
 import '../../core/services/location.dart';
+import '../../core/ui/cromo.dart';
 import '../../core/ui/motion.dart';
 import '../../core/ui/route_seal.dart';
 import '../../core/ui/seal.dart';
@@ -444,22 +446,33 @@ List<Widget> _celebration(BuildContext context, PassportGain g, int stamps) {
 
 /// Fin del recorrido.
 class FinishedView extends StatelessWidget {
-  const FinishedView({
-    super.key,
-    required this.controller,
-    this.designOf,
-    this.city = '',
-    this.gain,
-  });
+  const FinishedView({super.key, required this.controller, this.cromoOf, this.gain});
 
   final TourController controller;
 
   /// Lo conseguido para el pasaporte: sellos de ruta y nivel nuevo.
   final PassportGain? gain;
 
-  /// Sello de cada parada, con el diseño de su ruta de origen.
-  final StampDesign? Function(StopContent stop)? designOf;
-  final String city;
+  /// El cromo de cada parada en el álbum de su ciudad, ya con su estado:
+  /// en color si se escuchó allí; si no, a lápiz.
+  final AlbumSlot? Function(StopContent stop)? cromoOf;
+
+  /// «2 en color, escuchados allí, y 1 a lápiz».
+  String _colorLine(List<StopContent> heard) {
+    final of = cromoOf;
+    if (of == null) return '';
+    final color = heard.where((s) => of(s)?.state == CromoState.color).length;
+    final sketch = heard.length - color;
+    if (sketch == 0) {
+      return color == 1 ? 'En color: lo escuchaste allí.' : 'En color: los escuchaste allí.';
+    }
+    if (color == 0) {
+      return sketch == 1
+          ? 'A lápiz: escúchalo en su parada y se pondrá en color.'
+          : 'A lápiz: escúchalos en sus paradas y se pondrán en color.';
+    }
+    return '$color en color, escuchados allí, y $sketch a lápiz.';
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -484,34 +497,25 @@ class FinishedView extends StatelessWidget {
           heard.isEmpty
               ? 'Esta vez no has escuchado ninguna parada.'
               : 'Has sumado ${heard.length} '
-                    '${heard.length == 1 ? 'sello' : 'sellos'} a tu pasaporte.',
+                    '${heard.length == 1 ? 'cromo' : 'cromos'} a tu álbum. ${_colorLine(heard)}',
           textAlign: TextAlign.center,
           style: const TextStyle(fontSize: 16, color: AppColors.claroTenue),
         ),
         const SizedBox(height: 24),
-        if (designOf != null)
+        if (cromoOf != null)
           Wrap(
             alignment: WrapAlignment.center,
-            spacing: 12,
-            runSpacing: 12,
+            spacing: 14,
+            runSpacing: 16,
             children: [
               for (final (i, s) in heard.indexed)
-                if (designOf!(s) case final design?)
+                if (cromoOf!(s) case final slot?)
                   StampIn(
                     delay: Duration(milliseconds: 350 + 260 * math.min(i, 8)),
-                    ink: design.ink,
-                    child: Container(
-                      width: 132,
-                      padding: const EdgeInsets.all(8),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(16),
-                      ),
-                      child: StampArt(
-                        design: design,
-                        number: int.tryParse(s.id.split('/').last.split('-').first) ?? s.number,
-                        footer: city.toUpperCase(),
-                      ),
+                    ink: stampInk(slot.topic.color),
+                    child: Semantics(
+                      label: cromoLabel(slot),
+                      child: CromoCard.of(slot, width: 100),
                     ),
                   ),
             ],

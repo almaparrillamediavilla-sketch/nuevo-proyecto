@@ -358,7 +358,7 @@ void main() {
   });
 
   group('Pasaporte', () {
-    testWidgets('es una colección: nivel, sellos de ruta en hueco y temáticas', (tester) async {
+    testWidgets('es una colección: nivel, álbum de cromos y una página por ruta', (tester) async {
       _phone(tester, height: 9000);
       final state = await _state();
       final first = state.playableRoutes.first;
@@ -367,15 +367,23 @@ void main() {
       await tester.pumpWidget(_app(state));
       await tester.tap(find.text('Pasaporte'));
       await tester.pumpAndSettle();
-      // El primer sello ya sube de nivel.
+      // El primer cromo ya sube de nivel.
       // El nivel es de la ciudad y se mide con la parte de sus paradas.
       final cordoba = state.collection().cityOf('cordoba')!;
       final toCaminante = cordoba.steps[2] - 1;
       expect(find.text('PASEANTE'), findsOneWidget);
       expect(find.text('CÓRDOBA · NIVEL 2 DE 6'), findsOneWidget);
       expect(find.text('Te faltan $toCaminante paradas para Caminante.'), findsOneWidget);
-      expect(find.text('CÓRDOBA'), findsOneWidget);
-      // Un sello de ruta por ruta, también las no empezadas.
+      // El álbum de la ciudad: portada y lo que lleva.
+      final album = state.albumOf(cordoba);
+      expect(find.text('CÓRDOBA'), findsWidgets);
+      expect(find.text('Abrir el álbum'), findsOneWidget);
+      expect(find.text('1 de ${album.total} cromos'), findsWidgets);
+      expect(find.text('0 en color · 1 a lápiz'), findsOneWidget);
+      // La pegatina de Paseante llega con el primer cromo.
+      expect(find.text('1 de ${album.stickers.length} pegatinas'), findsOneWidget);
+      // Una página por ruta en el índice, también las no empezadas.
+      expect(find.text('PÁGINAS DEL ÁLBUM'), findsOneWidget);
       for (final r in state.playableRoutes) {
         expect(find.text(r.entry.title), findsOneWidget, reason: r.entry.title);
       }
@@ -391,30 +399,49 @@ void main() {
         ),
         findsOneWidget,
       );
-      // Las seis temáticas, sin ninguna conseguida aún.
-      for (final t in state.catalog.topics) {
-        expect(find.text(t.name), findsOneWidget, reason: t.name);
-      }
-      expect(find.text('Conseguida'), findsNothing);
+      expect(find.textContaining('Sin sobres ni repetidos'), findsOneWidget);
     });
 
-    testWidgets('una ruta completa da su sello de ruta y su temática', (tester) async {
+    testWidgets('una ruta completa estampa su sello en su página y da su pegatina', (tester) async {
       _phone(tester, height: 9000);
       final state = await _state();
       final route = state.playableRoutes.first;
-      for (final stop in route.content.mainStops) {
+      final stops = route.content.mainStops;
+      for (final stop in stops) {
         await state.storage.addStamp(stop.id, _t0);
       }
+      // La primera, escuchada allí.
+      await state.storage.addCromo(stops.first.id, _t0);
       await state.refresh();
       await tester.pumpWidget(_app(state));
       await tester.tap(find.text('Pasaporte'));
       await tester.pumpAndSettle();
       expect(find.text('completa'), findsOneWidget);
-      expect(find.text('Conseguida'), findsOneWidget);
       expect(find.text('1/${state.playableRoutes.length} RUTAS'), findsOneWidget);
       await tester.tap(find.text(route.entry.title));
       await tester.pumpAndSettle();
-      expect(find.text('Sello de ruta conseguido el 6 de diciembre de 2026.'), findsOneWidget);
+      // El álbum se abre por la página de la ruta.
+      expect(find.text('ÁLBUM DE CÓRDOBA'), findsWidgets);
+      expect(find.text('Estampado el 6 de diciembre de 2026.'), findsOneWidget);
+      final slots = route.content.stops.length;
+      expect(find.text('$slots cromos · 1 en color · ${stops.length - 1} a lápiz'), findsOneWidget);
+      await tester.tap(find.text('1. ${stops.first.title}'));
+      await tester.pumpAndSettle();
+      expect(find.text('En color: lo escuchaste allí el 6 de diciembre de 2026.'), findsOneWidget);
+      Navigator.of(tester.element(find.text('Ver la ruta'))).pop();
+      await tester.pumpAndSettle();
+      // Al final del álbum, las pegatinas: la de su temática, conseguida.
+      for (var i = 0; i < 30 && find.text('PEGATINAS').evaluate().isEmpty; i++) {
+        await tester.tap(find.byTooltip('Página siguiente'));
+        await tester.pumpAndSettle();
+      }
+      expect(find.text('PEGATINAS'), findsOneWidget);
+      await tester.tap(find.text(route.entry.topic.name).last);
+      await tester.pumpAndSettle();
+      expect(
+        find.text('Ya la tienes. Completa una ruta de ${route.entry.topic.name}.'),
+        findsOneWidget,
+      );
     });
 
     testWidgets('el nivel explica cómo se sube, con lo que pide hoy en la ciudad', (tester) async {
@@ -440,7 +467,9 @@ void main() {
       expect(find.textContaining('Lo conseguido no se pierde nunca.'), findsOneWidget);
     });
 
-    testWidgets('tocar un sello enseña lugar, ruta, ciudad y fecha', (tester) async {
+    testWidgets('un cromo escuchado desde otro sitio está a lápiz y dice cómo colorearlo', (
+      tester,
+    ) async {
       _phone(tester, height: 9000);
       final state = await _state();
       final first = state.playableRoutes.first;
@@ -450,13 +479,25 @@ void main() {
       await tester.pumpWidget(_app(state));
       await tester.tap(find.text('Pasaporte'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text(first.entry.title));
+      await tester.tap(find.text('Abrir el álbum'));
       await tester.pumpAndSettle();
+      expect(find.text('ESTE ÁLBUM ES DE'), findsOneWidget, reason: 'portada');
+      await tester.tap(find.byTooltip('Página siguiente'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('1. ${stop.title}'));
+      await tester.pumpAndSettle();
+      expect(
+        find.text(
+          'A lápiz: lo escuchaste el 6 de diciembre de 2026, pero no desde la parada. '
+          'Escúchalo allí y se pondrá en color.',
+        ),
+        findsOneWidget,
+      );
+      expect(
+        find.text('Aún sin ilustración: de momento lleva el dibujo de su sello.'),
+        findsOneWidget,
+      );
       expect(find.text('Ver la ruta'), findsOneWidget);
-      await tester.tap(find.text(stop.title).last);
-      await tester.pumpAndSettle();
-      expect(find.text('Conseguido el 6 de diciembre de 2026.'), findsOneWidget);
-      expect(find.text('${first.entry.title} · Córdoba'), findsOneWidget);
     });
 
     testWidgets('la rueda abre los ajustes que salieron de Mis rutas', (tester) async {

@@ -1,0 +1,6 @@
+{
+  "about": "Ilustraciones de los cromos y pegatinas del álbum de Córdoba. Se hacen con Google Flow a partir de docs/content/album-guide.md y solo cuentan lo que dice el guion de cada parada: no son imágenes históricas. Cada cromo: la parada (id de la ruta/parada) y el archivo de esta carpeta. Mientras una parada no tiene el suyo, la app dibuja el cromo con el motivo de su sello.",
+  "made": "Google Flow",
+  "cromos": [],
+  "stickers": []
+}

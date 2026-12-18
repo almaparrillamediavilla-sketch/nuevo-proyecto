@@ -321,6 +321,89 @@ void main() {
     });
   });
 
+  group('cromos del álbum: en color solo si se escucha allí', () {
+    const torreId = 'pilot-r1/01-torre-de-la-malmuerta';
+    const torre = GeoPoint(37.8890, -4.7740);
+
+    Future<void> walk(GeoPoint p, List<(double, int)> steps, {int from = 0, double acc = 5}) async {
+      for (final (meters, seconds) in steps) {
+        now = t0.add(Duration(seconds: from + seconds));
+        location.controller.add(at(p.offset(meters, 200), accuracy: acc));
+        await settle();
+      }
+    }
+
+    test('el GPS detecta la llegada: sello y cromo en color, sin la posición', () async {
+      final c = make(places: StopPlaces({torreId: torre}), autoStart: true);
+      await c.start();
+      await settle();
+      await walk(torre, [(400, 0), (140, 60), (45, 100), (40, 102)]);
+      expect(storage.stamps.keys, contains(torreId));
+      expect(storage.cromos.keys, [torreId]);
+      expect(storage.cromos[torreId], now, reason: 'solo la parada y la fecha');
+      expect(storage.points, isEmpty);
+      c.dispose();
+    });
+
+    test('«Ya estoy aquí» lejos de la parada: sello, pero el cromo queda a lápiz', () async {
+      final c = make(places: StopPlaces({torreId: torre}), autoStart: true);
+      await c.start();
+      await settle();
+      await walk(torre, [(900, 0), (900, 10)]); // en casa
+      await c.iAmHere();
+      await walk(torre, [(900, 20)]);
+      await settle();
+      expect(storage.stamps.keys, contains(torreId));
+      expect(storage.cromos, isEmpty);
+      c.dispose();
+    });
+
+    test('sin ubicación no hay cromo en color', () async {
+      location.access = LocationAccess.deniedForever;
+      final c = make(places: StopPlaces({torreId: torre}));
+      await c.start();
+      await settle();
+      await c.iAmHere();
+      await settle();
+      expect(storage.stamps.keys, contains(torreId));
+      expect(storage.cromos, isEmpty);
+      c.dispose();
+    });
+
+    test(
+      'pista manual con «Ya estoy aquí» estando allí: en color; con mala precisión, no',
+      () async {
+        final game = loadRealRoute('mision-malmuerta');
+        final first = game.stops.first, second = game.stops[1];
+        final c = make(
+          content: game,
+          places: StopPlaces({first.id: torre, second.id: torre.offset(60, 90)}),
+          autoStart: true,
+        );
+        await c.start();
+        await settle();
+        await walk(torre, [(10, 0)]);
+        await c.iAmHere();
+        await walk(torre, [(12, 5)]);
+        expect(c.onSite, contains(first.id));
+        // La segunda: se pulsa «Ya estoy aquí», pero el GPS solo da lecturas
+        // de 120 m de error: no se sabe si se está allí.
+        for (var i = 0; i < 20 && c.targetIndex == 0; i++) {
+          await settle();
+        }
+        await c.iAmHere();
+        await walk(torre.offset(60, 90), [(5, 40)], acc: 120);
+        for (var i = 0; i < 40 && c.targetIndex < 2; i++) {
+          await settle();
+        }
+        expect(storage.cromos.keys, contains(first.id));
+        expect(storage.cromos.keys, isNot(contains(second.id)));
+        expect(storage.stamps.keys, containsAll([first.id, second.id]));
+        c.dispose();
+      },
+    );
+  });
+
   group('paradas que empiezan solas al llegar (ajuste por defecto de la app)', () {
     const torreId = 'pilot-r1/01-torre-de-la-malmuerta';
     const torre = GeoPoint(37.8890, -4.7740);

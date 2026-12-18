@@ -19,6 +19,7 @@ Future<void> main() async {
     recordings: content.loadRecordings,
     photos: content.loadPhotos,
     places: content.loadPlaces,
+    albumArt: content.loadAlbumArt,
   );
   runApp(RutaApp(state: state));
 }

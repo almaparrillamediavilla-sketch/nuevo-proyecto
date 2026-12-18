@@ -1,16 +1,15 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/album.dart';
 import '../../core/app_state.dart';
 import '../../core/collection.dart';
-import '../../core/content/models.dart';
 import '../../core/ui/controls.dart';
 import '../../core/ui/motion.dart';
-import '../../core/ui/pop.dart';
 import '../../core/ui/route_seal.dart';
-import '../../core/ui/stamp.dart';
 import '../../core/ui/theme.dart';
 import '../explore/explore_page.dart';
 import '../settings/settings_page.dart';
+import 'album_view.dart';
 
 const _months = [
   'enero',
@@ -35,9 +34,10 @@ String _missing(int n, String one, String many) =>
     n == 1 ? 'Te falta 1 $one' : 'Te faltan $n $many';
 
 /// Pasaporte: una colección que se llena paseando. Arriba, el nivel en la
-/// ciudad elegida; debajo, lo que está más cerca de completarse, una página
-/// por ciudad con sus sellos de ruta (en hueco los que faltan) y las
-/// temáticas. Todo sale de los sellos de parada guardados en el móvil
+/// ciudad elegida; debajo, lo que está más cerca de completarse y, por
+/// ciudad, su álbum de cromos (una página por ruta, un cromo por parada y su
+/// sello de ruta) con el índice de sus páginas. Todo sale de las paradas
+/// escuchadas y de los cromos en color guardados en el móvil
 /// (docs/product/gamification.md).
 class PassportPage extends StatelessWidget {
   const PassportPage({super.key});
@@ -57,6 +57,8 @@ class PassportPage extends StatelessWidget {
         return b.stamps.compareTo(a.stamps);
       });
     final top = pages.firstOrNull;
+    final albums = {for (final city in pages) city.city.id: state.albumOf(city)};
+    int sum(int Function(CityAlbum a) f) => albums.values.fold(0, (n, a) => n + f(a));
     return SafeArea(
       bottom: false,
       child: ListView(
@@ -78,9 +80,10 @@ class PassportPage extends StatelessWidget {
           if (top != null) ...[_LevelCard(city: top), const SizedBox(height: 10)],
           _Stats(
             stats: [
-              ('${c.stamps}', 'de ${c.total} sellos de parada'),
+              ('${sum((a) => a.pasted)}', 'de ${sum((a) => a.total)} cromos'),
+              ('${sum((a) => a.colored)}', 'en color'),
               ('${c.completeRoutes}', 'de ${c.seals.length} sellos de ruta'),
-              ('${c.earnedTopics}', 'de ${c.topics.length} temáticas'),
+              ('${sum((a) => a.earnedStickers)}', 'de ${sum((a) => a.stickers.length)} pegatinas'),
               if (c.cities.length > 1) ('${c.visitedCities}', 'de ${c.cities.length} ciudades'),
             ],
           ),
@@ -94,7 +97,14 @@ class PassportPage extends StatelessWidget {
           for (final city in pages) ...[
             const SizedBox(height: 28),
             _CityHeader(city: city, showLevel: city != top),
-            const SizedBox(height: 12),
+            const SizedBox(height: 14),
+            _AlbumCard(album: albums[city.city.id]!),
+            const SizedBox(height: 18),
+            Text(
+              'PÁGINAS DEL ÁLBUM',
+              style: monoLabel(color: context.inkSoft, weight: FontWeight.w700),
+            ),
+            const SizedBox(height: 8),
             GridView.count(
               crossAxisCount: 3,
               shrinkWrap: true,
@@ -105,29 +115,11 @@ class PassportPage extends StatelessWidget {
               children: [for (final s in city.seals) _SealTile(seal: s)],
             ),
           ],
-          if (c.topics.isNotEmpty) ...[
-            const SizedBox(height: 28),
-            Semantics(header: true, child: Text('TEMÁTICAS', style: posterStyle(32))),
-            const SizedBox(height: 2),
-            Text(
-              'Una ruta completa de cada una. Tú eliges por dónde empezar.',
-              style: TextStyle(fontSize: 14, color: context.inkSoft),
-            ),
-            const SizedBox(height: 12),
-            GridView.count(
-              crossAxisCount: 3,
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              mainAxisSpacing: 14,
-              crossAxisSpacing: 10,
-              childAspectRatio: 0.74,
-              children: [for (final t in c.topics) _TopicTile(badge: t)],
-            ),
-          ],
           const SizedBox(height: 24),
           Text(
-            'Los sellos se guardan solo en este móvil. Sin rankings ni rachas: '
-            'nada se pierde por no salir un día.',
+            'El álbum se guarda solo en este móvil. Sin sobres ni repetidos: '
+            'cada cromo sale de escuchar su parada. Sin rankings ni rachas: nada '
+            'se pierde por no salir un día.',
             textAlign: TextAlign.center,
             style: TextStyle(fontSize: 13, color: context.inkSoft),
           ),
@@ -284,10 +276,10 @@ void _showLevels(BuildContext context, CityCollection c) {
           Text('Cómo se sube de nivel', style: Theme.of(sheet).textTheme.headlineSmall),
           const SizedBox(height: 6),
           Text(
-            'Cada parada que escuchas entera es un sello. Cada ciudad tiene sus '
-            'seis niveles, que se miden con la parte de sus paradas que has '
-            'escuchado: cuando llegan rutas nuevas, lo que pide cada nivel se '
-            'ajusta solo. Lo conseguido no se pierde nunca.',
+            'Cada parada que escuchas entera es un cromo para tu álbum. Cada '
+            'ciudad tiene sus seis niveles, que se miden con la parte de sus '
+            'paradas que has escuchado: cuando llegan rutas nuevas, lo que pide '
+            'cada nivel se ajusta solo. Lo conseguido no se pierde nunca.',
             style: TextStyle(fontSize: 15, color: sheet.inkSoft),
           ),
           const SizedBox(height: 14),
@@ -321,14 +313,23 @@ void _showLevels(BuildContext context, CityCollection c) {
             ),
           const SizedBox(height: 14),
           const Text(
+            'Cromos: en color si escuchas la parada allí (el móvil detecta que '
+            'has llegado; solo se guarda la fecha, nunca dónde estabas). Si la '
+            'escuchas desde otro sitio, a lápiz, y se pone en color cuando la '
+            'escuches allí.',
+            style: TextStyle(fontSize: 15),
+          ),
+          const SizedBox(height: 6),
+          const Text(
             'Sello de ruta: al escuchar todas las paradas de una ruta. Las '
-            'opcionales dan su sello, pero no hacen falta para el de la ruta ni '
+            'opcionales dan su cromo, pero no hacen falta para el sello ni '
             'cuentan para el nivel.',
             style: TextStyle(fontSize: 15),
           ),
           const SizedBox(height: 6),
           const Text(
-            'Temáticas: con una ruta completa de cada una, en cualquier ciudad.',
+            'Pegatinas: una por temática, al completar una de sus rutas, y una '
+            'por nivel.',
             style: TextStyle(fontSize: 15),
           ),
           const SizedBox(height: 6),
@@ -468,7 +469,7 @@ class _Closest extends StatelessWidget {
   }
 }
 
-/// Antes del primer sello.
+/// Antes del primer cromo.
 class _FirstStamp extends StatelessWidget {
   const _FirstStamp();
 
@@ -482,15 +483,15 @@ class _FirstStamp extends StatelessWidget {
         border: Border.all(color: context.ink, width: 1.5),
       ),
       child: Text(
-        'Tu primer sello llega al escuchar una parada entera de cualquier ruta. '
-        'Con él subes a ${passportLevels[1].name}.',
+        'Tu primer cromo llega al escuchar una parada entera de cualquier ruta; '
+        'si la escuchas allí, en color. Con él subes a ${passportLevels[1].name}.',
         style: const TextStyle(fontSize: 15),
       ),
     );
   }
 }
 
-/// Nombre de la ciudad, sus sellos de ruta y sus sellos de parada; con
+/// Nombre de la ciudad, sus sellos de ruta y sus cromos; con
 /// [showLevel], también su nivel (el de la ciudad de arriba ya se ve).
 class _CityHeader extends StatelessWidget {
   const _CityHeader({required this.city, this.showLevel = false});
@@ -527,7 +528,7 @@ class _CityHeader extends StatelessWidget {
         PopProgress(value: city.complete, total: city.seals.length),
         const SizedBox(height: 6),
         Text(
-          '${city.stamps} de ${city.total} sellos de parada',
+          '${city.stamps} de ${city.total} cromos',
           style: TextStyle(fontSize: 13, color: context.inkSoft),
         ),
         if (showLevel) ...[
@@ -548,7 +549,8 @@ class _CityHeader extends StatelessWidget {
   }
 }
 
-/// Una casilla de la colección: el sello de una ruta, conseguido o en hueco.
+/// Una página del índice del álbum: el sello de una ruta, conseguido o en
+/// hueco. Abre el álbum por esa página.
 class _SealTile extends StatelessWidget {
   const _SealTile({required this.seal});
 
@@ -579,7 +581,7 @@ class _SealTile extends StatelessWidget {
         ),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
-          onTap: () => _showRoute(context, seal),
+          onTap: () => openAlbum(context, seal.city?.id ?? '', routeId: seal.entry.id),
           child: Padding(
             padding: const EdgeInsets.fromLTRB(8, 10, 8, 10),
             child: Column(
@@ -611,304 +613,56 @@ class _SealTile extends StatelessWidget {
   }
 }
 
-/// Una ruta del pasaporte: su sello de ruta y los de sus paradas.
-void _showRoute(BuildContext context, RouteSeal seal) {
-  final state = AppScope.of(context);
-  final city = seal.city?.name ?? '';
-  final stops = seal.content.stops;
-  final p = seal.progress;
-  final done = seal.completedAt;
-  showModalBottomSheet<void>(
-    context: context,
-    isScrollControlled: true,
-    useSafeArea: true,
-    builder: (sheet) => SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Center(
-            child: SizedBox.square(
-              dimension: 150,
-              child: seal.complete
-                  ? StampIn(
-                      ink: stampInk(seal.entry.topic.color),
-                      delay: const Duration(milliseconds: 120),
-                      child: RouteSealArt(
-                        topic: seal.entry.topic,
-                        heard: p.heard,
-                        total: p.total,
-                        complete: true,
-                      ),
-                    )
-                  : RouteSealArt(topic: seal.entry.topic, heard: p.heard, total: p.total),
-            ),
-          ),
-          const SizedBox(height: 12),
-          Text(seal.entry.title, style: Theme.of(sheet).textTheme.headlineSmall),
-          const SizedBox(height: 4),
-          Text(
-            [seal.entry.topic.name, if (city.isNotEmpty) city].join(' · '),
-            style: TextStyle(fontSize: 15, color: sheet.inkSoft),
-          ),
-          const SizedBox(height: 10),
-          Text(
-            done != null
-                ? 'Sello de ruta conseguido el ${longDate(done)}.'
-                : p.heard == 0
-                ? 'Escucha sus ${p.total} paradas para conseguir el sello de la ruta.'
-                : '${_missing(seal.missing, 'parada', 'paradas')} para el sello de la ruta.',
-            style: const TextStyle(fontSize: 16),
-          ),
-          const SizedBox(height: 18),
-          Text(
-            'SELLOS DE PARADA · ${seal.stopStamps}/${stops.length}',
-            style: monoLabel(color: sheet.inkSoft, weight: FontWeight.w700),
-          ),
-          const SizedBox(height: 10),
-          GridView.count(
-            crossAxisCount: 3,
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            mainAxisSpacing: 10,
-            crossAxisSpacing: 10,
-            childAspectRatio: 0.78,
-            children: [
-              for (final (i, s) in stops.indexed)
-                _Stamp(
-                  design: StampDesign.of(
-                    routeKey: seal.content.key,
-                    topic: seal.entry.topic,
-                    stop: s,
-                    index: i,
-                  ),
-                  city: city,
-                  number: s.number,
-                  title: s.title,
-                  date: state.stamps[s.id],
-                  onTap: () => _showStamp(sheet, seal, s, i, city),
-                ),
-            ],
-          ),
-          const SizedBox(height: 18),
-          OutlinedButton.icon(
-            onPressed: () {
-              Navigator.pop(sheet);
-              openRoute(context, seal.entry);
-            },
-            icon: const Icon(Icons.arrow_forward),
-            label: const Text('Ver la ruta'),
-          ),
-        ],
-      ),
-    ),
-  );
-}
+/// La portada del álbum de una ciudad y lo que lleva; al tocarla, se abre.
+class _AlbumCard extends StatelessWidget {
+  const _AlbumCard({required this.album});
 
-/// Una temática: su ilustración en color si ya tiene una ruta completa; si
-/// no, apagada.
-class _TopicTile extends StatelessWidget {
-  const _TopicTile({required this.badge});
-
-  final TopicBadge badge;
-
-  static const _grey = ColorFilter.matrix([
-    0.2126, 0.7152, 0.0722, 0, 0, //
-    0.2126, 0.7152, 0.0722, 0, 0, //
-    0.2126, 0.7152, 0.0722, 0, 0, //
-    0, 0, 0, 1, 0, //
-  ]);
+  final CityAlbum album;
 
   @override
   Widget build(BuildContext context) {
-    final n = badge.seals.length;
-    final status = badge.earned
-        ? 'Conseguida'
-        : n == 1
-        ? 'Completa su ruta'
-        : 'Completa una de sus $n rutas';
-    final art = ClipOval(child: TopicArt(topic: badge.topic, clip: false));
-    return Semantics(
-      label: 'Temática ${badge.topic.name}: $status',
-      excludeSemantics: true,
-      child: Column(
-        children: [
-          Expanded(
-            child: AspectRatio(
-              aspectRatio: 1,
-              child: Container(
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  border: Border.all(
-                    color: badge.earned
-                        ? context.ink
-                        : Theme.of(context).colorScheme.outlineVariant,
-                    width: badge.earned ? 2 : 1.5,
-                  ),
-                ),
-                padding: const EdgeInsets.all(3),
-                child: badge.earned
-                    ? art
-                    : Opacity(
-                        opacity: 0.4,
-                        child: ColorFiltered(colorFilter: _grey, child: art),
-                      ),
-              ),
-            ),
-          ),
-          const SizedBox(height: 6),
-          Text(
-            badge.topic.name,
-            maxLines: 2,
-            textAlign: TextAlign.center,
-            overflow: TextOverflow.ellipsis,
-            style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, height: 1.15),
-          ),
-          Text(
-            status,
-            maxLines: 2,
-            textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 11.5, color: context.inkSoft, height: 1.15),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-/// Detalle de un sello: lugar, ruta, ciudad y, si se consiguió, cuándo.
-void _showStamp(BuildContext context, RouteSeal seal, StopContent stop, int index, String city) {
-  final date = AppScope.of(context).stamps[stop.id];
-  final design = StampDesign.of(
-    routeKey: seal.content.key,
-    topic: seal.entry.topic,
-    stop: stop,
-    index: index,
-  );
-  showModalBottomSheet<void>(
-    context: context,
-    isScrollControlled: true,
-    builder: (sheet) => SafeArea(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Center(
-              child: SizedBox(
-                width: 200,
-                height: 200,
-                child: Container(
-                  padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                    color: date != null ? Colors.white : sheet.card,
-                    borderRadius: BorderRadius.circular(24),
-                    border: Border.all(color: sheet.ink, width: 1.5),
-                  ),
-                  child: StampIn(
-                    play: date != null,
-                    ink: design.ink,
-                    delay: const Duration(milliseconds: 120),
-                    child: StampArt(
-                      design: design,
-                      number: stop.number,
-                      footer: _footer(city, date),
-                      got: date != null,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-            const SizedBox(height: 18),
-            Text(stop.title, style: Theme.of(sheet).textTheme.headlineSmall),
-            const SizedBox(height: 6),
-            Text(
-              '${seal.entry.title} · $city',
-              style: TextStyle(fontSize: 15, color: sheet.inkSoft),
-            ),
-            const SizedBox(height: 10),
-            Text(
-              date == null
-                  ? 'Aún sin conseguir: escucha esta parada entera durante la ruta.'
-                  : 'Conseguido el ${longDate(date)}.',
-              style: const TextStyle(fontSize: 16),
-            ),
-          ],
-        ),
-      ),
-    ),
-  );
-}
-
-String _footer(String city, DateTime? d) => d == null
-    ? city.toUpperCase()
-    : '${city.toUpperCase()} · ${d.day} ${_months[d.month - 1].substring(0, 3).toUpperCase()} ${d.year}';
-
-class _Stamp extends StatelessWidget {
-  const _Stamp({
-    required this.design,
-    required this.city,
-    required this.number,
-    required this.title,
-    this.date,
-    required this.onTap,
-  });
-
-  final VoidCallback onTap;
-  final StampDesign design;
-  final String city;
-  final int number;
-  final String title;
-  final DateTime? date;
-
-  @override
-  Widget build(BuildContext context) {
-    final got = date != null;
-    final scheme = Theme.of(context).colorScheme;
-    final footer = _footer(city, date);
+    final id = album.city.city.id;
     return Semantics(
       button: true,
-      label: got
-          ? 'Sello de $title, conseguido el ${longDate(date!)}'
-          : 'Sello de $title, sin conseguir',
+      label:
+          'Abrir el álbum de ${album.city.city.name}: ${album.pasted} de ${album.total} '
+          'cromos, ${album.colored} en color',
       excludeSemantics: true,
-      child: Material(
-        color: got ? Colors.white : scheme.surface,
-        borderRadius: BorderRadius.circular(18),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: Container(
-            padding: const EdgeInsets.all(8),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(18),
-              border: Border.all(color: scheme.outline),
-            ),
-            child: Column(
-              children: [
-                Expanded(
-                  child: Center(
-                    child: StampArt(design: design, number: number, footer: footer, got: got),
+      child: GestureDetector(
+        onTap: () => openAlbum(context, id),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            SizedBox(width: 128, child: AlbumCover(album: album, compact: true)),
+            const SizedBox(width: 16),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('ÁLBUM DE CROMOS', style: monoLabel(weight: FontWeight.w700)),
+                  const SizedBox(height: 4),
+                  Text(
+                    '${album.pasted} de ${album.total} cromos',
+                    style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
                   ),
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  title,
-                  maxLines: 2,
-                  textAlign: TextAlign.center,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
-                    // El sello conseguido va en papel blanco también en oscuro.
-                    color: got ? AppColors.tinta : scheme.onSurfaceVariant,
+                  Text(
+                    '${album.colored} en color · ${album.sketched} a lápiz',
+                    style: TextStyle(fontSize: 14, color: context.inkSoft),
                   ),
-                ),
-              ],
+                  Text(
+                    '${album.earnedStickers} de ${album.stickers.length} pegatinas',
+                    style: TextStyle(fontSize: 14, color: context.inkSoft),
+                  ),
+                  const SizedBox(height: 10),
+                  FilledButton.icon(
+                    onPressed: () => openAlbum(context, id),
+                    icon: const Icon(Icons.menu_book, size: 20),
+                    label: const Text('Abrir el álbum'),
+                  ),
+                ],
+              ),
             ),
-          ),
+          ],
         ),
       ),
     );

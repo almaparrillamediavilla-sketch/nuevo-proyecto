@@ -98,6 +98,7 @@ class TourController extends ChangeNotifier {
   Timer? _ticker;
   final Set<String> _pendingArrivals = {};
   final Set<String> _done = {};
+  final Set<String> _onSite = {};
   final _notices = StreamController<String>.broadcast();
 
   List<Segment> _content = const [];
@@ -139,6 +140,15 @@ class TourController extends ChangeNotifier {
 
   /// Paradas escuchadas en este recorrido.
   Set<String> get completed => Set.unmodifiable(_done);
+
+  /// Paradas en las que el GPS ha visto el móvil allí en este recorrido: al
+  /// escucharlas enteras, su cromo del álbum queda en color. Con «Ya estoy
+  /// aquí» sin estar allí, queda en boceto. Solo se apunta la parada, nunca
+  /// la posición.
+  Set<String> get onSite => Set.unmodifiable(_onSite);
+
+  /// Precisión mínima de una lectura para contar que se está en la parada.
+  static const onSiteAccuracy = 50.0;
 
   /// Paradas de la ruta que se van a hacer: sin la opcional si se descarta.
   int get plannedStops => route.mainStops.length;
@@ -451,6 +461,7 @@ class TourController extends ChangeNotifier {
         final id = targetStop.id;
         _done.add(id);
         unawaited(storage.addStamp(id, _clock()));
+        if (_onSite.contains(id)) unawaited(storage.addCromo(id, _clock()));
         if (_engineHas(id)) _engine!.complete(id, _clock());
         _afterStop();
       case TourPhase.closing:
@@ -577,7 +588,19 @@ class TourController extends ChangeNotifier {
     _last = reading;
     final engine = _engine;
     if (engine != null) _handle(engine.process(reading.fix));
+    _checkOnSite(reading.fix);
     _notify();
+  }
+
+  /// Con «Ya estoy aquí» el motor no avisa de la llegada; si de verdad se
+  /// está allí, una lectura buena dentro del radio también cuenta.
+  void _checkOnSite(LocationFix fix) {
+    if (_phase != TourPhase.atStop && _phase != TourPhase.arrived) return;
+    final id = targetStop.id;
+    final p = _pointFor(id);
+    if (p == null || fix.accuracy > onSiteAccuracy) return;
+    final radius = places.near.contains(id) ? nearArrival : approxArrival;
+    if (fix.position.distanceTo(p) <= radius) _onSite.add(id);
   }
 
   void _handle(List<TriggerEvent> events) {
@@ -599,6 +622,7 @@ class TourController extends ChangeNotifier {
   }
 
   void _onDetected(String stopId, {required bool needsConfirmation}) {
+    _onSite.add(stopId);
     if (_phase == TourPhase.walking && stopId == targetStop.id) {
       _arrive(needsConfirmation: needsConfirmation);
     } else if (!_done.contains(stopId)) {

@@ -3,7 +3,9 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:trigger_engine/trigger_engine.dart' show GeoPoint;
 
+import 'album.dart';
 import 'collection.dart';
+import 'content/album_art.dart';
 import 'content/catalog.dart';
 import 'content/models.dart';
 import 'content/photos.dart';
@@ -92,6 +94,12 @@ class AppState extends ChangeNotifier {
   Object? loadError;
   Map<String, DateTime> stamps = {};
 
+  /// Cromos en color: paradas escuchadas estando allí, con su fecha.
+  Map<String, DateTime> cromos = {};
+
+  /// Ilustraciones de los cromos que ya están hechas.
+  AlbumArt albumArt = AlbumArt.empty;
+
   /// Dónde está cada parada, para las rutas a medida.
   StopPlaces places = StopPlaces.empty;
 
@@ -159,6 +167,9 @@ class AppState extends ChangeNotifier {
     stamps: stamps ?? this.stamps,
     held: levels,
   );
+
+  /// El álbum de una ciudad: una página por ruta, un cromo por parada.
+  CityAlbum albumOf(CityCollection city) => CityAlbum.of(city, cromos: cromos, art: albumArt);
 
   /// Guarda el nivel de cada ciudad si ha subido. La primera vez, quien venía
   /// de la versión 0.14 conserva el nivel que tenía con los números de antes.
@@ -249,12 +260,19 @@ class AppState extends ChangeNotifier {
     Future<Recordings> Function(RouteContent route)? recordings,
     Future<PhotoIndex> Function()? photos,
     Future<StopPlaces> Function(Catalog catalog)? places,
+    Future<AlbumArt> Function(Catalog catalog)? albumArt,
   }) async {
     try {
       this.catalog = await catalog();
       _facts.clear();
       if (photos != null) this.photos = await photos();
       if (places != null) this.places = await places(this.catalog);
+      if (albumArt != null) {
+        this.albumArt = await albumArt(this.catalog).catchError((Object e) {
+          debugPrint('No se pudieron leer las ilustraciones del álbum: $e');
+          return AlbumArt.empty;
+        });
+      }
       for (final entry in this.catalog.playable) {
         try {
           final content = await route(entry);
@@ -289,6 +307,7 @@ class AppState extends ChangeNotifier {
 
   Future<void> refresh() async {
     stamps = _migrate(await storage.loadStamps());
+    cromos = await storage.loadCromos();
     bookmarks = List.of(await storage.loadBookmarks());
     autoStart = await storage.loadAutoStart() ?? true;
     welcomeSeen = await storage.loadWelcomeSeen();

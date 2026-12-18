@@ -2,8 +2,10 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/album.dart';
 import '../../core/app_state.dart';
 import '../../core/collection.dart';
+import '../../core/content/models.dart';
 import '../../core/services/feedback.dart';
 import '../../core/services/narrator.dart';
 import '../../core/services/recorded_narrator.dart';
@@ -158,6 +160,27 @@ class _TourPageState extends State<TourPage> with WidgetsBindingObserver {
     return PassportGain.between(before, state.collection(stamps));
   }
 
+  /// El cromo de una parada en el álbum, con lo de este recorrido: en color
+  /// si el GPS la vio allí, aunque aún no se haya leído lo guardado.
+  AlbumSlot? _cromoOf(TourController c, StopContent stop) {
+    final state = AppScope.of(context);
+    for (final city in state.collection().cities) {
+      for (final slot in state.albumOf(city).slots) {
+        if (slot.stop.id != stop.id) continue;
+        final there = c.onSite.contains(stop.id) || state.cromos.containsKey(stop.id);
+        return AlbumSlot(
+          number: slot.number,
+          stop: slot.stop,
+          seal: slot.seal,
+          state: there ? CromoState.color : CromoState.sketch,
+          at: slot.at,
+          art: slot.art,
+        );
+      }
+    }
+    return null;
+  }
+
   Widget _body(TourController c) => switch (c.phase) {
     TourPhase.intro ||
     TourPhase.atStop ||
@@ -167,8 +190,7 @@ class _TourPageState extends State<TourPage> with WidgetsBindingObserver {
     TourPhase.askOptional => OptionalView(controller: c),
     TourPhase.finished => FinishedView(
       controller: c,
-      designOf: (stop) => AppScope.of(context).stampDesignOf(stop.id),
-      city: AppScope.of(context).city?.name ?? '',
+      cromoOf: (stop) => _cromoOf(c, stop),
       gain: _gain(c),
     ),
   };

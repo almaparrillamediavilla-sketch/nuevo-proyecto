@@ -4,6 +4,7 @@ import 'dart:isolate';
 import 'package:flutter/services.dart';
 
 import '../maps/city_map.dart';
+import 'album_art.dart';
 import 'catalog.dart';
 import 'models.dart';
 import 'places.dart';
@@ -24,6 +25,7 @@ class ContentRepository {
   static const routesDir = 'assets/content/routes';
   static const audioDir = 'assets/content/audio';
   static const photosDir = 'assets/content/photos';
+  static const albumDir = 'assets/content/album';
 
   Future<Map<String, Object?>> _json(String path) async =>
       jsonDecode(await _bundle.loadString(path)) as Map<String, Object?>;
@@ -74,6 +76,23 @@ class ContentRepository {
     } on Object {
       return PhotoIndex.empty;
     }
+  }
+
+  /// Ilustraciones de los cromos y pegatinas de cada ciudad. Sin archivo, el
+  /// álbum dibuja los cromos con el motivo de cada sello.
+  Future<AlbumArt> loadAlbumArt(Catalog catalog) async {
+    var art = AlbumArt.empty;
+    for (final city in catalog.activeCities) {
+      final String text;
+      try {
+        text = await _bundle.loadString('$albumDir/${city.id}.json');
+      } on Object {
+        continue; // La ciudad aún no tiene ilustraciones.
+      }
+      final json = jsonDecode(text) as Map<String, Object?>;
+      art = art.merge(AlbumArt.parse(json, dir: albumDir, city: city.id));
+    }
+    return art;
   }
 
   /// Guiones de una ruta que se puede recorrer.

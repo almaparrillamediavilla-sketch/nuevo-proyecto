@@ -268,7 +268,7 @@ class _CustomCard extends StatelessWidget {
       context: context,
       builder: (context) => AlertDialog(
         title: Text('¿Borrar «${saved.title}»?'),
-        content: const Text('Los sellos que conseguiste con ella se quedan en el pasaporte.'),
+        content: const Text('Los cromos que conseguiste con ella se quedan en tu álbum.'),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),

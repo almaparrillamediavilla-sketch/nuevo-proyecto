@@ -9,7 +9,7 @@
 2. **Diseñar el contenido para tolerar el error**, no solo el algoritmo.
 3. **La seguridad manda:** nada esencial obliga a mirar ni a tocar la pantalla mientras se camina.
 4. **Mejor tarde que antes de tiempo, y mejor preguntar que equivocarse:** una activación prematura o fuera de orden estropea la experiencia más que un retraso de unos segundos.
-5. **La posición no se guarda (desde la 0.16.0):** el recorrido la usa mientras se camina y «Cerca de ti», en Lugares, la mira una sola vez (`currentPosition`) para ordenar por distancia. Ninguno de los dos la escribe en el móvil.
+5. **La posición no se guarda (desde la 0.16.0):** el recorrido la usa mientras se camina y «Cerca de ti», en Lugares, la mira una sola vez (`currentPosition`) para ordenar por distancia. Ninguno de los dos la escribe en el móvil. Desde la 0.17.0, el recorrido también mira si la parada que suena se está escuchando allí (lectura dentro del radio de llegada con 50 m de error o menos) para dar el cromo en color: guarda el id de la parada y la fecha, no la posición.
 
 ## 2. El contenido como primera línea de tolerancia
 

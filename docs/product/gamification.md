@@ -42,16 +42,24 @@ Lo que tienen en común las tres primeras, que son de adultos: **el sello prueba
 
 | Pieza | Qué es | Por qué |
 |---|---|---|
-| **Sellos de parada** | Uno por parada escuchada entera, con su lugar, su forma y su fecha (ya existían; 68 en Córdoba) | La prueba de haber estado, como en los pasaportes reales |
+| **Cromos** | Uno por parada escuchada entera (68 en Córdoba), pegado en la página de su ruta del álbum. En color si se escuchó allí; a lápiz si se escuchó desde otro sitio, y se pone en color al escucharla en la parada | La prueba de haber estado, como en los pasaportes reales, sin castigar a quien escucha desde casa |
 | **Sellos de ruta** | Uno por ruta completa (todas sus paradas no opcionales), más grande, con el color de la temática; los que faltan se ven en hueco, con el color apagado de su temática y un arco con su avance | Un conjunto con nombre propio que completar; los huecos y el avance aprovechan el progreso dotado y el gradiente de meta |
-| **Colección de temáticas** | Una insignia por temática en cuanto se completa una ruta de ella (seis) | Autonomía y variedad: invita a probar algo distinto sin obligar a hacerlo todo |
+| **Pegatinas** | Una por temática en cuanto se completa una ruta de ella (seis en Córdoba) y una por nivel alcanzado (cinco). No hace falta ir a ningún sitio | Autonomía y variedad: invita a probar algo distinto sin obligar a hacerlo todo |
 | **Niveles** | Seis por ciudad, según la parte de sus paradas no opcionales escuchadas: Oyente (ninguna), Paseante (la primera), Caminante (10 %), Cronista (25 %), Guía (50 %) y Leyenda (todas sus rutas con sello). Lo que pide cada nivel se recalcula cuando la ciudad gana rutas, y el nivel alcanzado se guarda y no baja nunca. Nombres que no cambian con el género | Competencia que se nota pronto (el primer sello ya sube de nivel) y metas lejanas para quien quiera más. Reglas a la vista, sin sorpresas, y sin perder lo conseguido |
 | **«Casi lo tienes»** | Lo más cercano a completarse: el siguiente sello y cuántos faltan para el sello de la ruta | Gradiente de meta |
 | **Celebración al acabar** | Al terminar una ruta, si se completa o se sube de nivel, se estampa en la pantalla final | El momento en que se consigue es cuando más se disfruta |
 
-**Lo que no se hace:** rankings, rachas, cuentas atrás, avisos para volver, premios o descuentos, sellos regalados y perder lo conseguido. Los sellos se guardan solo en el móvil.
+**Lo que no se hace:** rankings, rachas, cuentas atrás, avisos para volver, premios o descuentos, sobres o repetidos, sellos regalados y perder lo conseguido. Todo se guarda solo en el móvil.
 
-**En el código:** las reglas están en [`collection.dart`](../../app/lib/core/collection.dart) y se calculan con los sellos de parada que ya se guardaban, más el nivel más alto de cada ciudad, que se guarda para que no baje; el dibujo del sello de ruta y de los niveles, en [`route_seal.dart`](../../app/lib/core/ui/route_seal.dart). Las pruebas están en `collection_test.dart` y `fase_a_screens_test.dart`.
+### Álbum de cromos
+
+Desde la 0.17.0, el pasaporte de cada ciudad es un álbum que se hojea: la portada, una página por ruta y una de pegatinas al final. Cada página tiene los cromos de sus paradas, numerados en todo el álbum, con hueco para los que faltan, y el sello de la ruta, que se estampa al completarla. Un cromo abierto dice cuándo se consiguió y, si está a lápiz, cómo ponerlo en color.
+
+- **En color o a lápiz.** Un cromo es en color si, mientras sonaba la parada, el GPS la detectó al llegar o dio una lectura dentro de su radio de llegada con un error de 50 m o menos. «Ya estoy aquí» no basta: solo cuenta lo que dice el GPS. Si no, el cromo es a lápiz, y se pone en color cuando se escucha allí. Se guardan el id de la parada y la fecha, nunca la posición ([geolocalización](../architecture/geolocation.md)).
+- **Las ilustraciones** son de Google Flow, con los prompts de la [guía del álbum](../content/album-guide.md). Mientras una parada no tiene la suya, el cromo lleva el dibujo de su sello. Se avisa en cada cromo de que no es una imagen histórica.
+- **El papel, la portada y los huecos** los dibuja la app: el álbum parece un objeto en papel en modo claro y en oscuro.
+
+**En el código:** las reglas están en [`collection.dart`](../../app/lib/core/collection.dart) y el álbum en [`album.dart`](../../app/lib/core/album.dart) (las páginas en [`album_view.dart`](../../app/lib/features/passport/album_view.dart) y los cromos en [`cromo.dart`](../../app/lib/core/ui/cromo.dart)). Se calculan con los sellos de parada que ya se guardaban, los cromos en color y el nivel más alto de cada ciudad, que se guarda para que no baje; el dibujo del sello de ruta y de los niveles, en [`route_seal.dart`](../../app/lib/core/ui/route_seal.dart). Las pruebas están en `collection_test.dart`, `album_test.dart`, `tour_controller_test.dart` y `fase_a_screens_test.dart`.
 
 **Con más ciudades y más rutas:** cada ciudad tiene su página, sus sellos de ruta y sus seis niveles, que no dependen de las demás: empezar una ciudad nueva no exige volver a la primera. Los niveles se miden en porcentaje de las paradas de esa ciudad, así que valen igual para una ciudad con 5 rutas que con 40. Cuando llegan rutas nuevas sube lo que pide cada nivel, pero el nivel ya alcanzado está guardado en el móvil y no baja; a quien era Leyenda se le indica cuántas rutas nuevas le quedan sin sello. Al actualizar desde la 0.14, se conserva el nivel que daban las reglas antiguas. Las temáticas sí se cuentan con rutas de cualquier ciudad.
 
