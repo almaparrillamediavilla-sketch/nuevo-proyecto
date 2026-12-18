@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ruta_app/core/album.dart';
 import 'package:ruta_app/core/collection.dart';
@@ -201,4 +204,117 @@ void main() {
     await storage.addCromo('r/01', t0.add(const Duration(days: 3)));
     expect(await storage.loadCromos(), {'r/01': t0});
   });
+
+  test('acabados: los de album.json, y los de las pegatinas según su clase', () {
+    final a = album({}, art: realAlbumArt, places: placesWithMap);
+    final slots = [for (final p in a.pages) ...p.slots];
+    final special = slots.where((s) => s.finish.special).toList();
+    // Uno de cada tres, más o menos: especiales, pero no raros.
+    expect(special.length, inInclusiveRange(slots.length ~/ 4, slots.length ~/ 2));
+    for (final f in Finish.values.where((f) => f.special)) {
+      expect(special.any((s) => s.finish == f), isTrue, reason: f.name);
+    }
+    expect(
+      slots.firstWhere((s) => s.stop.id == 'pilot-r1/01-torre-de-la-malmuerta').finish,
+      Finish.holo,
+    );
+    expect(
+      slots.firstWhere((s) => s.stop.id == 'mision-malmuerta/02-pista-la-lapida').finish,
+      Finish.gold,
+    );
+    expect(a.stickers.where((s) => s.place != null).map((s) => s.finish).toSet(), {Finish.holo});
+    expect(a.stickers.where((s) => s.topic != null).map((s) => s.finish).toSet(), {Finish.glitter});
+    final levels = a.stickers.where((s) => s.level != null).toList();
+    expect(levels.last.finish, Finish.gold);
+    expect(levels[levels.length - 2].finish, Finish.silver);
+    expect(levels.first.finish, Finish.shine);
+    expect(
+      () => AlbumArt.parse(
+        {
+          'cromos': [
+            {'stop': 'x/y', 'finish': 'diamante'},
+          ],
+        },
+        dir: 'd',
+        city: 'c',
+      ),
+      throwsFormatException,
+    );
+  });
+
+  test('pegatinas: ninguna cuadrada; con dibujo, troqueladas por la silueta', () {
+    final plain = album({}, places: placesWithMap);
+    expect(plain.stickers.map((s) => s.shape), isNot(contains(StickerShape.dieCut)));
+    expect(plain.stickers.map((s) => s.shape).toSet().length, greaterThanOrEqualTo(5));
+    final art = AlbumArt.parse(
+      {
+        'stickers': [
+          {'id': 'level:5', 'file': 'nivel-5.webp'},
+          {'id': 'topic:misterio', 'file': 'tema-misterio.webp', 'shape': 'circulo'},
+          {'id': 'level:1', 'shape': 'corazon'},
+        ],
+      },
+      dir: 'd',
+      city: 'c',
+    );
+    final drawn = album({}, art: art, places: placesWithMap);
+    AlbumSticker of(String id) => drawn.stickers.firstWhere((s) => s.id == id);
+    expect(of('level:5').shape, StickerShape.dieCut);
+    expect(of('level:5').art, 'd/c--nivel-5.webp');
+    // album.json puede elegir otra forma, con dibujo o sin él.
+    expect(of('topic:misterio').shape, StickerShape.circle);
+    expect(of('level:1').shape, StickerShape.heart);
+    for (final bad in [
+      {'id': 'level:1', 'shape': 'cuadrado'},
+      {'id': 'level:1'},
+    ]) {
+      expect(
+        () => AlbumArt.parse(
+          {
+            'stickers': [
+              {'id': 'level:1'},
+              bad,
+            ],
+          },
+          dir: 'd',
+          city: 'c',
+        ),
+        throwsFormatException,
+      );
+    }
+  });
+
+  test('cada cromo y cada pegatina tiene su prompt de Flow', () {
+    final prompts =
+        jsonDecode(File('../tools/album/prompts.json').readAsStringSync()) as Map<String, Object?>;
+    final a = album({}, places: placesWithMap);
+    final stops = [for (final p in a.pages) ...p.slots.map((s) => s.stop.id)];
+    final cromos = {for (final c in prompts['cromos']! as List) (c as Map)['stop']: c['file']};
+    expect(cromos.keys.toSet(), stops.toSet());
+    final stickers = {for (final c in prompts['pegatinas']! as List) (c as Map)['id']};
+    expect(stickers, {for (final s in a.stickers) s.id});
+  });
+
+  test('album.json solo nombra paradas y pegatinas que existen', () {
+    final json = jsonDecode(
+      File('../content/cities/cordoba/album/album.json').readAsStringSync(),
+    ) as Map<String, Object?>;
+    final a = album({}, places: placesWithMap);
+    final stops = {for (final p in a.pages) ...p.slots.map((s) => s.stop.id)};
+    for (final c in json['cromos']! as List) {
+      expect(stops, contains((c as Map)['stop']));
+    }
+    final stickers = {for (final s in a.stickers) s.id};
+    for (final c in json['stickers']! as List) {
+      expect(stickers, contains((c as Map)['id']));
+    }
+  });
 }
+
+/// Las ilustraciones y acabados de verdad de Córdoba, de su `album.json`.
+final realAlbumArt = AlbumArt.parse(
+  jsonDecode(File('../content/cities/cordoba/album/album.json').readAsStringSync())
+      as Map<String, Object?>,
+  dir: 'assets/content/album',
+  city: 'cordoba',
+);

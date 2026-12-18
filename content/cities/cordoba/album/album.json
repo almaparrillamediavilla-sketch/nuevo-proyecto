@@ -1,6 +1,111 @@
 {
-  "about": "Ilustraciones de los cromos y pegatinas del álbum de Córdoba. Se hacen con Google Flow a partir de docs/content/album-guide.md y solo cuentan lo que dice el guion de cada parada: no son imágenes históricas. Cada cromo: la parada (id de la ruta/parada) y el archivo de esta carpeta. Mientras una parada no tiene el suyo, la app dibuja el cromo con el motivo de su sello.",
+  "about": "Ilustraciones y acabados de los cromos y pegatinas del álbum de Córdoba. Las ilustraciones se hacen con Google Flow a partir de docs/content/album-guide.md y solo cuentan lo que dice el guion de cada parada: no son imágenes históricas. Cada cromo: la parada (ruta/parada), el archivo de esta carpeta si ya tiene ilustración y su acabado si no es el brillo de todos (oro, plata, holo o purpurina). Mientras una parada no tiene ilustración, la app dibuja el cromo con el motivo de su sello.",
   "made": "Google Flow",
-  "cromos": [],
+  "cromos": [
+    {
+      "stop": "angel-custodio/03-triunfo-puerta-del-puente",
+      "finish": "holo"
+    },
+    {
+      "stop": "calles-con-leyenda/04-siete-revueltas",
+      "finish": "holo"
+    },
+    {
+      "stop": "corduba-qurtuba/04-puente-romano",
+      "finish": "oro"
+    },
+    {
+      "stop": "cronica-negra/03-la-puerta-del-rio",
+      "finish": "plata"
+    },
+    {
+      "stop": "faroles/01-plaza-de-don-gome",
+      "finish": "plata"
+    },
+    {
+      "stop": "faroles/02-calle-osario",
+      "finish": "holo"
+    },
+    {
+      "stop": "faroles/03-capuchinos-de-noche",
+      "finish": "oro"
+    },
+    {
+      "stop": "guardianes-del-puente/02-el-puente",
+      "finish": "plata"
+    },
+    {
+      "stop": "guardianes-del-puente/04-el-gran-angel",
+      "finish": "oro"
+    },
+    {
+      "stop": "historias-de-amor/02-calleja-de-las-flores",
+      "finish": "purpurina"
+    },
+    {
+      "stop": "historias-de-amor/03-calle-valdes-leal",
+      "finish": "holo"
+    },
+    {
+      "stop": "lo-que-ya-no-esta/04-cercadilla",
+      "finish": "holo"
+    },
+    {
+      "stop": "manos/02-callejas-de-san-eloy",
+      "finish": "plata"
+    },
+    {
+      "stop": "mayo/03-paseo-de-la-victoria",
+      "finish": "purpurina"
+    },
+    {
+      "stop": "mision-malmuerta/02-pista-la-lapida",
+      "finish": "oro"
+    },
+    {
+      "stop": "navidad/02-la-navidad-de-1571",
+      "finish": "purpurina"
+    },
+    {
+      "stop": "pilot-r1/01-torre-de-la-malmuerta",
+      "finish": "holo"
+    },
+    {
+      "stop": "poetas/01-calle-lucano",
+      "finish": "oro"
+    },
+    {
+      "stop": "poetas/02-calle-juan-de-mena",
+      "finish": "plata"
+    },
+    {
+      "stop": "qurtuba/01-la-ciudad-brillante",
+      "finish": "oro"
+    },
+    {
+      "stop": "qurtuba/03-salon-rico",
+      "finish": "holo"
+    },
+    {
+      "stop": "rio-y-molinos/02-las-riadas",
+      "finish": "plata"
+    },
+    {
+      "stop": "rio-y-molinos/04-albolafia",
+      "finish": "oro"
+    },
+    {
+      "stop": "tabernas/01-posada-del-potro",
+      "finish": "holo"
+    },
+    {
+      "stop": "tesoros-y-enigmas/01-puerta-de-gallegos",
+      "finish": "holo"
+    },
+    {
+      "stop": "tesoros-y-enigmas/03-calle-del-tesoro",
+      "finish": "oro"
+    }
+  ],
   "stickers": []
 }

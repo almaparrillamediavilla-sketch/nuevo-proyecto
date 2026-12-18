@@ -4,6 +4,8 @@ import 'content/catalog.dart';
 import 'content/models.dart';
 import 'content/places.dart';
 
+export 'content/album_art.dart' show Finish, StickerShape;
+
 /// Cómo está el cromo de una parada en el álbum.
 enum CromoState {
   /// Hueco vacío, con su número.
@@ -26,6 +28,7 @@ class AlbumSlot {
     required this.state,
     this.at,
     this.art,
+    this.finish = Finish.shine,
     this.isNew = false,
   });
 
@@ -43,6 +46,9 @@ class AlbumSlot {
 
   /// La ilustración, si ya está hecha.
   final CromoArt? art;
+
+  /// Su acabado, que se ve en color.
+  final Finish finish;
 
   /// Conseguido, o puesto en color, desde la última vez que se miró el
   /// álbum.
@@ -110,6 +116,8 @@ class AlbumSticker {
     this.level,
     this.place,
     this.art,
+    this.finish = Finish.shine,
+    this.shape = StickerShape.circle,
     this.isNew = false,
   });
 
@@ -132,6 +140,14 @@ class AlbumSticker {
 
   /// La ilustración, si ya está hecha.
   final String? art;
+
+  /// Su acabado: holográficas las de sitio, que piden todas sus historias;
+  /// con purpurina las de temática; las de los dos niveles más altos, de
+  /// plata y de oro. `album.json` puede cambiarlo.
+  final Finish finish;
+
+  /// Su forma: troquelada por la silueta si su ilustración es un recorte.
+  final StickerShape shape;
 
   /// Conseguida desde la última vez que se miró el álbum.
   final bool isNew;
@@ -169,7 +185,15 @@ class CityAlbum {
           seal: seal,
           slots: [
             for (final stop in seal.content.stops)
-              _slot(++n, stop, seal, cromos: cromos, art: art.of(stop.id), seen: seen),
+              _slot(
+                ++n,
+                stop,
+                seal,
+                cromos: cromos,
+                art: art.of(stop.id),
+                finish: art.finishOf(stop.id),
+                seen: seen,
+              ),
           ],
         ),
       );
@@ -179,13 +203,17 @@ class CityAlbum {
       if (!topics.any((t) => t.id == s.entry.topic.id)) topics.add(s.entry.topic);
     }
     final shared = _sharedPlaces(pages, places, city.city.name);
+    // Con ilustración, troquelada por su silueta; sin ella, una forma que
+    // va con lo que es. Nunca cuadrada. `album.json` puede elegir otra.
+    StickerShape shape(String id, StickerShape fallback) =>
+        art.stickerShapeOf(id) ?? (art.stickerOf(id) != null ? StickerShape.dieCut : fallback);
     return CityAlbum._(
       city: city,
       pages: pages,
       places: shared,
       art: art,
       stickers: [
-        for (final p in shared)
+        for (final (i, p) in shared.indexed)
           AlbumSticker(
             id: 'place:${p.id}',
             title: p.name,
@@ -193,6 +221,8 @@ class CityAlbum {
             earned: p.collected,
             place: p,
             art: art.stickerOf('place:${p.id}'),
+            finish: art.stickerFinishOf('place:${p.id}') ?? Finish.holo,
+            shape: shape('place:${p.id}', _placeShapes[i % _placeShapes.length]),
             isNew: _isNewSticker('place:${p.id}', p.collected, seen),
           ),
         for (final t in topics)
@@ -203,6 +233,8 @@ class CityAlbum {
             earned: city.seals.any((s) => s.entry.topic.id == t.id && s.complete),
             topic: t,
             art: art.stickerOf('topic:${t.id}'),
+            finish: art.stickerFinishOf('topic:${t.id}') ?? Finish.glitter,
+            shape: shape('topic:${t.id}', _topicShapes[t.id] ?? StickerShape.circle),
             isNew: _isNewSticker(
               'topic:${t.id}',
               city.seals.any((s) => s.entry.topic.id == t.id && s.complete),
@@ -217,11 +249,44 @@ class CityAlbum {
             earned: city.level.rank >= l.rank,
             level: l,
             art: art.stickerOf('level:${l.rank}'),
+            finish:
+                art.stickerFinishOf('level:${l.rank}') ??
+                switch (passportLevels.length - 1 - l.rank) {
+                  0 => Finish.gold,
+                  1 => Finish.silver,
+                  _ => Finish.shine,
+                },
+            shape: shape('level:${l.rank}', _levelShapes[(l.rank - 1) % _levelShapes.length]),
             isNew: _isNewSticker('level:${l.rank}', city.level.rank >= l.rank, seen),
           ),
       ],
     );
   }
+
+  static const _placeShapes = [
+    StickerShape.arch,
+    StickerShape.blob,
+    StickerShape.rosette,
+    StickerShape.shield,
+    StickerShape.circle,
+  ];
+  static const _topicShapes = {
+    'misterio': StickerShape.arch,
+    'capas': StickerShape.shield,
+    'amor-y-palabra': StickerShape.heart,
+    'oficios-y-sabores': StickerShape.rosette,
+    'temporada': StickerShape.burst,
+    'en-familia': StickerShape.blob,
+  };
+
+  /// Del primer nivel al último: el de oro, en estallido.
+  static const _levelShapes = [
+    StickerShape.circle,
+    StickerShape.blob,
+    StickerShape.shield,
+    StickerShape.rosette,
+    StickerShape.burst,
+  ];
 
   /// Los sitios por los que pasa más de una ruta: primero los de más rutas.
   static List<AlbumPlace> _sharedPlaces(List<AlbumPage> pages, StopPlaces places, String city) {
@@ -262,6 +327,7 @@ class CityAlbum {
     RouteSeal seal, {
     required Map<String, DateTime> cromos,
     CromoArt? art,
+    Finish finish = Finish.shine,
     Map<String, String>? seen,
   }) {
     final there = cromos[stop.id];
@@ -278,6 +344,7 @@ class CityAlbum {
       state: state,
       at: there ?? heard,
       art: art,
+      finish: finish,
       isNew: state != CromoState.missing && seen != null && seen[stop.id] != state.name,
     );
   }

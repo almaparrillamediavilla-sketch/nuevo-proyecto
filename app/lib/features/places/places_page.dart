@@ -356,7 +356,7 @@ class _Count extends StatelessWidget {
     height: 48,
     alignment: Alignment.center,
     decoration: BoxDecoration(
-      color: AppColors.lila,
+      color: AppColors.boton,
       shape: BoxShape.circle,
       border: Border.all(color: context.ink, width: 1.5),
     ),

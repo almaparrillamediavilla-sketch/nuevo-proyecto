@@ -9,6 +9,7 @@ import '../../core/content/catalog.dart' show RouteEntry;
 import '../../core/content/photos.dart';
 import '../../core/ui/album_scene.dart';
 import '../../core/ui/cromo.dart';
+import '../../core/ui/finish.dart';
 import '../../core/ui/motion.dart';
 import '../../core/ui/pop.dart' show BlobClipper, BlobKind, blobPath;
 import '../../core/ui/route_seal.dart';
@@ -614,6 +615,13 @@ class _RoutePage extends StatelessWidget {
                   'escúchalo en la parada y se pondrá en color.',
                   style: TextStyle(fontSize: 12.5, color: AlbumColors.inkSoft, height: 1.3),
                 ),
+                if (_specials(page) case final line?) ...[
+                  const SizedBox(height: 8),
+                  Text(
+                    line,
+                    style: const TextStyle(fontSize: 12.5, color: AlbumColors.inkSoft, height: 1.3),
+                  ),
+                ],
                 if (shared) ...[
                   const SizedBox(height: 8),
                   const Row(
@@ -954,7 +962,11 @@ Future<void> showCromo(
             child: Stack(
               clipBehavior: Clip.none,
               children: [
-                CromoCard.of(slot, width: 190, tilt: false),
+                FinishLight(
+                  finish: slot.state == CromoState.color ? slot.finish : Finish.shine,
+                  seed: slot.number,
+                  builder: (_, light) => CromoCard.of(slot, width: 190, tilt: false, light: light),
+                ),
                 if (slot.isNew) const Positioned(right: -14, top: -8, child: NewBadge(size: 14)),
               ],
             ),
@@ -976,6 +988,15 @@ Future<void> showCromo(
               'Escucha esta parada de «${route.title}» para conseguirlo. Si la '
                   'escuchas allí, el cromo será en color.',
           }, style: const TextStyle(fontSize: 16)),
+          if (slot.finish.special) ...[
+            const SizedBox(height: 8),
+            _FinishNote(
+              finish: slot.finish,
+              text: slot.state == CromoState.color
+                  ? 'Es un cromo ${slot.finish.label}. Pasa el dedo por encima para verle el brillo.'
+                  : 'En color será un cromo ${slot.finish.label}: escúchalo en la parada.',
+            ),
+          ],
           const SizedBox(height: 8),
           Text(switch (slot.art) {
             final art? when art.made.isNotEmpty =>
@@ -1254,7 +1275,13 @@ Future<void> _showSticker(BuildContext context, AlbumSticker s, CityAlbum album)
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Center(child: StickerArt(sticker: s, size: 140)),
+          Center(
+            child: FinishLight(
+              finish: s.earned ? s.finish : Finish.shine,
+              seed: stableHash(s.id),
+              builder: (_, light) => StickerArt(sticker: s, size: 140, light: light),
+            ),
+          ),
           const SizedBox(height: 16),
           Text(
             place != null
@@ -1268,6 +1295,15 @@ Future<void> _showSticker(BuildContext context, AlbumSticker s, CityAlbum album)
           Text(s.title, style: Theme.of(sheet).textTheme.headlineSmall),
           const SizedBox(height: 8),
           Text(s.earned ? 'Ya la tienes. ${s.how}' : s.how, style: const TextStyle(fontSize: 16)),
+          if (s.finish.special) ...[
+            const SizedBox(height: 8),
+            _FinishNote(
+              finish: s.finish,
+              text: s.earned
+                  ? 'Es una pegatina ${_feminine(s.finish)}. Pasa el dedo por encima para verle el brillo.'
+                  : 'Será una pegatina ${_feminine(s.finish)}.',
+            ),
+          ],
           if (place != null) ...[
             const SizedBox(height: 16),
             Text(
@@ -1607,4 +1643,57 @@ class _Disc extends StatelessWidget {
     height: size,
     decoration: BoxDecoration(shape: BoxShape.circle, color: color),
   );
+}
+
+/// «holográfica», «dorada»: el acabado dicho de una pegatina.
+String _feminine(Finish f) => switch (f) {
+  Finish.silver => 'plateada',
+  Finish.gold => 'dorada',
+  Finish.holo => 'holográfica',
+  _ => f.label,
+};
+
+/// Una línea sobre el acabado, con una muestra de su lámina.
+class _FinishNote extends StatelessWidget {
+  const _FinishNote({required this.finish, required this.text});
+
+  final Finish finish;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Container(
+        width: 22,
+        height: 22,
+        margin: const EdgeInsets.only(top: 1, right: 10),
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: Colors.white,
+          gradient: finishEdge(finish, 0.3),
+          border: Border.all(color: context.ink, width: 1.2),
+        ),
+        child: finish == Finish.glitter
+            ? const Icon(Icons.auto_awesome, size: 13, color: AlbumColors.ink)
+            : null,
+      ),
+      Expanded(child: Text(text, style: const TextStyle(fontSize: 15))),
+    ],
+  );
+}
+
+/// Los cromos especiales de una página, en una frase: «Hay un cromo dorado y
+/// uno holográfico: el acabado se ve en color.»
+String? _specials(AlbumPage page) {
+  final finishes = [
+    for (final s in page.slots)
+      if (s.finish.special) s.finish,
+  ];
+  if (finishes.isEmpty) return null;
+  final names = [for (final f in finishes) f.label];
+  final list = names.length == 1
+      ? 'un cromo ${names.first}'
+      : 'un cromo ${names.first}${[for (final n in names.sublist(1, names.length - 1)) ', uno $n'].join()} y uno ${names.last}';
+  return 'Hay $list: el acabado se ve cuando está en color.';
 }

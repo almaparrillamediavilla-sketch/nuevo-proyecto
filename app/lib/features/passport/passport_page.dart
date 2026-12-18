@@ -414,8 +414,11 @@ class _Closest extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final next = seal.progress.next;
+    final topic = seal.entry.topic.color;
     return Material(
-      color: AppColors.tint(seal.entry.topic.color),
+      color: Theme.of(context).brightness == Brightness.light
+          ? AppColors.soft(topic)
+          : AppColors.tint(topic),
       borderRadius: BorderRadius.circular(24),
       clipBehavior: Clip.antiAlias,
       child: InkWell(

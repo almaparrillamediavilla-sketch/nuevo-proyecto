@@ -24,7 +24,7 @@ Las temáticas y su color están en [`content/catalog.json`](../../content/catal
 
 | | Explorar | Recorrido |
 |---|---|---|
-| Fondo | Rosa `#F6C6E7` | Negro `#0E0E0E` con puntos `#2C2C2C` cada 18 px |
+| Fondo | Rosa pastel `#FBE1EE` | Negro `#0E0E0E` con puntos `#2C2C2C` cada 18 px |
 | Superficies | Tarjetas blancas, radio 28–32 | Gris `#1B1B1B`, borde `#3A3A3A` |
 | Texto | Tinta `#111111`, secundario `#4D3F49` | Claro `#F7F3EE`, secundario `#A9A4A0` |
 | Acento | El tinte de la temática en pegatinas y puntos | Lila `#B9A6FF` |
@@ -34,7 +34,8 @@ Las temáticas y su color están en [`content/catalog.json`](../../content/catal
 
 | Token | Hex | Uso |
 |---|---|---|
-| `rosa` | `#F6C6E7` | Fondo de Explorar |
+| `rosa` | `#FBE1EE` | Fondo de las pestañas en claro (más suave desde el 18 de diciembre de 2026; antes `#F6C6E7`) |
+| `boton` | `#D3C7FF` | Botones principales y lo elegido en claro: lila pastel |
 | `papel` | `#FFFFFF` | Tarjetas |
 | `tinta` | `#111111` | Texto, bordes de 1,5 px y botones principales |
 | `tintaSuave` | `#4D3F49` | Texto secundario |
@@ -51,7 +52,7 @@ Tintes de temática (siempre con texto en tinta encima):
 | De temporada | Celeste `#8FD6FF` | Sol de rayos |
 | En familia | Menta `#8FE3B8` | Zigzags |
 
-Contraste calculado con la fórmula de WCAG 2.2 (no medido en pantalla): tinta sobre rosa 12,7:1; secundario sobre rosa 6,7:1; tinta sobre cualquier tinte, más de 8,9:1; claro sobre negro 17,5:1; secundario del recorrido 7,8:1; lila sobre negro 9,2:1; rojo sobre blanco 4,8:1. Los nombres de las próximas ciudades van en tinta al 50 % (3,2:1), solo en titulares grandes.
+Contraste calculado con la fórmula de WCAG 2.2 (no medido en pantalla): tinta sobre rosa 15,4:1; secundario sobre rosa 8,1:1; tinta sobre cualquier tinte, más de 8,9:1; claro sobre negro 17,5:1; secundario del recorrido 7,8:1; lila sobre negro 9,2:1; rojo sobre blanco 4,8:1. Los nombres de las próximas ciudades van en tinta al 50 % (3,2:1), solo en titulares grandes.
 
 ### 4.1. Modo oscuro
 
@@ -59,14 +60,14 @@ Explorar, Lugares, Mis rutas, Pasaporte, Ajustes, las fichas y el creador de rut
 
 | Token | Claro | Oscuro | Uso |
 |---|---|---|---|
-| Fondo | `rosa` `#F6C6E7` | `ciruela` `#1A1218` | Fondo de las pestañas |
+| Fondo | `rosa` `#FBE1EE` | `ciruela` `#1A1218` | Fondo de las pestañas |
 | Tarjetas | `papel` `#FFFFFF` | `ciruelaPapel` `#2A1F28` | Tarjetas, barra inferior, píldoras sin elegir |
 | Texto y bordes | `tinta` `#111111` | `tintaClara` `#F8EEF4` | Texto, iconos y bordes de 1,5 px |
 | Secundario | `tintaSuave` `#4D3F49` | `tintaClaraSuave` `#D2BFCB` | Texto secundario |
-| Elegido y botón principal | `lila` `#B9A6FF` con borde de tinta de 1,5 px y texto en tinta | Rosa con texto en tinta | Botones, pestaña y píldora elegidas, «Crear mi ruta» |
+| Elegido y botón principal | `boton` `#D3C7FF` (lila pastel) con borde de tinta de 1,5 px y texto en tinta | `rosaVivo` `#F6C6E7` con texto en tinta | Botones, pestaña y píldora elegidas, «Crear mi ruta» |
 | Error | `rojo` `#D13A40` | `rojoClaro` `#FF8F87` | Errores |
 
-En claro no hay botones negros (decidido el 14 de diciembre de 2026): lo elegido y los botones principales son lila con texto en tinta (9,0:1) y borde de tinta, porque el lila solo contrasta 2,1:1 con el blanco y 1,4:1 con el rosa; el borde de tinta (18,9:1 sobre blanco) marca el contorno. «Continuar donde lo dejaste» es una tarjeta blanca en claro y negra con puntos en oscuro. Siguen en tinta el texto, los iconos, los números de las paradas y la marca de las opciones elegidas.
+En claro no hay botones negros (decidido el 14 de diciembre de 2026): lo elegido y los botones principales son lila con texto en tinta y borde de tinta. Desde el 18 de diciembre de 2026, el fondo es un rosa más pastel y el lila de los botones también (texto en tinta 12,0:1), y las tarjetas grandes con el color de una temática, como «Casi lo tienes», usan ese color aclarado (`AppColors.soft`). El lila pastel solo contrasta 1,6:1 con el blanco y 1,3:1 con el rosa; el borde de tinta (18,9:1 sobre blanco) marca el contorno. «Continuar donde lo dejaste» es una tarjeta blanca en claro y negra con puntos en oscuro. Siguen en tinta el texto, los iconos, los números de las paradas y la marca de las opciones elegidas.
 
 No cambian, porque son objetos de color encima del fondo: las pegatinas (tinte o blanco, con borde y texto en tinta), los dibujos de las temáticas, el contorno de las portadas y los sellos del pasaporte, que siguen en papel blanco con su nombre en tinta.
 
@@ -130,8 +131,10 @@ Añadidos en la 0.10.0 para la Fase A de UX. Todos usan los colores del tema (fu
 | `SettingsButton` | [`settings_page.dart`](../../app/lib/features/settings/settings_page.dart) | Rueda redonda con borde que abre Ajustes, arriba a la derecha de las cuatro pestañas. |
 | `RouteSealArt` | [`route_seal.dart`](../../app/lib/core/ui/route_seal.dart) | Sello de ruta: escarapela del color de la temática con cintas y el dibujo de la temática. Sin completar, en hueco (contorno discontinuo del color apagado de su temática) con un arco que se llena con las paradas escuchadas. Distinto a propósito de los sellos de parada, que son tinta sobre papel. |
 | `LevelEmblem` | `route_seal.dart` | Emblema octogonal de un nivel, con su icono, su color y tantos puntos como nivel; en hueco si aún no se ha alcanzado. |
-| `CromoCard` | [`cromo.dart`](../../app/lib/core/ui/cromo.dart) | Cromo del álbum (proporción 5:7): borde blanco, número, ilustración (o trama y motivo del sello si aún no tiene) y una etiqueta lila con el nombre. Tres estados: hueco discontinuo y translúcido con estrella y número, a lápiz (en gris con rayado, etiqueta blanca) y en color, con brillo. Se inclina un poco según su número, como pegado a mano. `NewBadge` es la etiqueta coral «Nuevo». |
-| `StickerArt`, `AlbumCover` | `cromo.dart`, [`album_view.dart`](../../app/lib/features/passport/album_view.dart) | Pegatina troquelada (círculo las de temática, cuadrado redondeado las de nivel, sello de correos dentado las de sitio) y portada del álbum en papel crema, con sol, nombre subrayado y collage de fotos reales recortadas. Papel, tinta, lila y sol tienen sus propios colores (`AlbumColors`), iguales en claro y en oscuro: el álbum es un objeto. |
+| `CromoCard` | [`cromo.dart`](../../app/lib/core/ui/cromo.dart) | Cromo del álbum (proporción 5:7): borde blanco, número, ilustración (o trama y motivo del sello si aún no tiene) y una etiqueta lila con el nombre. Tres estados: hueco discontinuo y translúcido con estrella y número, a lápiz (en gris con rayado, etiqueta blanca) y en color, con su acabado. Se inclina un poco según su número, como pegado a mano. `NewBadge` es la etiqueta coral «Nuevo». |
+| `FinishPainter`, `FinishLight`, `FrameSparkle` | [`finish.dart`](../../app/lib/core/ui/finish.dart) | Acabado de cromos y pegatinas en color, dibujado encima de la ilustración: brillo (casi todos), plateado, dorado, holográfico y purpurina. La luz se mueve un poco al inclinar el móvil y se queda quieta con «quitar animaciones». `FrameSparkle` pone los destellos de la purpurina en el borde, siga la forma que siga. Solo en el álbum (ver §11). |
+| `StickerArt`, `AlbumCover` | `cromo.dart`, [`album_view.dart`](../../app/lib/features/passport/album_view.dart) | Pegatina (ninguna cuadrada) y portada del álbum en papel crema, con sol, nombre subrayado y collage de fotos reales recortadas. Papel, tinta, lila y sol tienen sus propios colores (`AlbumColors`), iguales en claro y en oscuro: el álbum es un objeto. |
+| `DieCutSticker`, `StickerBorder`, `stickerPath` | [`sticker_shape.dart`](../../app/lib/core/ui/sticker_shape.dart) | Con ilustración, la pegatina va troquelada por la silueta del dibujo: borde blanco (o de lámina, si es de plata, oro u holográfica) y sombra que siguen su contorno. Sin ella, una forma según lo que es: escarapela, estrella, escudo, arco, corazón, mancha o círculo. Sin conseguir, la silueta o la forma en hueco. |
 | `PageScene`, `WavyEdge`, `Tape`, `Burst`, `Swash` | [`album_scene.dart`](../../app/lib/core/ui/album_scene.dart) | Fondo de cada página del álbum, dibujado según la temática y distinto en cada ruta (noche y tejados, estratos, cartas, azulejos, guirnaldas, mapa del tesoro); la onda lila del pie, la cinta adhesiva, los trazos a mano y el subrayado de rotulador. Los tejados son genéricos, de ninguna ciudad. |
 | `EmptyNote` | `controls.dart` | Estado vacío con icono, título, explicación y una acción. |
 | `CityPill` | `controls.dart` | Ciudad elegida y botón para cambiarla. |
@@ -177,7 +180,7 @@ Pocas animaciones, cortas, que suenan una vez y se quedan quietas; ninguna se re
 
 - Todo oscuro «porque es inmersivo».
 - Sepia, pergaminos, papiros y fuentes «antiguas» de disfraz.
-- Degradados dorados, brillos y cristal esmerilado decorativo.
+- Degradados dorados, brillos y cristal esmerilado decorativo. La excepción es el álbum: los acabados de cromos y pegatinas imitan los de los cromos de papel, y solo están ahí.
 - Fotografía de banco de imágenes turística y genérica.
 - Iconos de emoji y estética de plantilla.
 - Imágenes generadas por IA presentadas como históricas.

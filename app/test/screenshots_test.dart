@@ -12,6 +12,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:ruta_app/app.dart';
 import 'package:ruta_app/core/app_state.dart';
+import 'package:ruta_app/core/album.dart';
+import 'package:ruta_app/core/collection.dart' show passportLevels;
 import 'package:ruta_app/core/content/catalog.dart';
 import 'package:ruta_app/core/content/content_repository.dart';
 import 'package:ruta_app/core/content/intro.dart';
@@ -22,6 +24,8 @@ import 'package:ruta_app/core/services/intro_player.dart';
 import 'package:ruta_app/core/services/location.dart';
 import 'package:ruta_app/core/services/storage.dart';
 import 'package:ruta_app/core/ui/controls.dart';
+import 'package:ruta_app/core/ui/cromo.dart';
+import 'package:ruta_app/core/ui/sticker_shape.dart';
 import 'package:ruta_app/core/ui/theme.dart';
 import 'package:ruta_app/features/create/create_route_page.dart';
 import 'package:ruta_app/features/route_detail/route_detail_page.dart';
@@ -31,6 +35,7 @@ import 'package:ruta_app/features/route_player/tour_page.dart';
 import 'package:ruta_app/features/welcome/welcome_page.dart';
 import 'package:trigger_engine/trigger_engine.dart';
 
+import 'album_test.dart' show realAlbumArt;
 import 'city_map_test.dart' show placesWithMap;
 import 'catalog_test.dart' show loadRealCatalog;
 import 'content_test.dart' show loadRealRoute;
@@ -77,7 +82,11 @@ void main() {
       for (final e in find.byType(Image).evaluate()) {
         await precacheImage((e.widget as Image).image, e);
       }
+      for (final e in find.byType(DieCutSticker).evaluate()) {
+        await precacheImage(AssetImage((e.widget as DieCutSticker).asset), e);
+      }
     });
+    await tester.pump();
     await tester.pump(const Duration(milliseconds: 50));
     final boundary = tester.renderObject<RenderRepaintBoundary>(find.byKey(const Key('shot')));
     await tester.runAsync(() async {
@@ -105,6 +114,7 @@ void main() {
         dir: ContentRepository.photosDir,
       ),
       places: (_) async => placesWithMap,
+      albumArt: (_) async => realAlbumArt,
     );
     return state;
   }
@@ -444,6 +454,102 @@ void main() {
     await tester.tap(find.textContaining('${state.playableRoutes.first.entry.title} · '));
     await tester.pumpAndSettle();
     await shot(tester, '10-pasaporte-lleno-ruta');
+    // Los acabados: una página con un cromo de plata, uno holográfico (a
+    // lápiz, sin acabado todavía) y uno de oro; el de oro, en grande.
+    Future<void> goTo(String title) async {
+      for (var i = 0; i < 30 && find.text(title).evaluate().isEmpty; i++) {
+        await tester.tap(find.byTooltip('Página siguiente'));
+        await tester.pumpAndSettle();
+      }
+    }
+
+    await goTo('Plaza de Capuchinos, de noche');
+    await shot(tester, '10-acabados-pagina');
+    await tester.tap(find.text('Plaza de Capuchinos, de noche').first);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Es un cromo dorado'), findsOneWidget);
+    await shot(tester, '10-acabados-oro');
+    Navigator.of(tester.element(find.text('Ver la ruta'))).pop();
+    await tester.pumpAndSettle();
+    await goTo('Paseo de la Victoria, donde estuvo la feria');
+    await shot(tester, '10-acabados-purpurina');
+    await goTo('PEGATINAS');
+    await shot(tester, '10-acabados-pegatinas');
+    await tester.drag(find.text('PEGATINAS'), const Offset(0, -900));
+    await tester.pumpAndSettle();
+    await shot(tester, '10-acabados-pegatinas-1');
+    await tester.drag(find.text('De temáticas'), const Offset(0, -500));
+    await tester.pumpAndSettle();
+    await shot(tester, '10-acabados-pegatinas-2');
+  }, skip: _dir == null);
+
+  // Las pegatinas: ninguna cuadrada. Arriba, las formas que se ven mientras
+  // no hay dibujo; abajo, una troquelada por su silueta con cada acabado.
+  // El dibujo es una prueba hecha con código (test/fixtures), no del álbum.
+  testWidgets('pegatinas: formas y troquel', (tester) async {
+    phone(tester);
+    final state = await appState();
+    final level = passportLevels[1];
+    AlbumSticker sticker(StickerShape shape, Finish finish, {String? art, bool earned = true}) =>
+        AlbumSticker(
+          id: 'level:${shape.json}-${finish.json}',
+          title: shape.json,
+          how: '',
+          earned: earned,
+          level: level,
+          art: art,
+          finish: finish,
+          shape: shape,
+        );
+    const farol = 'test/fixtures/cordoba--farol.webp';
+    Widget cell(AlbumSticker s, String label) => SizedBox(
+      width: 104,
+      child: Column(
+        children: [
+          StickerArt(sticker: s, size: 84),
+          const SizedBox(height: 4),
+          Text(label, style: const TextStyle(fontSize: 11, color: AlbumColors.ink)),
+        ],
+      ),
+    );
+    final shapes = StickerShape.values.where((s) => s != StickerShape.dieCut).toList();
+    await tester.pumpWidget(
+      frame(
+        state,
+        DefaultAssetBundle(
+          bundle: _FixtureBundle(),
+          child: Scaffold(
+            backgroundColor: AlbumColors.paper,
+            body: SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Wrap(
+                  spacing: 8,
+                  runSpacing: 14,
+                  children: [
+                    for (final (i, shape) in shapes.indexed)
+                      cell(sticker(shape, Finish.values[i % Finish.values.length]), shape.json),
+                    cell(
+                      sticker(StickerShape.circle, Finish.shine, earned: false),
+                      'sin conseguir',
+                    ),
+                    for (final f in Finish.values)
+                      cell(sticker(StickerShape.dieCut, f, art: farol), 'troquel · ${f.json}'),
+                    cell(
+                      sticker(StickerShape.dieCut, Finish.shine, art: farol, earned: false),
+                      'troquel · sin conseguir',
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await shot(tester, '10-pegatinas-formas');
+    expect(tester.takeException(), isNull);
   }, skip: _dir == null);
 
   testWidgets('crear ruta', (tester) async {
@@ -851,4 +957,13 @@ void main() {
     await tester.pumpWidget(const SizedBox());
     c.dispose();
   }, skip: _dir == null);
+}
+
+/// Los recursos de siempre, más los dibujos de prueba de test/fixtures.
+class _FixtureBundle extends CachingAssetBundle {
+  @override
+  Future<ByteData> load(String key) async {
+    if (key.startsWith('test/fixtures/')) return ByteData.sublistView(File(key).readAsBytesSync());
+    return rootBundle.load(key);
+  }
 }

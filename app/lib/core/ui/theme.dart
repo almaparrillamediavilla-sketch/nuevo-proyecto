@@ -4,13 +4,16 @@ import 'package:material_ui/material_ui.dart';
 /// Colores del sistema de diseño v2, «pop editorial» (docs/ux-ui/design-system.md).
 abstract final class AppColors {
   // Base clara: rosa pastel, tinta negra y papel blanco.
-  static const rosa = Color(0xFFF6C6E7);
-  static const rosaSombra = Color(0xFFEDB2DA);
+  static const rosa = Color(0xFFFBE1EE);
+  static const rosaSombra = Color(0xFFF1CDDF);
   static const papel = Color(0xFFFFFFFF);
   static const linea = Color(0xFF111111);
   static const tinta = Color(0xFF111111);
   static const tintaSuave = Color(0xFF4D3F49);
   static const rojo = Color(0xFFD13A40);
+
+  /// Relleno de los botones principales y de lo elegido en el modo claro.
+  static const boton = Color(0xFFD3C7FF);
 
   // Base oscura: ciruela casi negra, papel ciruela y tinta clara rosada. El
   // rosa pasa a ser el color de los botones y de lo elegido.
@@ -20,6 +23,10 @@ abstract final class AppColors {
   static const tintaClara = Color(0xFFF8EEF4);
   static const tintaClaraSuave = Color(0xFFD2BFCB);
   static const rojoClaro = Color(0xFFFF8F87);
+
+  /// El rosa de los botones y de lo elegido en el modo oscuro: más vivo que
+  /// el del fondo claro, para que se vea sobre el ciruela.
+  static const rosaVivo = Color(0xFFF6C6E7);
 
   // Tintes de las temáticas.
   static const lila = Color(0xFFB9A6FF);
@@ -41,6 +48,10 @@ abstract final class AppColors {
   static const claro = Color(0xFFF7F3EE);
   static const claroTenue = Color(0xFFA9A4A0);
   static const claroApagado = Color(0xFF8A8580);
+
+  /// El tinte de una temática, más claro, para rellenar algo grande en el
+  /// modo claro sin que pese sobre el rosa pastel.
+  static Color soft(String name) => Color.lerp(tint(name), papel, 0.42)!;
 
   /// Tinte de una temática por el nombre de color del catálogo.
   static Color tint(String name) => switch (name) {
@@ -94,9 +105,9 @@ ThemeData buildLightTheme() {
     onPrimary: AppColors.papel,
     // Lo elegido y los botones principales: lila con borde y texto en tinta,
     // nunca negro sobre el rosa.
-    primaryContainer: AppColors.lila,
+    primaryContainer: AppColors.boton,
     onPrimaryContainer: AppColors.tinta,
-    secondary: AppColors.lila,
+    secondary: AppColors.boton,
     onSecondary: AppColors.tinta,
     surface: AppColors.rosa,
     onSurface: AppColors.tinta,
@@ -108,7 +119,7 @@ ThemeData buildLightTheme() {
     surfaceContainer: AppColors.papel,
     surfaceContainerHigh: AppColors.papel,
     surfaceContainerHighest: AppColors.rosaSombra,
-    secondaryContainer: AppColors.lila,
+    secondaryContainer: AppColors.boton,
     onSecondaryContainer: AppColors.tinta,
     error: AppColors.rojo,
   );
@@ -122,9 +133,9 @@ ThemeData buildDarkTheme() {
   final scheme = ColorScheme.fromSeed(
     seedColor: AppColors.lila,
     brightness: Brightness.dark,
-    primary: AppColors.rosa,
+    primary: AppColors.rosaVivo,
     onPrimary: AppColors.tinta,
-    primaryContainer: AppColors.rosa,
+    primaryContainer: AppColors.rosaVivo,
     onPrimaryContainer: AppColors.tinta,
     secondary: AppColors.lila,
     onSecondary: AppColors.tinta,

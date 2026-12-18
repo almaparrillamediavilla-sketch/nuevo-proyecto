@@ -259,7 +259,7 @@ class _CountBlob extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => CustomPaint(
-    painter: _OutlinedBlobPainter(color: AppColors.lila),
+    painter: _OutlinedBlobPainter(color: AppColors.boton),
     child: Center(
       child: Padding(
         padding: const EdgeInsets.all(16),

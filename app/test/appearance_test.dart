@@ -56,7 +56,7 @@ void main() {
 
   test('en claro, lo elegido y los botones no son negros y se leen (WCAG)', () {
     final light = buildLightTheme().colorScheme;
-    expect(light.primaryContainer, AppColors.lila);
+    expect(light.primaryContainer, AppColors.boton);
     expect(light.primaryContainer, isNot(AppColors.tinta));
     expect(ratio(light.onPrimaryContainer, light.primaryContainer), greaterThan(7));
     // El borde de tinta separa el lila del blanco y del rosa (3:1 como mínimo).
@@ -64,7 +64,7 @@ void main() {
     expect(ratio(edge, light.surfaceContainer), greaterThan(3));
     expect(ratio(edge, light.surface), greaterThan(3));
     final button = buildLightTheme().filledButtonTheme.style!;
-    expect(button.backgroundColor!.resolve({}), AppColors.lila);
+    expect(button.backgroundColor!.resolve({}), AppColors.boton);
     expect(button.side!.resolve({})!.color, AppColors.tinta);
   });
 
