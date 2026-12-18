@@ -358,8 +358,11 @@ void main() {
   });
 
   group('Pasaporte', () {
-    testWidgets('es una colección: nivel, álbum de cromos y una página por ruta', (tester) async {
+    testWidgets('es una colección: nivel y estantería de álbumes, con lo nuevo marcado', (
+      tester,
+    ) async {
       _phone(tester, height: 9000);
+      final semantics = tester.ensureSemantics();
       final state = await _state();
       final first = state.playableRoutes.first;
       await state.storage.addStamp(first.content.mainStops.first.id, _t0);
@@ -374,21 +377,26 @@ void main() {
       expect(find.text('PASEANTE'), findsOneWidget);
       expect(find.text('CÓRDOBA · NIVEL 2 DE 6'), findsOneWidget);
       expect(find.text('Te faltan $toCaminante paradas para Caminante.'), findsOneWidget);
-      // El álbum de la ciudad: portada y lo que lleva.
+      // La estantería: el álbum de la ciudad, sin las páginas desplegadas.
       final album = state.albumOf(cordoba);
-      expect(find.text('CÓRDOBA'), findsWidgets);
+      expect(find.text('MIS ÁLBUMES'), findsOneWidget);
+      expect(find.text('PÁGINAS DEL ÁLBUM'), findsNothing);
       expect(find.text('Abrir el álbum'), findsOneWidget);
       expect(find.text('1 de ${album.total} cromos'), findsWidgets);
       expect(find.text('0 en color · 1 a lápiz'), findsOneWidget);
       // La pegatina de Paseante llega con el primer cromo.
-      expect(find.text('1 de ${album.stickers.length} pegatinas'), findsOneWidget);
-      // Una página por ruta en el índice, también las no empezadas.
-      expect(find.text('PÁGINAS DEL ÁLBUM'), findsOneWidget);
-      for (final r in state.playableRoutes) {
-        expect(find.text(r.entry.title), findsOneWidget, reason: r.entry.title);
-      }
-      expect(find.text('sin empezar'), findsWidgets);
-      expect(find.text('0/${state.playableRoutes.length} RUTAS'), findsOneWidget);
+      expect(
+        find.text(
+          '0 de ${state.playableRoutes.length} rutas · '
+          '1 de ${album.stickers.length} pegatinas',
+        ),
+        findsOneWidget,
+      );
+      expect(find.textContaining('Cuando lleguen rutas de otras ciudades'), findsOneWidget);
+      // Lo nuevo, marcado en el álbum y en la pestaña.
+      expect(find.text('2 NUEVOS'), findsOneWidget);
+      expect(find.text('1 cromo nuevo y 1 pegatina nueva'), findsOneWidget);
+      expect(find.bySemanticsLabel('Pasaporte, con novedades'), findsOneWidget);
       // Lo más cercano a completarse.
       expect(find.text('CASI LO TIENES'), findsOneWidget);
       final missing = first.content.mainStops.length - 1;
@@ -400,6 +408,22 @@ void main() {
         findsOneWidget,
       );
       expect(find.textContaining('Sin sobres ni repetidos'), findsOneWidget);
+
+      // En la portada, las novedades llevan a su página.
+      await tester.tap(find.text('Abrir el álbum'));
+      await tester.pumpAndSettle();
+      expect(find.text('NOVEDADES'), findsOneWidget);
+      await tester.tap(find.text('${first.entry.title} · 1'));
+      await tester.pumpAndSettle();
+      expect(find.text('NUEVO'), findsWidgets);
+      // Visto y cerrado, deja de ser nuevo; la pegatina sigue siéndolo
+      // hasta ver su página.
+      await tester.tap(find.byTooltip('Cerrar el álbum'));
+      await tester.pumpAndSettle();
+      expect(state.seen[first.content.mainStops.first.id], 'sketch');
+      expect(find.text('1 NUEVO'), findsOneWidget);
+      expect(find.text('1 pegatina nueva'), findsOneWidget);
+      semantics.dispose();
     });
 
     testWidgets('una ruta completa estampa su sello en su página y da su pegatina', (tester) async {
@@ -416,16 +440,29 @@ void main() {
       await tester.pumpWidget(_app(state));
       await tester.tap(find.text('Pasaporte'));
       await tester.pumpAndSettle();
-      expect(find.text('completa'), findsOneWidget);
-      expect(find.text('1/${state.playableRoutes.length} RUTAS'), findsOneWidget);
-      await tester.tap(find.text(route.entry.title));
+      final cordoba = state.collection().cityOf('cordoba')!;
+      final album = state.albumOf(cordoba);
+      expect(
+        find.text(
+          '1 de ${state.playableRoutes.length} rutas · '
+          '${album.earnedStickers} de ${album.stickers.length} pegatinas',
+        ),
+        findsOneWidget,
+      );
+      await tester.tap(find.text('Abrir el álbum'));
       await tester.pumpAndSettle();
-      // El álbum se abre por la página de la ruta.
+      await tester.tap(find.text('${route.entry.title} · ${stops.length}'));
+      await tester.pumpAndSettle();
       expect(find.text('ÁLBUM DE CÓRDOBA'), findsWidgets);
       expect(find.text('Estampado el 6 de diciembre de 2026.'), findsOneWidget);
       final slots = route.content.stops.length;
-      expect(find.text('$slots cromos · 1 en color · ${stops.length - 1} a lápiz'), findsOneWidget);
-      await tester.tap(find.text('1. ${stops.first.title}'));
+      expect(
+        find.text(
+          '$slots cromos · 1 en color · ${stops.length - 1} a lápiz · ${stops.length} nuevos',
+        ),
+        findsOneWidget,
+      );
+      await tester.tap(find.text(stops.first.title));
       await tester.pumpAndSettle();
       expect(find.text('En color: lo escuchaste allí el 6 de diciembre de 2026.'), findsOneWidget);
       Navigator.of(tester.element(find.text('Ver la ruta'))).pop();
@@ -436,12 +473,23 @@ void main() {
         await tester.pumpAndSettle();
       }
       expect(find.text('PEGATINAS'), findsOneWidget);
+      expect(find.text('De sitios con varias historias'), findsOneWidget);
+      expect(find.text('De temáticas'), findsOneWidget);
+      expect(find.text('De nivel'), findsOneWidget);
       await tester.tap(find.text(route.entry.topic.name).last);
       await tester.pumpAndSettle();
+      expect(find.text('PEGATINA DE TEMÁTICA'), findsOneWidget);
       expect(
         find.text('Ya la tienes. Completa una ruta de ${route.entry.topic.name}.'),
         findsOneWidget,
       );
+      Navigator.of(tester.element(find.text('PEGATINA DE TEMÁTICA'))).pop();
+      await tester.pumpAndSettle();
+      // La de un sitio con varias historias enseña sus cromos.
+      await tester.tap(find.text(album.places.first.name));
+      await tester.pumpAndSettle();
+      expect(find.text('PEGATINA DE SITIO'), findsOneWidget);
+      expect(find.text('SUS CROMOS, UNO POR HISTORIA'), findsOneWidget);
     });
 
     testWidgets('el nivel explica cómo se sube, con lo que pide hoy en la ciudad', (tester) async {
@@ -481,10 +529,10 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('Abrir el álbum'));
       await tester.pumpAndSettle();
-      expect(find.text('ESTE ÁLBUM ES DE'), findsOneWidget, reason: 'portada');
-      await tester.tap(find.byTooltip('Página siguiente'));
+      expect(find.text('Colecciona la ciudad, vive la ruta'), findsOneWidget, reason: 'portada');
+      await tester.tap(find.text('${first.entry.title} · 1'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('1. ${stop.title}'));
+      await tester.tap(find.text(stop.title));
       await tester.pumpAndSettle();
       expect(
         find.text(
@@ -498,6 +546,40 @@ void main() {
         findsOneWidget,
       );
       expect(find.text('Ver la ruta'), findsOneWidget);
+    });
+
+    testWidgets('un sitio de varias rutas enseña sus otras historias y lleva a ellas', (
+      tester,
+    ) async {
+      _phone(tester, height: 9000);
+      final state = await _state();
+      final cordoba = state.collection().cityOf('cordoba')!;
+      final torre = state
+          .albumOf(cordoba)
+          .places
+          .singleWhere((p) => p.name == 'Torre de la Malmuerta');
+      final mine = torre.slots.first;
+      final other = torre.slots.firstWhere((s) => s.seal.entry.id != mine.seal.entry.id);
+      await state.storage.addStamp(mine.stop.id, _t0);
+      await state.refresh();
+      await tester.pumpWidget(_app(state));
+      await tester.tap(find.text('Pasaporte'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Abrir el álbum'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('${mine.seal.entry.title} · 1'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(mine.stop.title).first);
+      await tester.pumpAndSettle();
+      expect(find.text('OTRAS HISTORIAS DE ESTE SITIO'), findsOneWidget);
+      expect(find.textContaining('Torre de la Malmuerta sale en 3 rutas'), findsOneWidget);
+      // Cada otra historia, con su ruta; al tocarla, se abre en su página.
+      await tester.tap(find.text(other.seal.entry.title.toUpperCase()).first);
+      await tester.pumpAndSettle();
+      expect(
+        find.text('CROMO ${other.number} · ${other.seal.entry.title.toUpperCase()}'),
+        findsOneWidget,
+      );
     });
 
     testWidgets('la rueda abre los ajustes que salieron de Mis rutas', (tester) async {

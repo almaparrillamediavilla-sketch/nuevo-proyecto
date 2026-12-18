@@ -4,6 +4,7 @@ import '../../core/album.dart';
 import '../../core/app_state.dart';
 import '../../core/collection.dart';
 import '../../core/ui/controls.dart';
+import '../../core/ui/cromo.dart' show NewBadge;
 import '../../core/ui/motion.dart';
 import '../../core/ui/route_seal.dart';
 import '../../core/ui/theme.dart';
@@ -34,11 +35,11 @@ String _missing(int n, String one, String many) =>
     n == 1 ? 'Te falta 1 $one' : 'Te faltan $n $many';
 
 /// Pasaporte: una colección que se llena paseando. Arriba, el nivel en la
-/// ciudad elegida; debajo, lo que está más cerca de completarse y, por
-/// ciudad, su álbum de cromos (una página por ruta, un cromo por parada y su
-/// sello de ruta) con el índice de sus páginas. Todo sale de las paradas
-/// escuchadas y de los cromos en color guardados en el móvil
-/// (docs/product/gamification.md).
+/// ciudad elegida; debajo, lo que está más cerca de completarse y la
+/// estantería con un álbum de cromos por ciudad (una página por ruta, un
+/// cromo por parada y su sello de ruta), que crece cuando llegan ciudades.
+/// Todo sale de las paradas escuchadas y de los cromos en color guardados en
+/// el móvil (docs/product/gamification.md).
 class PassportPage extends StatelessWidget {
   const PassportPage({super.key});
 
@@ -94,27 +95,22 @@ class PassportPage extends StatelessWidget {
             const SizedBox(height: 14),
             const _FirstStamp(),
           ],
+          const SizedBox(height: 28),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Expanded(
+                child: Semantics(header: true, child: Text('MIS ÁLBUMES', style: posterStyle(34))),
+              ),
+              if (state.albumNews) const NewBadge(label: 'NUEVO', size: 11),
+            ],
+          ),
+          const SizedBox(height: 12),
           for (final city in pages) ...[
-            const SizedBox(height: 28),
-            _CityHeader(city: city, showLevel: city != top),
+            _AlbumCard(album: albums[city.city.id]!, showLevel: city != top),
             const SizedBox(height: 14),
-            _AlbumCard(album: albums[city.city.id]!),
-            const SizedBox(height: 18),
-            Text(
-              'PÁGINAS DEL ÁLBUM',
-              style: monoLabel(color: context.inkSoft, weight: FontWeight.w700),
-            ),
-            const SizedBox(height: 8),
-            GridView.count(
-              crossAxisCount: 3,
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              mainAxisSpacing: 10,
-              crossAxisSpacing: 10,
-              childAspectRatio: 0.66,
-              children: [for (final s in city.seals) _SealTile(seal: s)],
-            ),
           ],
+          const _NextAlbums(),
           const SizedBox(height: 24),
           Text(
             'El álbum se guarda solo en este móvil. Sin sobres ni repetidos: '
@@ -491,121 +487,122 @@ class _FirstStamp extends StatelessWidget {
   }
 }
 
-/// Nombre de la ciudad, sus sellos de ruta y sus cromos; con
-/// [showLevel], también su nivel (el de la ciudad de arriba ya se ve).
-class _CityHeader extends StatelessWidget {
-  const _CityHeader({required this.city, this.showLevel = false});
+/// Un álbum de la estantería: su portada, lo que lleva y lo nuevo; con
+/// [showLevel], también el nivel en esa ciudad (el de arriba ya se ve).
+class _AlbumCard extends StatelessWidget {
+  const _AlbumCard({required this.album, this.showLevel = false});
 
-  final CityCollection city;
+  final CityAlbum album;
   final bool showLevel;
 
   @override
   Widget build(BuildContext context) {
-    return Column(
+    final city = album.city;
+    final id = city.city.id;
+    final news = album.news;
+    final big = MediaQuery.textScalerOf(context).scale(10) > 13;
+    final cover = Stack(
+      clipBehavior: Clip.none,
+      children: [
+        AlbumCover(album: album, compact: true),
+        if (news > 0)
+          Positioned(
+            right: -10,
+            top: -10,
+            child: NewBadge(label: news == 1 ? '1 NUEVO' : '$news NUEVOS', size: 11),
+          ),
+      ],
+    );
+    final info = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.end,
-          children: [
-            Expanded(
-              child: Semantics(
-                header: true,
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  alignment: Alignment.centerLeft,
-                  child: Text(city.city.name.toUpperCase(), style: posterStyle(40)),
-                ),
-              ),
-            ),
-            const SizedBox(width: 8),
-            Text(
-              '${city.complete}/${city.seals.length} RUTAS',
-              style: Theme.of(context).textTheme.labelSmall,
-            ),
-          ],
-        ),
-        const SizedBox(height: 8),
-        PopProgress(value: city.complete, total: city.seals.length),
-        const SizedBox(height: 6),
         Text(
-          '${city.stamps} de ${city.total} cromos',
-          style: TextStyle(fontSize: 13, color: context.inkSoft),
+          'ÁLBUM DE CROMOS',
+          style: monoLabel(color: context.inkSoft, weight: FontWeight.w700),
+        ),
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: Alignment.centerLeft,
+          child: Text(city.city.name.toUpperCase(), style: posterStyle(32)),
+        ),
+        const SizedBox(height: 4),
+        Text(
+          '${album.pasted} de ${album.total} cromos',
+          style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
+        ),
+        Text(
+          '${album.colored} en color · ${album.sketched} a lápiz',
+          style: TextStyle(fontSize: 14, color: context.inkSoft),
+        ),
+        Text(
+          '${city.complete} de ${city.seals.length} rutas · '
+          '${album.earnedStickers} de ${album.stickers.length} pegatinas',
+          style: TextStyle(fontSize: 14, color: context.inkSoft),
         ),
         if (showLevel) ...[
-          const SizedBox(height: 8),
+          const SizedBox(height: 6),
           Row(
             children: [
-              LevelEmblem(level: city.level, size: 28),
-              const SizedBox(width: 8),
-              Text(
-                'NIVEL: ${city.level.name.toUpperCase()}',
-                style: monoLabel(weight: FontWeight.w700),
+              LevelEmblem(level: city.level, size: 24),
+              const SizedBox(width: 6),
+              Flexible(
+                child: Text(
+                  'NIVEL: ${city.level.name.toUpperCase()}',
+                  style: monoLabel(weight: FontWeight.w700),
+                ),
               ),
             ],
           ),
         ],
+        if (news > 0) ...[
+          const SizedBox(height: 6),
+          Text(
+            albumNewsLine(album),
+            style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
+          ),
+        ],
+        const SizedBox(height: 10),
+        FilledButton.icon(
+          onPressed: () => openAlbum(context, id),
+          icon: const Icon(Icons.menu_book, size: 20),
+          label: const Text('Abrir el álbum'),
+        ),
       ],
     );
-  }
-}
-
-/// Una página del índice del álbum: el sello de una ruta, conseguido o en
-/// hueco. Abre el álbum por esa página.
-class _SealTile extends StatelessWidget {
-  const _SealTile({required this.seal});
-
-  final RouteSeal seal;
-
-  @override
-  Widget build(BuildContext context) {
-    final p = seal.progress;
-    final status = seal.complete
-        ? 'completa'
-        : p.heard == 0
-        ? 'sin empezar'
-        : '${p.heard} de ${p.total} paradas';
-    final done = seal.completedAt;
     return Semantics(
       button: true,
-      label: done != null
-          ? 'Sello de la ruta ${seal.entry.title}, conseguido el ${longDate(done)}'
-          : 'Sello de la ruta ${seal.entry.title}, $status',
+      label:
+          'Abrir el álbum de ${city.city.name}: ${album.pasted} de ${album.total} '
+          'cromos, ${album.colored} en color'
+          '${news > 0 ? '. ${albumNewsLine(album)}' : ''}',
       excludeSemantics: true,
       child: Material(
         color: context.card,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
-          side: seal.complete
-              ? BorderSide(color: context.ink, width: 1.5)
-              : BorderSide(color: Theme.of(context).colorScheme.outlineVariant),
+          borderRadius: BorderRadius.circular(28),
+          side: BorderSide(color: context.ink, width: 1.5),
         ),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
-          onTap: () => openAlbum(context, seal.city?.id ?? '', routeId: seal.entry.id),
+          onTap: () => openAlbum(context, id),
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(8, 10, 8, 10),
-            child: Column(
-              children: [
-                Expanded(
-                  child: RouteSealArt(
-                    topic: seal.entry.topic,
-                    heard: p.heard,
-                    total: p.total,
-                    complete: seal.complete,
+            padding: const EdgeInsets.fromLTRB(16, 18, 16, 16),
+            child: big
+                ? Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SizedBox(width: 150, child: cover),
+                      const SizedBox(height: 14),
+                      info,
+                    ],
+                  )
+                : Row(
+                    children: [
+                      SizedBox(width: 136, child: cover),
+                      const SizedBox(width: 18),
+                      Expanded(child: info),
+                    ],
                   ),
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  seal.entry.title,
-                  maxLines: 2,
-                  textAlign: TextAlign.center,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, height: 1.15),
-                ),
-                const SizedBox(height: 2),
-                Text(status, maxLines: 1, style: TextStyle(fontSize: 12, color: context.inkSoft)),
-              ],
-            ),
           ),
         ),
       ),
@@ -613,53 +610,25 @@ class _SealTile extends StatelessWidget {
   }
 }
 
-/// La portada del álbum de una ciudad y lo que lleva; al tocarla, se abre.
-class _AlbumCard extends StatelessWidget {
-  const _AlbumCard({required this.album});
-
-  final CityAlbum album;
+/// El hueco de los álbumes que vendrán: cada ciudad nueva trae el suyo.
+class _NextAlbums extends StatelessWidget {
+  const _NextAlbums();
 
   @override
   Widget build(BuildContext context) {
-    final id = album.city.city.id;
-    return Semantics(
-      button: true,
-      label:
-          'Abrir el álbum de ${album.city.city.name}: ${album.pasted} de ${album.total} '
-          'cromos, ${album.colored} en color',
-      excludeSemantics: true,
-      child: GestureDetector(
-        onTap: () => openAlbum(context, id),
+    return CustomPaint(
+      painter: _Dashed(color: context.inkSoft),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
         child: Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            SizedBox(width: 128, child: AlbumCover(album: album, compact: true)),
-            const SizedBox(width: 16),
+            Icon(Icons.auto_stories_outlined, color: context.inkSoft, size: 30),
+            const SizedBox(width: 14),
             Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('ÁLBUM DE CROMOS', style: monoLabel(weight: FontWeight.w700)),
-                  const SizedBox(height: 4),
-                  Text(
-                    '${album.pasted} de ${album.total} cromos',
-                    style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
-                  ),
-                  Text(
-                    '${album.colored} en color · ${album.sketched} a lápiz',
-                    style: TextStyle(fontSize: 14, color: context.inkSoft),
-                  ),
-                  Text(
-                    '${album.earnedStickers} de ${album.stickers.length} pegatinas',
-                    style: TextStyle(fontSize: 14, color: context.inkSoft),
-                  ),
-                  const SizedBox(height: 10),
-                  FilledButton.icon(
-                    onPressed: () => openAlbum(context, id),
-                    icon: const Icon(Icons.menu_book, size: 20),
-                    label: const Text('Abrir el álbum'),
-                  ),
-                ],
+              child: Text(
+                'Cuando lleguen rutas de otras ciudades, sus álbumes aparecerán '
+                'aquí, cada uno con sus cromos y sus pegatinas.',
+                style: TextStyle(fontSize: 14, color: context.inkSoft),
               ),
             ),
           ],
@@ -667,4 +636,30 @@ class _AlbumCard extends StatelessWidget {
       ),
     );
   }
+}
+
+class _Dashed extends CustomPainter {
+  const _Dashed({required this.color});
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final path = Path()
+      ..addRRect(
+        RRect.fromRectAndRadius((Offset.zero & size).deflate(1), const Radius.circular(24)),
+      );
+    final paint = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.4
+      ..color = color.withValues(alpha: 0.7);
+    for (final m in path.computeMetrics()) {
+      for (var d = 0.0; d < m.length; d += 10) {
+        canvas.drawPath(m.extractPath(d, d + 5), paint);
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_Dashed old) => old.color != color;
 }

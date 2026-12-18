@@ -48,6 +48,12 @@ abstract interface class AppStorage {
   /// bajar cuando llegan rutas nuevas; null si aún no se ha guardado nunca.
   Future<Map<String, int>?> loadLevels();
   Future<void> saveLevels(Map<String, int> ranks);
+
+  /// Lo ya visto en el álbum: cada cromo o pegatina y cómo estaba cuando se
+  /// vio (`sketch`, `color`, `earned`), para marcar lo nuevo; null si aún no
+  /// se ha guardado nunca.
+  Future<Map<String, String>?> loadSeen();
+  Future<void> saveSeen(Map<String, String> seen);
 }
 
 class PrefsStorage implements AppStorage {
@@ -61,6 +67,7 @@ class PrefsStorage implements AppStorage {
   static const _cityKey = 'ui.city';
   static const _levelsKey = 'passport.levels';
   static const _cromosKey = 'passport.cromos';
+  static const _seenKey = 'passport.seen';
 
   Future<SharedPreferences> get _prefs => SharedPreferences.getInstance();
 
@@ -149,6 +156,20 @@ class PrefsStorage implements AppStorage {
       (await _prefs).setString(_levelsKey, jsonEncode(ranks));
 
   @override
+  Future<Map<String, String>?> loadSeen() async {
+    final raw = (await _prefs).getString(_seenKey);
+    if (raw == null) return null;
+    return {
+      for (final e in (jsonDecode(raw) as Map<String, dynamic>).entries)
+        if (e.value case final String state) e.key: state,
+    };
+  }
+
+  @override
+  Future<void> saveSeen(Map<String, String> seen) async =>
+      (await _prefs).setString(_seenKey, jsonEncode(seen));
+
+  @override
   Future<String?> loadCity() async => (await _prefs).getString(_cityKey);
 
   @override
@@ -174,6 +195,7 @@ class MemoryStorage implements AppStorage {
   bool? autoStart;
   String? city;
   Map<String, int>? levels;
+  Map<String, String>? seen;
 
   /// Las pruebas empiezan con la intro ya vista; las de la intro
   /// lo ponen a false.
@@ -239,4 +261,10 @@ class MemoryStorage implements AppStorage {
 
   @override
   Future<void> saveLevels(Map<String, int> ranks) async => levels = Map.of(ranks);
+
+  @override
+  Future<Map<String, String>?> loadSeen() async => seen == null ? null : Map.of(seen!);
+
+  @override
+  Future<void> saveSeen(Map<String, String> value) async => seen = Map.of(value);
 }

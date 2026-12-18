@@ -58,7 +58,7 @@ List<CityPlace> cityPlaces(
       if (point == null) continue;
       final ref = places.refs[s.id];
       final id = ref ?? s.id;
-      names[id] ??= ref == null ? s.title : _nameOf(ref, cityName);
+      names[id] ??= ref == null ? s.title : placeName(ref, cityName);
       // El punto del lugar mismo, si alguna parada está en él.
       if (!places.near.contains(s.id) || !points.containsKey(id)) points[id] = point;
       byPlace.putIfAbsent(id, () => {}).putIfAbsent(r, () => []).add((
@@ -83,11 +83,4 @@ List<CityPlace> cityPlaces(
     return byStops != 0 ? byStops : a.name.compareTo(b.name);
   });
   return out;
-}
-
-/// «Torre de la Malmuerta (Córdoba)» → «Torre de la Malmuerta». Los demás
-/// paréntesis distinguen lugares y se quedan.
-String _nameOf(String ref, String cityName) {
-  final suffix = ' ($cityName)';
-  return ref.endsWith(suffix) ? ref.substring(0, ref.length - suffix.length) : ref;
 }

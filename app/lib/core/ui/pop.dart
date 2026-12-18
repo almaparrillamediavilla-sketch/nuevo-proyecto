@@ -340,11 +340,14 @@ class _DotGridPainter extends CustomPainter {
 
 /// Una pestaña de la barra inferior: icono de contorno y relleno, y nombre.
 class PopNavItem {
-  const PopNavItem(this.icon, this.selectedIcon, this.label);
+  const PopNavItem(this.icon, this.selectedIcon, this.label, {this.dot = false});
 
   final IconData icon;
   final IconData selectedIcon;
   final String label;
+
+  /// Punto coral sobre el icono: hay algo nuevo dentro.
+  final bool dot;
 }
 
 /// Barra inferior flotante en píldora. Todas las pestañas enseñan su nombre;
@@ -405,7 +408,7 @@ class _NavItem extends StatelessWidget {
     return Semantics(
       button: true,
       selected: selected,
-      label: item.label,
+      label: item.dot ? '${item.label}, con novedades' : item.label,
       excludeSemantics: true,
       child: InkWell(
         onTap: onTap,
@@ -426,7 +429,26 @@ class _NavItem extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(selected ? item.selectedIcon : item.icon, color: fg, size: 24),
+              Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  Icon(selected ? item.selectedIcon : item.icon, color: fg, size: 24),
+                  if (item.dot)
+                    Positioned(
+                      right: -4,
+                      top: -2,
+                      child: Container(
+                        width: 11,
+                        height: 11,
+                        decoration: BoxDecoration(
+                          color: AppColors.coral,
+                          shape: BoxShape.circle,
+                          border: Border.all(color: AppColors.tinta, width: 1.5),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
               const SizedBox(height: 2),
               FittedBox(
                 fit: BoxFit.scaleDown,

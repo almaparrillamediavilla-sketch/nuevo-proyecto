@@ -234,34 +234,78 @@ void main() {
       await tester.pumpAndSettle();
       await shot(tester, '09-pasaporte-2$tag');
       final r1 = state.playableRoutes.firstWhere((r) => r.content.key == 'pilot-r1');
-      final seal = find.text(r1.entry.title);
+      final done = state.playableRoutes[3];
       await tester.drag(find.byType(ListView).first, const Offset(0, 4000));
       await tester.pumpAndSettle();
-      await tester.dragUntilVisible(seal, find.byType(ListView).first, const Offset(0, -200));
+      await tester.dragUntilVisible(
+        find.text('Abrir el álbum'),
+        find.byType(ListView).first,
+        const Offset(0, -200),
+      );
       await tester.pumpAndSettle();
-      await tester.tap(seal.last);
+      await shot(tester, '09-pasaporte-album$tag');
+      await tester.tap(find.text('Abrir el álbum'));
       await tester.pumpAndSettle();
-      // El álbum se abre por la página de la ruta: un cromo en color, uno a
-      // lápiz y los huecos.
-      await shot(tester, '09-album-pagina$tag');
-      await tester.tap(find.text('1. ${r1.content.stops.first.title}'));
-      await tester.pumpAndSettle();
-      await shot(tester, '09-cromo$tag');
-      Navigator.of(tester.element(find.text('Ver la ruta'))).pop();
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('2. ${r1.content.stops[1].title}'));
-      await tester.pumpAndSettle();
-      await shot(tester, '09-cromo-lapiz$tag');
-      Navigator.of(tester.element(find.text('Ver la ruta'))).pop();
-      await tester.pumpAndSettle();
-      await tester.tap(find.byTooltip('Página anterior'));
-      await tester.pumpAndSettle();
+      // La portada, con lo nuevo: la ruta terminada hace dos días.
       await shot(tester, '09-album-portada$tag');
+      await tester.tap(find.textContaining('${done.entry.title} · '));
+      await tester.pumpAndSettle();
+      await shot(tester, '09-album-nuevo$tag');
+      // Desde la portada, página a página: una de cada temática, con su
+      // escena, y la de la ruta a medias con sus cromos.
+      final album = state.albumOf(state.collection().cityOf('cordoba')!);
+      final count = album.pages.length + 2;
+      for (var i = 0; i < 40 && find.text('1 / $count').evaluate().isEmpty; i++) {
+        await tester.tap(find.byTooltip('Página anterior'));
+        await tester.pumpAndSettle();
+      }
+      final topics = <String>{};
+      for (final page in album.pages) {
+        await tester.tap(find.byTooltip('Página siguiente'));
+        await tester.pumpAndSettle();
+        if (topics.add(page.seal.entry.topic.id)) {
+          await shot(tester, '09-album-escena-${page.seal.entry.topic.id}$tag');
+        }
+        if (page.seal.content.key != r1.content.key) continue;
+        // Un cromo en color, uno a lápiz y los huecos.
+        await shot(tester, '09-album-pagina$tag');
+        final scroll = find.byType(SingleChildScrollView).last;
+        await tester.drag(scroll, const Offset(0, -600));
+        await tester.pumpAndSettle();
+        await shot(tester, '09-album-pagina-1$tag');
+        await tester.drag(scroll, const Offset(0, 1200));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(r1.content.stops.first.title).first);
+        await tester.pumpAndSettle();
+        await shot(tester, '09-cromo$tag');
+        // La torre sale en otras rutas: sus otras historias.
+        await tester.drag(find.text('OTRAS HISTORIAS DE ESTE SITIO'), const Offset(0, -500));
+        await tester.pumpAndSettle();
+        await shot(tester, '09-cromo-otras$tag');
+        Navigator.of(tester.element(find.text('Ver la ruta'))).pop();
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(r1.content.stops[1].title).first);
+        await tester.pumpAndSettle();
+        await shot(tester, '09-cromo-lapiz$tag');
+        Navigator.of(tester.element(find.text('Ver la ruta'))).pop();
+        await tester.pumpAndSettle();
+      }
       for (var i = 0; i < 30 && find.text('PEGATINAS').evaluate().isEmpty; i++) {
         await tester.tap(find.byTooltip('Página siguiente'));
         await tester.pumpAndSettle();
       }
       await shot(tester, '09-album-pegatinas$tag');
+      await tester.tap(find.text('Torre de la Malmuerta').first);
+      await tester.pumpAndSettle();
+      await shot(tester, '09-pegatina-sitio$tag');
+      Navigator.of(tester.element(find.text('PEGATINA DE SITIO'))).pop();
+      await tester.pumpAndSettle();
+      await tester.drag(find.text('PEGATINAS'), const Offset(0, -700));
+      await tester.pumpAndSettle();
+      await shot(tester, '09-album-pegatinas-1$tag');
+      await tester.drag(find.text('De temáticas'), const Offset(0, -500));
+      await tester.pumpAndSettle();
+      await shot(tester, '09-album-pegatinas-2$tag');
       await tester.tap(find.byTooltip('Cerrar el álbum'));
       await tester.pumpAndSettle();
       await tester.drag(find.byType(ListView).first, const Offset(0, 4000));
@@ -388,10 +432,16 @@ void main() {
     }
     await tester.drag(find.byType(ListView).first, const Offset(0, 4000));
     await tester.pumpAndSettle();
-    final first = find.text(state.playableRoutes.first.entry.title).last;
-    await tester.dragUntilVisible(first, find.byType(ListView).first, const Offset(0, -200));
+    await tester.dragUntilVisible(
+      find.text('Abrir el álbum'),
+      find.byType(ListView).first,
+      const Offset(0, -200),
+    );
     await tester.pumpAndSettle();
-    await tester.tap(first);
+    await tester.tap(find.text('Abrir el álbum'));
+    await tester.pumpAndSettle();
+    await shot(tester, '10-pasaporte-lleno-portada');
+    await tester.tap(find.textContaining('${state.playableRoutes.first.entry.title} · '));
     await tester.pumpAndSettle();
     await shot(tester, '10-pasaporte-lleno-ruta');
   }, skip: _dir == null);

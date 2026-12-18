@@ -12,15 +12,21 @@ import 'theme.dart';
 /// Colores del álbum: papel de álbum, tinta de imprenta y lápiz. Son los de
 /// un objeto de papel, así que no cambian con el modo oscuro.
 abstract final class AlbumColors {
-  static const paper = Color(0xFFF4EEDF);
-  static const paperShade = Color(0xFFE5DAC2);
-  static const ink = Color(0xFF2B2622);
+  static const paper = Color(0xFFF4EEE3);
+  static const paperShade = Color(0xFFE6DCC8);
+  static const ink = Color(0xFF1F1A17);
   static const inkSoft = Color(0xFF6E655B);
   static const graphite = Color(0xFF55524F);
   static const card = Color(0xFFFFFDF8);
   static const backing = Color(0xFFE9EDF0);
   static const cover = Color(0xFFFF7D5E);
   static const coverDeep = Color(0xFFC9533B);
+
+  /// Lila de las etiquetas de los cromos y de los trazos a mano.
+  static const pill = Color(0xFFCFC3FF);
+
+  /// Amarillo del sol de la portada.
+  static const sun = Color(0xFFFFD45C);
 }
 
 /// Giro pequeño y fijo de cada cromo pegado: a mano, nunca recto del todo.
@@ -56,7 +62,7 @@ class PaperTexture extends CustomPainter {
 
 /// Un cromo. En color, con borde blanco, brillo y sombra; a lápiz, en gris
 /// sobre cartulina, con rayado; sin conseguir, el hueco impreso del álbum
-/// con su número y «pega aquí».
+/// con una estrella y su número.
 ///
 /// Mientras la parada no tiene ilustración, la cara del cromo lleva el
 /// motivo de su sello sobre el color de la temática.
@@ -135,28 +141,26 @@ class _Hole extends StatelessWidget {
       painter: _DashedFrame(radius: width * 0.06),
       child: Container(
         decoration: BoxDecoration(
-          color: AlbumColors.paperShade.withValues(alpha: 0.45),
+          // Translúcido: se ve el fondo de la página a través.
+          color: AlbumColors.paper.withValues(alpha: 0.55),
           borderRadius: BorderRadius.circular(width * 0.06),
         ),
         alignment: Alignment.center,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
+            Icon(
+              Icons.star_rounded,
+              size: width * 0.3,
+              color: AlbumColors.inkSoft.withValues(alpha: 0.45),
+            ),
             Text(
               '$number',
               style: TextStyle(
                 fontFamily: AppFonts.display,
                 fontWeight: FontWeight.w900,
-                fontSize: width * 0.36,
-                height: 1,
-                color: AlbumColors.inkSoft.withValues(alpha: 0.55),
-              ),
-            ),
-            SizedBox(height: width * 0.04),
-            Text(
-              'PEGA AQUÍ',
-              style: monoLabel(
-                size: math.max(8, width * 0.075),
+                fontSize: width * 0.2,
+                height: 1.1,
                 color: AlbumColors.inkSoft.withValues(alpha: 0.8),
               ),
             ),
@@ -230,32 +234,47 @@ class _Card extends StatelessWidget {
           child: Stack(
             fit: StackFit.expand,
             children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Expanded(child: face),
-                  Container(
-                    color: sketch ? AlbumColors.card : AlbumColors.ink,
+              face,
+              Positioned(
+                left: width * 0.04,
+                right: width * 0.04,
+                bottom: width * 0.04,
+                child: Center(
+                  child: Container(
                     padding: EdgeInsets.symmetric(
-                      horizontal: width * 0.05,
-                      vertical: width * 0.035,
+                      horizontal: width * 0.06,
+                      vertical: width * 0.025,
+                    ),
+                    decoration: BoxDecoration(
+                      color: sketch ? Colors.white : AlbumColors.pill,
+                      borderRadius: BorderRadius.circular(width),
+                      border: Border.all(
+                        color: sketch ? AlbumColors.graphite.withValues(alpha: 0.5) : Colors.white,
+                        width: math.max(1, width * 0.012),
+                      ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withValues(alpha: 0.18),
+                          blurRadius: 3,
+                          offset: const Offset(0, 1),
+                        ),
+                      ],
                     ),
                     child: Text(
-                      stampLabel(title),
+                      title,
                       maxLines: 2,
                       textAlign: TextAlign.center,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         fontFamily: AppFonts.display,
                         fontWeight: FontWeight.w700,
-                        fontSize: math.max(7.5, width * 0.085),
+                        fontSize: math.max(7.5, width * 0.08),
                         height: 1.05,
-                        letterSpacing: 0.3,
-                        color: sketch ? AlbumColors.graphite : Colors.white,
+                        color: sketch ? AlbumColors.graphite : AlbumColors.ink,
                       ),
                     ),
                   ),
-                ],
+                ),
               ),
               Positioned(
                 left: width * 0.04,
@@ -372,7 +391,8 @@ class _Face extends StatelessWidget {
       decoration: BoxDecoration(color: sketch ? AlbumColors.card : tint),
       child: CustomPaint(
         painter: _Halftone(color: sketch ? AlbumColors.graphite : ink, seed: number, light: sketch),
-        child: Center(
+        child: Align(
+          alignment: const Alignment(0, -0.25),
           child: Icon(
             motif,
             size: box.maxWidth * 0.5,
@@ -437,8 +457,10 @@ class _Hatching extends CustomPainter {
   bool shouldRepaint(_Hatching old) => old.seed != seed;
 }
 
-/// Una pegatina troquelada: borde blanco, sombra y brillo. Sin conseguir,
-/// su silueta discontinua en el papel de las pegatinas.
+/// Una pegatina troquelada: borde blanco, sombra y brillo. Las de temática
+/// son redondas; las de nivel, cuadradas con las esquinas redondas; las de
+/// los sitios con varias historias, como un sello de correos, con su borde
+/// dentado. Sin conseguir, su silueta discontinua en la hoja de pegatinas.
 class StickerArt extends StatelessWidget {
   const StickerArt({super.key, required this.sticker, this.size = 88});
 
@@ -448,11 +470,27 @@ class StickerArt extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final round = sticker.topic != null;
+    final stamp = sticker.place != null;
     Widget inner;
     if (sticker.art case final asset?) {
       inner = Image.asset(asset, fit: BoxFit.cover);
     } else if (sticker.topic case final topic?) {
       inner = TopicArt(topic: topic, clip: false);
+    } else if (sticker.place case final place?) {
+      final topic = place.slots.first.topic;
+      inner = ColoredBox(
+        color: AppColors.tint(topic.color),
+        child: CustomPaint(
+          painter: _Halftone(color: stampInk(topic.color), seed: place.slots.length),
+          child: Center(
+            child: Icon(
+              stampMotif(place.name, topic.id),
+              size: size * 0.42,
+              color: AlbumColors.ink,
+            ),
+          ),
+        ),
+      );
     } else {
       inner = ColoredBox(
         color: levelLook(sticker.level!).$2,
@@ -461,14 +499,14 @@ class StickerArt extends StatelessWidget {
         ),
       );
     }
-    final shape = round
+    final ShapeBorder shape = round
         ? const CircleBorder()
-        : RoundedRectangleBorder(borderRadius: BorderRadius.circular(size * 0.24));
+        : RoundedRectangleBorder(borderRadius: BorderRadius.circular(stamp ? 2 : size * 0.24));
     if (!sticker.earned) {
       return SizedBox.square(
         dimension: size,
         child: CustomPaint(
-          painter: _DashedShape(round: round, radius: size * 0.24),
+          painter: _DashedShape(round: round, radius: stamp ? 2 : size * 0.24),
           child: Opacity(
             opacity: 0.22,
             child: Padding(
@@ -476,6 +514,36 @@ class StickerArt extends StatelessWidget {
               child: ClipPath(
                 clipper: ShapeBorderClipper(shape: shape),
                 child: inner,
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+    final gloss = DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Colors.white.withValues(alpha: 0.35), Colors.white.withValues(alpha: 0)],
+          stops: const [0, 0.45],
+        ),
+      ),
+    );
+    if (stamp) {
+      return SizedBox.square(
+        dimension: size,
+        child: CustomPaint(
+          painter: _PerforatedPaper(),
+          child: Padding(
+            padding: EdgeInsets.all(size * 0.11),
+            child: DecoratedBox(
+              position: DecorationPosition.foreground,
+              decoration: BoxDecoration(
+                border: Border.all(color: AlbumColors.ink.withValues(alpha: 0.6), width: 1),
+              ),
+              child: ClipRect(
+                child: Stack(fit: StackFit.expand, children: [inner, gloss]),
               ),
             ),
           ),
@@ -500,30 +568,77 @@ class StickerArt extends StatelessWidget {
           padding: EdgeInsets.all(size * 0.06),
           child: ClipPath(
             clipper: ShapeBorderClipper(shape: shape),
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                inner,
-                DecoratedBox(
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                      colors: [
-                        Colors.white.withValues(alpha: 0.35),
-                        Colors.white.withValues(alpha: 0),
-                      ],
-                      stops: const [0, 0.45],
-                    ),
-                  ),
-                ),
-              ],
-            ),
+            child: Stack(fit: StackFit.expand, children: [inner, gloss]),
           ),
         ),
       ),
     );
   }
+}
+
+/// El papel de un sello de correos: blanco, con el borde dentado y sombra.
+class _PerforatedPaper extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rect = (Offset.zero & size).deflate(2);
+    final step = size.width / 9;
+    final holes = Path();
+    for (var x = rect.left; x <= rect.right + 0.1; x += step) {
+      holes
+        ..addOval(Rect.fromCircle(center: Offset(x, rect.top), radius: step * 0.3))
+        ..addOval(Rect.fromCircle(center: Offset(x, rect.bottom), radius: step * 0.3));
+    }
+    for (var y = rect.top; y <= rect.bottom + 0.1; y += step) {
+      holes
+        ..addOval(Rect.fromCircle(center: Offset(rect.left, y), radius: step * 0.3))
+        ..addOval(Rect.fromCircle(center: Offset(rect.right, y), radius: step * 0.3));
+    }
+    final paper = Path.combine(PathOperation.difference, Path()..addRect(rect), holes);
+    canvas.drawShadow(paper, Colors.black, 3, false);
+    canvas.drawPath(paper, Paint()..color = Colors.white);
+  }
+
+  @override
+  bool shouldRepaint(_PerforatedPaper old) => false;
+}
+
+/// La marca de lo nuevo: una etiqueta coral, un poco torcida.
+class NewBadge extends StatelessWidget {
+  const NewBadge({super.key, this.label = 'NUEVO', this.size = 11});
+
+  final String label;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) => Transform.rotate(
+    angle: 0.18,
+    child: Container(
+      padding: EdgeInsets.symmetric(horizontal: size * 0.6, vertical: size * 0.25),
+      decoration: BoxDecoration(
+        color: AppColors.coral,
+        borderRadius: BorderRadius.circular(size),
+        border: Border.all(color: AlbumColors.ink, width: 1.4),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.25),
+            blurRadius: 3,
+            offset: const Offset(1, 2),
+          ),
+        ],
+      ),
+      child: Text(
+        label,
+        style: TextStyle(
+          fontFamily: AppFonts.display,
+          fontWeight: FontWeight.w900,
+          fontSize: size,
+          height: 1.1,
+          letterSpacing: 0.5,
+          color: AlbumColors.ink,
+        ),
+      ),
+    ),
+  );
 }
 
 class _DashedShape extends CustomPainter {
@@ -555,7 +670,7 @@ class _DashedShape extends CustomPainter {
 
 /// Lo que dice un cromo de sí mismo, para lectores de pantalla.
 String cromoLabel(AlbumSlot s) => switch (s.state) {
-  CromoState.color => 'Cromo ${s.number}, ${s.stop.title}: en color',
-  CromoState.sketch => 'Cromo ${s.number}, ${s.stop.title}: a lápiz',
+  CromoState.color => 'Cromo ${s.number}, ${s.stop.title}: en color${s.isNew ? ', nuevo' : ''}',
+  CromoState.sketch => 'Cromo ${s.number}, ${s.stop.title}: a lápiz${s.isNew ? ', nuevo' : ''}',
   CromoState.missing => 'Cromo ${s.number}, ${s.stop.title}: sin conseguir',
 };

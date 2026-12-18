@@ -14,7 +14,7 @@ import 'features/welcome/welcome_page.dart';
 const appName = 'Andamira';
 
 /// La misma que en pubspec.yaml, sin el número de compilación.
-const appVersion = '0.17.0';
+const appVersion = '0.18.0';
 
 class RutaApp extends StatelessWidget {
   const RutaApp({super.key, required this.state});
@@ -93,11 +93,16 @@ class _AppShellState extends State<AppShell> {
         bottomNavigationBar: PopNavBar(
           selected: _tab,
           onSelect: (i) => setState(() => _tab = i),
-          items: const [
-            PopNavItem(Icons.explore_outlined, Icons.explore, 'Explorar'),
-            PopNavItem(Icons.place_outlined, Icons.place, 'Lugares'),
-            PopNavItem(Icons.bookmark_outline, Icons.bookmark, 'Mis rutas'),
-            PopNavItem(Icons.approval_outlined, Icons.approval, 'Pasaporte'),
+          items: [
+            const PopNavItem(Icons.explore_outlined, Icons.explore, 'Explorar'),
+            const PopNavItem(Icons.place_outlined, Icons.place, 'Lugares'),
+            const PopNavItem(Icons.bookmark_outline, Icons.bookmark, 'Mis rutas'),
+            PopNavItem(
+              Icons.approval_outlined,
+              Icons.approval,
+              'Pasaporte',
+              dot: state.loaded && state.albumNews,
+            ),
           ],
         ),
       ),

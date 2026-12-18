@@ -78,3 +78,11 @@ class StopPlaces {
     maps: [...maps, ...other.maps],
   );
 }
+
+/// El nombre de un lugar a partir de su `ref`: «Torre de la Malmuerta
+/// (Córdoba)» → «Torre de la Malmuerta». Los demás paréntesis distinguen
+/// lugares y se quedan.
+String placeName(String ref, String cityName) {
+  final suffix = ' ($cityName)';
+  return ref.endsWith(suffix) ? ref.substring(0, ref.length - suffix.length) : ref;
+}

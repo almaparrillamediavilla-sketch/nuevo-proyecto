@@ -2,9 +2,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ruta_app/core/album.dart';
 import 'package:ruta_app/core/collection.dart';
 import 'package:ruta_app/core/content/album_art.dart';
+import 'package:ruta_app/core/content/places.dart';
 import 'package:ruta_app/core/services/storage.dart';
 
 import 'catalog_test.dart' show loadRealCatalog;
+import 'city_map_test.dart' show placesWithMap;
 import 'content_test.dart' show loadRealRoute;
 
 void main() {
@@ -16,10 +18,14 @@ void main() {
     Map<String, DateTime> stamps, {
     Map<String, DateTime> cromos = const {},
     AlbumArt art = AlbumArt.empty,
+    StopPlaces places = StopPlaces.empty,
+    Map<String, String>? seen,
   }) => CityAlbum.of(
     PassportCollection.of(catalog: catalog, routes: routes, stamps: stamps).cityOf('cordoba')!,
     cromos: cromos,
     art: art,
+    places: places,
+    seen: seen,
   );
 
   test('una página por ruta y un cromo por parada, numerados de corrido', () {
@@ -77,6 +83,9 @@ void main() {
         'stickers': [
           {'id': 'level:1', 'file': 'nivel-1.webp'},
         ],
+        'pages': [
+          {'route': 'mision-malmuerta', 'file': 'fondo-mm.webp'},
+        ],
       },
       dir: 'assets/content/album',
       city: 'cordoba',
@@ -91,6 +100,22 @@ void main() {
       a.stickers.firstWhere((s) => s.id == 'level:1').art,
       'assets/content/album/cordoba--nivel-1.webp',
     );
+    // El fondo hecho para la página; las demás llevan su escena dibujada.
+    expect(a.backgroundOf(page), 'assets/content/album/cordoba--fondo-mm.webp');
+    expect(a.backgroundOf(a.pages.firstWhere((p) => p != page)), isNull);
+    expect(
+      () => AlbumArt.parse(
+        {
+          'pages': [
+            {'route': 'r', 'file': 'a.webp'},
+            {'route': 'r', 'file': 'b.webp'},
+          ],
+        },
+        dir: 'd',
+        city: 'c',
+      ),
+      throwsFormatException,
+    );
     expect(
       () => AlbumArt.parse(
         {
@@ -104,6 +129,70 @@ void main() {
       ),
       throwsFormatException,
     );
+  });
+
+  test('un sitio con varias rutas: un cromo por historia y su pegatina al juntarlos', () {
+    final none = album({}, places: placesWithMap);
+    // Solo los sitios por los que pasa más de una ruta.
+    expect(none.places, isNotEmpty);
+    for (final p in none.places) {
+      expect(p.routesIn(none).length, greaterThan(1), reason: p.name);
+    }
+    final torre = none.places.singleWhere((p) => p.name == 'Torre de la Malmuerta');
+    expect(torre.routesIn(none), hasLength(3));
+    expect(torre.slots, hasLength(5), reason: 'cada historia, un cromo');
+    // Primero los sitios de más rutas.
+    final counts = [for (final p in none.places) p.routesIn(none).length];
+    expect(counts, [...counts]..sort((a, b) => b.compareTo(a)));
+    // Cada cromo sabe su sitio.
+    for (final s in torre.slots) {
+      expect(none.placeOf(s)?.id, torre.id);
+    }
+    // La pegatina del sitio va antes que las de temática y nivel.
+    expect(none.stickers.first.id, 'place:${none.places.first.id}');
+    final own = none.stickers.singleWhere((s) => s.id == 'place:${torre.id}');
+    expect(own.title, 'Torre de la Malmuerta');
+    expect(own.place, isNotNull);
+    expect(own.how, startsWith('Consigue sus 5 cromos: aquí se cuentan historias de «'));
+    expect(own.earned, isFalse);
+    // Con cuatro de cinco, aún no; con los cinco, a lápiz o en color, sí.
+    final ids = [for (final s in torre.slots) s.stop.id];
+    final four = album({for (final id in ids.skip(1)) id: t0}, places: placesWithMap);
+    expect(four.stickers.singleWhere((s) => s.id == own.id).earned, isFalse);
+    final all = album({for (final id in ids) id: t0}, places: placesWithMap);
+    expect(all.stickers.singleWhere((s) => s.id == own.id).earned, isTrue);
+  });
+
+  test('lo nuevo: lo conseguido o puesto en color desde la última vez que se miró', () {
+    final page = album({}).pageOf('cor.exp.mision-malmuerta')!;
+    final [first, second, ...] = page.slots;
+    // Sin lo visto (aún no se ha cargado), nada es nuevo.
+    expect(album({first.stop.id: t0}).news, 0);
+    // Visto vacío: el cromo a lápiz y la pegatina de Paseante son nuevos.
+    final a = album({first.stop.id: t0}, seen: {});
+    expect(a.pageOf(page.seal.entry.id)!.slots.first.isNew, isTrue);
+    expect(a.pageOf(page.seal.entry.id)!.news, 1);
+    expect(a.newStickers, 1);
+    expect(a.news, 2);
+    expect(a.states, {first.stop.id: 'sketch', 'level:1': 'earned'});
+    // Una vez visto, deja de serlo; al ponerse en color, vuelve a serlo.
+    expect(album({first.stop.id: t0}, seen: a.states).news, 0);
+    final colored = album(
+      {first.stop.id: t0, second.stop.id: t0},
+      cromos: {first.stop.id: t0},
+      seen: a.states,
+    );
+    final slots = colored.pageOf(page.seal.entry.id)!.slots;
+    expect(slots[0].isNew, isTrue, reason: 'de lápiz a color');
+    expect(slots[1].isNew, isTrue, reason: 'recién conseguido');
+    expect(colored.newStickers, 0);
+  });
+
+  test('lo visto se guarda en el móvil', () async {
+    final storage = MemoryStorage();
+    expect(await storage.loadSeen(), isNull);
+    await storage.saveSeen({'r/01': 'color'});
+    expect(await storage.loadSeen(), {'r/01': 'color'});
   });
 
   test('el cromo guarda la primera fecha en que se consiguió', () async {

@@ -169,7 +169,42 @@ class AppState extends ChangeNotifier {
   );
 
   /// El álbum de una ciudad: una página por ruta, un cromo por parada.
-  CityAlbum albumOf(CityCollection city) => CityAlbum.of(city, cromos: cromos, art: albumArt);
+  CityAlbum albumOf(CityCollection city) =>
+      CityAlbum.of(city, cromos: cromos, art: albumArt, places: places, seen: seen);
+
+  /// Lo ya visto del álbum (ver [CityAlbum.states]).
+  Map<String, String> seen = {};
+
+  /// Hay cromos o pegatinas nuevos en algún álbum.
+  bool get albumNews => collection().cities.any((c) => albumOf(c).news > 0);
+
+  /// Marca como vistos [ids] (cromos y pegatinas) tal como están ahora.
+  Future<void> markSeen(Iterable<String> ids) async {
+    final now = {for (final c in collection().cities) ...albumOf(c).states};
+    var changed = false;
+    for (final id in ids) {
+      final state = now[id];
+      if (state != null && seen[id] != state) {
+        seen[id] = state;
+        changed = true;
+      }
+    }
+    if (!changed) return;
+    notifyListeners();
+    await storage.saveSeen(seen);
+  }
+
+  /// La primera vez, todo lo que ya había se da por visto: solo se marca lo
+  /// que llegue después.
+  Future<void> _keepSeen() async {
+    final saved = await storage.loadSeen();
+    if (saved != null) {
+      seen = saved;
+      return;
+    }
+    seen = {for (final c in collection().cities) ...albumOf(c).states};
+    await storage.saveSeen(seen);
+  }
 
   /// Guarda el nivel de cada ciudad si ha subido. La primera vez, quien venía
   /// de la versión 0.14 conserva el nivel que tenía con los números de antes.
@@ -311,7 +346,10 @@ class AppState extends ChangeNotifier {
     bookmarks = List.of(await storage.loadBookmarks());
     autoStart = await storage.loadAutoStart() ?? true;
     welcomeSeen = await storage.loadWelcomeSeen();
-    if (loaded) await _keepLevels();
+    if (loaded) {
+      await _keepLevels();
+      await _keepSeen();
+    }
     customRoutes = [];
     for (final raw in await storage.loadCustomRoutes()) {
       try {
