@@ -10,10 +10,14 @@ nombre del archivo que dice docs/content/album-prompts.md: `mm-01.png`,
 `sitio-malmuerta.png`, `fondo-mision-malmuerta.png`… Qué es cada una lo dice
 tools/album/prompts.json, que también dice a qué parada, pegatina o página va.
 
-- Cromo: se recorta a 5:7 desde el centro y queda en 600 × 840 px.
+- Cromo: se recorta a 5:7 y queda en 600 × 840 px. El corte se coloca
+  donde hay más dibujo: lo que no cabe se pierde, y en la quinta parte de
+  abajo va la etiqueta con el nombre. Para elegirlo a mano:
+  --encuadre mm-03=0.8 (0 arriba, 1 abajo).
 - Pegatina: se le quita el fondo liso (el color de croma que pide su
   prompt) y queda el dibujo recortado por su silueta, con transparencia, a
-  512 px por el lado largo. La app le pone el borde blanco troquelado.
+  512 px por el lado largo. Si Flow le ha pintado un borde blanco, se le
+  quita también: la app le pone el suyo, troquelado.
 - Fondo de página: se recorta a 9:16 y queda en 720 × 1280 px.
 
 Todo sale en WebP en content/cities/<ciudad>/album/, y album.json se
@@ -39,9 +43,52 @@ SIZES = {"cromo": (600, 840), "fondo": (720, 1280)}
 STICKER_SIDE = 512
 
 
-def crop_to(img: Image.Image, size: tuple[int, int]) -> Image.Image:
-    """Recorta desde el centro a la proporción de [size] y la escala."""
-    return ImageOps.fit(img.convert("RGB"), size, Image.Resampling.LANCZOS, centering=(0.5, 0.5))
+LABEL = 0.2  # parte de abajo del cromo que tapa la etiqueta con el nombre
+
+
+def detail_rows(img: Image.Image, width: int = 256) -> np.ndarray:
+    """Cuánto dibujo hay en cada fila: bordes marcados (línea, sombras),
+    no el grano del papel ni las aguadas suaves."""
+    small = img.convert("L").resize((width, max(1, round(img.height * width / img.width))))
+    lum = np.asarray(small, dtype=np.float32)
+    gx = np.abs(np.diff(lum, axis=1))[:-1, :]
+    gy = np.abs(np.diff(lum, axis=0))[:, :-1]
+    edges = np.maximum(gx, gy) > 28
+    rows = edges.sum(axis=1).astype(np.float32)
+    return np.append(rows, rows[-1:])
+
+
+def best_centering(img: Image.Image, size: tuple[int, int]) -> tuple[float, float]:
+    """Dónde cortar una imagen más alta que [size]: el corte que deja más
+    dibujo a la vista, con lo que quede bajo la etiqueta valiendo menos y lo
+    que se pierda fuera, nada."""
+    target = size[0] / size[1]
+    if img.width / img.height >= target:
+        return (0.5, 0.5)  # más ancha: se recorta por los lados, desde el centro
+    rows = detail_rows(img)
+    n = len(rows)
+    win = min(n, round(n * (img.width / target) / img.height))
+    if win >= n:
+        return (0.5, 0.5)
+    cum = np.concatenate([[0.0], np.cumsum(rows)])
+    total = cum[-1]
+    label = round(win * LABEL)
+    best, best_y = None, (n - win) // 2
+    for y in range(n - win + 1):
+        shown = cum[y + win - label] - cum[y]
+        under = cum[y + win] - cum[y + win - label]
+        lost = total - shown - under
+        score = shown - 0.6 * under - lost
+        if best is None or score > best + 1e-6 or (
+            abs(score - best) <= 1e-6 and abs(y - (n - win) / 2) < abs(best_y - (n - win) / 2)
+        ):
+            best, best_y = score, y
+    return (0.5, best_y / (n - win))
+
+
+def crop_to(img: Image.Image, size: tuple[int, int], centering: tuple[float, float] = (0.5, 0.5)) -> Image.Image:
+    """Recorta a la proporción de [size] (por [centering]) y la escala."""
+    return ImageOps.fit(img.convert("RGB"), size, Image.Resampling.LANCZOS, centering=centering)
 
 
 def _grow(mask: np.ndarray) -> np.ndarray:
@@ -92,6 +139,7 @@ def cut_out(img: Image.Image, near: float = 38, far: float = 110) -> Image.Image
             break
         reach = grown
     background = reach | (dist < near)
+    painted = _drop_painted_border(rgb, background)
 
     # Transparencia: 0 en el fondo, 1 en el dibujo y gradual en el contorno.
     alpha = np.where(background, 0.0, 1.0)
@@ -99,6 +147,10 @@ def cut_out(img: Image.Image, near: float = 38, far: float = 110) -> Image.Image
     soft = np.clip((dist - near) / (far - near), 0.0, 1.0)
     alpha = np.where(rim | (background & ~(dist < near)), soft, alpha)
     alpha = np.where(dist < near, 0.0, alpha)
+    if painted.sum() > background.sum():
+        # Con borde pintado, todo lo de fuera de la línea va fuera, también
+        # la mezcla del fondo con el borde, que dejaría un cerco.
+        alpha = np.where(painted, 0.0, alpha)
 
     # Quitar el tinte del fondo donde es medio transparente.
     a = alpha[..., None]
@@ -117,6 +169,49 @@ def cut_out(img: Image.Image, near: float = 38, far: float = 110) -> Image.Image
     framed.paste(cut, (pad, pad))
     framed.thumbnail((STICKER_SIDE, STICKER_SIDE), Image.Resampling.LANCZOS)
     return framed
+
+
+def _whitish(rgb: np.ndarray) -> np.ndarray:
+    """Papel blanco o crema: claro y casi sin color."""
+    return (rgb.min(axis=2) > 196) & (rgb.max(axis=2) - rgb.min(axis=2) < 42)
+
+
+def _drop_painted_border(rgb: np.ndarray, background: np.ndarray, most: int = 120) -> np.ndarray:
+    """Si Flow le ha pintado a la pegatina su propio borde blanco alrededor,
+    lo suma al fondo, para que solo quede el borde que pone la app.
+
+    Se mira el dibujo por capas de un píxel desde el fondo hacia dentro. Las
+    dos o tres primeras son la mezcla del fondo con lo que haya detrás. Si
+    después casi todo es blanco, hay borde pintado, y es borde mientras las
+    capas sigan siendo blancas. Donde el borde es más ancho, se sigue por el
+    blanco hasta la línea del dibujo, como mucho la mitad más.
+    """
+    white = _whitish(rgb)
+    outside = background
+    for _ in range(3):  # la mezcla del contorno con el fondo
+        grown = _grow(outside)
+        ring = grown & ~outside
+        if not ring.any():
+            return background
+        if white[ring].mean() >= 0.9:
+            break
+        outside = grown
+    typical = 0
+    while typical < most:
+        grown = _grow(outside)
+        ring = grown & ~outside
+        if not ring.any() or white[ring].mean() < 0.9:
+            break
+        outside, typical = grown, typical + 1
+    if typical < 3:
+        return background  # no hay borde pintado
+    for _ in range(max(1, typical // 2)):
+        grown = outside | (_grow(outside) & white)
+        if grown.sum() == outside.sum():
+            break
+        outside = grown
+    # Una capa más, por el halo claro entre el borde y la línea.
+    return _grow(outside)
 
 
 def load_items() -> dict[str, dict]:
@@ -149,7 +244,13 @@ def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("carpeta", type=Path)
     parser.add_argument("--ciudad", default="cordoba")
+    parser.add_argument("--encuadre", action="append", default=[], metavar="NOMBRE=0..1",
+                        help="dónde cortar un cromo: 0 arriba, 0.5 el centro, 1 abajo")
     args = parser.parse_args(argv)
+    framing = {}
+    for value in args.encuadre:
+        name, _, where = value.partition("=")
+        framing[name] = (0.5, min(1.0, max(0.0, float(where))))
 
     items = load_items()
     out_dir = ROOT / "content" / "cities" / args.ciudad / "album"
@@ -167,7 +268,11 @@ def main(argv: list[str]) -> int:
                 result = cut_out(img)
                 result.save(out_dir / f"{path.stem}.webp", "WEBP", quality=90, method=6)
             else:
-                crop_to(img, SIZES[item["kind"]]).save(
+                size = SIZES[item["kind"]]
+                centering = framing.get(path.stem) or (
+                    best_centering(img, size) if item["kind"] == "cromo" else (0.5, 0.5)
+                )
+                crop_to(img, size, centering).save(
                     out_dir / f"{path.stem}.webp", "WEBP", quality=84, method=6
                 )
         except ValueError as e:

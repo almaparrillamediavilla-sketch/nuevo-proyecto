@@ -4,7 +4,7 @@ Cómo se ilustran los cromos, las pegatinas y los fondos de página del álbum d
 
 El álbum sigue el estilo de la referencia elegida en diciembre de 2026: papel crema, lila, cromos con borde blanco y una etiqueta lila con el nombre, huecos con estrella y número, una onda lila al pie y cada página con su propio fondo. Todo eso lo dibuja la app, igual que el acabado de cada cromo, el troquel de las pegatinas y una escena de fondo para cada página según su temática. Aquí solo se hacen las ilustraciones.
 
-Se hacen con Google Flow en el ordenador. **El prompt de cada una, listo para copiar y pegar, está en [album-prompts.md](album-prompts.md)**: 68 cromos, 24 pegatinas y un fondo. Sale de [`tools/album/prompts.json`](../../tools/album/prompts.json), donde está qué dibuja cada uno, con `python3 tools/album/prompts.py`. Mientras un cromo no tiene la suya, la app lo dibuja con el motivo de su sello; mientras una página no tiene fondo hecho, lleva su escena dibujada. El álbum funciona sin ninguna.
+Se hacen con Google Flow en el ordenador. **El prompt de cada una, listo para copiar y pegar, está en [album-prompts.md](album-prompts.md)**: 68 cromos, 24 pegatinas y un fondo. Sale de [`tools/album/prompts.json`](../../tools/album/prompts.json), donde está qué dibuja cada uno, con `python3 tools/album/prompts.py`. Mientras un cromo no tiene la suya, la app lo dibuja con el motivo de su sello; mientras una página no tiene fondo hecho, lleva su escena dibujada. El álbum funciona sin ninguna. Las primeras, los cinco cromos de la Torre de la Malmuerta y su pegatina, entraron el 18 de diciembre de 2026; en `album-prompts.md` van marcadas las que ya están en la app.
 
 ## 1. Qué se dibuja y qué no
 
@@ -44,15 +44,13 @@ Un cromo mide en pantalla entre 100 y 190 px de ancho, y una pegatina entre 84 y
 
 **Las pegatinas no son cuadradas.** Con su ilustración, van troqueladas por la silueta del dibujo. Sin ella, la app les da una forma según lo que son: escarapela, estrella, escudo, arco, corazón, mancha o círculo. Para que el recorte salga limpio, el dibujo va junto y compacto, con el contorno cerrado y sin piezas sueltas, sobre un fondo de un solo color: verde croma, o azul croma si el dibujo lleva plantas o algo verde (el prompt de cada una ya lo dice). Si Flow pone sombras o degradados en el fondo, se repite.
 
-## 3. Tres estilos para elegir
+## 3. El estilo: linograbado y acuarela
 
-Se prueban con el cromo 1 de «Misión Malmuerta» (sus tres prompts están al principio de [album-prompts.md](album-prompts.md)) y se elige uno para todo el álbum, para que las páginas no parezcan de colecciones distintas. Cada estilo es el último párrafo de cada prompt.
+Se probaron tres estilos con el cromo 1 de «Misión Malmuerta» y el 18 de diciembre de 2026 se eligió el **B · Linograbado y acuarela** para todo el álbum, para que las páginas no parezcan de colecciones distintas. Es el último párrafo de cada prompt:
 
-- **A · Serigrafía pop.** Es el que recomiendo, y el que llevan los prompts: es el mismo lenguaje que la app (tintas planas, trama de puntos) y, a lápiz, sigue leyéndose porque las formas son grandes y con contraste.
-- **B · Linograbado y acuarela.** Más de cuaderno de viaje y más clásico. Pierde algo a lápiz, porque la acuarela es suave.
-- **C · Papel recortado.** El más de objeto: parece hecho a mano. Es el más difícil de mantener igual en todos los cromos.
+> Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 
-Si se elige B o C, `python3 tools/album/prompts.py --estilo b` (o `c`) vuelve a escribir todos los prompts con él.
+A lápiz pierde algo, porque la acuarela es suave, pero la línea de tinta lo sostiene: el cromo `mm-02`, a lápiz en la app, se sigue leyendo. Está apuntado en `prompts.json` (`estilo_elegido`), y `prompts.py` lo usa sin decirle nada. Los otros dos se quedan allí: **A · Serigrafía pop** (tintas planas y trama de puntos, como la app) y **C · Papel recortado** (parece hecho a mano, pero es el más difícil de mantener igual en todos los cromos); `--estilo a` o `--estilo c` escribe los prompts con ellos.
 
 ## 4. Los cromos de cada ruta
 
@@ -116,12 +114,11 @@ Cada página ya tiene una escena dibujada por la app según la temática: cielo 
 **Coste.** Según la [ayuda de Google](https://support.google.com/flow/answer/16729550?hl=es) (consultada el 17 de diciembre de 2026), las imágenes de Flow no gastan créditos: cada plan tiene un tope diario por modelo, y sin plan son unas 20 al día con el modelo por defecto. Las que fallan o se bloquean no cuentan. Si Flow pide pagar o un plan, se para: no hace falta. Con unas 20 al día, el álbum entero son unos cinco días.
 
 1. Entra en Flow, crea un proyecto («Andamira · álbum») y elige **imagen**.
-2. **Elegir el estilo:** los tres prompts de la prueba, en **vertical** (al principio de `album-prompts.md`). Elige uno; si no es el A, dímelo y vuelvo a escribir los prompts.
-3. Si Flow deja añadir una imagen de referencia, añade el cromo del estilo elegido a todos los demás, para que salgan de la misma colección.
-4. **Cromos, en vertical,** ruta por ruta en el orden de `album-prompts.md`. Para empezar, los cinco de la Malmuerta (`mm-01` a `mm-03`, `r1-01`, `cn-01`) y su pegatina, `sitio-malmuerta`: así se ve una página entera y su pegatina.
-5. **Pegatinas, en cuadrado.** Comprueba que el fondo ha salido liso, de un solo color y sin sombra.
-6. Si una imagen no cumple el §1 (letras, caras de verdad, algo que el guion no dice, oro pintado), se repite o se corrige en Flow. No se borran marcas de agua.
-7. Descárgalas con el nombre de su archivo (`mm-01.png`, `sitio-malmuerta.png`), súbelas a una carpeta de Google Drive (por ejemplo, «Andamira álbum») y avisa. Yo las preparo (§9), las reviso en la app y te enseño cómo quedan.
+2. El estilo ya está elegido (§3) y va en cada prompt. Si Flow deja añadir una imagen de referencia, añade `mm-01` a todos los demás, para que salgan de la misma colección.
+3. **Cromos, en vertical,** ruta por ruta en el orden de `album-prompts.md`, saltando los marcados como «ya está en la app».
+4. **Pegatinas, en cuadrado.** Comprueba que el fondo ha salido liso, de un solo color y sin sombra. Si Flow pinta además un borde blanco alrededor del dibujo, vale: al prepararla se quita, y la app le pone el suyo.
+5. Si una imagen no cumple el §1 (letras, caras de verdad, algo que el guion no dice, oro pintado), se repite o se corrige en Flow. No se borran marcas de agua.
+6. Descárgalas con el nombre de su archivo (`mm-01.png`, `sitio-malmuerta.png`), súbelas a una carpeta de Google Drive (por ejemplo, «Andamira álbum») y avisa. Yo las preparo (§9), las reviso en la app y te enseño cómo quedan.
 
 ## 9. Cómo entra en la app
 
@@ -131,7 +128,14 @@ Desde la raíz del repositorio, con las imágenes de Flow en una carpeta:
 python3 tools/album/preparar.py CARPETA
 ```
 
-Por el nombre de cada archivo sabe qué es y adónde va (`tools/album/prompts.json`): recorta los cromos a 600 × 840 y los fondos a 720 × 1280, quita el fondo de las pegatinas y las deja recortadas por su silueta (512 px, con transparencia), lo guarda todo en WebP en `content/cities/<ciudad>/album/` y lo apunta en su `album.json`. Si una imagen tiene un nombre que no conoce, o el fondo de una pegatina no es liso, la deja sin preparar y lo dice. Solo usa Pillow y numpy; no llama a ningún servicio. Luego, desde `app/`, `dart run tool/sync_content.dart` las copia a los recursos de la app.
+Por el nombre de cada archivo sabe qué es y adónde va (`tools/album/prompts.json`):
+
+- Recorta los cromos a 600 × 840 por la altura donde hay más dibujo, sin dejar lo que importa debajo de la etiqueta del nombre, que tapa el quinto de abajo. Si el recorte no convence, `--encuadre mm-03=0.8` lo fija a mano (0, arriba del todo; 1, abajo del todo).
+- Recorta los fondos a 720 × 1280.
+- A las pegatinas les quita el fondo de croma, y también el borde blanco si Flow lo ha pintado, y las deja recortadas por su silueta (512 px, con transparencia).
+- Lo guarda todo en WebP en `content/cities/<ciudad>/album/` y lo apunta en su `album.json`.
+
+Si una imagen tiene un nombre que no conoce, o el fondo de una pegatina no es liso, la deja sin preparar y lo dice. Solo usa Pillow y numpy; no llama a ningún servicio. Luego, desde `app/`, `dart run tool/sync_content.dart` las copia a los recursos de la app, y `python3 tools/album/prompts.py` marca en los prompts las que ya están.
 
 El `album.json` queda así:
 

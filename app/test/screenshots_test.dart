@@ -420,68 +420,80 @@ void main() {
     }
   }, skip: _dir == null);
 
-  testWidgets('pasaporte lleno', (tester) async {
-    phone(tester);
-    final state = await appState();
-    for (final r in state.playableRoutes) {
-      for (final (i, s) in r.content.stops.indexed) {
-        await state.storage.addStamp(s.id, t0);
-        // Unas escuchadas allí y otras desde otro sitio.
-        if (i.isEven) await state.storage.addCromo(s.id, t0);
+  for (final dark in [false, true]) {
+    final tag = dark ? '-oscuro' : '';
+    testWidgets('pasaporte lleno$tag', (tester) async {
+      phone(tester);
+      final state = await appState();
+      for (final r in state.playableRoutes) {
+        for (final (i, s) in r.content.stops.indexed) {
+          await state.storage.addStamp(s.id, t0);
+          // Unas escuchadas allí y otras desde otro sitio.
+          if (i.isEven) await state.storage.addCromo(s.id, t0);
+        }
       }
-    }
-    await state.refresh();
-    await tester.pumpWidget(frame(state, const AppShell()));
-    await tester.tap(find.text('Pasaporte'));
-    await tester.pumpAndSettle();
-    await shot(tester, '10-pasaporte-lleno-0');
-    for (final i in [1, 2]) {
-      await tester.drag(find.byType(ListView).first, const Offset(0, -700));
+      await state.refresh();
+      await tester.pumpWidget(frame(state, const AppShell(), dark: dark));
+      await tester.tap(find.text('Pasaporte'));
       await tester.pumpAndSettle();
-      await shot(tester, '10-pasaporte-lleno-$i');
-    }
-    await tester.drag(find.byType(ListView).first, const Offset(0, 4000));
-    await tester.pumpAndSettle();
-    await tester.dragUntilVisible(
-      find.text('Abrir el álbum'),
-      find.byType(ListView).first,
-      const Offset(0, -200),
-    );
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Abrir el álbum'));
-    await tester.pumpAndSettle();
-    await shot(tester, '10-pasaporte-lleno-portada');
-    await tester.tap(find.textContaining('${state.playableRoutes.first.entry.title} · '));
-    await tester.pumpAndSettle();
-    await shot(tester, '10-pasaporte-lleno-ruta');
-    // Los acabados: una página con un cromo de plata, uno holográfico (a
-    // lápiz, sin acabado todavía) y uno de oro; el de oro, en grande.
-    Future<void> goTo(String title) async {
-      for (var i = 0; i < 30 && find.text(title).evaluate().isEmpty; i++) {
-        await tester.tap(find.byTooltip('Página siguiente'));
+      await shot(tester, '10-pasaporte-lleno-0$tag');
+      for (final i in [1, 2]) {
+        await tester.drag(find.byType(ListView).first, const Offset(0, -700));
         await tester.pumpAndSettle();
+        await shot(tester, '10-pasaporte-lleno-$i$tag');
       }
-    }
+      await tester.drag(find.byType(ListView).first, const Offset(0, 4000));
+      await tester.pumpAndSettle();
+      await tester.dragUntilVisible(
+        find.text('Abrir el álbum'),
+        find.byType(ListView).first,
+        const Offset(0, -200),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Abrir el álbum'));
+      await tester.pumpAndSettle();
+      await shot(tester, '10-pasaporte-lleno-portada$tag');
+      await tester.tap(find.textContaining('${state.playableRoutes.first.entry.title} · '));
+      await tester.pumpAndSettle();
+      await shot(tester, '10-pasaporte-lleno-ruta$tag');
+      // Los acabados: una página con un cromo de plata, uno holográfico (a
+      // lápiz, sin acabado todavía) y uno de oro; el de oro, en grande.
+      Future<void> goTo(String title) async {
+        for (var i = 0; i < 30 && find.text(title).evaluate().isEmpty; i++) {
+          await tester.tap(find.byTooltip('Página siguiente'));
+          await tester.pumpAndSettle();
+        }
+      }
 
-    await goTo('Plaza de Capuchinos, de noche');
-    await shot(tester, '10-acabados-pagina');
-    await tester.tap(find.text('Plaza de Capuchinos, de noche').first);
-    await tester.pumpAndSettle();
-    expect(find.textContaining('Es un cromo dorado'), findsOneWidget);
-    await shot(tester, '10-acabados-oro');
-    Navigator.of(tester.element(find.text('Ver la ruta'))).pop();
-    await tester.pumpAndSettle();
-    await goTo('Paseo de la Victoria, donde estuvo la feria');
-    await shot(tester, '10-acabados-purpurina');
-    await goTo('PEGATINAS');
-    await shot(tester, '10-acabados-pegatinas');
-    await tester.drag(find.text('PEGATINAS'), const Offset(0, -900));
-    await tester.pumpAndSettle();
-    await shot(tester, '10-acabados-pegatinas-1');
-    await tester.drag(find.text('De temáticas'), const Offset(0, -500));
-    await tester.pumpAndSettle();
-    await shot(tester, '10-acabados-pegatinas-2');
-  }, skip: _dir == null);
+      await goTo('Plaza de Capuchinos, de noche');
+      await shot(tester, '10-acabados-pagina$tag');
+      await tester.tap(find.text('Plaza de Capuchinos, de noche').first);
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Es un cromo dorado'), findsOneWidget);
+      await shot(tester, '10-acabados-oro$tag');
+      Navigator.of(tester.element(find.text('Ver la ruta'))).pop();
+      await tester.pumpAndSettle();
+      await goTo('Paseo de la Victoria, donde estuvo la feria');
+      await shot(tester, '10-acabados-purpurina$tag');
+      // Las primeras ilustraciones de Flow: la página de «Misión Malmuerta»,
+      // con un cromo a lápiz, y uno de sus cromos en grande.
+      await goTo('Pista 3: quién pagó la torre');
+      await shot(tester, '10-flow-pagina$tag');
+      await tester.tap(find.text('Pista 3: quién pagó la torre').first);
+      await tester.pumpAndSettle();
+      await shot(tester, '10-flow-cromo$tag');
+      Navigator.of(tester.element(find.text('Ver la ruta'))).pop();
+      await tester.pumpAndSettle();
+      await goTo('PEGATINAS');
+      await shot(tester, '10-acabados-pegatinas$tag');
+      await tester.drag(find.text('PEGATINAS'), const Offset(0, -900));
+      await tester.pumpAndSettle();
+      await shot(tester, '10-acabados-pegatinas-1$tag');
+      await tester.drag(find.text('De temáticas'), const Offset(0, -500));
+      await tester.pumpAndSettle();
+      await shot(tester, '10-acabados-pegatinas-2$tag');
+    }, skip: _dir == null);
+  }
 
   // Las pegatinas: ninguna cuadrada. Arriba, las formas que se ven mientras
   // no hay dibujo; abajo, una troquelada por su silueta con cada acabado.

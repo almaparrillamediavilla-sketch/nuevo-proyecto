@@ -6,8 +6,9 @@ Uso, desde la raíz del repositorio:
     python3 tools/album/prompts.py [--estilo a|b|c] [--ciudad cordoba]
 
 Sale de tools/album/prompts.json (qué dibuja cada uno, sacado de los
-guiones), del city.json de la ciudad (el orden y el nombre de las rutas),
-del título de cada parada y del album.json (el acabado que le pone la app).
+guiones, y el estilo elegido), del city.json de la ciudad (el orden y el
+nombre de las rutas), del título de cada parada y del album.json (el acabado
+que le pone la app y las ilustraciones que ya tiene, que se marcan).
 Antes de escribir, comprueba que cada parada tiene su cromo y que cada
 pegatina existe; si no, no escribe nada.
 """
@@ -95,13 +96,21 @@ def sticker_finish(album: dict, sticker_id: str) -> str:
     return {LEVELS: "oro", LEVELS - 1: "plata"}.get(int(rest), "brillo")
 
 
+def count_of(made: dict[str, int]) -> str:
+    names = {"cromos": ("cromo", "cromos"), "pegatinas": ("pegatina", "pegatinas"), "fondos": ("fondo", "fondos")}
+    parts = [f"{n} {names[k][n != 1]}" for k, n in made.items() if n]
+    if not parts:
+        return "ninguno"
+    return parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + " y " + parts[-1]
+
+
 def block(text: str) -> str:
     return f"```\n{text}\n```"
 
 
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    parser.add_argument("--estilo", choices="abc", default="a")
+    parser.add_argument("--estilo", choices="abc", help="por defecto, el elegido en prompts.json")
     parser.add_argument("--ciudad", default="cordoba")
     args = parser.parse_args(argv)
 
@@ -117,7 +126,15 @@ def main(argv: list[str]) -> int:
         return 1
     album = json.loads((city_dir / "album" / "album.json").read_text(encoding="utf-8"))
     finishes = {c["stop"]: c.get("finish", "brillo") for c in album.get("cromos", [])}
-    style = data["estilos"][args.estilo]
+    chosen = data.get("estilo_elegido")
+    style_key = args.estilo or chosen or "a"
+    style = data["estilos"][style_key]
+    done = {Path(i["file"]).stem for k in ("cromos", "stickers", "pages") for i in album.get(k, []) if i.get("file")}
+    made = {k: sum(i["file"] in done for i in data[k]) for k in ("cromos", "pegatinas", "fondos")}
+
+    def mark(name: str) -> str:
+        return " · **ya está en la app**" if name in done else ""
+
     rules = data["reglas"]
     cromos = {c["stop"]: c for c in data["cromos"]}
 
@@ -127,27 +144,30 @@ def main(argv: list[str]) -> int:
         "> Este archivo lo escribe `tools/album/prompts.py` a partir de `tools/album/prompts.json`: "
         "no se edita a mano. Las reglas y el paso a paso están en la [guía del álbum](album-guide.md).",
         "",
-        f"Cada bloque es un prompt entero: se copia y se pega en Flow tal cual. Llevan el estilo **{STYLE_NAMES[args.estilo]}**. "
-        "Si en la prueba de estilos (guía, §3) se elige otro, se cambia el último párrafo de cada prompt por el del estilo elegido, "
-        "o se vuelve a escribir este archivo con `--estilo b` o `--estilo c`.",
+        f"Cada bloque es un prompt entero: se copia y se pega en Flow tal cual. Llevan el estilo **{STYLE_NAMES[style_key]}**"
+        + (", el elegido en la prueba de estilos (guía, §3)." if style_key == chosen else
+           ". Si en la prueba de estilos (guía, §3) se elige otro, se apunta en `prompts.json` y se vuelve a escribir "
+           "este archivo."),
         "",
         "Al descargar cada imagen, se le pone el nombre del archivo que va delante de su prompt (`mm-01.png`). "
         "El acabado lo pinta la app encima: la imagen de Flow va sin brillos, sin oro y sin marco.",
         "",
-        f"En total: {len(data['cromos'])} cromos, {len(data['pegatinas'])} pegatinas y {len(data['fondos'])} fondo.",
+        f"En total: {len(data['cromos'])} cromos, {len(data['pegatinas'])} pegatinas y {len(data['fondos'])} fondo. "
+        f"Ya están en la app: {count_of(made)}. Van marcados, y su prompt se queda por si hay que repetirlos.",
         "",
     ]
-    first = cromos["mision-malmuerta/01-pista-los-lados"]
-    out += [
-        "## Prueba de estilos",
-        "",
-        "Lo primero: el cromo `mm-01` con los tres estilos, en vertical, para elegir uno para todo el álbum "
-        "(guía, §3). Se guardan como `mm-01-a.png`, `mm-01-b.png` y `mm-01-c.png`.",
-        "",
-    ]
-    for key in "abc":
-        out += [f"**{STYLE_NAMES[key]}**", "",
-                block(f"{first['motivo']}\n\n{rules['cromo']}\n\n{data['estilos'][key]}"), ""]
+    if not chosen:
+        first = cromos["mision-malmuerta/01-pista-los-lados"]
+        out += [
+            "## Prueba de estilos",
+            "",
+            "Lo primero: el cromo `mm-01` con los tres estilos, en vertical, para elegir uno para todo el álbum "
+            "(guía, §3). Se guardan como `mm-01-a.png`, `mm-01-b.png` y `mm-01-c.png`.",
+            "",
+        ]
+        for k in "abc":
+            out += [f"**{STYLE_NAMES[k]}**", "",
+                    block(f"{first['motivo']}\n\n{rules['cromo']}\n\n{data['estilos'][k]}"), ""]
     out += [
         "## Cromos",
         "",
@@ -161,7 +181,7 @@ def main(argv: list[str]) -> int:
             c = cromos[stop]
             finish = finishes.get(stop, "brillo")
             note = f"cromo {FINISH_LABELS[finish]}"
-            out.append(f"**`{c['file']}` · {stop_title(md)}** · {c['tipo']} · {note}")
+            out.append(f"**`{c['file']}` · {stop_title(md)}** · {c['tipo']} · {note}{mark(c['file'])}")
             out.append("")
             if c.get("ojo"):
                 out += [f"Ojo: {c['ojo']}", ""]
@@ -172,7 +192,8 @@ def main(argv: list[str]) -> int:
         "",
         "Imagen **cuadrada**, sobre un fondo de un color liso que luego se quita: así la pegatina queda recortada por la "
         "silueta del dibujo y la app le pone el borde blanco troquelado. El fondo es verde croma, o azul croma si el dibujo "
-        "lleva plantas o algo verde. Si Flow no deja el fondo liso, se repite: con sombras o degradados no se recorta bien.",
+        "lleva plantas o algo verde. Si Flow no deja el fondo liso, se repite: con sombras o degradados no se recorta bien. "
+        "Si pinta un borde blanco alrededor del dibujo, no hace falta repetirla: al prepararla se quita.",
         "",
     ]
     groups = [("Pegatinas de sitio", "place:"), ("Pegatinas de temática", "topic:"), ("Pegatinas de nivel", "level:")]
@@ -182,7 +203,7 @@ def main(argv: list[str]) -> int:
             finish = sticker_finish(album, p["id"])
             kind, _, key = p["id"].partition(":")
             name = {"place": re.sub(r" \(Córdoba\)$", "", key), "topic": topics.get(key, key)}.get(kind) or p.get("nombre", key)
-            out.append(f"**`{p['file']}` · {name}** · pegatina {FINISH_LABELS[finish].replace('plateado', 'plateada').replace('dorado', 'dorada').replace('holográfico', 'holográfica')}")
+            out.append(f"**`{p['file']}` · {name}** · pegatina {FINISH_LABELS[finish].replace('plateado', 'plateada').replace('dorado', 'dorada').replace('holográfico', 'holográfica')}{mark(p['file'])}")
             out.append("")
             if p.get("ojo"):
                 out += [f"Ojo: {p['ojo']}", ""]
@@ -191,11 +212,11 @@ def main(argv: list[str]) -> int:
 
     out += ["## Fondos de página", "", "Imagen **vertical** (9:16).", ""]
     for f in data["fondos"]:
-        out += [f"**`{f['file']}`** · ruta `{f['route']}`", "", block(f"{f['motivo']}\n\n{rules['fondo']}\n\n{style}"), ""]
+        out += [f"**`{f['file']}`** · ruta `{f['route']}`{mark(f['file'])}", "", block(f"{f['motivo']}\n\n{rules['fondo']}\n\n{style}"), ""]
 
     OUT.write_text("\n".join(out).rstrip() + "\n", encoding="utf-8")
     print(f"{OUT.relative_to(ROOT)}: {len(data['cromos'])} cromos, {len(data['pegatinas'])} pegatinas, "
-          f"{len(data["fondos"])} de fondo (estilo {args.estilo}).")
+          f"{len(data["fondos"])} de fondo (estilo {style_key}); ya en la app: {count_of(made)}.")
     return 0
 
 

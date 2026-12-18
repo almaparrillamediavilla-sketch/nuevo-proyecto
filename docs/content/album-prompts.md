@@ -2,45 +2,11 @@
 
 > Este archivo lo escribe `tools/album/prompts.py` a partir de `tools/album/prompts.json`: no se edita a mano. Las reglas y el paso a paso están en la [guía del álbum](album-guide.md).
 
-Cada bloque es un prompt entero: se copia y se pega en Flow tal cual. Llevan el estilo **A · Serigrafía pop**. Si en la prueba de estilos (guía, §3) se elige otro, se cambia el último párrafo de cada prompt por el del estilo elegido, o se vuelve a escribir este archivo con `--estilo b` o `--estilo c`.
+Cada bloque es un prompt entero: se copia y se pega en Flow tal cual. Llevan el estilo **B · Linograbado y acuarela**, el elegido en la prueba de estilos (guía, §3).
 
 Al descargar cada imagen, se le pone el nombre del archivo que va delante de su prompt (`mm-01.png`). El acabado lo pinta la app encima: la imagen de Flow va sin brillos, sin oro y sin marco.
 
-En total: 68 cromos, 24 pegatinas y 1 fondo.
-
-## Prueba de estilos
-
-Lo primero: el cromo `mm-01` con los tres estilos, en vertical, para elegir uno para todo el álbum (guía, §3). Se guardan como `mm-01-a.png`, `mm-01-b.png` y `mm-01-c.png`.
-
-**A · Serigrafía pop**
-
-```
-Una torre de ocho caras, vista un poco desde abajo, con las caras alternando luz y sombra para que se note que es octogonal. A un lado, un tramo de muralla; la torre no toca la muralla: entre las dos solo hay un arco que las une. Cielo limpio. Ambiente alegre de juego de pistas.
-
-Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
-
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
-```
-
-**B · Linograbado y acuarela**
-
-```
-Una torre de ocho caras, vista un poco desde abajo, con las caras alternando luz y sombra para que se note que es octogonal. A un lado, un tramo de muralla; la torre no toca la muralla: entre las dos solo hay un arco que las une. Cielo limpio. Ambiente alegre de juego de pistas.
-
-Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
-
-Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
-```
-
-**C · Papel recortado**
-
-```
-Una torre de ocho caras, vista un poco desde abajo, con las caras alternando luz y sombra para que se note que es octogonal. A un lado, un tramo de muralla; la torre no toca la muralla: entre las dos solo hay un arco que las une. Cielo limpio. Ambiente alegre de juego de pistas.
-
-Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
-
-Estilo collage de papel recortado: capas de cartulina mate en verde menta, lila, coral y amarillo, con bordes irregulares cortados a tijera y sombras suaves entre capas, como un diorama plano visto de frente; luz suave.
-```
+En total: 68 cromos, 24 pegatinas y 1 fondo. Ya están en la app: 5 cromos y 1 pegatina. Van marcados, y su prompt se queda por si hay que repetirlos.
 
 ## Cromos
 
@@ -48,7 +14,7 @@ Imagen **vertical**. Uno por parada; el tipo dice si es un objeto, un personaje 
 
 ### Lo que se cuenta y lo que se sabe
 
-**`r1-01` · Torre de la Malmuerta** · escena · cromo holográfico
+**`r1-01` · Torre de la Malmuerta** · escena · cromo holográfico · **ya está en la app**
 
 Ojo: Tema sensible: no se dibuja el crimen, ni a la esposa, ni al caballero. Las fechas de la lápida no se dibujan.
 
@@ -57,7 +23,7 @@ La imagen partida en dos mitades que se tocan. A la izquierda, dibujado solo con
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 **`r1-02` · Plaza de Capuchinos y Cristo de los Faroles** · escena · cromo con brillo
@@ -69,7 +35,7 @@ Una plaza pequeña de día, de paredes encaladas y suelo empedrado, que fue el p
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 **`r1-03` · Cuesta del Bailío** · escena · cromo con brillo
@@ -79,7 +45,7 @@ Una escalinata ancha de treinta y dos escalones de piedra vista desde abajo, que
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 **`r1-04` · Plaza del Potro** · objeto · cromo con brillo
@@ -89,12 +55,12 @@ Un libro antiguo abierto, de páginas sin letras, del que sale de un salto un po
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 ### Crónica negra
 
-**`cn-01` · Torre de la Malmuerta: el crimen de los comendadores** · objeto · cromo con brillo
+**`cn-01` · Torre de la Malmuerta: el crimen de los comendadores** · objeto · cromo con brillo · **ya está en la app**
 
 Ojo: Tema sensible: no se dibuja el crimen ni a nadie. Sin armas ni sangre.
 
@@ -103,7 +69,7 @@ La torre de ocho caras al anochecer, sobria y en penumbra. En primer plano, un p
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 **`cn-02` · Alcázar de los Reyes Cristianos: las celdas** · objeto · cromo con brillo
@@ -115,7 +81,7 @@ Una llave de hierro grande y antigua, colgada de una argolla, y una vela encendi
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 **`cn-03` · Del lado del río: la huida** · escena · cromo plateado
@@ -127,7 +93,7 @@ De noche, una puerta pequeña de madera abierta en la base de una muralla alta, 
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 ### Calles con nombre de leyenda
@@ -141,7 +107,7 @@ Una calleja estrechísima de paredes blancas con un pañuelo tendido de lado a l
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 **`cl-02` · Calle Cabezas** · objeto · cromo con brillo
@@ -153,7 +119,7 @@ Un viajero en silueta, de espaldas, con capa de camino, que lleva en la mano una
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 **`cl-03` · Arco del Portillo** · objeto · cromo con brillo
@@ -163,7 +129,7 @@ Un arco abierto en una muralla y, colgados bajo el arco como en el escaparate de
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 **`cl-04` · Las Siete Revueltas** · escena · cromo holográfico
@@ -173,7 +139,7 @@ Un laberinto de siete callejas blancas que se retuercen, visto un poco desde arr
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 ### Tras el ángel custodio
@@ -187,7 +153,7 @@ Un cura mayor, con sotana, sentado a descansar en un cerro a las afueras, de noc
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 **`ac-02` · Basílica de San Pedro** · objeto · cromo con brillo
@@ -199,7 +165,7 @@ Una arqueta de reliquias, cerrada, de madera dorada con adornos, llevada en anda
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 **`ac-03` · Triunfo de San Rafael, junto a la Puerta del Puente** · objeto · cromo holográfico
@@ -211,7 +177,7 @@ Un águila de piedra sobre unas rocas talladas, que lleva en el pico una cartela
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 ### Tesoros y enigmas
@@ -225,7 +191,7 @@ De noche, junto a una muralla baja y a la luz de la luna, las sombras de dos hom
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 **`te-02` · Torre de San Nicolás de la Villa** · objeto · cromo con brillo
@@ -237,7 +203,7 @@ Lo alto de una torre de iglesia que abajo es cuadrada y arriba se vuelve de ocho
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 **`te-03` · Calle del Tesoro y plaza de la Trinidad** · objeto · cromo dorado
@@ -247,7 +213,7 @@ Un cofre antiguo medio escondido en un hueco de la pared de una casa, entreabier
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 ### A la luz de los faroles
@@ -259,7 +225,7 @@ Una plaza oscurísima de noche, de fachadas nobles. Muy arriba, en lo alto de un
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 **`fa-02` · Calle Osario** · personaje · cromo holográfico
@@ -271,7 +237,7 @@ De noche, un sereno con su gorra, su capote y un farol en alto, asustado, junto 
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 **`fa-03` · Plaza de Capuchinos, de noche** · objeto · cromo dorado
@@ -283,7 +249,7 @@ Ocho faroles de hierro encendidos en la oscuridad total, en corro, colgados de s
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 ### De Corduba a Qurtuba
@@ -295,7 +261,7 @@ Un corte del suelo, como una tarta de capas: arriba, la calle de hoy con una ace
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 **`cq-02` · Mezquita-Catedral, por fuera** · objeto · cromo con brillo
@@ -305,7 +271,7 @@ Un campanario alto dibujado como en una radiografía: por fuera, la torre de cam
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 **`cq-03` · Puerta del Puente** · objeto · cromo con brillo
@@ -315,7 +281,7 @@ Una puerta monumental como un arco de triunfo, dibujada girada para que se vean 
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 **`cq-04` · Puente Romano y Molino de la Albolafia** · personaje · cromo dorado
@@ -327,7 +293,7 @@ Una gran noria de madera en un río, que gira chirriando con sus cangilones de a
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 ### Qurtuba, capital omeya
@@ -341,7 +307,7 @@ Una ciudad escalonada en terrazas en la ladera de una sierra, rodeada de muralla
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 **`qu-02` · Casa de Yafar** · objeto · cromo con brillo
@@ -351,7 +317,7 @@ Una portada de tres arcos de herradura con decoración vegetal tallada en piedra
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 **`qu-03` · Salón Rico** · escena · cromo holográfico
@@ -363,7 +329,7 @@ Una sala de arcos de herradura con paredes cubiertas de hojas y tallos tallados 
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 **`qu-04` · La caída y el redescubrimiento** · personaje · cromo con brillo
@@ -373,7 +339,7 @@ Una ladera con piedras labradas, columnas y trozos de mármol que se llevan en c
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 ### La ciudad después de 1236
@@ -387,7 +353,7 @@ La fachada maciza de una iglesia con contrafuertes y un gran rosetón redondo. D
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 **`ci-02` · Iglesia de San Lorenzo** · objeto · cromo con brillo
@@ -397,7 +363,7 @@ Una mano con una espátula que levanta una capa de yeso blanco de una pared curv
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 **`ci-03` · Sinagoga** · objeto · cromo con brillo
@@ -409,7 +375,7 @@ Un retablo dorado que alguien aparta de una pared, y detrás aparecen yeserías 
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 ### Lo que ya no está
@@ -421,7 +387,7 @@ Dos columnas enormes de piedra con capiteles romanos, de pie, y entre ellas, dib
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 **`lq-02` · Muralla de la calle Cairuán y Puerta de Almodóvar** · objeto · cromo con brillo
@@ -431,7 +397,7 @@ Una puerta de muralla con su gran arco tapado por un muro y una puerta pequeña 
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 **`lq-03` · Puerta de Sevilla** · objeto · cromo con brillo
@@ -441,7 +407,7 @@ Una puerta de muralla pequeña, de un solo hueco con dintel, con dos arcos gemel
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 **`lq-04` · Cercadilla** · escena · cromo holográfico
@@ -453,7 +419,7 @@ Una estación de tren con sus vías y un tren moderno; debajo de las vías, tran
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 ### El río y sus molinos
@@ -465,7 +431,7 @@ Dentro de un molino junto al río, unos mazos enormes de madera movidos por el a
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 **`rm-02` · Las riadas, en la Ribera** · escena · cromo plateado
@@ -475,7 +441,7 @@ Una calle de casas inundada, con barcas de remos navegando entre las puertas, un
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 **`rm-03` · El río desde el Puente Romano** · escena · cromo con brillo
@@ -485,7 +451,7 @@ Un río ancho con cientos de traviesas de madera bajando con la corriente; en me
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 **`rm-04` · Molino de la Albolafia** · objeto · cromo dorado
@@ -497,7 +463,7 @@ Una gran noria de madera que gira en un río, dibujada dentro de un sello redond
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 ### Historias de amor
@@ -511,7 +477,7 @@ Un vestido largo y elegante colgado, con versos bordados en hilo de oro en los h
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 **`ha-02` · Calleja de las Flores** · escena · cromo con purpurina
@@ -521,7 +487,7 @@ Una terraza pequeñísima desbordada de cientos de macetas con flores de todos l
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 **`ha-03` · Calle Valdés Leal, la antigua calle de Abrazamozas** · personaje · cromo holográfico
@@ -533,7 +499,7 @@ De noche, junto a una hornacina con un farol, un joven con una guitarra abraza a
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 ### Poetas en la calle
@@ -545,7 +511,7 @@ Una corona de laurel posada sobre un rollo de pergamino enrollado, en una calle 
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 **`po-02` · Calle Juan de Mena** · objeto · cromo plateado
@@ -555,7 +521,7 @@ Un laberinto redondo hecho entero con hilos finísimos de filigrana de plata, en
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 **`po-03` · Plaza de la Trinidad, donde murió Góngora** · objeto · cromo con brillo
@@ -565,7 +531,7 @@ De noche, una reja de ventana en una casa de esquina, con la ventana entreabiert
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 **`po-04` · Monumento a Ibn Hazm** · objeto · cromo con brillo
@@ -575,7 +541,7 @@ Una paloma blanca con un collar de cuentas al cuello, que sostiene con las patas
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 ### Los sabios de Córdoba
@@ -589,7 +555,7 @@ Un rollo de filósofo romano, desenrollado a medias y sin letras, y sobre él, p
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 **`sa-02` · Averroes** · objeto · cromo con brillo
@@ -601,7 +567,7 @@ Una pila de libros antiguos de medicina, leyes y astronomía, con un astrolabio 
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 **`sa-03` · Maimónides** · objeto · cromo con brillo
@@ -613,7 +579,7 @@ Un maletín de médico antiguo abierto, con frascos y un libro, sobre un mapa: u
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 ### Manos de Córdoba
@@ -625,7 +591,7 @@ Objetos de cuero rojizo, curtido y brillante: un zapato, una silla de montar y u
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 **`ma-02` · Callejas de San Eloy** · objeto · cromo plateado
@@ -635,7 +601,7 @@ La mesa de trabajo de un platero: un martillito, unas tenazas, un soplete peque�
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 **`ma-03` · La Espartería** · objeto · cromo con brillo
@@ -645,7 +611,7 @@ Cestas, esteras enrolladas y sogas de esparto apiladas a la puerta de una tienda
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 ### Tabernas y mercados con historia
@@ -659,7 +625,7 @@ Una noche de tormenta: la puerta de un mesón antiguo se abre y aparece un meson
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 **`ta-02` · Plaza de la Corredera** · objeto · cromo con brillo
@@ -669,7 +635,7 @@ Una plaza cerrada y rectangular, vista de frente: una fila larga de balcones cor
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 **`ta-03` · El mercado de la Corredera** · objeto · cromo con brillo
@@ -679,7 +645,7 @@ Un sombrero de copa del que sale vapor, como si lo acabara de hacer una máquina
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 ### Mayo: cruces, patios y feria
@@ -693,7 +659,7 @@ Tres macetas de flores distintas, cada una con una escarapela de premio de cinta
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 **`my-02` · La Regaora** · personaje · cromo con brillo
@@ -703,7 +669,7 @@ Una señora de bronce que riega con una caña larga con una lata en la punta las
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 **`my-03` · Paseo de la Victoria, donde estuvo la feria** · escena · cromo con purpurina
@@ -715,7 +681,7 @@ Un paseo largo lleno de casetas de feria y guirnaldas de farolillos encendidos, 
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 ### Córdoba en Navidad
@@ -727,7 +693,7 @@ Una calleja sin salida, de noche, alumbrada por unos faroles. Un vecino disfraza
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 **`na-02` · La Navidad de 1571** · escena · cromo con purpurina
@@ -737,7 +703,7 @@ Un castillo de madera en medio de una plaza, con tres arcos y banderas rojas y b
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 **`na-03` · Zambombas y turrón** · objeto · cromo con brillo
@@ -747,22 +713,22 @@ Un puesto de Navidad lleno: zambombas, panderetas, tabletas de turrón, dulces y
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 ### Misión Malmuerta
 
-**`mm-01` · Pista 1: los lados de la torre** · objeto · cromo con brillo
+**`mm-01` · Pista 1: los lados de la torre** · objeto · cromo con brillo · **ya está en la app**
 
 ```
 Una torre de ocho caras, vista un poco desde abajo, con las caras alternando luz y sombra para que se note que es octogonal. A un lado, un tramo de muralla; la torre no toca la muralla: entre las dos solo hay un arco que las une. Cielo limpio. Ambiente alegre de juego de pistas.
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
-**`mm-02` · Pista 2: la lápida del arco** · escena · cromo dorado
+**`mm-02` · Pista 2: la lápida del arco** · escena · cromo dorado · **ya está en la app**
 
 Ojo: Lo que dice la lápida (el rey, las fechas) no se dibuja: son letras y números.
 
@@ -771,10 +737,10 @@ Primer plano de un arco de piedra con una lápida rectangular empotrada; la láp
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
-**`mm-03` · Pista 3: quién pagó la torre** · objeto · cromo con brillo
+**`mm-03` · Pista 3: quién pagó la torre** · objeto · cromo con brillo · **ya está en la app**
 
 Ojo: La leyenda del caballero no se dibuja. Los dados son el juego de las multas; la torre a medio hacer es la broma del guion.
 
@@ -783,7 +749,7 @@ Una hucha de barro sencilla en primer plano; desde arriba caen monedas y un par 
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 ### Guardianes del puente
@@ -795,7 +761,7 @@ Una puerta monumental de muralla, como un arco de triunfo, de la que cuelgan cua
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 **`gp-02` · Pista 2: el puente y su ángel** · objeto · cromo plateado
@@ -805,7 +771,7 @@ Un puente largo de piedra con dieciséis arcos sobre un río y, al final, un arc
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 **`gp-03` · Pista 3: la torre del otro lado** · objeto · cromo con brillo
@@ -817,7 +783,7 @@ Una torre de fortaleza al otro lado de un puente, con un foso y un puente levadi
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 **`gp-04` · Pista 4: el gran ángel** · objeto · cromo dorado
@@ -827,12 +793,12 @@ Una montaña de rocas talladas en la base de un monumento muy alto, con escondid
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 ## Pegatinas
 
-Imagen **cuadrada**, sobre un fondo de un color liso que luego se quita: así la pegatina queda recortada por la silueta del dibujo y la app le pone el borde blanco troquelado. El fondo es verde croma, o azul croma si el dibujo lleva plantas o algo verde. Si Flow no deja el fondo liso, se repite: con sombras o degradados no se recorta bien.
+Imagen **cuadrada**, sobre un fondo de un color liso que luego se quita: así la pegatina queda recortada por la silueta del dibujo y la app le pone el borde blanco troquelado. El fondo es verde croma, o azul croma si el dibujo lleva plantas o algo verde. Si Flow no deja el fondo liso, se repite: con sombras o degradados no se recorta bien. Si pinta un borde blanco alrededor del dibujo, no hace falta repetirla: al prepararla se quita.
 
 ### Pegatinas de sitio
 
@@ -843,17 +809,17 @@ La fachada pequeña de una sinagoga medieval con su puerta, y delante, juntos, u
 
 Ilustración cuadrada de un solo dibujo para recortarlo como pegatina troquelada: todo junto y compacto, con un contorno limpio y cerrado, sin piezas sueltas ni partes muy finas, centrado y con margen alrededor. Fondo de un solo color plano y liso, verde croma (#00B140), sin degradado, sin sombra ni suelo. Sin texto, sin letras, sin números. Sin borde ni marco blanco.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
-**`sitio-malmuerta` · Torre de la Malmuerta** · pegatina holográfica
+**`sitio-malmuerta` · Torre de la Malmuerta** · pegatina holográfica · **ya está en la app**
 
 ```
 La torre de ocho caras unida a un tramo de muralla por un arco, y pegados a su pie, una lupa, un pergamino con sello de cera y una lápida gastada sin letras.
 
 Ilustración cuadrada de un solo dibujo para recortarlo como pegatina troquelada: todo junto y compacto, con un contorno limpio y cerrado, sin piezas sueltas ni partes muy finas, centrado y con margen alrededor. Fondo de un solo color plano y liso, verde croma (#00B140), sin degradado, sin sombra ni suelo. Sin texto, sin letras, sin números. Sin borde ni marco blanco.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 **`sitio-gallegos` · Puerta de Gallegos** · pegatina holográfica
@@ -863,7 +829,7 @@ Dos columnas de piedra con capiteles romanos, y entre ellas, un farolillo de fer
 
 Ilustración cuadrada de un solo dibujo para recortarlo como pegatina troquelada: todo junto y compacto, con un contorno limpio y cerrado, sin piezas sueltas ni partes muy finas, centrado y con margen alrededor. Fondo de un solo color plano y liso, verde croma (#00B140), sin degradado, sin sombra ni suelo. Sin texto, sin letras, sin números. Sin borde ni marco blanco.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 **`sitio-potro` · Plaza del Potro** · pegatina holográfica
@@ -873,7 +839,7 @@ Un potrillo de piedra encabritado, con las patas delanteras en alto, sobre un za
 
 Ilustración cuadrada de un solo dibujo para recortarlo como pegatina troquelada: todo junto y compacto, con un contorno limpio y cerrado, sin piezas sueltas ni partes muy finas, centrado y con margen alrededor. Fondo de un solo color plano y liso, azul croma (#1F3FFF), sin degradado, sin sombra ni suelo. Sin texto, sin letras, sin números. Sin borde ni marco blanco.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 **`sitio-corredera` · Plaza de la Corredera** · pegatina holográfica
@@ -883,7 +849,7 @@ Un trozo de fachada con balcones corridos y, delante, juntos: una cesta de espar
 
 Ilustración cuadrada de un solo dibujo para recortarlo como pegatina troquelada: todo junto y compacto, con un contorno limpio y cerrado, sin piezas sueltas ni partes muy finas, centrado y con margen alrededor. Fondo de un solo color plano y liso, verde croma (#00B140), sin degradado, sin sombra ni suelo. Sin texto, sin letras, sin números. Sin borde ni marco blanco.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 **`sitio-san-pedro` · Basílica de San Pedro** · pegatina holográfica
@@ -893,7 +859,7 @@ La portada de una iglesia antigua y, delante, una arqueta dorada de reliquias ce
 
 Ilustración cuadrada de un solo dibujo para recortarlo como pegatina troquelada: todo junto y compacto, con un contorno limpio y cerrado, sin piezas sueltas ni partes muy finas, centrado y con margen alrededor. Fondo de un solo color plano y liso, verde croma (#00B140), sin degradado, sin sombra ni suelo. Sin texto, sin letras, sin números. Sin borde ni marco blanco.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 **`sitio-triunfo-puerta` · Triunfo de San Rafael (Puerta del Puente)** · pegatina holográfica
@@ -903,7 +869,7 @@ Una columna alta sobre rocas talladas con un ángel en lo alto que sostiene un p
 
 Ilustración cuadrada de un solo dibujo para recortarlo como pegatina troquelada: todo junto y compacto, con un contorno limpio y cerrado, sin piezas sueltas ni partes muy finas, centrado y con margen alrededor. Fondo de un solo color plano y liso, verde croma (#00B140), sin degradado, sin sombra ni suelo. Sin texto, sin letras, sin números. Sin borde ni marco blanco.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 **`sitio-santa-marina` · Iglesia de Santa Marina** · pegatina holográfica
@@ -913,7 +879,7 @@ Un gran rosetón redondo de piedra de una iglesia y, delante, tres macetas de fl
 
 Ilustración cuadrada de un solo dibujo para recortarlo como pegatina troquelada: todo junto y compacto, con un contorno limpio y cerrado, sin piezas sueltas ni partes muy finas, centrado y con margen alrededor. Fondo de un solo color plano y liso, azul croma (#1F3FFF), sin degradado, sin sombra ni suelo. Sin texto, sin letras, sin números. Sin borde ni marco blanco.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 **`sitio-puerta-puente` · Puerta del Puente** · pegatina holográfica
@@ -923,7 +889,7 @@ Una puerta monumental como un arco de triunfo: su mitad izquierda con columnas y
 
 Ilustración cuadrada de un solo dibujo para recortarlo como pegatina troquelada: todo junto y compacto, con un contorno limpio y cerrado, sin piezas sueltas ni partes muy finas, centrado y con margen alrededor. Fondo de un solo color plano y liso, verde croma (#00B140), sin degradado, sin sombra ni suelo. Sin texto, sin letras, sin números. Sin borde ni marco blanco.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 **`sitio-triunfo-puente` · Triunfo de San Rafael (Puente romano de Córdoba)** · pegatina holográfica
@@ -933,7 +899,7 @@ Un puente de piedra de arcos con un ángel pequeño sobre un pedestal en el cent
 
 Ilustración cuadrada de un solo dibujo para recortarlo como pegatina troquelada: todo junto y compacto, con un contorno limpio y cerrado, sin piezas sueltas ni partes muy finas, centrado y con margen alrededor. Fondo de un solo color plano y liso, verde croma (#00B140), sin degradado, sin sombra ni suelo. Sin texto, sin letras, sin números. Sin borde ni marco blanco.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 **`sitio-faroles` · Cristo de los Faroles** · pegatina holográfica
@@ -945,7 +911,7 @@ Ocho faroles de hierro en corro, la mitad encendidos y la mitad apagados, y en e
 
 Ilustración cuadrada de un solo dibujo para recortarlo como pegatina troquelada: todo junto y compacto, con un contorno limpio y cerrado, sin piezas sueltas ni partes muy finas, centrado y con margen alrededor. Fondo de un solo color plano y liso, verde croma (#00B140), sin degradado, sin sombra ni suelo. Sin texto, sin letras, sin números. Sin borde ni marco blanco.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 **`sitio-sevilla` · Puerta de Sevilla** · pegatina holográfica
@@ -955,7 +921,7 @@ Dos arcos gemelos de muralla, uno entero y el otro dibujado con línea de puntos
 
 Ilustración cuadrada de un solo dibujo para recortarlo como pegatina troquelada: todo junto y compacto, con un contorno limpio y cerrado, sin piezas sueltas ni partes muy finas, centrado y con margen alrededor. Fondo de un solo color plano y liso, verde croma (#00B140), sin degradado, sin sombra ni suelo. Sin texto, sin letras, sin números. Sin borde ni marco blanco.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 **`sitio-san-juan` · Iglesia de San Juan y Todos los Santos** · pegatina holográfica
@@ -965,7 +931,7 @@ Una esquina encalada con una reja de ventana y, al pie, una baraja de naipes abi
 
 Ilustración cuadrada de un solo dibujo para recortarlo como pegatina troquelada: todo junto y compacto, con un contorno limpio y cerrado, sin piezas sueltas ni partes muy finas, centrado y con margen alrededor. Fondo de un solo color plano y liso, verde croma (#00B140), sin degradado, sin sombra ni suelo. Sin texto, sin letras, sin números. Sin borde ni marco blanco.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 ### Pegatinas de temática
@@ -977,7 +943,7 @@ Un farol antiguo encendido con una llave vieja colgando del asa y una luna creci
 
 Ilustración cuadrada de un solo dibujo para recortarlo como pegatina troquelada: todo junto y compacto, con un contorno limpio y cerrado, sin piezas sueltas ni partes muy finas, centrado y con margen alrededor. Fondo de un solo color plano y liso, verde croma (#00B140), sin degradado, sin sombra ni suelo. Sin texto, sin letras, sin números. Sin borde ni marco blanco.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 **`tema-capas` · Capas** · pegatina con purpurina
@@ -987,7 +953,7 @@ Un corte de tierra como una tarta de capas: abajo una columna romana tumbada, en
 
 Ilustración cuadrada de un solo dibujo para recortarlo como pegatina troquelada: todo junto y compacto, con un contorno limpio y cerrado, sin piezas sueltas ni partes muy finas, centrado y con margen alrededor. Fondo de un solo color plano y liso, verde croma (#00B140), sin degradado, sin sombra ni suelo. Sin texto, sin letras, sin números. Sin borde ni marco blanco.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 **`tema-amor-y-palabra` · Amor y palabra** · pegatina con purpurina
@@ -997,7 +963,7 @@ Una pluma de escribir y una rosa atadas con una cinta, sobre un pliego de papel 
 
 Ilustración cuadrada de un solo dibujo para recortarlo como pegatina troquelada: todo junto y compacto, con un contorno limpio y cerrado, sin piezas sueltas ni partes muy finas, centrado y con margen alrededor. Fondo de un solo color plano y liso, verde croma (#00B140), sin degradado, sin sombra ni suelo. Sin texto, sin letras, sin números. Sin borde ni marco blanco.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 **`tema-oficios-y-sabores` · Oficios y sabores** · pegatina con purpurina
@@ -1007,7 +973,7 @@ Un cuenco de barro humeante, un martillito de platero y una cesta pequeña de es
 
 Ilustración cuadrada de un solo dibujo para recortarlo como pegatina troquelada: todo junto y compacto, con un contorno limpio y cerrado, sin piezas sueltas ni partes muy finas, centrado y con margen alrededor. Fondo de un solo color plano y liso, verde croma (#00B140), sin degradado, sin sombra ni suelo. Sin texto, sin letras, sin números. Sin borde ni marco blanco.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 **`tema-temporada` · De temporada** · pegatina con purpurina
@@ -1017,7 +983,7 @@ Una maceta de geranios con un farolillo de feria colgado y una zambomba al lado.
 
 Ilustración cuadrada de un solo dibujo para recortarlo como pegatina troquelada: todo junto y compacto, con un contorno limpio y cerrado, sin piezas sueltas ni partes muy finas, centrado y con margen alrededor. Fondo de un solo color plano y liso, azul croma (#1F3FFF), sin degradado, sin sombra ni suelo. Sin texto, sin letras, sin números. Sin borde ni marco blanco.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 **`tema-en-familia` · En familia** · pegatina con purpurina
@@ -1027,7 +993,7 @@ Una lupa grande sobre un mapa del tesoro enrollado a medias, con una brújula pe
 
 Ilustración cuadrada de un solo dibujo para recortarlo como pegatina troquelada: todo junto y compacto, con un contorno limpio y cerrado, sin piezas sueltas ni partes muy finas, centrado y con margen alrededor. Fondo de un solo color plano y liso, verde croma (#00B140), sin degradado, sin sombra ni suelo. Sin texto, sin letras, sin números. Sin borde ni marco blanco.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 ### Pegatinas de nivel
@@ -1039,7 +1005,7 @@ Unas zapatillas de andar, con los cordones al aire, dando el primer paso.
 
 Ilustración cuadrada de un solo dibujo para recortarlo como pegatina troquelada: todo junto y compacto, con un contorno limpio y cerrado, sin piezas sueltas ni partes muy finas, centrado y con margen alrededor. Fondo de un solo color plano y liso, verde croma (#00B140), sin degradado, sin sombra ni suelo. Sin texto, sin letras, sin números. Sin borde ni marco blanco.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 **`nivel-2` · Caminante** · pegatina con brillo
@@ -1049,7 +1015,7 @@ Una mochila pequeña con una cantimplora colgada y un mapa asomando por arriba.
 
 Ilustración cuadrada de un solo dibujo para recortarlo como pegatina troquelada: todo junto y compacto, con un contorno limpio y cerrado, sin piezas sueltas ni partes muy finas, centrado y con margen alrededor. Fondo de un solo color plano y liso, verde croma (#00B140), sin degradado, sin sombra ni suelo. Sin texto, sin letras, sin números. Sin borde ni marco blanco.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 **`nivel-3` · Cronista** · pegatina con brillo
@@ -1059,7 +1025,7 @@ Un cuaderno de notas abierto, con dibujos pequeños y sin letras, un lápiz y un
 
 Ilustración cuadrada de un solo dibujo para recortarlo como pegatina troquelada: todo junto y compacto, con un contorno limpio y cerrado, sin piezas sueltas ni partes muy finas, centrado y con margen alrededor. Fondo de un solo color plano y liso, verde croma (#00B140), sin degradado, sin sombra ni suelo. Sin texto, sin letras, sin números. Sin borde ni marco blanco.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 **`nivel-4` · Guía** · pegatina plateada
@@ -1069,7 +1035,7 @@ Una brújula de latón con la tapa abierta y una cadenita.
 
 Ilustración cuadrada de un solo dibujo para recortarlo como pegatina troquelada: todo junto y compacto, con un contorno limpio y cerrado, sin piezas sueltas ni partes muy finas, centrado y con margen alrededor. Fondo de un solo color plano y liso, verde croma (#00B140), sin degradado, sin sombra ni suelo. Sin texto, sin letras, sin números. Sin borde ni marco blanco.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 **`nivel-5` · Leyenda** · pegatina dorada
@@ -1079,7 +1045,7 @@ Un libro antiguo abierto del que salen estrellas, un farolito y una pluma de esc
 
 Ilustración cuadrada de un solo dibujo para recortarlo como pegatina troquelada: todo junto y compacto, con un contorno limpio y cerrado, sin piezas sueltas ni partes muy finas, centrado y con margen alrededor. Fondo de un solo color plano y liso, verde croma (#00B140), sin degradado, sin sombra ni suelo. Sin texto, sin letras, sin números. Sin borde ni marco blanco.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
 ## Fondos de página
@@ -1093,5 +1059,5 @@ Un mapa del tesoro dibujado a mano sobre papel crema: un camino de puntos que da
 
 Fondo vertical para una página de un álbum de cromos. Sin texto, sin letras, sin números, sin personas. Los detalles, en los bordes y abajo; el centro, claro, liso y tranquilo, porque encima van los cromos. Colores suaves que no compitan con los cromos.
 
-Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```

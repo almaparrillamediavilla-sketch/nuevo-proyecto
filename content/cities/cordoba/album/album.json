@@ -15,6 +15,10 @@
       "finish": "oro"
     },
     {
+      "stop": "cronica-negra/01-torre-de-la-malmuerta",
+      "file": "cn-01.webp"
+    },
+    {
       "stop": "cronica-negra/03-la-puerta-del-rio",
       "finish": "plata"
     },
@@ -59,8 +63,17 @@
       "finish": "purpurina"
     },
     {
+      "stop": "mision-malmuerta/01-pista-los-lados",
+      "file": "mm-01.webp"
+    },
+    {
       "stop": "mision-malmuerta/02-pista-la-lapida",
-      "finish": "oro"
+      "finish": "oro",
+      "file": "mm-02.webp"
+    },
+    {
+      "stop": "mision-malmuerta/03-pista-quien-pago",
+      "file": "mm-03.webp"
     },
     {
       "stop": "navidad/02-la-navidad-de-1571",
@@ -68,7 +81,8 @@
     },
     {
       "stop": "pilot-r1/01-torre-de-la-malmuerta",
-      "finish": "holo"
+      "finish": "holo",
+      "file": "r1-01.webp"
     },
     {
       "stop": "poetas/01-calle-lucano",
@@ -107,5 +121,11 @@
       "finish": "oro"
     }
   ],
-  "stickers": []
+  "stickers": [
+    {
+      "id": "place:Torre de la Malmuerta (Córdoba)",
+      "file": "sitio-malmuerta.webp"
+    }
+  ],
+  "pages": []
 }

@@ -1,5 +1,6 @@
 {
   "about": "Lo que dibuja cada cromo y pegatina del álbum de Córdoba, sacado solo de los guiones de cada parada. De aquí salen los prompts de Google Flow (docs/content/album-prompts.md, con tools/album/prompts.py) y el nombre de cada archivo (tools/album/preparar.py). Las reglas, en docs/content/album-guide.md.",
+  "estilo_elegido": "b",
   "estilos": {
     "a": "Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.",
     "b": "Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.",
