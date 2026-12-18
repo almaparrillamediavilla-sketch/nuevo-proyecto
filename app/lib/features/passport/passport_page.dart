@@ -324,8 +324,9 @@ void _showLevels(BuildContext context, CityCollection c) {
           ),
           const SizedBox(height: 6),
           const Text(
-            'Pegatinas: una por temática, al completar una de sus rutas, y una '
-            'por nivel.',
+            'Pegatinas: una por cada sitio que sale en varias rutas, al juntar '
+            'todos sus cromos; una por temática, al completar una de sus rutas; '
+            'y una por nivel.',
             style: TextStyle(fontSize: 15),
           ),
           const SizedBox(height: 6),

@@ -68,7 +68,7 @@ const _headlines = {
   'rincon': 'UN RINCÓN, MUCHAS HISTORIAS',
   'verdad': 'SABES QUÉ ES VERDAD',
   'ritmo': 'A TU RITMO',
-  'sello': '¿EMPEZAMOS?',
+  'album': '¿EMPEZAMOS?',
 };
 
 /// Reproductor de mentira: dice que suena y está donde la prueba lo pone.
@@ -279,7 +279,7 @@ void main() {
         await _next(tester);
       }
       // La app irá sumando ciudades: el final no nombra la de ahora.
-      expect(find.text('Cada parada, un sello'), findsOneWidget);
+      expect(find.text('Cada parada, un cromo para tu álbum'), findsOneWidget);
       expect(find.textContaining(state.city!.name), findsNothing);
     });
 

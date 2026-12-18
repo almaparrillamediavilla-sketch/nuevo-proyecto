@@ -81,12 +81,13 @@
       "gap": 0.9
     },
     {
-      "id": "sello",
+      "id": "album",
       "from": [
-        "Cada",
+        "Empezamos",
         1
       ],
-      "gap": 1.0
+      "gap": 3.0,
+      "fx": "brillo"
     }
   ],
   "remove": [
@@ -94,6 +95,11 @@
       "from": 35.2,
       "to": 36.24,
       "why": "«sin conexión»: la app publicada solo funcionará sin conexión con el paquete de la ciudad descargado (17 de diciembre de 2026)"
+    },
+    {
+      "from": 38.6,
+      "to": 42.1,
+      "why": "«Cada parada que vivas, un sello más en tu pasaporte»: ya no hay un sello por parada, sino un cromo, y pegatinas; la escena lo enseña sin voz hasta que se grabe la frase nueva (18 de diciembre de 2026)"
     }
   ],
   "beds": [
@@ -257,14 +263,6 @@
         "tiempo",
         1
       ]
-    },
-    {
-      "id": "pasaporte",
-      "word": [
-        "sello",
-        2
-      ],
-      "fx": "sello"
     },
     {
       "id": "empezamos",

@@ -97,7 +97,7 @@ if cutouts:
         inside = [(a, b) for a, b in cutouts if a <= w['start'] < b]
         if inside:
             end = re.search(r'[.?!…]+$', w['text'])
-            if end and kept:
+            if end and kept and not re.search(r'[.?!…]$', kept[-1]['text']):
                 kept[-1]['text'] = re.sub(r'[,;:]?$', end.group(0), kept[-1]['text'], count=1)
             continue
         kept.append(dict(w, start=shift(w['start']), end=shift(w['end'])))

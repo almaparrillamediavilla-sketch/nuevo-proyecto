@@ -18,7 +18,7 @@
   "generation": "QkylItP0TBa3AirQX8j7",
   "credits": 328,
   "note": "una de dos tomas (656 créditos las dos); la otra, clDQDYPmA0EYapxZjFtv, no se usa",
-  "edit": "cortado «sin conexión» (35,20–36,24 s de la toma) en dos silencios, sin grabar de nuevo y sin gastar créditos: la app publicada solo funcionará sin conexión con el paquete de la ciudad descargado"
+  "edit": "cortado «sin conexión» (35,20–36,24 s de la toma) en dos silencios, sin grabar de nuevo y sin gastar créditos: la app publicada solo funcionará sin conexión con el paquete de la ciudad descargado; y cortado «Cada parada que vivas, un sello más en tu pasaporte» (38,60–42,10 s de la toma), también en dos silencios y sin gastar créditos, porque ya no hay un sello por parada: la última escena enseña los cromos y las pegatinas sin voz hasta que se grabe una frase nueva (18 de diciembre de 2026)"
  },
  "sound": [
   {
@@ -67,7 +67,7 @@
  "mix": "voz a -19 LUFS (la primera escena, dicha en voz baja, +4 dB), ambiente y música atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
  "intro": {
   "file": "intro.mp3",
-  "duration": 54.648,
+  "duration": 53.133,
   "scenes": [
    {
     "id": "escucha",
@@ -119,18 +119,18 @@
     "start": 39.805,
     "speech": [
      41.0,
-     44.943
+     44.928
     ],
     "text": "Sin horarios, sin grupos. A tu ritmo, con el tiempo que tengas."
    },
    {
-    "id": "sello",
-    "start": 44.944,
+    "id": "album",
+    "start": 44.929,
     "speech": [
-     46.149,
-     50.4
+     48.073,
+     48.9
     ],
-    "text": "Cada parada que vivas, un sello más en tu pasaporte… ¿Empezamos?"
+    "text": "¿Empezamos?"
    }
   ],
   "cues": [
@@ -215,12 +215,8 @@
     "at": 43.88
    },
    {
-    "id": "pasaporte",
-    "at": 47.6
-   },
-   {
     "id": "empezamos",
-    "at": 49.573
+    "at": 48.073
    }
   ]
  }

@@ -7,16 +7,17 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app.dart' show appName;
+import '../../core/album.dart';
 import '../../core/app_state.dart';
 import '../../core/content/catalog.dart';
 import '../../core/content/intro.dart';
 import '../../core/content/models.dart';
 import '../../core/services/intro_player.dart';
 import '../../core/ui/controls.dart';
+import '../../core/ui/cromo.dart';
 import '../../core/ui/motion.dart';
 import '../../core/ui/pop.dart';
 import '../../core/ui/seal.dart';
-import '../../core/ui/stamp.dart';
 import '../../core/ui/theme.dart';
 
 /// La intro de la primera vez: un minuto narrado, como las rutas, con voz,
@@ -77,10 +78,10 @@ final _looks = <String, _SceneLook>{
   ),
   'ritmo': _SceneLook('A tu ritmo', 'Con el tiempo que tengas', (beat, _) => _FreeArt(beat: beat)),
   // Sin nombrar ciudad: la app irá sumando ciudades.
-  'sello': _SceneLook(
+  'album': _SceneLook(
     '¿Empezamos?',
-    'Cada parada, un sello',
-    (beat, state) => _PassportArt(beat: beat, state: state),
+    'Cada parada, un cromo para tu álbum',
+    (beat, state) => _AlbumArt(beat: beat, state: state),
   ),
 };
 
@@ -1247,65 +1248,176 @@ class _StrikePainter extends CustomPainter {
   bool shouldRepaint(_StrikePainter old) => old.progress != progress;
 }
 
-// ----- 7. Cada parada, un sello. ¿Empezamos? -----
+// ----- 7. Cada parada, un cromo. ¿Empezamos? -----
 
-/// Tres sellos de verdad, de rutas de tres temáticas, sobre papel; el último
-/// cae cuando el narrador dice «un sello más». El pie lleva el nombre de la
-/// app y no el de la ciudad: la intro vale para todas.
-class _PassportArt extends StatelessWidget {
-  const _PassportArt({required this.beat, required this.state});
+/// Cromos de verdad del álbum, con su ilustración de Flow si ya la tienen.
+/// El primero llega a lápiz (escuchado desde otro sitio) y se pone en color
+/// (escuchado allí); los otros dos llegan en color, con su acabado, y al
+/// final se pega una pegatina. Sin nombrar la ciudad: la intro vale para
+/// todas.
+class _AlbumArt extends StatelessWidget {
+  const _AlbumArt({required this.beat, required this.state});
 
   final _Beat beat;
   final AppState state;
 
   @override
   Widget build(BuildContext context) {
-    final footer = appName.toUpperCase();
     final c = _Palette.of(context);
-    final picks = <(StampDesign, StopContent)>[];
-    final seen = <String>{};
-    for (final r in state.playableRoutes) {
-      if (picks.length == 3) break;
-      if (!seen.add(r.entry.topic.id) || r.content.stops.isEmpty) continue;
-      final stop = r.content.stops.first;
-      if (state.stampDesignOf(stop.id) case final design?) picks.add((design, stop));
+    final cities = state.collection().cities;
+    final album = cities.isEmpty ? null : state.albumOf(cities.first);
+    final slots = [for (final p in album?.pages ?? const <AlbumPage>[]) ...p.slots];
+    // Con dibujo antes que sin él; el primero, con brillo, para que se vea
+    // el paso del lápiz al color; los otros, de temáticas distintas y, si
+    // puede ser, con dos acabados distintos (antes eso que otra temática).
+    final drawn = [...slots.where((s) => s.art != null), ...slots.where((s) => s.art == null)];
+    final picks = <AlbumSlot>[];
+    final topics = <String>{};
+    void pick(bool Function(AlbumSlot s) ok, {bool anyTopic = false}) {
+      for (final s in drawn) {
+        if (picks.length == 3) return;
+        if (!ok(s) || picks.contains(s) || (!anyTopic && topics.contains(s.topic.id))) continue;
+        picks.add(s);
+        topics.add(s.topic.id);
+        return;
+      }
     }
-    final times = [0.3, 0.8, beat.at('pasaporte', 1.6) - 0.33];
+
+    bool drawnWith(AlbumSlot s, bool shine) => s.art != null && (s.finish == Finish.shine) == shine;
+    pick((s) => drawnWith(s, true));
+    pick((s) => drawnWith(s, false));
+    pick((s) => drawnWith(s, false) && picks.every((p) => p.finish != s.finish));
+    pick((s) => drawnWith(s, false) && picks.every((p) => p.finish != s.finish), anyTopic: true);
+    pick((s) => drawnWith(s, false));
+    pick((s) => s.art != null);
+    while (picks.length < 3 && picks.length < drawn.length) {
+      final before = picks.length;
+      pick((_) => true);
+      if (picks.length == before) break;
+    }
+    final sticker =
+        album?.stickers.where((s) => s.art != null).firstOrNull ?? album?.stickers.firstOrNull;
+
+    final colorAt = 1.5;
+    final stickAt = beat.at('empezamos', 3.2) - 1.1;
+    final lands = [0.15, 0.55, 0.9];
     return LayoutBuilder(
       builder: (context, box) {
         final w = box.maxWidth;
         final h = box.maxHeight;
-        final size = math.min(w * 0.4, h * 0.78);
+        final cw = math.min(w * 0.29, h * 0.62 / 1.4);
+        final ch = cw * 1.4;
+        final gap = (w - cw * 3) / 4;
+        final ss = cw * 0.95;
+        // Los cromos arriba y la pegatina debajo, sin tapar ninguno.
+        final top = math.max(0.0, (h - ch - ss - 56) * 0.4);
         final spots = [
-          Offset(w * 0.5 - size * 1.08, h * 0.16),
-          Offset(w * 0.5 + size * 0.08, h * 0.2),
-          Offset(w * 0.5 - size / 2, h * 0.02),
+          Offset(gap, top + ch * 0.08),
+          Offset(gap * 2 + cw, top - ch * 0.04),
+          Offset(gap * 3 + cw * 2, top + ch * 0.1),
         ];
+        Widget card(AlbumSlot s, CromoState look) => CromoCard(
+          number: s.number,
+          title: s.stop.title,
+          topic: s.topic,
+          state: look,
+          art: s.art?.asset,
+          finish: s.finish,
+          width: cw,
+        );
+        final colored = beat.p(colorAt, 0.8);
+        final stuck = beat.p(stickAt, 0.45);
         return Stack(
+          clipBehavior: Clip.none,
           children: [
-            for (final (i, (design, stop)) in picks.indexed)
+            for (final (i, s) in picks.indexed)
               Positioned(
                 left: spots[i].dx,
                 top: spots[i].dy,
-                width: size,
-                height: size,
-                child: StampFrame(
-                  progress: beat.p(times[i]),
-                  ink: design.ink,
-                  child: Container(
-                    padding: EdgeInsets.all(size * 0.07),
-                    decoration: BoxDecoration(
-                      color: AppColors.papel,
-                      borderRadius: BorderRadius.circular(18),
-                      border: Border.all(color: c.ink, width: 1.5),
-                    ),
-                    child: StampArt(design: design, number: stop.number, footer: footer),
+                child: _Land(
+                  progress: beat.p(lands[i], 0.5),
+                  child: i == 0
+                      ? Stack(
+                          children: [
+                            card(s, CromoState.sketch),
+                            Opacity(opacity: colored, child: card(s, CromoState.color)),
+                          ],
+                        )
+                      : card(s, CromoState.color),
+                ),
+              ),
+            if (picks.isNotEmpty)
+              Positioned(
+                left: spots[0].dx - 6,
+                width: cw + 12,
+                top: spots[0].dy + ch + 14,
+                child: Opacity(
+                  opacity: beat.p(lands[0] + 0.3, 0.4),
+                  child: Text(
+                    colored < 0.5 ? 'A LÁPIZ, DESDE LEJOS' : 'EN COLOR, ALLÍ',
+                    textAlign: TextAlign.center,
+                    maxLines: 2,
+                    style: monoLabel(size: 11, color: c.ink),
+                  ),
+                ),
+              ),
+            if (sticker != null)
+              Positioned(
+                left: (spots[1].dx + spots[2].dx + cw - ss) / 2,
+                top: top + ch * 1.1 + 20,
+                child: _Land(
+                  progress: stuck,
+                  child: Column(
+                    children: [
+                      Transform.rotate(
+                        angle: 0.12,
+                        child: StickerArt(
+                          sticker: AlbumSticker(
+                            id: sticker.id,
+                            title: sticker.title,
+                            how: sticker.how,
+                            earned: true,
+                            topic: sticker.topic,
+                            level: sticker.level,
+                            place: sticker.place,
+                            art: sticker.art,
+                            finish: sticker.finish,
+                            shape: sticker.shape,
+                          ),
+                          size: ss,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      Text('Y PEGATINAS', style: monoLabel(size: 11, color: c.ink)),
+                    ],
                   ),
                 ),
               ),
           ],
         );
       },
+    );
+  }
+}
+
+/// Algo que se pega en la página: cae un poco desde arriba, algo más
+/// grande, y se asienta.
+class _Land extends StatelessWidget {
+  const _Land({required this.progress, required this.child});
+
+  final double progress;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    if (progress <= 0) return Opacity(opacity: 0, child: child);
+    final e = Curves.easeOutBack.transform(progress);
+    return Opacity(
+      opacity: Curves.easeOut.transform(progress),
+      child: Transform.translate(
+        offset: Offset(0, (1 - e) * -26),
+        child: Transform.scale(scale: 1.12 - 0.12 * e, child: child),
+      ),
     );
   }
 }

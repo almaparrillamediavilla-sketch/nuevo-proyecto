@@ -783,6 +783,11 @@ void main() {
           await tester.pump();
           now = scene.start + 0.02;
         }
+        // El cromo que llega a lápiz, antes de ponerse en color.
+        if (scene.id == 'album') {
+          await wait(scene.start + 1.2 - now);
+          await shot(tester, '18-intro$mode-${i + 1}-${scene.id}-lapiz');
+        }
         // Cuando el narrador termina: todo lo de la escena ya ha salido.
         final end = math.min(scene.speech.$2 + 0.4, timeline.sceneEnd(i) - 0.4);
         await wait(end - now);
