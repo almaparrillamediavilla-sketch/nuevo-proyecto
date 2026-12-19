@@ -1,0 +1,256 @@
+{
+  "id": "granada",
+  "name": "Granada",
+  "tagline": "Una mano espera una llave desde hace siglos. Mientras, la ciudad se cuenta en leyendas.",
+  "research": "docs/content/granada-research.md",
+  "routes": [
+    {
+      "id": "gra.exp.mano-y-llave",
+      "title": "La mano y la llave",
+      "theme": "misterio",
+      "status": "en-preparacion",
+      "scripts": "mano-y-llave",
+      "minutes": "45 min (estimado, cuesta arriba)",
+      "pitch": "Sube a la Alhambra por donde subió Washington Irving en 1829 y escucha lo que le contaron: un hechizo que espera a que una mano de piedra agarre una llave.",
+      "places": [
+        { "name": "Cuesta de Gomérez: la subida de Irving", "check": "contrastado" },
+        { "name": "Puerta de las Granadas y las Torres Bermejas", "check": "contrastado" },
+        { "name": "Puerta de la Justicia: la mano, la llave y el astrólogo", "check": "contrastado", "note": "Falta comprobar si el paso es libre hoy" },
+        { "name": "Torre de los Siete Suelos: el Belludo", "check": "contrastado", "note": "Parada opcional: falta comprobar el acceso sin entrada" }
+      ]
+    },
+    {
+      "id": "gra.exp.libros-plumbeos",
+      "title": "Los libros de plomo",
+      "theme": "misterio",
+      "status": "investigacion",
+      "pitch": "Un pergamino entre los escombros de un alminar, unas láminas de plomo en un cerro y una ciudad entera que quiso creer. La falsificación más famosa de Granada.",
+      "sensitive": "Habla de los moriscos y de su persecución.",
+      "places": [
+        { "name": "Catedral: donde estuvo la Torre Turpiana", "check": "contrastado", "note": "Falta la fecha del hallazgo en un estudio actual" },
+        { "name": "Camino del Sacromonte: las cruces", "check": "contrastado" },
+        { "name": "Abadía del Sacromonte", "check": "contrastado", "note": "La condena de 1682 y la vuelta de los libros, pendientes" }
+      ]
+    },
+    {
+      "id": "gra.exp.cronica-negra",
+      "title": "Crónica negra",
+      "theme": "misterio",
+      "status": "investigacion",
+      "pitch": "Una bandera bordada, un juicio y un cadalso en el campo del Triunfo. La historia de Mariana Pineda, solo con lo que consta.",
+      "sensitive": "Ejecución de una mujer por motivos políticos. Recomendada a partir de 14 años.",
+      "places": [
+        { "name": "Campo del Triunfo: el cadalso", "check": "contrastado" },
+        { "name": "Plaza de Mariana Pineda: el monumento", "check": "contrastado", "note": "Falta saber si es el de 1843" },
+        { "name": "Calle del Águila: su casa", "check": "pendiente" },
+        { "name": "Beaterio de Santa María Egipciaca", "check": "pendiente" }
+      ]
+    },
+    {
+      "id": "gra.exp.noches-del-albaicin",
+      "title": "Noches del Albaicín",
+      "theme": "misterio",
+      "status": "investigacion",
+      "pitch": "Un aljibe con fantasma, una cruz en un cementerio que ya no existe, un arco de monjas: las leyendas que Afán de Ribera recogió por las calles del barrio.",
+      "places": [
+        { "name": "El Aljibe de la Vieja", "check": "contrastado", "note": "Existe la leyenda; falta situarla en el plano" },
+        { "name": "La Cruz de la Rauda", "check": "contrastado", "note": "Existe la leyenda; falta situarla en el plano" },
+        { "name": "El Arco de las Monjas", "check": "contrastado", "note": "Existe la leyenda; falta situarla en el plano" },
+        { "name": "La Placeta del Abad", "check": "contrastado", "note": "Existe la leyenda; falta situarla en el plano" }
+      ]
+    },
+    {
+      "id": "gra.exp.tres-favores",
+      "title": "Tres favores en el Realejo",
+      "theme": "misterio",
+      "status": "investigacion",
+      "pitch": "Una cruz a la que se piden favores, un príncipe que nunca murió allí y una casa con forma de fortaleza. El Realejo, entre la leyenda y el cronista que la desmontó.",
+      "places": [
+        { "name": "Campo del Príncipe: el Cristo de los Favores", "check": "contrastado", "note": "La costumbre de los tres favores, pendiente" },
+        { "name": "Casa de los Tiros", "check": "contrastado" },
+        { "name": "Calles del Realejo", "check": "por-investigar" }
+      ]
+    },
+    {
+      "id": "gra.exp.orejas-y-fuego",
+      "title": "Orejas, cuchillos y fuego",
+      "theme": "misterio",
+      "status": "investigacion",
+      "pitch": "Una puerta donde se colgaban puñales confiscados, unas fiestas que acabaron con orejas cortadas y un incendio de madrugada en el mercado de la seda.",
+      "sensitive": "Accidente con muertos y robos violentos.",
+      "places": [
+        { "name": "Bib-Rambla: la Puerta de las Orejas", "check": "contrastado", "note": "Cotejar el año en la página escaneada" },
+        { "name": "Alcaicería: el incendio de 1843", "check": "contrastado", "note": "Cotejar el día en la página escaneada" },
+        { "name": "Corral del Carbón", "check": "contrastado" }
+      ]
+    },
+    {
+      "id": "gra.exp.iliberri-garnata",
+      "title": "De Iliberri a Garnata",
+      "theme": "capas",
+      "status": "idea",
+      "pitch": "Una columna romana aparecida al cavar unos cimientos, puertas de murallas que tenían nombre de bandera y de león. La ciudad antes de la Alhambra.",
+      "places": [
+        { "name": "Columna de Furia Sabina Tranquilina", "check": "contrastado", "note": "Falta saber dónde está hoy" },
+        { "name": "Puerta Monaita", "check": "contrastado" },
+        { "name": "Puerta de Elvira", "check": "pendiente" },
+        { "name": "El Bañuelo", "check": "pendiente" }
+      ]
+    },
+    {
+      "id": "gra.exp.ciudad-nazari",
+      "title": "La ciudad nazarí",
+      "theme": "capas",
+      "status": "idea",
+      "pitch": "El mercado de la seda, la casa donde dormían los mercaderes y la escuela de los sabios: la Granada de los nazaríes al pie de la colina.",
+      "places": [
+        { "name": "Alcaicería", "check": "contrastado" },
+        { "name": "Corral del Carbón", "check": "contrastado" },
+        { "name": "Madraza", "check": "pendiente" }
+      ]
+    },
+    {
+      "id": "gra.exp.despues-de-1492",
+      "title": "Después de 1492",
+      "theme": "capas",
+      "status": "idea",
+      "pitch": "Cinco cajas de plomo bajo unos sepulcros de alabastro, una catedral sin terminar y un tribunal para medio reino. La ciudad que levantaron los vencedores.",
+      "places": [
+        { "name": "Capilla Real", "check": "contrastado" },
+        { "name": "Catedral", "check": "contrastado" },
+        { "name": "Real Chancillería", "check": "pendiente" },
+        { "name": "Hospital Real", "check": "pendiente" }
+      ]
+    },
+    {
+      "id": "gra.exp.lo-que-ya-no-esta",
+      "title": "Lo que ya no está",
+      "theme": "capas",
+      "status": "idea",
+      "pitch": "Una alcaicería que ardió, una puerta que se desmontó, un río que se tapó y una gran calle que se abrió a costa de un barrio.",
+      "places": [
+        { "name": "La Alcaicería antes del fuego", "check": "contrastado" },
+        { "name": "La Puerta de las Orejas", "check": "contrastado" },
+        { "name": "El Darro embovedado", "check": "pendiente" },
+        { "name": "La Gran Vía", "check": "pendiente" }
+      ]
+    },
+    {
+      "id": "gra.exp.agua-del-albaicin",
+      "title": "El agua del Albaicín",
+      "theme": "capas",
+      "status": "idea",
+      "pitch": "Aljibes en cada placeta y cisternas cavadas en la roca: cómo bebía una ciudad en lo alto de una colina.",
+      "places": [
+        { "name": "Aljibes del Albaicín", "check": "pendiente" },
+        { "name": "Plaza de los Aljibes de la Alhambra", "check": "contrastado", "note": "Falta comprobar el acceso sin entrada" }
+      ]
+    },
+    {
+      "id": "gra.exp.irving",
+      "title": "Irving y los viajeros",
+      "theme": "amor-y-palabra",
+      "status": "idea",
+      "pitch": "Un escritor neoyorquino que se instaló en un palacio medio en ruinas y escuchó a sus vecinos. La Alhambra que inventaron los viajeros románticos.",
+      "places": [
+        { "name": "Puerta de las Granadas: Mateo Ximénez", "check": "contrastado" },
+        { "name": "Torres Bermejas", "check": "contrastado" },
+        { "name": "La Alhambra de 1829", "check": "contrastado" }
+      ]
+    },
+    {
+      "id": "gra.exp.lorca",
+      "title": "La Granada de Lorca",
+      "theme": "amor-y-palabra",
+      "status": "idea",
+      "pitch": "Los lugares de Federico García Lorca en su ciudad y lo que escribió de ella. Antes de escribirla hay que comprobar los derechos de sus textos.",
+      "places": [
+        { "name": "Huerta de San Vicente", "check": "pendiente" },
+        { "name": "El Rinconcillo", "check": "pendiente" },
+        { "name": "Derechos de sus textos", "check": "por-investigar" }
+      ]
+    },
+    {
+      "id": "gra.exp.versos-en-las-paredes",
+      "title": "Versos en las paredes",
+      "theme": "amor-y-palabra",
+      "status": "idea",
+      "pitch": "Una ciudad donde los poemas se escribían en las paredes de los palacios y los sabios enseñaban en una madraza.",
+      "places": [
+        { "name": "Poemas de la Alhambra", "check": "pendiente" },
+        { "name": "Madraza", "check": "pendiente" },
+        { "name": "Carmen de los Mártires", "check": "pendiente" }
+      ]
+    },
+    {
+      "id": "gra.exp.sedas-y-cintas",
+      "title": "Sedas, cintas y taracea",
+      "theme": "oficios-y-sabores",
+      "status": "idea",
+      "pitch": "Mercaderes de seda en un laberinto de tiendas, los telares de cintas de una leyenda del Albaicín y las maderas con incrustaciones.",
+      "places": [
+        { "name": "Alcaicería: las sedas", "check": "contrastado" },
+        { "name": "Telares del Albaicín", "check": "contrastado", "note": "Según una leyenda literaria de 1885" },
+        { "name": "Taracea", "check": "pendiente" },
+        { "name": "Cerámica de Fajalauza", "check": "pendiente" }
+      ]
+    },
+    {
+      "id": "gra.exp.mercados-y-tapas",
+      "title": "Mercados y tapas",
+      "theme": "oficios-y-sabores",
+      "status": "idea",
+      "pitch": "Una alhóndiga para guardar el grano, un corral para el carbón y un mercado de hoy. Lo que se compraba y se comía.",
+      "places": [
+        { "name": "Corral del Carbón", "check": "contrastado" },
+        { "name": "La alhóndiga", "check": "pendiente" },
+        { "name": "Mercado de San Agustín", "check": "pendiente" },
+        { "name": "La costumbre de la tapa", "check": "por-investigar" }
+      ]
+    },
+    {
+      "id": "gra.exp.cruces-y-corpus",
+      "title": "Cruces y Corpus",
+      "theme": "temporada",
+      "status": "investigacion",
+      "pitch": "Mayo: cruces de flores en los patios de vecinos. Junio: la Tarasca y las Carocas en Bib-Rambla. Dos fiestas contadas por quien las vivió.",
+      "places": [
+        { "name": "Patios y cruces de mayo", "check": "contrastado" },
+        { "name": "Bib-Rambla en Corpus", "check": "contrastado" },
+        { "name": "Recorrido de la procesión", "check": "pendiente" }
+      ]
+    },
+    {
+      "id": "gra.exp.fiestas-de-invierno",
+      "title": "Fiestas de invierno",
+      "theme": "temporada",
+      "status": "investigacion",
+      "pitch": "Una campana que se toca en pareja, un pendón en un balcón y una fiesta que unos celebran y otros discuten. El dos de enero, contado con las dos miradas.",
+      "sensitive": "La fiesta conmemora una conquista y hoy se discute.",
+      "places": [
+        { "name": "Torre de la Vela: la campana", "check": "contrastado", "note": "Falta comprobar el acceso ese día" },
+        { "name": "Ayuntamiento: el pendón", "check": "contrastado" }
+      ]
+    },
+    {
+      "id": "gra.exp.mision-mano-llave",
+      "title": "Misión: la mano y la llave",
+      "theme": "en-familia",
+      "status": "idea",
+      "pitch": "Una mano de piedra intenta alcanzar una llave. Si lo consigue, la Alhambra se vendrá abajo. Hay que encontrarlas antes que nadie.",
+      "places": [
+        { "name": "Puerta de la Justicia", "check": "contrastado", "note": "Falta comprobar si el paso es libre hoy" }
+      ]
+    },
+    {
+      "id": "gra.exp.guardianes-del-agua",
+      "title": "Guardianes del agua",
+      "theme": "en-familia",
+      "status": "idea",
+      "pitch": "Aljibes escondidos en las placetas del Albaicín: un juego de pistas para encontrarlos y saber de dónde venía el agua.",
+      "places": [
+        { "name": "Aljibes del Albaicín", "check": "pendiente" }
+      ]
+    }
+  ]
+}

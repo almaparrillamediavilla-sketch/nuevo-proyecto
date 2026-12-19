@@ -16,6 +16,7 @@
 //   content/intro/audio/intro.mp3              → assets/content/audio/intro.mp3
 //   content/intro/audio/manifest.json          → assets/content/audio/intro--manifest.json
 // y assets/content/routes/index.json dice qué archivos tiene cada ruta.
+// Solo se copian las ciudades activas: la app no lee las propuestas.
 import 'dart:convert';
 import 'dart:io';
 
@@ -43,12 +44,18 @@ void main() {
   final album = fresh('assets/content/album');
   File('${content.path}/catalog.json').copySync('assets/content/catalog.json');
 
+  final catalog = jsonDecode(File('${content.path}/catalog.json').readAsStringSync()) as Map;
+  final active = {
+    for (final c in catalog['cities'] as List)
+      if (c case {'id': final String id, 'status': 'activa'}) id,
+  };
   final index = <String, List<String>>{};
   var audios = 0;
   for (final dir in Directory('${content.path}/cities').listSync().whereType<Directory>()) {
     final cityFile = File('${dir.path}/city.json');
     if (!cityFile.existsSync()) continue;
     final cityId = dir.uri.pathSegments.where((s) => s.isNotEmpty).last;
+    if (!active.contains(cityId)) continue;
     cityFile.copySync('${cities.path}/$cityId.json');
     final placesFile = File('${dir.path}/places.json');
     if (placesFile.existsSync()) placesFile.copySync('${cities.path}/$cityId-places.json');

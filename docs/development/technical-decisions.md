@@ -99,11 +99,12 @@ Son las decisiones que cambian el plan, el coste o el alcance. Solo queda pendie
 - **Cómo:** se añadió `dl.google.com` a la red del entorno, con tu aprobación, para descargar el SDK de Android, que es gratuito. El APK va firmado con la clave de depuración: sirve para instalarlo a mano, no para Google Play.
 - **Estado:** GPS Lab 0.1.0 compilado y comprobado (firma, permisos y Android 7.0 o posterior). Falta instalarlo y probarlo en vuestros móviles.
 
-### D-10. Qué ciudades van después de Córdoba · `Propuesta`, por decidir
+### D-10. Qué ciudades van después de Córdoba · `Aceptada en parte` (2026-12-19): Granada va primero
 
 - **Contexto:** pediste que la app no sea solo de Córdoba. El [catálogo](../../content/README.md) ya separa las temáticas (comunes) de las ciudades (solo contenido).
 - **Propuesta:** Toledo, Granada y Sevilla, como candidatas de partida: cascos históricos que se recorren a pie y con leyendas conocidas. No están investigadas; la investigación dirá si hay historias con fuentes suficientes. Están en el catálogo como `propuesta` y la app las enseña como «próximas ciudades, por decidir».
 - **Necesito:** que confirmes, cambies o quites ciudades, y cuál iría primero. Antes de añadir rutas de una ciudad hace falta su documento de investigación con fuentes, como el de Córdoba.
+- **Granada (19 de diciembre de 2026):** pediste empezar su paquete con lo mismo que el de Córdoba. Ya tiene [investigación con fuentes](../content/granada-research.md), sobre todo libros del siglo XIX de dominio público leídos en Internet Archive y Project Gutenberg; un [`city.json`](../../content/cities/granada/city.json) con 20 rutas en las seis temáticas, en estado `idea` o `investigacion`; y la primera, «La mano y la llave», escrita en borrador sin grabar. Sigue como `propuesta`, así que la app no la enseña y no se mete en el APK: pasa a `activa` cuando una ruta se pueda recorrer, con sus puntos y su mapa. Las webs del Patronato de la Alhambra, del Ayuntamiento y de la Universidad de Granada no se pueden abrir desde este entorno; sin ellas no se puede comprobar qué tramos de la Alhambra son de paso libre. Toledo y Sevilla siguen por decidir.
 
 ### D-11. Producción del sonido: música, ambiente y efectos · `Aceptada` (2026-12-06)
 

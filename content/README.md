@@ -35,12 +35,12 @@ La app rechaza el catálogo si una ruta repite `id`, usa una temática que no ex
 ## Añadir una ciudad
 
 1. Añadirla a `catalog.json` como `propuesta`.
-2. Crear `cities/<id>/city.json` con sus rutas en estado `idea` o `investigacion`, a partir de un documento de investigación con fuentes.
+2. Crear `cities/<id>/city.json` con sus rutas en estado `idea` o `investigacion`, a partir de un documento de investigación con fuentes. Mientras es `propuesta`, la app no lo lee y `sync_content.dart` no lo copia; `catalog_test.dart` lo lee como si estuviera activa para que no tenga errores. Granada está en este paso ([investigación](../docs/content/granada-research.md)).
 3. Pasarla a `activa`. Sus rutas aparecen en Explorar con la ficha de lo que se está preparando.
 
 ## Rutas que se pueden recorrer
 
-Una ruta `disponible` se recorre en la app con los guiones de su carpeta `scripts`: un `README.md` con el título entre «», el recorrido y las fuentes, y un archivo por parada con el formato del piloto ([`pilot-r1`](cities/cordoba/pilot-r1/README.md)). Hasta que se graba, la app la lee con la voz del móvil. [`content_test.dart`](../app/test/content_test.dart) comprueba cada ruta disponible: paradas, segmentos, duraciones y que cada fuente citada exista. La duración estimada de cada parada se calcula con [`tools/content/durations.py`](../tools/content/durations.py).
+Una ruta `disponible` se recorre en la app con los guiones de su carpeta `scripts`: un `README.md` con el título entre «», el recorrido y las fuentes, y un archivo por parada con el formato del piloto ([`pilot-r1`](cities/cordoba/pilot-r1/README.md)). Hasta que se graba, la app la lee con la voz del móvil. [`content_test.dart`](../app/test/content_test.dart) comprueba cada ruta con guiones, de todas las ciudades: paradas, segmentos, duraciones y que cada fuente citada exista. La duración estimada de cada parada se calcula con [`tools/content/durations.py`](../tools/content/durations.py).
 
 ## `cities/<ciudad>/places.json`
 

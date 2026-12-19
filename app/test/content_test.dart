@@ -164,20 +164,36 @@ void main() {
     });
   });
 
-  group('todas las rutas que se pueden recorrer', () {
-    final city = jsonDecode(
-      File('../content/cities/cordoba/city.json').readAsStringSync(),
-    ) as Map<String, Object?>;
-    final keys = [
-      for (final r in city['routes'] as List)
-        if ((r as Map)['scripts'] case final String key) key,
-    ];
+  // Todas las rutas con guiones de todas las ciudades, también las que aún se
+  // preparan (como las de una ciudad propuesta): el formato es el mismo.
+  test('el borrador de Granada: paradas, la opcional y una sola fuente', () {
+    final r = loadRealRoute('mano-y-llave', 'granada');
+    expect(r.title, 'La mano y la llave');
+    expect(r.stops.map((s) => s.title), [
+      'Cuesta de Gomérez',
+      'Puerta de las Granadas',
+      'Puerta de la Justicia',
+      'Torre de los Siete Suelos',
+    ]);
+    expect(r.stops.map((s) => s.optional), [false, false, false, true]);
+    expect(r.sources.map((s) => s.id), ['F1']);
+  });
 
-    test('hay al menos una', () => expect(keys, contains('pilot-r1')));
+  group('todas las rutas con guiones', () {
+    final routes = <(String, String)>[
+      for (final dir in Directory('../content/cities').listSync().whereType<Directory>())
+        if (File('${dir.path}/city.json') case final file when file.existsSync())
+          for (final r in (jsonDecode(file.readAsStringSync()) as Map)['routes'] as List)
+            if ((r as Map)['scripts'] case final String key)
+              (dir.uri.pathSegments.where((s) => s.isNotEmpty).last, key),
+    ];
+    final keys = [for (final (_, key) in routes) key];
+
+    test('hay al menos una', () => expect(keys, containsAll(['pilot-r1', 'mano-y-llave'])));
 
     test('cada indicación de sonido va en su propia línea, entre líneas en blanco', () {
-      for (final key in keys) {
-        final dir = Directory('../content/cities/cordoba/$key');
+      for (final (city, key) in routes) {
+        final dir = Directory('../content/cities/$city/$key');
         for (final f in dir.listSync().whereType<File>().where((f) => f.path.endsWith('.md'))) {
           final lines = f.readAsLinesSync();
           for (var i = 0; i < lines.length; i++) {
@@ -195,9 +211,9 @@ void main() {
       }
     });
 
-    for (final key in keys) {
-      test(key, () {
-        final r = loadRealRoute(key);
+    for (final (city, key) in routes) {
+      test('$city/$key', () {
+        final r = loadRealRoute(key, city);
         expect(r.title, isNotEmpty);
         expect(r.stops, isNotEmpty);
         expect(r.sources, isNotEmpty);

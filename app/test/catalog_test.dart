@@ -57,6 +57,28 @@ void main() {
     }
   });
 
+  test('Granada, aún propuesta, tiene un city.json que la app aceptaría', () {
+    Map<String, Object?> read(String path) =>
+        jsonDecode(File('../content/$path').readAsStringSync()) as Map<String, Object?>;
+    final index = read('catalog.json');
+    final cities = [
+      for (final c in index['cities'] as List)
+        if (c case {'id': 'granada'}) {...c as Map<String, Object?>, 'status': 'activa'} else c,
+    ];
+    final asActive = Catalog.parse({
+      ...index,
+      'cities': cities,
+    }, (id) => read('cities/$id/city.json'));
+    final granada = asActive.loaded['granada']!;
+    expect(granada.routes, hasLength(20));
+    expect(granada.routes.every((r) => r.places.isNotEmpty), isTrue);
+    for (final t in asActive.topics) {
+      expect(granada.routes.any((r) => r.topic.id == t.id), isTrue, reason: t.id);
+    }
+    // Hasta que se pueda recorrer una ruta, Granada no se activa.
+    expect(granada.routes.where((r) => r.playable), isEmpty);
+  });
+
   group('errores de formato', () {
     Map<String, Object?> index() => {
       'themes': [
