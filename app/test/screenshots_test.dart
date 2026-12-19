@@ -498,6 +498,10 @@ void main() {
       await shot(tester, '10-flow-pagina-2$tag');
       await goTo('Salón Rico');
       await shot(tester, '10-flow-pagina-3$tag');
+      // La tercera tanda: la página de «Guardianes del puente», con el
+      // gran ángel entero, sin cortar.
+      await goTo('Pista 4: el gran ángel');
+      await shot(tester, '10-flow-pagina-4$tag');
       await goTo('PEGATINAS');
       await shot(tester, '10-acabados-pegatinas$tag');
       await tester.drag(find.text('PEGATINAS'), const Offset(0, -900));

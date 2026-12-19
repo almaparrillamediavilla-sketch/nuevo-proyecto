@@ -6,7 +6,7 @@ Cada bloque es un prompt entero: se copia y se pega en Flow tal cual. Llevan el 
 
 Al descargar cada imagen, se le pone el nombre del archivo que va delante de su prompt (`mm-01.png`). El acabado lo pinta la app encima: la imagen de Flow va sin brillos, sin oro y sin marco.
 
-En total: 68 cromos, 24 pegatinas y 1 fondo. Ya están en la app: 29 cromos y 1 pegatina. Van marcados, y su prompt se queda por si hay que repetirlos.
+En total: 68 cromos, 24 pegatinas y 1 fondo. Ya están en la app: 66 cromos, 24 pegatinas y 1 fondo. Van marcados, y su prompt se queda por si hay que repetirlos.
 
 ## Cromos
 
@@ -274,7 +274,7 @@ Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin n�
 Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
-**`cq-03` · Puerta del Puente** · objeto · cromo con brillo
+**`cq-03` · Puerta del Puente** · objeto · cromo con brillo · **ya está en la app**
 
 ```
 Una puerta monumental como un arco de triunfo, dibujada girada para que se vean sus dos caras a la vez: la cara que mira al río, con columnas y adornos; la que mira a la ciudad, lisa y sin adornos. Debajo, el agua de un río.
@@ -332,7 +332,7 @@ Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin n�
 Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
-**`qu-04` · La caída y el redescubrimiento** · personaje · cromo con brillo
+**`qu-04` · La caída y el redescubrimiento** · personaje · cromo con brillo · **ya está en la app**
 
 ```
 Una ladera con piedras labradas, columnas y trozos de mármol que se llevan en carros tirados por mulas, camino de otros sitios. En primer plano, un erudito antiguo con una lupa que examina una piedra tallada que asoma de la tierra, con cara de sospechar algo.
@@ -366,7 +366,7 @@ Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin n�
 Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
-**`ci-03` · Sinagoga** · objeto · cromo con brillo
+**`ci-03` · Sinagoga** · objeto · cromo con brillo · **ya está en la app**
 
 Ojo: Las inscripciones no se leen: son adornos que parecen letras, sin letras de verdad.
 
@@ -380,7 +380,7 @@ Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos 
 
 ### Lo que ya no está
 
-**`lq-01` · Puerta de Gallegos** · objeto · cromo con brillo
+**`lq-01` · Puerta de Gallegos** · objeto · cromo con brillo · **ya está en la app**
 
 ```
 Dos columnas enormes de piedra con capiteles romanos, de pie, y entre ellas, dibujada solo con una línea de puntos, la puerta que ya no está. Al lado, también en línea de puntos, un torreón unido a la muralla por un arco.
@@ -390,7 +390,7 @@ Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin n�
 Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
-**`lq-02` · Muralla de la calle Cairuán y Puerta de Almodóvar** · objeto · cromo con brillo
+**`lq-02` · Muralla de la calle Cairuán y Puerta de Almodóvar** · objeto · cromo con brillo · **ya está en la app**
 
 ```
 Una puerta de muralla con su gran arco tapado por un muro y una puerta pequeña abierta dentro; delante, un foso con agua; y en primer plano, una nuez grande, como si fuera la llave de la puerta del Nogal. Torres de muralla a los lados.
@@ -400,7 +400,7 @@ Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin n�
 Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
-**`lq-03` · Puerta de Sevilla** · objeto · cromo con brillo
+**`lq-03` · Puerta de Sevilla** · objeto · cromo con brillo · **ya está en la app**
 
 ```
 Una puerta de muralla pequeña, de un solo hueco con dintel, con dos arcos gemelos pegados a la muralla. La mitad de la imagen está dibujada entera y la otra mitad solo con una línea de puntos, como si la puerta estuviera a medias.
@@ -410,7 +410,7 @@ Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin n�
 Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
-**`lq-04` · Cercadilla** · escena · cromo holográfico
+**`lq-04` · Cercadilla** · escena · cromo holográfico · **ya está en la app**
 
 Ojo: Lo que se destruyó va como fantasma, transparente.
 
@@ -424,7 +424,7 @@ Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos 
 
 ### El río y sus molinos
 
-**`rm-01` · Molino de Martos** · objeto · cromo con brillo
+**`rm-01` · Molino de Martos** · objeto · cromo con brillo · **ya está en la app**
 
 ```
 Dentro de un molino junto al río, unos mazos enormes de madera movidos por el agua golpean unos paños de tela doblados; salpica el agua y vuelan motas de pelusa. Se nota el ruido.
@@ -434,7 +434,7 @@ Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin n�
 Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
-**`rm-02` · Las riadas, en la Ribera** · escena · cromo plateado
+**`rm-02` · Las riadas, en la Ribera** · escena · cromo plateado · **ya está en la app**
 
 ```
 Una calle de casas inundada, con barcas de remos navegando entre las puertas, una silla flotando y, saltando del agua, un pez enorme, tan grande como una barca pequeña.
@@ -444,7 +444,7 @@ Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin n�
 Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
-**`rm-03` · El río desde el Puente Romano** · escena · cromo con brillo
+**`rm-03` · El río desde el Puente Romano** · escena · cromo con brillo · **ya está en la app**
 
 ```
 Un río ancho con cientos de traviesas de madera bajando con la corriente; en medio del río, una batalla naval de mentira: unas barcas atacan un castillo de tablas montado sobre otras dos barcas, y un mozo cae al agua con un chapuzón.
@@ -454,7 +454,7 @@ Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin n�
 Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
-**`rm-04` · Molino de la Albolafia** · objeto · cromo dorado
+**`rm-04` · Molino de la Albolafia** · objeto · cromo dorado · **ya está en la app**
 
 Ojo: El sello va sin letras.
 
@@ -468,7 +468,7 @@ Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos 
 
 ### Historias de amor
 
-**`ha-01` · Monumento a los Enamorados** · objeto · cromo con brillo
+**`ha-01` · Monumento a los Enamorados** · objeto · cromo con brillo · **ya está en la app**
 
 Ojo: Los versos bordados son adornos que parecen escritura, sin letras de verdad. Sin retratos.
 
@@ -480,7 +480,7 @@ Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin n�
 Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
-**`ha-02` · Calleja de las Flores** · escena · cromo con purpurina
+**`ha-02` · Calleja de las Flores** · escena · cromo con purpurina · **ya está en la app**
 
 ```
 Una terraza pequeñísima desbordada de cientos de macetas con flores de todos los colores, que se derraman por la pared y llenan una calleja estrecha de arquillos y empedrado de cantos rodados; al fondo, una fuente pequeña.
@@ -490,7 +490,7 @@ Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin n�
 Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
-**`ha-03` · Calle Valdés Leal, la antigua calle de Abrazamozas** · personaje · cromo holográfico
+**`ha-03` · Calle Valdés Leal, la antigua calle de Abrazamozas** · personaje · cromo holográfico · **ya está en la app**
 
 Ojo: Leyenda: el manto, transparente; el esqueleto, de cuento, más gracioso que terrorífico.
 
@@ -504,7 +504,7 @@ Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos 
 
 ### Poetas en la calle
 
-**`po-01` · Calle Lucano** · objeto · cromo dorado
+**`po-01` · Calle Lucano** · objeto · cromo dorado · **ya está en la app**
 
 ```
 Una corona de laurel posada sobre un rollo de pergamino enrollado, en una calle de posadas con letreros colgantes sin letras: una herradura, una espada, un madero.
@@ -514,7 +514,7 @@ Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin n�
 Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
-**`po-02` · Calle Juan de Mena** · objeto · cromo plateado
+**`po-02` · Calle Juan de Mena** · objeto · cromo plateado · **ya está en la app**
 
 ```
 Un laberinto redondo hecho entero con hilos finísimos de filigrana de plata, enroscados como un encaje de metal; de la entrada del laberinto sale un hilo de plata suelto que se enrolla en un carrete.
@@ -524,7 +524,7 @@ Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin n�
 Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
-**`po-03` · Plaza de la Trinidad, donde murió Góngora** · objeto · cromo con brillo
+**`po-03` · Plaza de la Trinidad, donde murió Góngora** · objeto · cromo con brillo · **ya está en la app**
 
 ```
 De noche, una reja de ventana en una casa de esquina, con la ventana entreabierta y una luz dentro. Al pie de la reja, en el suelo, una baraja de naipes desparramada y una guitarra apoyada en la pared.
@@ -534,7 +534,7 @@ Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin n�
 Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
-**`po-04` · Monumento a Ibn Hazm** · objeto · cromo con brillo
+**`po-04` · Monumento a Ibn Hazm** · objeto · cromo con brillo · **ya está en la app**
 
 ```
 Una paloma blanca con un collar de cuentas al cuello, que sostiene con las patas un rollo de pergamino; alrededor, unas hojas de libro que se salvan del humo, volando.
@@ -546,7 +546,7 @@ Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos 
 
 ### Los sabios de Córdoba
 
-**`sa-01` · Séneca** · objeto · cromo con brillo
+**`sa-01` · Séneca** · objeto · cromo con brillo · **ya está en la app**
 
 Ojo: Sin retratos: Séneca no tiene cara conocida.
 
@@ -558,7 +558,7 @@ Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin n�
 Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
-**`sa-02` · Averroes** · objeto · cromo con brillo
+**`sa-02` · Averroes** · objeto · cromo con brillo · **ya está en la app**
 
 Ojo: Sin retratos.
 
@@ -570,7 +570,7 @@ Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin n�
 Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
-**`sa-03` · Maimónides** · objeto · cromo con brillo
+**`sa-03` · Maimónides** · objeto · cromo con brillo · **ya está en la app**
 
 Ojo: Sin retratos: la cara de la estatua es la que imaginó el escultor.
 
@@ -584,7 +584,7 @@ Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos 
 
 ### Manos de Córdoba
 
-**`ma-01` · Calle Lineros y calle de las Badanas** · objeto · cromo con brillo
+**`ma-01` · Calle Lineros y calle de las Badanas** · objeto · cromo con brillo · **ya está en la app**
 
 ```
 Objetos de cuero rojizo, curtido y brillante: un zapato, una silla de montar y un libro encuadernado en piel, con unas ramas de hojas de zumaque alrededor.
@@ -594,7 +594,7 @@ Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin n�
 Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
-**`ma-02` · Callejas de San Eloy** · objeto · cromo plateado
+**`ma-02` · Callejas de San Eloy** · objeto · cromo plateado · **ya está en la app**
 
 ```
 La mesa de trabajo de un platero: un martillito, unas tenazas, un soplete pequeño y piezas de plata a medio hacer que brillan; al lado, una guitarra pequeña y un carrete de hilo de seda, de otros oficios de la ciudad.
@@ -604,7 +604,7 @@ Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin n�
 Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
-**`ma-03` · La Espartería** · objeto · cromo con brillo
+**`ma-03` · La Espartería** · objeto · cromo con brillo · **ya está en la app**
 
 ```
 Cestas, esteras enrolladas y sogas de esparto apiladas a la puerta de una tienda en una calle empinada con curvas, y unos rollos de tela de colores al lado.
@@ -616,7 +616,7 @@ Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos 
 
 ### Tabernas y mercados con historia
 
-**`ta-01` · La posada del Potro** · personaje · cromo holográfico
+**`ta-01` · La posada del Potro** · personaje · cromo holográfico · **ya está en la app**
 
 Ojo: Leyenda: con línea clara. Sin violencia.
 
@@ -628,7 +628,7 @@ Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin n�
 Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
-**`ta-02` · Plaza de la Corredera** · objeto · cromo con brillo
+**`ta-02` · Plaza de la Corredera** · objeto · cromo con brillo · **ya está en la app**
 
 ```
 Una plaza cerrada y rectangular, vista de frente: una fila larga de balcones corridos todos iguales y, en medio, una casa distinta que no se parece a las demás, con su propia fachada.
@@ -638,7 +638,7 @@ Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin n�
 Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
-**`ta-03` · El mercado de la Corredera** · objeto · cromo con brillo
+**`ta-03` · El mercado de la Corredera** · objeto · cromo con brillo · **ya está en la app**
 
 ```
 Un sombrero de copa del que sale vapor, como si lo acabara de hacer una máquina, y dentro y alrededor, frutas y verduras de mercado: naranjas, tomates, uvas. Detrás, la fachada de un edificio antiguo con rejas.
@@ -650,7 +650,7 @@ Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos 
 
 ### Mayo: cruces, patios y feria
 
-**`my-01` · Calle Empedrada, el concurso de 1921** · objeto · cromo con brillo
+**`my-01` · Calle Empedrada, el concurso de 1921** · objeto · cromo con brillo · **ya está en la app**
 
 Ojo: Las escarapelas, sin letras ni números.
 
@@ -662,7 +662,7 @@ Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin n�
 Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
-**`my-02` · La Regaora** · personaje · cromo con brillo
+**`my-02` · La Regaora** · personaje · cromo con brillo · **ya está en la app**
 
 ```
 Una señora de bronce que riega con una caña larga con una lata en la punta las macetas que cuelgan altas en una pared blanca; a su lado, una cruz de madera cubierta de flores.
@@ -672,7 +672,7 @@ Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin n�
 Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
-**`my-03` · Paseo de la Victoria, donde estuvo la feria** · escena · cromo con purpurina
+**`my-03` · Paseo de la Victoria, donde estuvo la feria** · escena · cromo con purpurina · **ya está en la app**
 
 Ojo: La imagen hallada en el pozo no se dibuja: el pozo, con un brillo de leyenda.
 
@@ -686,7 +686,7 @@ Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos 
 
 ### Córdoba en Navidad
 
-**`na-01` · Calleja de los Pastores** · personaje · cromo con brillo
+**`na-01` · Calleja de los Pastores** · personaje · cromo con brillo · **ya está en la app**
 
 ```
 Una calleja sin salida, de noche, alumbrada por unos faroles. Un vecino disfrazado de pastor, con un zurrón y un cayado, hace teatro, y las ventanas del barrio se asoman a mirarlo.
@@ -696,7 +696,7 @@ Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin n�
 Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
-**`na-02` · La Navidad de 1571** · escena · cromo con purpurina
+**`na-02` · La Navidad de 1571** · escena · cromo con purpurina · **ya está en la app**
 
 ```
 Un castillo de madera en medio de una plaza, con tres arcos y banderas rojas y blancas arriba; encima de los arcos, un pelícano del que sale un chorro de vino tinto; bajo el arco principal, una serpiente de cartón que suelta cohetes de colores. Fiesta, humo y chispas.
@@ -706,7 +706,7 @@ Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin n�
 Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
-**`na-03` · Zambombas y turrón** · objeto · cromo con brillo
+**`na-03` · Zambombas y turrón** · objeto · cromo con brillo · **ya está en la app**
 
 ```
 Un puesto de Navidad lleno: zambombas, panderetas, tabletas de turrón, dulces y decenas de pastorcillos de barro para el belén.
@@ -754,7 +754,7 @@ Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos 
 
 ### Guardianes del puente
 
-**`gp-01` · Pista 1: la puerta de los muchos nombres** · objeto · cromo con brillo
+**`gp-01` · Pista 1: la puerta de los muchos nombres** · objeto · cromo con brillo · **ya está en la app**
 
 ```
 Una puerta monumental de muralla, como un arco de triunfo, de la que cuelgan cuatro o cinco etiquetas de cartón en blanco atadas con cordel, como si tuviera muchos nombres. Ambiente alegre de juego de pistas.
@@ -764,7 +764,7 @@ Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin n�
 Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
-**`gp-02` · Pista 2: el puente y su ángel** · objeto · cromo plateado
+**`gp-02` · Pista 2: el puente y su ángel** · objeto · cromo plateado · **ya está en la app**
 
 ```
 Un puente largo de piedra con dieciséis arcos sobre un río y, al final, un arco más dibujado solo con línea de puntos, el que tuvo al principio. En el centro del puente, pequeño, un ángel sobre un pedestal. Ambiente alegre de juego de pistas.
@@ -774,7 +774,7 @@ Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin n�
 Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
-**`gp-03` · Pista 3: la torre del otro lado** · objeto · cromo con brillo
+**`gp-03` · Pista 3: la torre del otro lado** · objeto · cromo con brillo · **ya está en la app**
 
 Ojo: El escudo, con un castillo y un león, sin letras.
 
@@ -786,7 +786,7 @@ Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin n�
 Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
-**`gp-04` · Pista 4: el gran ángel** · objeto · cromo dorado
+**`gp-04` · Pista 4: el gran ángel** · objeto · cromo dorado · **ya está en la app**
 
 ```
 Una montaña de rocas talladas en la base de un monumento muy alto, con escondidos entre las rocas un león, un caballo, un cañón y un águila, como en un juego de buscar. Arriba, una columna con un ángel que sostiene un pez.
@@ -802,7 +802,7 @@ Imagen **cuadrada**, sobre un fondo de un color liso que luego se quita: así la
 
 ### Pegatinas de sitio
 
-**`sitio-sinagoga` · Sinagoga de Córdoba** · pegatina holográfica
+**`sitio-sinagoga` · Sinagoga de Córdoba** · pegatina holográfica · **ya está en la app**
 
 ```
 La fachada pequeña de una sinagoga medieval con su puerta, y delante, juntos, un rollo de pergamino, un libro antiguo y una nuez.
@@ -822,7 +822,7 @@ Ilustración cuadrada de un solo dibujo para recortarlo como pegatina troquelada
 Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
-**`sitio-gallegos` · Puerta de Gallegos** · pegatina holográfica
+**`sitio-gallegos` · Puerta de Gallegos** · pegatina holográfica · **ya está en la app**
 
 ```
 Dos columnas de piedra con capiteles romanos, y entre ellas, un farolillo de feria encendido y una mano transparente, de leyenda.
@@ -832,7 +832,7 @@ Ilustración cuadrada de un solo dibujo para recortarlo como pegatina troquelada
 Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
-**`sitio-potro` · Plaza del Potro** · pegatina holográfica
+**`sitio-potro` · Plaza del Potro** · pegatina holográfica · **ya está en la app**
 
 ```
 Un potrillo de piedra encabritado, con las patas delanteras en alto, sobre un zapato de cuero rojizo, con una corona de laurel colgada del cuello.
@@ -842,7 +842,7 @@ Ilustración cuadrada de un solo dibujo para recortarlo como pegatina troquelada
 Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
-**`sitio-corredera` · Plaza de la Corredera** · pegatina holográfica
+**`sitio-corredera` · Plaza de la Corredera** · pegatina holográfica · **ya está en la app**
 
 ```
 Un trozo de fachada con balcones corridos y, delante, juntos: una cesta de esparto, un sombrero de copa, una zambomba y un pelícano pequeño de madera.
@@ -852,7 +852,7 @@ Ilustración cuadrada de un solo dibujo para recortarlo como pegatina troquelada
 Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
-**`sitio-san-pedro` · Basílica de San Pedro** · pegatina holográfica
+**`sitio-san-pedro` · Basílica de San Pedro** · pegatina holográfica · **ya está en la app**
 
 ```
 La portada de una iglesia antigua y, delante, una arqueta dorada de reliquias cerrada y un martillito de platero con una pieza de plata.
@@ -862,7 +862,7 @@ Ilustración cuadrada de un solo dibujo para recortarlo como pegatina troquelada
 Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
-**`sitio-triunfo-puerta` · Triunfo de San Rafael (Puerta del Puente)** · pegatina holográfica
+**`sitio-triunfo-puerta` · Triunfo de San Rafael (Puerta del Puente)** · pegatina holográfica · **ya está en la app**
 
 ```
 Una columna alta sobre rocas talladas con un ángel en lo alto que sostiene un pez; en las rocas, un águila con una cartela en blanco en el pico y un león pequeño.
@@ -872,7 +872,7 @@ Ilustración cuadrada de un solo dibujo para recortarlo como pegatina troquelada
 Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
-**`sitio-santa-marina` · Iglesia de Santa Marina** · pegatina holográfica
+**`sitio-santa-marina` · Iglesia de Santa Marina** · pegatina holográfica · **ya está en la app**
 
 ```
 Un gran rosetón redondo de piedra de una iglesia y, delante, tres macetas de flores con escarapelas de premio, sin letras.
@@ -882,7 +882,7 @@ Ilustración cuadrada de un solo dibujo para recortarlo como pegatina troquelada
 Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
-**`sitio-puerta-puente` · Puerta del Puente** · pegatina holográfica
+**`sitio-puerta-puente` · Puerta del Puente** · pegatina holográfica · **ya está en la app**
 
 ```
 Una puerta monumental como un arco de triunfo: su mitad izquierda con columnas y adornos, su mitad derecha lisa; de ella cuelgan etiquetas de cartón en blanco.
@@ -892,7 +892,7 @@ Ilustración cuadrada de un solo dibujo para recortarlo como pegatina troquelada
 Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
-**`sitio-triunfo-puente` · Triunfo de San Rafael (Puente romano de Córdoba)** · pegatina holográfica
+**`sitio-triunfo-puente` · Triunfo de San Rafael (Puente romano de Córdoba)** · pegatina holográfica · **ya está en la app**
 
 ```
 Un puente de piedra de arcos con un ángel pequeño sobre un pedestal en el centro, una noria de madera a un lado y una corona pequeña posada en el pretil.
@@ -902,7 +902,7 @@ Ilustración cuadrada de un solo dibujo para recortarlo como pegatina troquelada
 Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
-**`sitio-faroles` · Cristo de los Faroles** · pegatina holográfica
+**`sitio-faroles` · Cristo de los Faroles** · pegatina holográfica · **ya está en la app**
 
 Ojo: Sin el Cristo: solo los faroles.
 
@@ -914,7 +914,7 @@ Ilustración cuadrada de un solo dibujo para recortarlo como pegatina troquelada
 Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
-**`sitio-sevilla` · Puerta de Sevilla** · pegatina holográfica
+**`sitio-sevilla` · Puerta de Sevilla** · pegatina holográfica · **ya está en la app**
 
 ```
 Dos arcos gemelos de muralla, uno entero y el otro dibujado con línea de puntos, y posada encima una paloma blanca con un collar de cuentas.
@@ -924,7 +924,7 @@ Ilustración cuadrada de un solo dibujo para recortarlo como pegatina troquelada
 Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
-**`sitio-san-juan` · Iglesia de San Juan y Todos los Santos** · pegatina holográfica
+**`sitio-san-juan` · Iglesia de San Juan y Todos los Santos** · pegatina holográfica · **ya está en la app**
 
 ```
 Una esquina encalada con una reja de ventana y, al pie, una baraja de naipes abierta en abanico y un cofre pequeño que brilla.
@@ -936,7 +936,7 @@ Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos 
 
 ### Pegatinas de temática
 
-**`tema-misterio` · Misterio** · pegatina con purpurina
+**`tema-misterio` · Misterio** · pegatina con purpurina · **ya está en la app**
 
 ```
 Un farol antiguo encendido con una llave vieja colgando del asa y una luna creciente pequeña detrás.
@@ -946,7 +946,7 @@ Ilustración cuadrada de un solo dibujo para recortarlo como pegatina troquelada
 Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
-**`tema-capas` · Capas** · pegatina con purpurina
+**`tema-capas` · Capas** · pegatina con purpurina · **ya está en la app**
 
 ```
 Un corte de tierra como una tarta de capas: abajo una columna romana tumbada, encima un arco de herradura, encima una teja y arriba del todo una casita blanca.
@@ -956,7 +956,7 @@ Ilustración cuadrada de un solo dibujo para recortarlo como pegatina troquelada
 Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
-**`tema-amor-y-palabra` · Amor y palabra** · pegatina con purpurina
+**`tema-amor-y-palabra` · Amor y palabra** · pegatina con purpurina · **ya está en la app**
 
 ```
 Una pluma de escribir y una rosa atadas con una cinta, sobre un pliego de papel doblado sin letras.
@@ -966,7 +966,7 @@ Ilustración cuadrada de un solo dibujo para recortarlo como pegatina troquelada
 Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
-**`tema-oficios-y-sabores` · Oficios y sabores** · pegatina con purpurina
+**`tema-oficios-y-sabores` · Oficios y sabores** · pegatina con purpurina · **ya está en la app**
 
 ```
 Un cuenco de barro humeante, un martillito de platero y una cesta pequeña de esparto con fruta, juntos.
@@ -976,7 +976,7 @@ Ilustración cuadrada de un solo dibujo para recortarlo como pegatina troquelada
 Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
-**`tema-temporada` · De temporada** · pegatina con purpurina
+**`tema-temporada` · De temporada** · pegatina con purpurina · **ya está en la app**
 
 ```
 Una maceta de geranios con un farolillo de feria colgado y una zambomba al lado.
@@ -986,7 +986,7 @@ Ilustración cuadrada de un solo dibujo para recortarlo como pegatina troquelada
 Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
-**`tema-en-familia` · En familia** · pegatina con purpurina
+**`tema-en-familia` · En familia** · pegatina con purpurina · **ya está en la app**
 
 ```
 Una lupa grande sobre un mapa del tesoro enrollado a medias, con una brújula pequeña.
@@ -998,7 +998,7 @@ Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos 
 
 ### Pegatinas de nivel
 
-**`nivel-1` · Paseante** · pegatina con brillo
+**`nivel-1` · Paseante** · pegatina con brillo · **ya está en la app**
 
 ```
 Unas zapatillas de andar, con los cordones al aire, dando el primer paso.
@@ -1008,7 +1008,7 @@ Ilustración cuadrada de un solo dibujo para recortarlo como pegatina troquelada
 Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
-**`nivel-2` · Caminante** · pegatina con brillo
+**`nivel-2` · Caminante** · pegatina con brillo · **ya está en la app**
 
 ```
 Una mochila pequeña con una cantimplora colgada y un mapa asomando por arriba.
@@ -1018,7 +1018,7 @@ Ilustración cuadrada de un solo dibujo para recortarlo como pegatina troquelada
 Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
-**`nivel-3` · Cronista** · pegatina con brillo
+**`nivel-3` · Cronista** · pegatina con brillo · **ya está en la app**
 
 ```
 Un cuaderno de notas abierto, con dibujos pequeños y sin letras, un lápiz y una cinta de marcapáginas.
@@ -1028,7 +1028,7 @@ Ilustración cuadrada de un solo dibujo para recortarlo como pegatina troquelada
 Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
-**`nivel-4` · Guía** · pegatina plateada
+**`nivel-4` · Guía** · pegatina plateada · **ya está en la app**
 
 ```
 Una brújula de latón con la tapa abierta y una cadenita.
@@ -1038,7 +1038,7 @@ Ilustración cuadrada de un solo dibujo para recortarlo como pegatina troquelada
 Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
-**`nivel-5` · Leyenda** · pegatina dorada
+**`nivel-5` · Leyenda** · pegatina dorada · **ya está en la app**
 
 ```
 Un libro antiguo abierto del que salen estrellas, un farolito y una pluma de escribir.
@@ -1052,7 +1052,7 @@ Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos 
 
 Imagen **vertical** (9:16).
 
-**`fondo-mision-malmuerta`** · ruta `mision-malmuerta`
+**`fondo-mision-malmuerta`** · ruta `mision-malmuerta` · **ya está en la app**
 
 ```
 Un mapa del tesoro dibujado a mano sobre papel crema: un camino de puntos que da vueltas entre manchas verdes de jardín, una brújula en una esquina de abajo, una cruz roja pequeña abajo a la derecha y, arriba en un rincón, la silueta pequeña de una torre de ocho caras unida a un tramo de muralla por un arco. Ambiente alegre de juego de pistas.

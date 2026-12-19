@@ -37,12 +37,20 @@
       "file": "ci-02.webp"
     },
     {
+      "stop": "ciudad-1236/03-sinagoga",
+      "file": "ci-03.webp"
+    },
+    {
       "stop": "corduba-qurtuba/01-templo-romano",
       "file": "cq-01.webp"
     },
     {
       "stop": "corduba-qurtuba/02-mezquita-catedral",
       "file": "cq-02.webp"
+    },
+    {
+      "stop": "corduba-qurtuba/03-puerta-del-puente",
+      "file": "cq-03.webp"
     },
     {
       "stop": "corduba-qurtuba/04-puente-romano",
@@ -78,32 +86,79 @@
       "file": "fa-03.webp"
     },
     {
+      "stop": "guardianes-del-puente/01-la-puerta",
+      "file": "gp-01.webp"
+    },
+    {
       "stop": "guardianes-del-puente/02-el-puente",
-      "finish": "plata"
+      "finish": "plata",
+      "file": "gp-02.webp"
+    },
+    {
+      "stop": "guardianes-del-puente/03-la-torre",
+      "file": "gp-03.webp"
     },
     {
       "stop": "guardianes-del-puente/04-el-gran-angel",
-      "finish": "oro"
+      "finish": "oro",
+      "file": "gp-04.webp"
+    },
+    {
+      "stop": "historias-de-amor/01-monumento-a-los-enamorados",
+      "file": "ha-01.webp"
     },
     {
       "stop": "historias-de-amor/02-calleja-de-las-flores",
-      "finish": "purpurina"
+      "finish": "purpurina",
+      "file": "ha-02.webp"
     },
     {
       "stop": "historias-de-amor/03-calle-valdes-leal",
-      "finish": "holo"
+      "finish": "holo",
+      "file": "ha-03.webp"
+    },
+    {
+      "stop": "lo-que-ya-no-esta/01-puerta-de-gallegos",
+      "file": "lq-01.webp"
+    },
+    {
+      "stop": "lo-que-ya-no-esta/02-calle-cairuan",
+      "file": "lq-02.webp"
+    },
+    {
+      "stop": "lo-que-ya-no-esta/03-puerta-de-sevilla",
+      "file": "lq-03.webp"
     },
     {
       "stop": "lo-que-ya-no-esta/04-cercadilla",
-      "finish": "holo"
+      "finish": "holo",
+      "file": "lq-04.webp"
+    },
+    {
+      "stop": "manos/01-lineros-y-badanas",
+      "file": "ma-01.webp"
     },
     {
       "stop": "manos/02-callejas-de-san-eloy",
-      "finish": "plata"
+      "finish": "plata",
+      "file": "ma-02.webp"
+    },
+    {
+      "stop": "manos/03-la-esparteria",
+      "file": "ma-03.webp"
+    },
+    {
+      "stop": "mayo/01-calle-empedrada",
+      "file": "my-01.webp"
+    },
+    {
+      "stop": "mayo/02-la-regaora",
+      "file": "my-02.webp"
     },
     {
       "stop": "mayo/03-paseo-de-la-victoria",
-      "finish": "purpurina"
+      "finish": "purpurina",
+      "file": "my-03.webp"
     },
     {
       "stop": "mision-malmuerta/01-pista-los-lados",
@@ -119,8 +174,17 @@
       "file": "mm-03.webp"
     },
     {
+      "stop": "navidad/01-calleja-de-los-pastores",
+      "file": "na-01.webp"
+    },
+    {
       "stop": "navidad/02-la-navidad-de-1571",
-      "finish": "purpurina"
+      "finish": "purpurina",
+      "file": "na-02.webp"
+    },
+    {
+      "stop": "navidad/03-zambombas-y-turron",
+      "file": "na-03.webp"
     },
     {
       "stop": "pilot-r1/01-torre-de-la-malmuerta",
@@ -141,11 +205,21 @@
     },
     {
       "stop": "poetas/01-calle-lucano",
-      "finish": "oro"
+      "finish": "oro",
+      "file": "po-01.webp"
     },
     {
       "stop": "poetas/02-calle-juan-de-mena",
-      "finish": "plata"
+      "finish": "plata",
+      "file": "po-02.webp"
+    },
+    {
+      "stop": "poetas/03-plaza-de-la-trinidad",
+      "file": "po-03.webp"
+    },
+    {
+      "stop": "poetas/04-ibn-hazm",
+      "file": "po-04.webp"
     },
     {
       "stop": "qurtuba/01-la-ciudad-brillante",
@@ -162,16 +236,51 @@
       "file": "qu-03.webp"
     },
     {
+      "stop": "qurtuba/04-la-caida",
+      "file": "qu-04.webp"
+    },
+    {
+      "stop": "rio-y-molinos/01-molino-de-martos",
+      "file": "rm-01.webp"
+    },
+    {
       "stop": "rio-y-molinos/02-las-riadas",
-      "finish": "plata"
+      "finish": "plata",
+      "file": "rm-02.webp"
+    },
+    {
+      "stop": "rio-y-molinos/03-el-puente",
+      "file": "rm-03.webp"
     },
     {
       "stop": "rio-y-molinos/04-albolafia",
-      "finish": "oro"
+      "finish": "oro",
+      "file": "rm-04.webp"
+    },
+    {
+      "stop": "sabios/01-seneca",
+      "file": "sa-01.webp"
+    },
+    {
+      "stop": "sabios/02-averroes",
+      "file": "sa-02.webp"
+    },
+    {
+      "stop": "sabios/03-maimonides",
+      "file": "sa-03.webp"
     },
     {
       "stop": "tabernas/01-posada-del-potro",
-      "finish": "holo"
+      "finish": "holo",
+      "file": "ta-01.webp"
+    },
+    {
+      "stop": "tabernas/02-la-corredera",
+      "file": "ta-02.webp"
+    },
+    {
+      "stop": "tabernas/03-mercado-sanchez-pena",
+      "file": "ta-03.webp"
     },
     {
       "stop": "tesoros-y-enigmas/01-puerta-de-gallegos",
@@ -186,9 +295,106 @@
   ],
   "stickers": [
     {
+      "id": "level:1",
+      "file": "nivel-1.webp"
+    },
+    {
+      "id": "level:2",
+      "file": "nivel-2.webp"
+    },
+    {
+      "id": "level:3",
+      "file": "nivel-3.webp"
+    },
+    {
+      "id": "level:4",
+      "file": "nivel-4.webp"
+    },
+    {
+      "id": "level:5",
+      "file": "nivel-5.webp"
+    },
+    {
+      "id": "place:Basílica de San Pedro (Córdoba)",
+      "file": "sitio-san-pedro.webp"
+    },
+    {
+      "id": "place:Cristo de los Faroles (Córdoba)",
+      "file": "sitio-faroles.webp"
+    },
+    {
+      "id": "place:Iglesia de San Juan y Todos los Santos",
+      "file": "sitio-san-juan.webp"
+    },
+    {
+      "id": "place:Iglesia de Santa Marina (Córdoba)",
+      "file": "sitio-santa-marina.webp"
+    },
+    {
+      "id": "place:Plaza de la Corredera",
+      "file": "sitio-corredera.webp"
+    },
+    {
+      "id": "place:Plaza del Potro (Córdoba)",
+      "file": "sitio-potro.webp"
+    },
+    {
+      "id": "place:Puerta de Gallegos",
+      "file": "sitio-gallegos.webp"
+    },
+    {
+      "id": "place:Puerta de Sevilla (Córdoba)",
+      "file": "sitio-sevilla.webp"
+    },
+    {
+      "id": "place:Puerta del Puente (Córdoba)",
+      "file": "sitio-puerta-puente.webp"
+    },
+    {
+      "id": "place:Sinagoga de Córdoba",
+      "file": "sitio-sinagoga.webp"
+    },
+    {
       "id": "place:Torre de la Malmuerta (Córdoba)",
       "file": "sitio-malmuerta.webp"
+    },
+    {
+      "id": "place:Triunfo de San Rafael (Puente romano de Córdoba)",
+      "file": "sitio-triunfo-puente.webp"
+    },
+    {
+      "id": "place:Triunfo de San Rafael (Puerta del Puente)",
+      "file": "sitio-triunfo-puerta.webp"
+    },
+    {
+      "id": "topic:amor-y-palabra",
+      "file": "tema-amor-y-palabra.webp"
+    },
+    {
+      "id": "topic:capas",
+      "file": "tema-capas.webp"
+    },
+    {
+      "id": "topic:en-familia",
+      "file": "tema-en-familia.webp"
+    },
+    {
+      "id": "topic:misterio",
+      "file": "tema-misterio.webp"
+    },
+    {
+      "id": "topic:oficios-y-sabores",
+      "file": "tema-oficios-y-sabores.webp"
+    },
+    {
+      "id": "topic:temporada",
+      "file": "tema-temporada.webp"
     }
   ],
-  "pages": []
+  "pages": [
+    {
+      "route": "mision-malmuerta",
+      "file": "fondo-mision-malmuerta.webp"
+    }
+  ]
 }

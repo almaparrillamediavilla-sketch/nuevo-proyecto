@@ -13,7 +13,11 @@ tools/album/prompts.json, que también dice a qué parada, pegatina o página va
 - Cromo: se recorta a 5:7 y queda en 600 × 840 px. El corte se coloca
   donde hay más dibujo: lo que no cabe se pierde, y en la quinta parte de
   abajo va la etiqueta con el nombre. Para elegirlo a mano:
-  --encuadre mm-03=0.8 (0 arriba, 1 abajo).
+  --encuadre mm-03=0.8 (0 arriba, 1 abajo). Si el dibujo es tan alto que
+  cualquier corte se deja algo importante fuera (una columna con su
+  estatua), --entero gp-04 lo mete entero encima de la etiqueta y rellena
+  lo que falte con el papel vacío de arriba de la misma imagen. Para que
+  se haga siempre así, "encuadre": "entero" en su entrada de prompts.json.
 - Pegatina: se le quita el fondo liso (el color de croma que pide su
   prompt) y queda el dibujo recortado por su silueta, con transparencia, a
   512 px por el lado largo. Si Flow le ha pintado un borde blanco, se le
@@ -35,7 +39,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageOps
+from PIL import Image, ImageFilter, ImageOps
 
 ROOT = Path(__file__).resolve().parents[2]
 PROMPTS = Path(__file__).with_name("prompts.json")
@@ -89,6 +93,59 @@ def best_centering(img: Image.Image, size: tuple[int, int]) -> tuple[float, floa
 def crop_to(img: Image.Image, size: tuple[int, int], centering: tuple[float, float] = (0.5, 0.5)) -> Image.Image:
     """Recorta a la proporción de [size] (por [centering]) y la escala."""
     return ImageOps.fit(img.convert("RGB"), size, Image.Resampling.LANCZOS, centering=centering)
+
+
+def fit_whole(img: Image.Image, size: tuple[int, int]) -> Image.Image:
+    """El dibujo entero encima de la etiqueta, sin cortar nada: se amplía
+    el papel por donde haga falta y se encuadra lo dibujado con un poco de
+    aire. El papel nuevo sale de la franja vacía de arriba de la imagen,
+    repetida, y la unión se funde poco a poco."""
+    rgb = img.convert("RGB")
+    lum = np.asarray(rgb.convert("L"), dtype=np.float32)
+    gx = np.abs(np.diff(lum, axis=1))[:-1, :]
+    gy = np.abs(np.diff(lum, axis=0))[:, :-1]
+    edges = np.maximum(gx, gy) > 28
+    rows, cols = edges.sum(axis=1), edges.sum(axis=0)
+    # Lo dibujado: filas y columnas con línea de verdad, no motas del papel.
+    ys = np.nonzero(rows > rows.max() * 0.02)[0]
+    xs = np.nonzero(cols > cols.max() * 0.02)[0]
+    top, bottom, left, right = int(ys[0]), int(ys[-1]), int(xs[0]), int(xs[-1])
+    target = size[0] / size[1]
+    air = 0.04
+    h = (bottom - top) / (1 - LABEL - 2 * air)
+    w = h * target
+    if w < (right - left) * (1 + 2 * air):
+        w = (right - left) * (1 + 2 * air)
+        h = w / target
+    w, h = round(w), round(h)
+    y0 = round(top - air * h)
+    x0 = round((left + right) / 2 - w / 2)
+
+    arr = np.asarray(rgb, dtype=np.float32)
+    # Papel vacío de arriba, sin sus cambios de tono (que al repetirlo se
+    # verían como cuadros): solo el color medio y el grano.
+    band = rgb.crop((0, 0, rgb.width, max(16, top - 16)))
+    smooth = np.asarray(band.filter(ImageFilter.GaussianBlur(24)), dtype=np.float32)
+    flat = np.asarray(band, dtype=np.float32) - smooth
+    strip = flat + np.median(smooth.reshape(-1, 3), axis=0)
+    reps = (h // strip.shape[0] + 2, w // strip.shape[1] + 2)
+    tiles = [[strip[:: (-1 if i % 2 else 1), :: (-1 if j % 2 else 1)] for j in range(reps[1])]
+             for i in range(reps[0])]
+    paper = np.concatenate([np.concatenate(row, axis=1) for row in tiles], axis=0)[:h, :w]
+
+    # La imagen encima, con los bordes fundidos con el papel nuevo.
+    fade = max(8, min(rgb.size) // 12)
+    ramp_y = np.minimum(np.arange(rgb.height), np.arange(rgb.height)[::-1]) / fade
+    ramp_x = np.minimum(np.arange(rgb.width), np.arange(rgb.width)[::-1]) / fade
+    alpha = np.clip(np.minimum(ramp_y[:, None], ramp_x[None, :]), 0, 1)[..., None]
+    out = paper.copy()
+    sy0, sx0 = max(0, y0), max(0, x0)
+    sy1, sx1 = min(rgb.height, y0 + h), min(rgb.width, x0 + w)
+    dy0, dx0 = sy0 - y0, sx0 - x0
+    region = out[dy0:dy0 + sy1 - sy0, dx0:dx0 + sx1 - sx0]
+    a = alpha[sy0:sy1, sx0:sx1]
+    out[dy0:dy0 + sy1 - sy0, dx0:dx0 + sx1 - sx0] = a * arr[sy0:sy1, sx0:sx1] + (1 - a) * region
+    return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)).resize(size, Image.Resampling.LANCZOS)
 
 
 def _grow(mask: np.ndarray) -> np.ndarray:
@@ -246,6 +303,8 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--ciudad", default="cordoba")
     parser.add_argument("--encuadre", action="append", default=[], metavar="NOMBRE=0..1",
                         help="dónde cortar un cromo: 0 arriba, 0.5 el centro, 1 abajo")
+    parser.add_argument("--entero", action="append", default=[], metavar="NOMBRE",
+                        help="un cromo entero, sin cortar: se rellena con papel")
     args = parser.parse_args(argv)
     framing = {}
     for value in args.encuadre:
@@ -267,6 +326,10 @@ def main(argv: list[str]) -> int:
             if item["kind"] == "pegatina":
                 result = cut_out(img)
                 result.save(out_dir / f"{path.stem}.webp", "WEBP", quality=90, method=6)
+            elif path.stem in args.entero or item.get("encuadre") == "entero":
+                fit_whole(img, SIZES[item["kind"]]).save(
+                    out_dir / f"{path.stem}.webp", "WEBP", quality=84, method=6
+                )
             else:
                 size = SIZES[item["kind"]]
                 centering = framing.get(path.stem) or (
