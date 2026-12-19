@@ -123,7 +123,8 @@ void main() {
           expect(path, isNotNull, reason: '$a → $b');
           expect(path!.meters, closeTo(map.stopMeters(a, b)!, 1), reason: '$a → $b');
           final straight = places.of(a)!.distanceTo(places.of(b)!);
-          expect(path.meters, greaterThan(straight * 0.8), reason: '$a → $b');
+          // Las pistas de una misión comparten punto: ahí los dos miden 0.
+          expect(path.meters, greaterThanOrEqualTo(straight * 0.8), reason: '$a → $b');
           expect(path.meters, lessThan(straight * 2.5 + 150), reason: '$a → $b');
         }
       }

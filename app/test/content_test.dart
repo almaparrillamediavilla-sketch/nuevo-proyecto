@@ -214,6 +214,17 @@ void main() {
     expect(r.sources.map((s) => s.id), ['F1', 'F2']);
   });
 
+  test('misión en la Puerta de la Justicia: tres pistas en el mismo sitio', () {
+    final r = loadRealRoute('mision-mano-y-llave', 'granada');
+    expect(r.title, 'Misión: la mano y la llave');
+    expect(r.stops.map((s) => s.title), [
+      'Pista 1: la mano del arco',
+      'Pista 2: la llave escondida',
+      'Pista 3: el guardián dormido',
+    ]);
+    expect(r.sources.map((s) => s.id), ['F1', 'F2']);
+  });
+
   group('todas las rutas con guiones', () {
     final routes = <(String, String)>[
       for (final dir in Directory('../content/cities').listSync().whereType<Directory>())

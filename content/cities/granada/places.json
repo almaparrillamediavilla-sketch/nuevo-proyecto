@@ -42,6 +42,24 @@
       "ref": "Puerta de los Siete Suelos (Granada)",
       "src": "OpenStreetMap (Overture Maps): Puerta de los Siete Suelos"
     },
+    "mision-mano-y-llave/01-pista-la-mano": {
+      "lat": 37.1761332,
+      "lon": -3.5902005,
+      "ref": "Puerta de la Justicia (Granada)",
+      "src": "OpenStreetMap (Overture Maps): Puerta de la Justicia"
+    },
+    "mision-mano-y-llave/02-pista-la-llave": {
+      "lat": 37.1761332,
+      "lon": -3.5902005,
+      "ref": "Puerta de la Justicia (Granada)",
+      "src": "OpenStreetMap (Overture Maps): Puerta de la Justicia"
+    },
+    "mision-mano-y-llave/03-pista-el-guardian-dormido": {
+      "lat": 37.1761332,
+      "lon": -3.5902005,
+      "ref": "Puerta de la Justicia (Granada)",
+      "src": "OpenStreetMap (Overture Maps): Puerta de la Justicia"
+    },
     "orejas-y-fuego/01-arco-de-las-orejas": {
       "lat": 37.1746364,
       "lon": -3.599744,

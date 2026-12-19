@@ -171,12 +171,12 @@ Veinte, como en Córdoba, con las mismas seis temáticas. Los puntos son **candi
 | Oficios y sabores | **Mercados y tapas** | Alhóndiga 🔶, Corral del Carbón ✅, mercado de San Agustín 🔶 | Idea |
 | De temporada | **Cruces y Corpus** | Patios y cruces ✅, Bib-Rambla en Corpus ✅ | Investigación |
 | De temporada | **Fiestas de invierno** | Torre de la Vela el dos de enero ✅, ayuntamiento ✅ | Investigación |
-| En familia | **Misión: la mano y la llave** | Puerta de la Justicia ✅ | Idea |
+| En familia | **Misión: la mano y la llave** | Puerta de la Justicia ✅ (paso libre y llave visible 🔶) | Guion en borrador |
 | En familia | **Guardianes del agua** | Aljibes del Albaicín 🔶 | Idea |
 
 ## 6. Recomendación para el piloto
 
-Empezar por **La mano y la llave** (Misterio, unos 45 minutos): sube por donde subió Irving, cuenta tres leyendas de un libro de dominio público y termina en una puerta que se ve sin entrada. Ya está escrita en borrador ([guiones](../../content/cities/granada/mano-y-llave/README.md)), sin grabar ni probar sobre el terreno. La segunda, **Tres favores en el Realejo**, también está escrita en borrador ([guiones](../../content/cities/granada/tres-favores/README.md)): una leyenda desmontada por un cronista del XIX, con fuentes de 1814, 1843 y 1885. Hay otras dos en borrador: **Orejas, cuchillos y fuego** ([guiones](../../content/cities/granada/orejas-y-fuego/README.md)), corta y en el centro, y **Los libros de plomo** ([guiones](../../content/cities/granada/libros-de-plomo/README.md)), la más larga (casi 3 km, con cuesta), que sigue el estudio de Godoy Alcántara de 1868.
+Empezar por **La mano y la llave** (Misterio, unos 45 minutos): sube por donde subió Irving, cuenta tres leyendas de un libro de dominio público y termina en una puerta que se ve sin entrada. Ya está escrita en borrador ([guiones](../../content/cities/granada/mano-y-llave/README.md)), sin grabar ni probar sobre el terreno. La segunda, **Tres favores en el Realejo**, también está escrita en borrador ([guiones](../../content/cities/granada/tres-favores/README.md)): una leyenda desmontada por un cronista del XIX, con fuentes de 1814, 1843 y 1885. Hay otras dos en borrador: **Orejas, cuchillos y fuego** ([guiones](../../content/cities/granada/orejas-y-fuego/README.md)), corta y en el centro, y **Los libros de plomo** ([guiones](../../content/cities/granada/libros-de-plomo/README.md)), la más larga (casi 3 km, con cuesta), que sigue el estudio de Godoy Alcántara de 1868. Y la versión para familias de la primera, **Misión: la mano y la llave** ([guiones](../../content/cities/granada/mision-mano-y-llave/README.md)): tres pistas en la Puerta de la Justicia para niños y niñas de 7 a 12 años.
 
 Granada sigue como `propuesta` en `catalog.json`, así que la app no la enseña todavía: pasa a `activa` cuando haya al menos una ruta que se pueda recorrer, con sus puntos en el mapa.
 
@@ -186,5 +186,5 @@ Granada sigue como `propuesta` en `catalog.json`, así que la app no la enseña 
 2. Cotejar en la imagen escaneada las fechas que el OCR deja en duda (incendio de la Alcaicería, Puerta de las Orejas).
 3. Leer en estudios actuales los libros plúmbeos (sobre todo la autoría y dónde están hoy), Mariana Pineda y las Torres Bermejas.
 4. Situar en el plano las tradiciones de *Las noches del Albaicín*.
-5. Puntos de cada parada (`places.json`) y mapa de calles (`map.json`): hechos para las cuatro rutas escritas, con las mismas herramientas que Córdoba; el mapa ya llega al Sacromonte. Hay que ampliarlos con cada ruta nueva.
+5. Puntos de cada parada (`places.json`) y mapa de calles (`map.json`): hechos para las cinco rutas escritas, con las mismas herramientas que Córdoba; el mapa ya llega al Sacromonte. Hay que ampliarlos con cada ruta nueva.
 6. Fotos de portada de Wikimedia Commons con licencia libre.

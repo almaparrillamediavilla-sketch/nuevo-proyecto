@@ -242,10 +242,12 @@
       "id": "gra.exp.mision-mano-llave",
       "title": "Misión: la mano y la llave",
       "theme": "en-familia",
-      "status": "idea",
-      "pitch": "Una mano de piedra intenta alcanzar una llave. Si lo consigue, la Alhambra se vendrá abajo. Hay que encontrarlas antes que nadie.",
+      "status": "en-preparacion",
+      "scripts": "mision-mano-y-llave",
+      "minutes": "20 min (estimado)",
+      "pitch": "Tres pistas en la Puerta de la Justicia: encontrar una mano de piedra, buscar la llave que, según la leyenda, quiere alcanzar, y decidir qué es verdad y qué es leyenda.",
       "places": [
-        { "name": "Puerta de la Justicia", "check": "contrastado", "note": "Falta comprobar si el paso es libre hoy" }
+        { "name": "Puerta de la Justicia", "check": "contrastado", "note": "Mismos datos que «La mano y la llave». Falta comprobar si el paso es libre y si la llave se ve sin entrada" }
       ]
     },
     {
