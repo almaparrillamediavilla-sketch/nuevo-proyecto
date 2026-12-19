@@ -35,7 +35,7 @@ La app rechaza el catálogo si una ruta repite `id`, usa una temática que no ex
 ## Añadir una ciudad
 
 1. Añadirla a `catalog.json` como `propuesta`.
-2. Crear `cities/<id>/city.json` con sus rutas en estado `idea` o `investigacion`, a partir de un documento de investigación con fuentes. Mientras es `propuesta`, la app no lo lee y `sync_content.dart` no lo copia; `catalog_test.dart` lo lee como si estuviera activa para que no tenga errores. Granada está en este paso ([investigación](../docs/content/granada-research.md)).
+2. Crear `cities/<id>/city.json` con sus rutas en estado `idea` o `investigacion`, a partir de un documento de investigación con fuentes. Mientras es `propuesta`, la app no lo lee y `sync_content.dart` no lo copia; `catalog_test.dart` lo lee como si estuviera activa para que no tenga errores. Granada está en este paso ([investigación](../docs/content/granada-research.md)), con tres rutas escritas y sus puntos y su mapa ya preparados; [`city_map_test.dart`](../app/test/city_map_test.dart) comprueba que el móvil calcula por sus calles los mismos metros que el mapa.
 3. Pasarla a `activa`. Sus rutas aparecen en Explorar con la ficha de lo que se está preparando.
 
 ## Rutas que se pueden recorrer
@@ -44,7 +44,7 @@ Una ruta `disponible` se recorre en la app con los guiones de su carpeta `script
 
 ## `cities/<ciudad>/places.json`
 
-Un punto aproximado por parada (`lat`, `lon`), que usa el creador de rutas para medir distancias y tiempos a pie. Sale de las coordenadas del artículo de Wikipedia en español del lugar (`ref`). Si no hay artículo del sitio exacto, lleva `near: true` y las de un lugar cercano que nombra el guion. En el recorrido, la app lo usa para avisar al acercarse y, al llegar (radio de 50 m, 80 m con `near`), empezar la parada o preguntar, según el ajuste «Empezar cada parada al llegar». Las pruebas comprueban que cada parada de una ruta disponible tiene su punto.
+Un punto aproximado por parada (`lat`, `lon`), que usa el creador de rutas para medir distancias y tiempos a pie. Sale de las coordenadas del artículo de Wikipedia en español del lugar (`ref`). Si no hay artículo del sitio exacto, lleva `near: true` y las de un lugar cercano que nombra el guion. Si el artículo no tiene coordenadas o da otro sitio (la Puerta de Bib-Rambla de Granada está hoy reconstruida en el bosque de la Alhambra), el punto sale de OpenStreetMap a través de Overture Maps y `src` dice de dónde. En el recorrido, la app lo usa para avisar al acercarse y, al llegar (radio de 50 m, 80 m con `near`), empezar la parada o preguntar, según el ajuste «Empezar cada parada al llegar». Las pruebas comprueban que cada parada de una ruta disponible tiene su punto.
 
 ## `cities/<ciudad>/map.json`
 

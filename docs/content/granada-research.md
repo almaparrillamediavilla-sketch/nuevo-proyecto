@@ -182,5 +182,5 @@ Granada sigue como `propuesta` en `catalog.json`, así que la app no la enseña 
 2. Cotejar en la imagen escaneada las fechas que el OCR deja en duda (incendio de la Alcaicería, Puerta de las Orejas).
 3. Leer en estudios actuales los libros plúmbeos, Mariana Pineda y las Torres Bermejas.
 4. Situar en el plano las tradiciones de *Las noches del Albaicín*.
-5. Puntos de cada parada (`places.json`) y mapa de calles (`map.json`), con las mismas herramientas que Córdoba.
+5. Puntos de cada parada (`places.json`) y mapa de calles (`map.json`): hechos para las tres rutas escritas, con las mismas herramientas que Córdoba. Hay que ampliarlos con cada ruta nueva.
 6. Fotos de portada de Wikimedia Commons con licencia libre.

@@ -16,7 +16,7 @@ Los tres favores del título son los de las fuentes: el que pudo librar al barri
 | 3 | [03-cristo-de-los-favores.md](03-cristo-de-los-favores.md) | Campo del Príncipe: el Cristo de los Favores | Con confirmación |
 | 4 | [04-cierre.md](04-cierre.md) | Cierre | — |
 
-Se sube por calles del Realejo, con alguna cuesta. Los tramos se miden en la pasada de marcado del [protocolo de campo](../../../../docs/development/field-test-protocol.md). La guía de 1843 ya daba la calle de Santa Escolástica como el camino hacia el Realejo; falta comprobar si hoy sirve para ir de la casa a la iglesia.
+Se sube por calles del Realejo, con alguna cuesta: según el mapa, unos 580 m de la casa a la iglesia y 290 hasta la cruz. Los tramos se miden en la pasada de marcado del [protocolo de campo](../../../../docs/development/field-test-protocol.md). La guía de 1843 ya daba la calle de Santa Escolástica como el camino hacia el Realejo; falta comprobar si hoy sirve para ir de la casa a la iglesia.
 
 ## Voces
 

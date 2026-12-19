@@ -18,7 +18,7 @@ La guía de 1843 se escribió el mismo año del incendio y lo cuenta casi como u
 | 3 | [03-corral-del-carbon.md](03-corral-del-carbon.md) | Corral del Carbón | Con confirmación |
 | 4 | [04-cierre.md](04-cierre.md) | Cierre | — |
 
-Todo es llano y cerca. La puerta estaba en el cruce de la calle Arco de las Orejas con la calle Salamanca, según el Patronato, que menciona un cartel informativo en el sitio. Los tramos se miden en la pasada de marcado del [protocolo de campo](../../../../docs/development/field-test-protocol.md).
+Todo es llano y cerca: según el mapa, unos 250 m de la primera parada a la última. La puerta estaba en el cruce de la calle Arco de las Orejas con la calle Salamanca, según el Patronato, que menciona un cartel informativo en el sitio. Los tramos se miden en la pasada de marcado del [protocolo de campo](../../../../docs/development/field-test-protocol.md).
 
 ## Voces
 

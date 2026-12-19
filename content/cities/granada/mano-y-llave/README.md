@@ -17,7 +17,7 @@ Las leyendas salen de un solo libro de dominio público; las fechas de las puert
 | 4 | [04-puerta-de-los-siete-suelos.md](04-puerta-de-los-siete-suelos.md) | Puerta de los Siete Suelos (opcional) | Con confirmación |
 | 5 | [05-cierre.md](05-cierre.md) | Cierre | — |
 
-Todo es cuesta arriba. Los tramos se miden en la pasada de marcado del [protocolo de campo](../../../../docs/development/field-test-protocol.md). Antes hay que comprobar qué se puede recorrer sin entrada: la Puerta de la Justicia y, sobre todo, la Puerta de los Siete Suelos.
+Todo es cuesta arriba. Por las calles y los caminos del bosque, según el mapa, son unos 640 m hasta la Puerta de la Justicia y unos 470 más hasta la de los Siete Suelos. Los tramos se miden en la pasada de marcado del [protocolo de campo](../../../../docs/development/field-test-protocol.md). Antes hay que comprobar qué se puede recorrer sin entrada: la Puerta de la Justicia y, sobre todo, la Puerta de los Siete Suelos.
 
 ## Voces
 
