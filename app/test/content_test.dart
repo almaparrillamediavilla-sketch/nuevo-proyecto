@@ -202,6 +202,18 @@ void main() {
     expect(r.sources.map((s) => s.id), ['F1', 'F2']);
   });
 
+  test('Sacromonte: de la torre de la catedral a la abadía, con dos fuentes', () {
+    final r = loadRealRoute('libros-de-plomo', 'granada');
+    expect(r.title, 'Los libros de plomo');
+    expect(r.stops.map((s) => s.title), [
+      'Catedral: donde estuvo la Torre Turpiana',
+      'Camino del Sacromonte',
+      'Abadía del Sacromonte',
+    ]);
+    expect(r.stops.any((s) => s.optional), isFalse);
+    expect(r.sources.map((s) => s.id), ['F1', 'F2']);
+  });
+
   group('todas las rutas con guiones', () {
     final routes = <(String, String)>[
       for (final dir in Directory('../content/cities').listSync().whereType<Directory>())

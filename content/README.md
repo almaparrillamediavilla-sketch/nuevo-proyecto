@@ -35,7 +35,7 @@ La app rechaza el catálogo si una ruta repite `id`, usa una temática que no ex
 ## Añadir una ciudad
 
 1. Añadirla a `catalog.json` como `propuesta`.
-2. Crear `cities/<id>/city.json` con sus rutas en estado `idea` o `investigacion`, a partir de un documento de investigación con fuentes. Mientras es `propuesta`, la app no lo lee y `sync_content.dart` no lo copia; `catalog_test.dart` lo lee como si estuviera activa para que no tenga errores. Granada está en este paso ([investigación](../docs/content/granada-research.md)), con tres rutas escritas y sus puntos y su mapa ya preparados; [`city_map_test.dart`](../app/test/city_map_test.dart) comprueba que el móvil calcula por sus calles los mismos metros que el mapa.
+2. Crear `cities/<id>/city.json` con sus rutas en estado `idea` o `investigacion`, a partir de un documento de investigación con fuentes. Mientras es `propuesta`, la app no lo lee y `sync_content.dart` no lo copia; `catalog_test.dart` lo lee como si estuviera activa para que no tenga errores. Granada está en este paso ([investigación](../docs/content/granada-research.md)), con cuatro rutas escritas y sus puntos y su mapa ya preparados; [`city_map_test.dart`](../app/test/city_map_test.dart) comprueba que el móvil calcula por sus calles los mismos metros que el mapa.
 3. Pasarla a `activa`. Sus rutas aparecen en Explorar con la ficha de lo que se está preparando.
 
 ## Rutas que se pueden recorrer

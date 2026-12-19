@@ -31,13 +31,14 @@
 | Irving, W. *The Alhambra*. Edición de Macmillan con introducción de E. R. Pennell, en [Project Gutenberg #49872](https://www.gutenberg.org/ebooks/49872) | Literatura de viaje (1832; texto revisado) con tradiciones orales | Leyendas de la Alhambra, la subida de Irving, Mateo Ximénez | ✅ Leído (texto completo) |
 | Lafuente Alcántara, M. *El libro del viajero en Granada*. Granada, 1843. [Internet Archive](https://archive.org/details/ellibrodelviaje00alcgoog) | Guía del siglo XIX | Calles, puertas, Alcaicería, Bib-Rambla, Mariana Pineda | ✅ Leído en el texto digitalizado (OCR) |
 | Lafuente Alcántara, M. *Historia de Granada*, ed. de 1852, [vol. 1](https://archive.org/details/historiadegranad01lafu) y [vol. 2](https://archive.org/details/historiadegranad02lafu) | Historia del siglo XIX | Sacromonte, Capilla Real, contexto | ✅ Leído en parte (OCR) |
+| Godoy Alcántara, J. *Historia crítica de los falsos cronicones*. Madrid, 1868, premiada por la Real Academia de la Historia. [Internet Archive](https://archive.org/details/historiacrticad00alcgoog) | Estudio crítico del siglo XIX, con citas de documentos de los siglos XVI y XVII | Torre Turpiana y libros plúmbeos | ✅ Leídos el capítulo I (torre Turpiana) y el II (libros plúmbeos) (OCR) |
 | Afán de Ribera, A. J. *Fiestas populares de Granada*. Granada, 1885, con carta-prólogo de F. de P. Valladar. [Internet Archive](https://archive.org/details/fiestaspopulares00afuoft) | Costumbrismo | Dos de enero, Cruces, Corpus, Cristo de los Favores | ✅ Leído en parte (OCR) |
 | Afán de Ribera, A. J. *Las noches del Albaicín: tradiciones, leyendas y cuentos granadinos*. Madrid, 1885. [Internet Archive](https://archive.org/details/lasnochesdelalba00afuoft) | Leyendas literarias | Ruta de leyendas del Albaicín | ✅ Leído el índice y varios comienzos (OCR) |
 | Echeverría, J. de. *Paseos por Granada y sus contornos*. 1814. [Internet Archive](https://archive.org/details/paseosporgranad00echegoog) | Diálogo entre un granadino y un forastero | Pasadizos de la Alhambra, Casa de los Tiros, Torre Turpiana, Albaicín | ✅ Leído el paseo de las minas (OCR); el resto, pendiente |
 | Pérez de Hita, G. *Guerras civiles de Granada* (ed. de 1913) e Irving, *Chronicle of the Conquest of Granada* | Literatura | Zegríes y abencerrajes, la toma | 🔶 Localizados en Internet Archive; sin leer |
-| Barrios Aguilera, M. y García-Arenal, M. y Rodríguez Mediano, F. (*Un Oriente español*, 2010) sobre los plúmbeos | Académica | Libros plúmbeos | ❓ Localizados por búsqueda; sus webs (Al-Qantara, UGR) no se pueden abrir desde aquí |
+| Barrios Aguilera, M. y García-Arenal, M. y Rodríguez Mediano, F. (*Un Oriente español*, 2010) sobre los plúmbeos | Académica | Libros plúmbeos | ❓ Localizados por búsqueda; no se pueden abrir desde aquí: Al-Qantara falla por el certificado, Digibug y las revistas de la UGR piden un navegador y CORE, también |
 | Patronato de la Alhambra y Generalife: páginas de la [Torre de la Justicia](https://www.alhambra-patronato.es/descubrir/que-hacer-en-la-alhambra/torre-de-la-justicia), de la [Puerta de los Siete Suelos](https://www.alhambra-patronato.es/edificios-lugares/puerta-de-los-siete-suelos-072018) y [preguntas frecuentes](https://www.alhambra-patronato.es/visitar/preguntas-frecuentes) | Institucional | Fechas, accesos, horarios | ✅ Consultadas |
-| Ayuntamiento de Granada, Digibug y revistas de la UGR, *Al-Qantara* | Institucional y académica | Estudios recientes | ❓ Ya se pueden abrir desde este entorno; sin consultar todavía |
+| Ayuntamiento de Granada, Digibug y revistas de la UGR, *Al-Qantara* | Institucional y académica | Estudios recientes | ❓ Digibug y las revistas de la UGR piden un navegador (protección contra robots) y *Al-Qantara* falla por el certificado: hay que leerlos desde un ordenador |
 | Wikipedia en español | Orientativa | Coordenadas de cada parada y pistas | ✅ Consultada solo como pista |
 
 ## 4. Fichas contrastadas parcialmente
@@ -74,10 +75,13 @@
 ### Los libros plúmbeos: la Torre Turpiana y el Sacromonte
 
 - **Documentado (✅, testimonio del XIX):** en el coro de la catedral, del lado de la capilla de San Miguel, una inscripción recuerda que allí estuvo la Torre Turpiana, entre cuyos escombros aparecieron unos documentos «cuya legitimidad no puede conciliarse con las reglas de la crítica» (Lafuente, 1843). En febrero de 1595, unos hombres que buscaban tesoros de los moros en el cerro del actual Sacromonte encontraron un subterráneo y unas láminas con letras latinas. El arzobispo Pedro de Castro siguió excavando; aparecieron más documentos y reliquias que los teólogos de entonces dieron por auténticos. Cofradías, gremios y particulares llenaron la ladera de cruces, «muchas de las cuales se ven aún», y el arzobispo fundó la colegiata y el colegio de San Dionisio Areopagita (Lafuente, *Historia*, 1852).
-- **Discrepancia y pendientes (🔶):** la fecha del hallazgo de la torre (1588 según la tradición), la condena papal de 1682 y la vuelta de los libros a Granada en 2000 no están aún leídas en una fuente. Que eran falsificaciones del siglo XVI es la conclusión de los estudios actuales, que hay que citar directamente.
+- **Documentado (✅, Godoy Alcántara, 1868):** el 19 de marzo de 1588, al derribar un torreón viejo para despejar el solar de la catedral, los obreros hallaron entre los escombros una caja de plomo con reliquias y un pergamino: una profecía de san Juan, en árabe y castellano, que san Cecilio habría traído de Tierra Santa. Pedro de Valencia lo dio por «viejo, pero no antiguo». En febrero de 1595, en las galerías del cerro, apareció una tira de plomo enrollada que solo supo leer un jesuita; siguieron láminas de mártires y el libro de san Tesifón, cinco hojas de plomo del tamaño de una hostia. Una lámina unió el cerro con la torre a través de san Cecilio. El camino se llenó de peregrinos y cruces (686 a 27 de junio, según el marqués de Estepa, 1632). Hasta finales de 1597 siguieron saliendo libros, en árabe y con el sello de Salomón. El rey los llevó a Madrid; un breve de 1641 los mandó a Roma, y el 28 de septiembre de 1682 se publicó la decisión del papa: «ficciones humanas, fabricadas para ruina de la fe católica».
+- **Interpretación (✅ como hipótesis de Godoy):** «en mi sentir», los autores fueron Miguel de Luna y Alonso del Castillo, traductores hijos de moriscos, que buscarían acercar las dos creencias para aliviar la situación de los suyos. Godoy escribe con prejuicios de su tiempo que el guion no repite.
+- **Pendiente (🔶):** contrastar la autoría con los estudios actuales y dónde están hoy los libros (se dice que volvieron a Granada en 2000, sin fuente leída). Si sigue la inscripción del coro.
 - **Naturalezas:** hecho (hallazgos, fundación), interpretación (autoría de la falsificación), creencia histórica.
 - **Potencial:** muy alto. Ruta propia de Misterio entre la catedral y el Sacromonte. **Tema sensible:** los moriscos y la persecución (normas, §7).
-- **Fuentes consultadas:** Lafuente, *El libro del viajero*, 1843 (capítulo de la catedral y del Sacromonte); Lafuente, *Historia de Granada*, ed. 1852, vol. 2, capítulo de la colegiata del Sacromonte.
+- **Fuentes consultadas:** Lafuente, *El libro del viajero*, 1843 (capítulo de la catedral y del Sacromonte); Lafuente, *Historia de Granada*, ed. 1852, vol. 2, capítulo de la colegiata del Sacromonte; Godoy Alcántara, *Historia crítica de los falsos cronicones*, 1868, capítulos I y II.
+- **Guion:** [Los libros de plomo](../../content/cities/granada/libros-de-plomo/README.md), en borrador.
 
 ### Mariana Pineda
 
@@ -150,7 +154,7 @@ Veinte, como en Córdoba, con las mismas seis temáticas. Los puntos son **candi
 | Temática | Ruta | Puntos candidatos | Estado |
 |---|---|---|---|
 | Misterio | **La mano y la llave** | Cuesta de Gomérez ✅, Puerta de las Granadas ✅, Puerta de la Justicia ✅, Puerta de los Siete Suelos ✅ (acceso 🔶) | Guion en borrador |
-| Misterio | **Los libros de plomo** | Catedral ✅, Abadía del Sacromonte ✅, cruces del camino ✅ | Investigación |
+| Misterio | **Los libros de plomo** | Catedral ✅ (inscripción 🔶), Camino del Sacromonte ✅ (cruces 🔶), Abadía del Sacromonte ✅ | Guion en borrador |
 | Misterio | **Crónica negra** | Campo del Triunfo ✅, plaza de Mariana Pineda ✅ (estatua 🔶), calle del Águila 🔶 | Investigación |
 | Misterio | **Noches del Albaicín** | Aljibe de la Vieja, Cruz de la Rauda, Arco de las Monjas, Placeta del Abad (✅ leyenda, sitio 🔶) | Investigación |
 | Misterio | **Tres favores en el Realejo** | Casa de los Tiros ✅, San Cecilio ✅, Cristo de los Favores ✅ | Guion en borrador |
@@ -172,15 +176,15 @@ Veinte, como en Córdoba, con las mismas seis temáticas. Los puntos son **candi
 
 ## 6. Recomendación para el piloto
 
-Empezar por **La mano y la llave** (Misterio, unos 45 minutos): sube por donde subió Irving, cuenta tres leyendas de un libro de dominio público y termina en una puerta que se ve sin entrada. Ya está escrita en borrador ([guiones](../../content/cities/granada/mano-y-llave/README.md)), sin grabar ni probar sobre el terreno. La segunda, **Tres favores en el Realejo**, también está escrita en borrador ([guiones](../../content/cities/granada/tres-favores/README.md)): una leyenda desmontada por un cronista del XIX, con fuentes de 1814, 1843 y 1885.
+Empezar por **La mano y la llave** (Misterio, unos 45 minutos): sube por donde subió Irving, cuenta tres leyendas de un libro de dominio público y termina en una puerta que se ve sin entrada. Ya está escrita en borrador ([guiones](../../content/cities/granada/mano-y-llave/README.md)), sin grabar ni probar sobre el terreno. La segunda, **Tres favores en el Realejo**, también está escrita en borrador ([guiones](../../content/cities/granada/tres-favores/README.md)): una leyenda desmontada por un cronista del XIX, con fuentes de 1814, 1843 y 1885. Hay otras dos en borrador: **Orejas, cuchillos y fuego** ([guiones](../../content/cities/granada/orejas-y-fuego/README.md)), corta y en el centro, y **Los libros de plomo** ([guiones](../../content/cities/granada/libros-de-plomo/README.md)), la más larga (casi 3 km, con cuesta), que sigue el estudio de Godoy Alcántara de 1868.
 
 Granada sigue como `propuesta` en `catalog.json`, así que la app no la enseña todavía: pasa a `activa` cuando haya al menos una ruta que se pueda recorrer, con sus puntos en el mapa.
 
 ## 7. Próximos pasos de investigación
 
-1. Leer estudios recientes en Digibug, las revistas de la UGR y *Al-Qantara*, que ya se pueden abrir desde este entorno, y comprobar sobre el terreno los accesos libres de la Alhambra.
+1. Leer estudios recientes en Digibug, las revistas de la UGR y *Al-Qantara* desde un ordenador (desde este entorno no se abren: piden un navegador o fallan por el certificado), y comprobar sobre el terreno los accesos libres de la Alhambra.
 2. Cotejar en la imagen escaneada las fechas que el OCR deja en duda (incendio de la Alcaicería, Puerta de las Orejas).
-3. Leer en estudios actuales los libros plúmbeos, Mariana Pineda y las Torres Bermejas.
+3. Leer en estudios actuales los libros plúmbeos (sobre todo la autoría y dónde están hoy), Mariana Pineda y las Torres Bermejas.
 4. Situar en el plano las tradiciones de *Las noches del Albaicín*.
-5. Puntos de cada parada (`places.json`) y mapa de calles (`map.json`): hechos para las tres rutas escritas, con las mismas herramientas que Córdoba. Hay que ampliarlos con cada ruta nueva.
+5. Puntos de cada parada (`places.json`) y mapa de calles (`map.json`): hechos para las cuatro rutas escritas, con las mismas herramientas que Córdoba; el mapa ya llega al Sacromonte. Hay que ampliarlos con cada ruta nueva.
 6. Fotos de portada de Wikimedia Commons con licencia libre.

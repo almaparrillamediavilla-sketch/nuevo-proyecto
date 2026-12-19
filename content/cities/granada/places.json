@@ -2,6 +2,23 @@
   "about": "Punto aproximado de cada parada, para que el motor de rutas a medida mida distancias y tiempos a pie. Son las coordenadas del artículo de Wikipedia en español del lugar («ref»). Si el artículo no tiene coordenadas, no existe o da otro sitio, el punto sale de OpenStreetMap a través de Overture Maps («src»). Con «near», es un punto cercano: el centro de la calle o la plaza, no el monumento. En el recorrido, una parada sin punto marcado usa este para avisar al acercarse y preguntar al llegar; nunca empieza sola. Al empezarla, se guarda la posición como su punto.",
   "consulted": "2026-12-19",
   "stops": {
+    "libros-de-plomo/01-catedral": {
+      "lat": 37.17599,
+      "lon": -3.59904,
+      "ref": "Catedral de Granada"
+    },
+    "libros-de-plomo/02-camino-del-sacromonte": {
+      "lat": 37.1811856,
+      "lon": -3.5886881,
+      "ref": "Sacromonte",
+      "src": "OpenStreetMap (Overture Maps): principio del Camino del Sacromonte, en la Cuesta del Chapiz. El artículo de Wikipedia es el del barrio",
+      "near": true
+    },
+    "libros-de-plomo/03-abadia-del-sacromonte": {
+      "lat": 37.1828227,
+      "lon": -3.57719702,
+      "ref": "Abadía del Sacromonte"
+    },
     "mano-y-llave/01-cuesta-de-gomerez": {
       "lat": 37.1767279,
       "lon": -3.5958902,

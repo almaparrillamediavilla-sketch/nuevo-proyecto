@@ -23,13 +23,15 @@
       "id": "gra.exp.libros-plumbeos",
       "title": "Los libros de plomo",
       "theme": "misterio",
-      "status": "investigacion",
-      "pitch": "Un pergamino entre los escombros de un alminar, unas láminas de plomo en un cerro y una ciudad entera que quiso creer. La falsificación más famosa de Granada.",
-      "sensitive": "Habla de los moriscos y de su persecución.",
+      "status": "en-preparacion",
+      "scripts": "libros-de-plomo",
+      "minutes": "80 min (estimado)",
+      "pitch": "Un pergamino entre los escombros de una torre vieja, unas hojas de plomo en las cuevas de un cerro y una ciudad entera que subió a verlas. Roma tardó noventa y cuatro años en llamarlas «ficciones».",
+      "sensitive": "Habla de los moriscos de Granada después de la guerra de las Alpujarras y de una falsificación religiosa.",
       "places": [
-        { "name": "Catedral: donde estuvo la Torre Turpiana", "check": "contrastado", "note": "Falta la fecha del hallazgo en un estudio actual" },
-        { "name": "Camino del Sacromonte: las cruces", "check": "contrastado" },
-        { "name": "Abadía del Sacromonte", "check": "contrastado", "note": "La condena de 1682 y la vuelta de los libros, pendientes" }
+        { "name": "Catedral: donde estuvo la Torre Turpiana", "check": "contrastado", "note": "Falta saber si sigue la inscripción que vio la guía de 1843" },
+        { "name": "Camino del Sacromonte: el hallazgo y las cruces", "check": "contrastado", "note": "Falta comprobar si quedan cruces antiguas" },
+        { "name": "Abadía del Sacromonte: la condena de Roma", "check": "contrastado", "note": "Dónde están hoy los libros, pendiente de una fuente actual" }
       ]
     },
     {
