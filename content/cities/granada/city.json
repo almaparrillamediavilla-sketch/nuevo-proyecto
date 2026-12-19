@@ -15,8 +15,8 @@
       "places": [
         { "name": "Cuesta de Gomérez: la subida de Irving", "check": "contrastado" },
         { "name": "Puerta de las Granadas y las Torres Bermejas", "check": "contrastado" },
-        { "name": "Puerta de la Justicia: la mano, la llave y el astrólogo", "check": "contrastado", "note": "Falta comprobar si el paso es libre hoy" },
-        { "name": "Torre de los Siete Suelos: el Belludo", "check": "contrastado", "note": "Parada opcional: falta comprobar el acceso sin entrada" }
+        { "name": "Puerta de la Justicia: la mano, la llave y el astrólogo", "check": "contrastado", "note": "Falta comprobar sobre el terreno si el paso es libre" },
+        { "name": "Puerta de los Siete Suelos: el Belludo", "check": "contrastado", "note": "Parada opcional: se ve desde el paseo exterior de la muralla; falta comprobar si es libre" }
       ]
     },
     {

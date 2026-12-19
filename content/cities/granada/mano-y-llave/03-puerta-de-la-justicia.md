@@ -5,14 +5,14 @@
 | Punto de vista | Por fijar en la pasada de marcado: delante del gran arco exterior, con la mano a la vista |
 | Tramo previo | El camino del bosque desde la Puerta de las Granadas, cuesta arriba. **Sin audio hasta medirlo** |
 | Modo de activación | Con confirmación |
-| Duración estimada | ≈ 3 min 05 s (462 palabras a 150 por minuto, sin contar pausas) |
+| Duración estimada | ≈ 3 min 10 s (477 palabras a 150 por minuto, sin contar pausas) |
 | Estado editorial | `borrador`: la puerta, sus dos lecturas y la leyenda del astrólogo, según F1 |
 
 ## Guion
 
-### 3.1 · Hecho documentado · F1
+### 3.1 · Hecho documentado · F1 · F2
 
-> Esta torre cuadrada es la Puerta de la Justicia. Irving la llama la gran entrada de la fortaleza.
+> Esta torre cuadrada es la Puerta de la Justicia. Se levantó en mil trescientos cuarenta y ocho, en el reinado del sultán Yusuf primero. Irving la llama la gran entrada de la fortaleza.
 >
 > Su nombre, escribe, viene del tribunal que se celebraba aquí mismo, bajo el arco, en tiempos de los musulmanes, para juzgar en el acto los pleitos pequeños.
 >
@@ -71,6 +71,6 @@
 - [x] **El nombre de la puerta, la mano, la llave y la Virgen:** F1, capítulo «The Journey».
 - [x] **Las dos explicaciones, la de los entendidos y la de Mateo:** F1, mismo capítulo. La lista de preceptos que da Irving no es la canónica: el guion no la repite.
 - [x] **La leyenda del astrólogo:** F1, «Legend of the Arabian Astrologer». Es una leyenda literaria de Irving y el guion la presenta así. La frase del astrólogo es traducción propia del texto de F1; Aben Habuz y el astrólogo son personajes de la leyenda.
-- [ ] **Si el paso por la puerta es libre hoy** y desde dónde se ven la mano y la llave sin entrada. La web del Patronato no se puede consultar desde este entorno.
-- [ ] **Fecha y obra de la puerta:** buscarlas en un estudio actual. El guion no da ninguna.
+- [ ] **Si el paso por la puerta es libre hoy** y desde dónde se ven la mano y la llave sin entrada. F2 dice que la torre, como punto de lectura, tiene entrada gratuita hasta completar aforo, pero no aclara el paso por la puerta: comprobarlo sobre el terreno.
+- [x] **Fecha de la puerta:** 1348, en el reinado de Yusuf I, según F2 (página de la Torre de la Justicia).
 - [ ] **Sonido:** el portón, el bastón y la lira ilustran la leyenda; no hay gritos ni violencia (§8.3).

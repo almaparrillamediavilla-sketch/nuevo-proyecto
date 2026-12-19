@@ -166,17 +166,17 @@ void main() {
 
   // Todas las rutas con guiones de todas las ciudades, también las que aún se
   // preparan (como las de una ciudad propuesta): el formato es el mismo.
-  test('el borrador de Granada: paradas, la opcional y una sola fuente', () {
+  test('el borrador de Granada: paradas, la opcional y sus dos fuentes', () {
     final r = loadRealRoute('mano-y-llave', 'granada');
     expect(r.title, 'La mano y la llave');
     expect(r.stops.map((s) => s.title), [
       'Cuesta de Gomérez',
       'Puerta de las Granadas',
       'Puerta de la Justicia',
-      'Torre de los Siete Suelos',
+      'Puerta de los Siete Suelos',
     ]);
     expect(r.stops.map((s) => s.optional), [false, false, false, true]);
-    expect(r.sources.map((s) => s.id), ['F1']);
+    expect(r.sources.map((s) => s.id), ['F1', 'F2']);
   });
 
   group('todas las rutas con guiones', () {

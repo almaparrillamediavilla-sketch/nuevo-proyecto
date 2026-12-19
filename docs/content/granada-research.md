@@ -19,7 +19,7 @@
 - **Fiestas descritas en el siglo XIX** (Corpus, Cruces, el dos de enero), útiles para las rutas de temporada.
 
 **Restricciones del territorio:**
-- **La Alhambra tiene entrada y cupo.** Las rutas del MVP se quedan en el espacio público: la Cuesta de Gomérez, el bosque y las puertas exteriores. Qué tramos son de paso libre hoy está **por comprobar** en la web del Patronato, que no se puede consultar desde este entorno (§7).
+- **La Alhambra tiene entrada y cupo.** Las rutas del MVP se quedan en el espacio público: la Cuesta de Gomérez (uno de los accesos a pie desde Plaza Nueva, según el Patronato), el bosque y las puertas exteriores. La web del Patronato no dice con claridad qué tramos son de paso libre: hay que comprobarlo sobre el terreno.
 - **Cuestas fuertes y empedrado** en el Albaicín, el Sacromonte y la subida a la Alhambra: hay que avisar en cada ruta y medir los tramos.
 - **Barrios residenciales** (Albaicín, Realejo) y mucho turismo: las rutas nocturnas deben ir por calles con vida y bajar la voz del guion.
 - **Calor en verano,** como en Córdoba, aunque menos extremo; y frío en invierno al caer la tarde.
@@ -36,7 +36,8 @@
 | Echeverría, J. de. *Paseos por Granada y sus contornos*. 1814. [Internet Archive](https://archive.org/details/paseosporgranad00echegoog) | Testimonio del XVIII-XIX | Torre Turpiana, Albaicín | ✅ Localizado; lectura pendiente |
 | Pérez de Hita, G. *Guerras civiles de Granada* (ed. de 1913) e Irving, *Chronicle of the Conquest of Granada* | Literatura | Zegríes y abencerrajes, la toma | 🔶 Localizados en Internet Archive; sin leer |
 | Barrios Aguilera, M. y García-Arenal, M. y Rodríguez Mediano, F. (*Un Oriente español*, 2010) sobre los plúmbeos | Académica | Libros plúmbeos | ❓ Localizados por búsqueda; sus webs (Al-Qantara, UGR) no se pueden abrir desde aquí |
-| Patronato de la Alhambra y Generalife, Ayuntamiento de Granada, Digibug y revistas de la UGR | Institucional y académica | Accesos, horarios, estudios | ❓ Bloqueadas por la red de este entorno (§7) |
+| Patronato de la Alhambra y Generalife: páginas de la [Torre de la Justicia](https://www.alhambra-patronato.es/descubrir/que-hacer-en-la-alhambra/torre-de-la-justicia), de la [Puerta de los Siete Suelos](https://www.alhambra-patronato.es/edificios-lugares/puerta-de-los-siete-suelos-072018) y [preguntas frecuentes](https://www.alhambra-patronato.es/visitar/preguntas-frecuentes) | Institucional | Fechas, accesos, horarios | ✅ Consultadas |
+| Ayuntamiento de Granada, Digibug y revistas de la UGR, *Al-Qantara* | Institucional y académica | Estudios recientes | ❓ Ya se pueden abrir desde este entorno; sin consultar todavía |
 | Wikipedia en español | Orientativa | Coordenadas de cada parada y pistas | ✅ Consultada solo como pista |
 
 ## 4. Fichas contrastadas parcialmente
@@ -48,8 +49,9 @@
 - **Leyenda (✅):** según Mateo Ximénez, que la tenía de su padre y su abuelo, la mano y la llave son un hechizo del rey que construyó la fortaleza: la Alhambra seguirá en pie hasta que la mano baje y agarre la llave; entonces se vendrá abajo y saldrán los tesoros enterrados. En la «Leyenda del astrólogo árabe», Irving hace de la puerta la entrada encantada del astrólogo, que sigue dormido debajo, arrullado por la lira de plata de una princesa; los inválidos de guardia la oyen las noches de verano y se adormecen.
 - **Naturalezas:** hecho (la puerta y sus símbolos), interpretación (su significado), leyenda (el hechizo) y leyenda literaria (el astrólogo, firmada por Irving).
 - **Potencial:** muy alto. Final natural de la ruta piloto y base de la misión familiar.
-- **Fuentes consultadas:** Irving, *The Alhambra*, capítulos «The Journey» y «Legend of the Arabian Astrologer» (Gutenberg #49872).
-- **Pendiente:** fecha y obra de la puerta en un estudio actual; si el paso por ella es libre hoy.
+- **Documentado (✅, Patronato):** la torre se construyó en 1348, en el reinado de Yusuf I, y fue la residencia del alcaide de la puerta tras la conquista. Hoy es un punto de lectura con entrada gratuita hasta completar el aforo.
+- **Fuentes consultadas:** Irving, *The Alhambra*, capítulos «The Journey» y «Legend of the Arabian Astrologer» (Gutenberg #49872); Patronato de la Alhambra, página de la Torre de la Justicia.
+- **Pendiente:** si el paso por la puerta es libre hoy y desde dónde se ven la mano y la llave.
 
 ### La subida de Irving: Bib-Rambla, Zacatín y Cuesta de Gomérez
 
@@ -59,13 +61,15 @@
 - **Fuentes consultadas:** Irving, *The Alhambra*, «The Journey» e introducción.
 - **Pendiente:** qué plaza es la del «palacio del capitán general» (no se da por hecho que sea Plaza Nueva).
 
-### La Torre de los Siete Suelos y el Belludo
+### La Puerta de los Siete Suelos y el Belludo
 
 - **Documentado (✅, según Irving):** puerta tapiada en una torre de la muralla sur. Mateo decía que por ella salió Boabdil al rendir la ciudad. Los franceses la volaron con pólvora al abandonar la fortaleza; en 1829 el arco seguía en pie, cerrado con piedras sueltas.
 - **Leyenda (✅):** de la torre sale de noche el *Belludo*, un caballo sin cabeza perseguido por seis perros, que guarda el tesoro de un rey moro. Con él asustaban a los niños. Unos decían que era el alma de un rey que mató a sus seis hijos.
 - **Potencial:** alto para una parada opcional o para la ruta de leyendas nocturnas.
-- **Fuentes consultadas:** Irving, *The Alhambra*, capítulos sobre la torre y «Legend of the Moor's Legacy».
-- **Pendiente:** si se puede llegar a la torre por fuera sin entrada.
+- **Documentado (✅, Patronato):** la Puerta de los Siete Suelos (*Bab al-Gudur*) es una de las cuatro puertas exteriores del recinto, del siglo XIV, sobre otra anterior. Por ella entraron las primeras tropas castellanas el 2 de enero de 1492. Las tropas napoleónicas la volaron en su retirada, en 1812, y se reconstruyó en los años sesenta del siglo XX con grabados y fotografías antiguas. Suele estar cerrada por conservación; en junio de 2018 se abrió con entrada.
+- **Discrepancia:** el Patronato atribuye su nombre popular a la leyenda de Irving; Irving dice que así la llamaban ya los vecinos.
+- **Fuentes consultadas:** Irving, *The Alhambra*, capítulos sobre la torre y «Legend of the Moor's Legacy»; Patronato de la Alhambra, página de la puerta y nota de prensa del 5 de junio de 2018.
+- **Pendiente:** si el paseo por la cara exterior de la muralla, desde donde se ve, es de acceso libre.
 
 ### Los libros plúmbeos: la Torre Turpiana y el Sacromonte
 
@@ -135,7 +139,7 @@ Veinte, como en Córdoba, con las mismas seis temáticas. Los puntos son **candi
 
 | Temática | Ruta | Puntos candidatos | Estado |
 |---|---|---|---|
-| Misterio | **La mano y la llave** | Cuesta de Gomérez ✅, Puerta de las Granadas ✅, Puerta de la Justicia ✅, Torre de los Siete Suelos ✅ (acceso 🔶) | Guion en borrador |
+| Misterio | **La mano y la llave** | Cuesta de Gomérez ✅, Puerta de las Granadas ✅, Puerta de la Justicia ✅, Puerta de los Siete Suelos ✅ (acceso 🔶) | Guion en borrador |
 | Misterio | **Los libros de plomo** | Catedral ✅, Abadía del Sacromonte ✅, cruces del camino ✅ | Investigación |
 | Misterio | **Crónica negra** | Campo del Triunfo ✅, plaza de Mariana Pineda ✅ (estatua 🔶), calle del Águila 🔶 | Investigación |
 | Misterio | **Noches del Albaicín** | Aljibe de la Vieja, Cruz de la Rauda, Arco de las Monjas, Placeta del Abad (✅ leyenda, sitio 🔶) | Investigación |
@@ -164,7 +168,7 @@ Granada sigue como `propuesta` en `catalog.json`, así que la app no la enseña 
 
 ## 7. Próximos pasos de investigación
 
-1. Pedir acceso a las webs del Patronato de la Alhambra, el Ayuntamiento y Digibug (UGR), hoy bloqueadas por la red de este entorno, para comprobar accesos libres, horarios y estudios recientes.
+1. Leer estudios recientes en Digibug, las revistas de la UGR y *Al-Qantara*, que ya se pueden abrir desde este entorno, y comprobar sobre el terreno los accesos libres de la Alhambra.
 2. Cotejar en la imagen escaneada las fechas que el OCR deja en duda (incendio de la Alcaicería, Puerta de las Orejas).
 3. Leer en estudios actuales los libros plúmbeos, Mariana Pineda y las Torres Bermejas.
 4. Situar en el plano las tradiciones de *Las noches del Albaicín*.
