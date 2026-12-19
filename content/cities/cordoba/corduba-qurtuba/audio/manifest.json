@@ -1,0 +1,279 @@
+{
+ "voices": [
+  {
+   "provider": "ElevenLabs",
+   "model": "eleven_v4",
+   "role": "Narrador",
+   "name": "Mario - Warm and Deep Storyteller",
+   "voice_id": "8lbMAldPdNgaVy6tKwSs"
+  }
+ ],
+ "flow": "FrwvZgad6yupE4K8aaBC",
+ "generated": "2026-12-06",
+ "plan": "Creator (de pago)",
+ "credit": "Voz, música y efectos generados con ElevenLabs (elevenlabs.io)",
+ "mixer": "tools/audio/escena/ruta.py (plan: tools/audio/escena/planes/corduba-qurtuba.json)",
+ "sound": [
+  {
+   "piece": "Música · toque de capa",
+   "id": "yJ7bJDf4VyRrbDGESB85",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 13.0,
+   "note": "generado al grabar la voz, con el plan Creator",
+   "blocks": [
+    "00-presentacion",
+    "01-templo-romano",
+    "02-mezquita-catedral",
+    "03-puerta-del-puente"
+   ]
+  },
+  {
+   "piece": "Efecto · excavación",
+   "id": "DAd76PAhK2fyHSA9UAHB",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 10.0,
+   "note": "generado al grabar la voz, con el plan Creator",
+   "blocks": [
+    "01-templo-romano"
+   ]
+  },
+  {
+   "piece": "Efecto · noria de madera",
+   "id": "q8TGHBOKXvDOLrNC1YAg",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 13.0,
+   "note": "generado al grabar la voz, con el plan Creator",
+   "blocks": [
+    "04-puente-romano"
+   ]
+  },
+  {
+   "piece": "Ambiente · día en el casco antiguo (20 s, en bucle)",
+   "id": "ulgur9l30iE38Atms6kw",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "el de las rutas de misterio, reutilizado",
+   "blocks": [
+    "00-presentacion",
+    "01-templo-romano",
+    "02-mezquita-catedral",
+    "03-puerta-del-puente"
+   ]
+  },
+  {
+   "piece": "Ambiente · río tranquilo (12 s, en bucle)",
+   "id": "LXRUjn64rNAfbq3CI4Yq",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "el de «Crónica negra», reutilizado",
+   "blocks": [
+    "04-puente-romano",
+    "05-cierre"
+   ]
+  },
+  {
+   "piece": "Música · asombro luminoso (60 s)",
+   "id": "wz2K4XyOKfFDoF8vBGoJ",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "la de «Tras el ángel custodio», reutilizada",
+   "blocks": [
+    "05-cierre"
+   ]
+  },
+  {
+   "piece": "Efecto · campanada lejana",
+   "id": "Psy4CF0ch93713s1J9Yk",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "la de «Tesoros y enigmas», reutilizada",
+   "blocks": [
+    "02-mezquita-catedral"
+   ]
+  },
+  {
+   "piece": "Efecto · ruedas de un carro y cascos de mulas bajo un arco",
+   "id": "hluVVp6VRzIOLAycEs9j",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "el de «Calles con nombre de leyenda», reutilizado",
+   "blocks": [
+    "04-puente-romano"
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "id": "00-presentacion",
+   "file": "00-presentacion.mp3",
+   "paragraphs": 4,
+   "fingerprint": "ad496321",
+   "duration": 37.277,
+   "starts": [
+    2.569,
+    5.704,
+    19.78,
+    27.94
+   ],
+   "ends": [
+    5.22,
+    19.108,
+    27.367,
+    32.82
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "ambiente de día del casco antiguo de principio a fin; el toque de capa tras «unos metros por debajo de la calle», mientras el ambiente se va. Voz a -19 LUFS, ambiente y música atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "KIsb154d4SmmopPpNwez",
+    "generation": "J1DLKCuV0xxRu3H0EQDk",
+    "credits": 469
+   }
+  },
+  {
+   "id": "01-templo-romano",
+   "file": "01-templo-romano.mp3",
+   "paragraphs": 5,
+   "fingerprint": "9812327e",
+   "duration": 66.691,
+   "starts": [
+    2.5,
+    15.22,
+    27.981,
+    43.884,
+    53.111
+   ],
+   "ends": [
+    12.015,
+    27.43,
+    42.904,
+    49.356,
+    64.94
+   ],
+   "timing": "palabras de ElevenLabs Scribe, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "ambiente de día de principio a fin; la excavación tras «que tienes justo al lado» y el toque de capa tras «de que estaba aquí», cada uno en un silencio abierto. Voz a -19 LUFS, ambiente, música y efectos atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "s3Gyh5lI5MxtvO0vQ0rs",
+    "generation": "94TW7hWPg73U6fTlUG4M",
+    "credits": 852
+   }
+  },
+  {
+   "id": "02-mezquita-catedral",
+   "file": "02-mezquita-catedral.mp3",
+   "paragraphs": 6,
+   "fingerprint": "d026b353",
+   "duration": 94.616,
+   "starts": [
+    2.5,
+    12.74,
+    30.02,
+    40.564,
+    60.824,
+    79.06
+   ],
+   "ends": [
+    11.987,
+    29.393,
+    39.522,
+    59.888,
+    78.466,
+    88.66
+   ],
+   "timing": "palabras de ElevenLabs Scribe, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "ambiente de día de principio a fin; el toque de capa tras «Segunda capa», en un silencio abierto, y una campanada lejana tras «Una torre dentro de otra torre», mientras el ambiente se va. Voz a -19 LUFS, ambiente, música y efectos atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "vd9nBfYj1IgpOYwjLaWI",
+    "generation": "JmDOEWDojEuXzAL0x4NN",
+    "credits": 1173
+   }
+  },
+  {
+   "id": "03-puerta-del-puente",
+   "file": "03-puerta-del-puente.mp3",
+   "paragraphs": 4,
+   "fingerprint": "eec7620c",
+   "duration": 55.771,
+   "starts": [
+    2.5,
+    10.58,
+    31.54,
+    49.14
+   ],
+   "ends": [
+    9.91,
+    30.87,
+    48.409,
+    51.3
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "ambiente de día de principio a fin; el toque de capa tras «Hasta las capas tienen capas», mientras el ambiente se va. Voz a -19 LUFS, ambiente y música atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "fvUvpyURvjaAFkyzEcwQ",
+    "generation": "hwCl9e3AYgPlOHOMwLAk",
+    "credits": 696
+   }
+  },
+  {
+   "id": "04-puente-romano",
+   "file": "04-puente-romano.mp3",
+   "paragraphs": 8,
+   "fingerprint": "402d8648",
+   "duration": 94.224,
+   "starts": [
+    2.66,
+    19.1,
+    24.62,
+    29.9,
+    48.06,
+    55.343,
+    65.2,
+    86.7
+   ],
+   "ends": [
+    18.346,
+    23.998,
+    29.335,
+    47.41,
+    54.369,
+    64.686,
+    85.989,
+    92.46
+   ],
+   "timing": "palabras de ElevenLabs Scribe, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "el río de principio a fin; el carro con mulas tras «la vía que venía de Cádiz» y el chirrido de la noria tras «no la dejaba descansar», cada uno en un silencio abierto. Voz a -19 LUFS, ambiente y efectos atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "SOU71qVLv6xH3F9N8ulG",
+    "generation": "Yt6Db0YKJgL4JE8wV0Js",
+    "credits": 1207
+   }
+  },
+  {
+   "id": "05-cierre",
+   "file": "05-cierre.mp3",
+   "paragraphs": 2,
+   "fingerprint": "f3e36534",
+   "duration": 30.668,
+   "starts": [
+    2.5,
+    18.42
+   ],
+   "ends": [
+    17.909,
+    25.7
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "el río de principio a fin y la música de asombro desde «Ninguna capa borró a la anterior» hasta el final. Voz a -19 LUFS, ambiente y música atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "uo4gRGy2uX2YHAlkmeKA",
+    "generation": "m8RPDCWBzuNS5akwvAVO",
+    "credits": 328
+   }
+  }
+ ]
+}

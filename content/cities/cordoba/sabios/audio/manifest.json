@@ -1,0 +1,192 @@
+{
+ "voices": [
+  {
+   "provider": "ElevenLabs",
+   "model": "eleven_v4",
+   "role": "Narrador",
+   "name": "Martin Osborne - Intimate and Warm",
+   "voice_id": "W5JElH3dK1UYYAiHH7uh"
+  }
+ ],
+ "flow": "FrwvZgad6yupE4K8aaBC",
+ "generated": "2026-12-06",
+ "plan": "Creator (de pago)",
+ "credit": "Voz, música y efectos generados con ElevenLabs (elevenlabs.io)",
+ "mixer": "tools/audio/escena/ruta.py (plan: tools/audio/escena/planes/sabios.json)",
+ "sound": [
+  {
+   "piece": "Ambiente · día en el casco antiguo (20 s, en bucle)",
+   "id": "ulgur9l30iE38Atms6kw",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "el de las rutas de misterio, reutilizado",
+   "blocks": [
+    "00-presentacion",
+    "01-seneca",
+    "02-averroes",
+    "03-maimonides",
+    "04-cierre"
+   ]
+  },
+  {
+   "piece": "Efecto · libros que arden",
+   "id": "a7PnJs66ncwT5fadsz9d",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "el de «Poetas en la calle», reutilizado",
+   "blocks": [
+    "02-averroes"
+   ]
+  },
+  {
+   "piece": "Música · frase de laúd",
+   "id": "QDh6yU3gOtFXaqr9xHWr",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "el de «Historias de amor», reutilizado",
+   "blocks": [
+    "03-maimonides",
+    "04-cierre"
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "id": "00-presentacion",
+   "file": "00-presentacion.mp3",
+   "paragraphs": 2,
+   "fingerprint": "692c192a",
+   "duration": 33.384,
+   "starts": [
+    2.5,
+    17.422
+   ],
+   "ends": [
+    16.815,
+    31.62
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "el ambiente de día de principio a fin. Voz a -19 LUFS, ambiente atenuado bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "KhzPZsuwvRTXrW3iY6li",
+    "generation": "KvO4XOyk1kkFPXGPpKMJ",
+    "credits": 395
+   }
+  },
+  {
+   "id": "01-seneca",
+   "file": "01-seneca.mp3",
+   "paragraphs": 6,
+   "fingerprint": "f80717ca",
+   "duration": 91.141,
+   "starts": [
+    2.5,
+    22.66,
+    34.538,
+    46.34,
+    61.86,
+    78.66
+   ],
+   "ends": [
+    21.765,
+    33.94,
+    45.612,
+    61.13,
+    78.07,
+    89.38
+   ],
+   "timing": "palabras de ElevenLabs Scribe, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "el ambiente de día de principio a fin. Voz a -19 LUFS, ambiente atenuado bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "baxTNrFCR88WrmfxgXmG",
+    "generation": "50qB5pBDeGxpjBSWe8JD",
+    "credits": 1124
+   }
+  },
+  {
+   "id": "02-averroes",
+   "file": "02-averroes.mp3",
+   "paragraphs": 5,
+   "fingerprint": "2e62ea44",
+   "duration": 82.547,
+   "starts": [
+    2.5,
+    10.828,
+    27.228,
+    49.78,
+    66.46
+   ],
+   "ends": [
+    10.26,
+    26.737,
+    48.975,
+    65.863,
+    80.78
+   ],
+   "timing": "palabras de ElevenLabs Scribe, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "el ambiente de día de principio a fin; libros que arden tras «Las quemaron», en un silencio abierto. Voz a -19 LUFS, ambiente y efecto atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "49MQpo2KwanxLFQ6LiO4",
+    "generation": "a3fc2ntbwvmtUxCNakAL",
+    "credits": 946
+   }
+  },
+  {
+   "id": "03-maimonides",
+   "file": "03-maimonides.mp3",
+   "paragraphs": 6,
+   "fingerprint": "524aefe7",
+   "duration": 82.103,
+   "starts": [
+    2.5,
+    15.429,
+    21.312,
+    38.294,
+    59.14,
+    68.66
+   ],
+   "ends": [
+    14.811,
+    20.66,
+    34.491,
+    58.46,
+    67.794,
+    80.34
+   ],
+   "timing": "palabras de ElevenLabs Scribe, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "el ambiente de día de principio a fin; una frase de laúd, muy baja, tras «La familia se fue», en un silencio abierto. Voz a -19 LUFS, ambiente y música atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "0uzEvldv4bGB1L2hEtfx",
+    "generation": "OtoGFzNAhiTG4G6vv5Ir",
+    "credits": 890
+   }
+  },
+  {
+   "id": "04-cierre",
+   "file": "04-cierre.mp3",
+   "paragraphs": 2,
+   "fingerprint": "ea1f0555",
+   "duration": 29.153,
+   "starts": [
+    2.5,
+    13.62
+   ],
+   "ends": [
+    13.058,
+    21.7
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "el ambiente de día de principio a fin; una frase de laúd tras «Ninguno de los tres murió aquí», mientras el ambiente se va. Voz a -19 LUFS, ambiente y música atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "o7K8ai8oMF7rsS8MzMN1",
+    "generation": "ssETvvOs1k3EKPe49nFp",
+    "credits": 230
+   }
+  }
+ ]
+}

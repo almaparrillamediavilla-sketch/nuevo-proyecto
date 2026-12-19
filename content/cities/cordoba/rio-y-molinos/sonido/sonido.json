@@ -1,0 +1,79 @@
+{
+ "flow": "FrwvZgad6yupE4K8aaBC",
+ "generated": "2026-12-06",
+ "plan": "Creator (de pago)",
+ "credit": "Efectos generados con ElevenLabs (elevenlabs.io)",
+ "note": "Los cinco sonidos nuevos de la ruta, generados al grabar la voz. El río, la noria y la música de asombro son los de otras rutas (sus fichas están en sus manifiestos y en sus sonido.json), reutilizados.",
+ "sound": [
+  {
+   "file": "batan.mp3",
+   "piece": "Efecto · mazos de un batán",
+   "id": "YwwhOeIhkoUc4Gu1Hw6b",
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Old fulling mill: huge wooden hammers driven by a water wheel pounding wet woollen cloth in a slow, heavy, steady rhythm, water splashing, inside a stone mill by a river, no voices, no music",
+   "duration": 4,
+   "loop": false,
+   "prompt_influence": 0.3,
+   "credits": 13.0,
+   "blocks": [
+    "01-molino-de-martos"
+   ]
+  },
+  {
+   "file": "remos.mp3",
+   "piece": "Efecto · remos en el agua",
+   "id": "hZ1Yv49bElCMrXKsDzge",
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Wooden oars rowing a small boat slowly through flood water in a narrow street, calm strokes and dripping water, no voices, no music",
+   "duration": 3,
+   "loop": false,
+   "prompt_influence": 0.3,
+   "credits": 10.0,
+   "blocks": [
+    "02-las-riadas"
+   ]
+  },
+  {
+   "file": "lluvia.mp3",
+   "piece": "Ambiente · lluvia de invierno sobre el río (12 s, en bucle)",
+   "id": "FEPozA0VDB9qD94O3tKf",
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Steady heavy winter rain falling on a wide river and old tiled rooftops, continuous and even, no thunder, no voices, no music, seamless loop",
+   "duration": 12,
+   "loop": true,
+   "prompt_influence": 0.3,
+   "credits": 40.0,
+   "blocks": [
+    "02-las-riadas"
+   ]
+  },
+  {
+   "file": "estruendo.mp3",
+   "piece": "Efecto · arco de piedra que se hunde en el río",
+   "id": "RwLz93dl7XySFzMZyj1x",
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "A distant deep rumble of a stone bridge arch collapsing into a swollen river, a heavy splash, muffled by rain and far away, no voices, no music",
+   "duration": 3,
+   "loop": false,
+   "prompt_influence": 0.3,
+   "credits": 10.0,
+   "blocks": [
+    "02-las-riadas"
+   ]
+  },
+  {
+   "file": "chapuzon.mp3",
+   "piece": "Efecto · chapuzón",
+   "id": "Ayo5G6LCs9PczgriPWIB",
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Someone falling into a river with a big playful splash, then the water settling, outdoors, no voices, no music",
+   "duration": 2,
+   "loop": false,
+   "prompt_influence": 0.3,
+   "credits": 7.0,
+   "blocks": [
+    "03-el-puente"
+   ]
+  }
+ ]
+}

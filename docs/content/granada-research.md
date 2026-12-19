@@ -1,0 +1,190 @@
+# Granada: investigación inicial
+
+> Estado: **Investigación preliminar**. Nada de este documento está listo para publicarse · Última actualización: 2026-12-19
+> Se aplican las [normas editoriales](editorial-guidelines.md). Los datos se clasifican por su estado de verificación, no por lo verosímiles que parezcan.
+
+## 1. Leyenda de verificación
+
+| Marca | Significado |
+|---|---|
+| ✅ **Contrastado parcialmente** | Leído en al menos una fuente el 19 de diciembre de 2026. En Granada casi todo sale de libros del siglo XIX de dominio público: valen como testimonio de su época, no como historia actual. Falta la revisión con estudios recientes. |
+| 🔶 **Conocimiento general, pendiente** | Dato extendido, pero todavía no comprobado en fuentes para este proyecto. |
+| ❓ **Por investigar** | Idea o pista con potencial; no hay datos todavía. |
+
+## 2. Por qué Granada como segunda ciudad
+
+- **Mismo molde que Córdoba:** ciudad andalusí, castellana y moderna en poco espacio, con leyendas y documentos que se pueden poner frente a frente.
+- **Una tradición literaria propia:** Washington Irving vivió en la Alhambra en 1829 y escribió sus leyendas a partir de lo que le contaban los vecinos (✅, lo dice él mismo en el libro). Es la «leyenda escrita» ideal para el registro de Misterio.
+- **Un caso de falsificación famoso**, los libros plúmbeos del Sacromonte, perfecto para enseñar la diferencia entre lo que se cree y lo que se sabe.
+- **Fiestas descritas en el siglo XIX** (Corpus, Cruces, el dos de enero), útiles para las rutas de temporada.
+
+**Restricciones del territorio:**
+- **La Alhambra tiene entrada y cupo.** Las rutas del MVP se quedan en el espacio público: la Cuesta de Gomérez (uno de los accesos a pie desde Plaza Nueva, según el Patronato), el bosque y las puertas exteriores. La web del Patronato no dice con claridad qué tramos son de paso libre: hay que comprobarlo sobre el terreno.
+- **Cuestas fuertes y empedrado** en el Albaicín, el Sacromonte y la subida a la Alhambra: hay que avisar en cada ruta y medir los tramos.
+- **Barrios residenciales** (Albaicín, Realejo) y mucho turismo: las rutas nocturnas deben ir por calles con vida y bajar la voz del guion.
+- **Calor en verano,** como en Córdoba, aunque menos extremo; y frío en invierno al caer la tarde.
+
+## 3. Fuentes candidatas
+
+| Fuente | Tipo | Uso previsto | Estado |
+|---|---|---|---|
+| Irving, W. *The Alhambra*. Edición de Macmillan con introducción de E. R. Pennell, en [Project Gutenberg #49872](https://www.gutenberg.org/ebooks/49872) | Literatura de viaje (1832; texto revisado) con tradiciones orales | Leyendas de la Alhambra, la subida de Irving, Mateo Ximénez | ✅ Leído (texto completo) |
+| Lafuente Alcántara, M. *El libro del viajero en Granada*. Granada, 1843. [Internet Archive](https://archive.org/details/ellibrodelviaje00alcgoog) | Guía del siglo XIX | Calles, puertas, Alcaicería, Bib-Rambla, Mariana Pineda | ✅ Leído en el texto digitalizado (OCR) |
+| Lafuente Alcántara, M. *Historia de Granada*, ed. de 1852, [vol. 1](https://archive.org/details/historiadegranad01lafu) y [vol. 2](https://archive.org/details/historiadegranad02lafu) | Historia del siglo XIX | Sacromonte, Capilla Real, contexto | ✅ Leído en parte (OCR) |
+| Godoy Alcántara, J. *Historia crítica de los falsos cronicones*. Madrid, 1868, premiada por la Real Academia de la Historia. [Internet Archive](https://archive.org/details/historiacrticad00alcgoog) | Estudio crítico del siglo XIX, con citas de documentos de los siglos XVI y XVII | Torre Turpiana y libros plúmbeos | ✅ Leídos el capítulo I (torre Turpiana) y el II (libros plúmbeos) (OCR) |
+| Afán de Ribera, A. J. *Fiestas populares de Granada*. Granada, 1885, con carta-prólogo de F. de P. Valladar. [Internet Archive](https://archive.org/details/fiestaspopulares00afuoft) | Costumbrismo | Dos de enero, Cruces, Corpus, Cristo de los Favores | ✅ Leído en parte (OCR) |
+| Afán de Ribera, A. J. *Las noches del Albaicín: tradiciones, leyendas y cuentos granadinos*. Madrid, 1885. [Internet Archive](https://archive.org/details/lasnochesdelalba00afuoft) | Leyendas literarias | Ruta de leyendas del Albaicín | ✅ Leído el índice y varios comienzos (OCR) |
+| Echeverría, J. de. *Paseos por Granada y sus contornos*. 1814. [Internet Archive](https://archive.org/details/paseosporgranad00echegoog) | Diálogo entre un granadino y un forastero | Pasadizos de la Alhambra, Casa de los Tiros, Torre Turpiana, Albaicín | ✅ Leído el paseo de las minas (OCR); el resto, pendiente |
+| Pérez de Hita, G. *Guerras civiles de Granada* (ed. de 1913) e Irving, *Chronicle of the Conquest of Granada* | Literatura | Zegríes y abencerrajes, la toma | 🔶 Localizados en Internet Archive; sin leer |
+| Barrios Aguilera, M. y García-Arenal, M. y Rodríguez Mediano, F. (*Un Oriente español*, 2010) sobre los plúmbeos | Académica | Libros plúmbeos | ❓ Localizados por búsqueda; no se pueden abrir desde aquí: Al-Qantara falla por el certificado, Digibug y las revistas de la UGR piden un navegador y CORE, también |
+| Patronato de la Alhambra y Generalife: páginas de la [Torre de la Justicia](https://www.alhambra-patronato.es/descubrir/que-hacer-en-la-alhambra/torre-de-la-justicia), de la [Puerta de los Siete Suelos](https://www.alhambra-patronato.es/edificios-lugares/puerta-de-los-siete-suelos-072018) y [preguntas frecuentes](https://www.alhambra-patronato.es/visitar/preguntas-frecuentes) | Institucional | Fechas, accesos, horarios | ✅ Consultadas |
+| Ayuntamiento de Granada, Digibug y revistas de la UGR, *Al-Qantara* | Institucional y académica | Estudios recientes | ❓ Digibug y las revistas de la UGR piden un navegador (protección contra robots) y *Al-Qantara* falla por el certificado: hay que leerlos desde un ordenador |
+| Wikipedia en español | Orientativa | Coordenadas de cada parada y pistas | ✅ Consultada solo como pista |
+
+## 4. Fichas contrastadas parcialmente
+
+### La mano y la llave de la Puerta de la Justicia
+
+- **Documentado (✅, según Irving):** la puerta toma su nombre del tribunal que se celebraba en su pórtico. En la clave del gran arco de herradura exterior hay una mano grabada; dentro, en la clave de la portada interior, una llave. Encima de la puerta hay una imagen de la Virgen.
+- **Interpretaciones (✅ como lo que dice Irving que decían):** para los entendidos de su tiempo, la mano son los cinco preceptos del islam y la llave, la fe o el poder. *Ojo:* la lista de preceptos que da Irving no es la canónica; el guion no la repite.
+- **Leyenda (✅):** según Mateo Ximénez, que la tenía de su padre y su abuelo, la mano y la llave son un hechizo del rey que construyó la fortaleza: la Alhambra seguirá en pie hasta que la mano baje y agarre la llave; entonces se vendrá abajo y saldrán los tesoros enterrados. En la «Leyenda del astrólogo árabe», Irving hace de la puerta la entrada encantada del astrólogo, que sigue dormido debajo, arrullado por la lira de plata de una princesa; los inválidos de guardia la oyen las noches de verano y se adormecen.
+- **Naturalezas:** hecho (la puerta y sus símbolos), interpretación (su significado), leyenda (el hechizo) y leyenda literaria (el astrólogo, firmada por Irving).
+- **Potencial:** muy alto. Final natural de la ruta piloto y base de la misión familiar.
+- **Documentado (✅, Patronato):** la torre se construyó en 1348, en el reinado de Yusuf I, y fue la residencia del alcaide de la puerta tras la conquista. Hoy es un punto de lectura con entrada gratuita hasta completar el aforo.
+- **Fuentes consultadas:** Irving, *The Alhambra*, capítulos «The Journey» y «Legend of the Arabian Astrologer» (Gutenberg #49872); Patronato de la Alhambra, página de la Torre de la Justicia.
+- **Pendiente:** si el paso por la puerta es libre hoy y desde dónde se ven la mano y la llave.
+
+### La subida de Irving: Bib-Rambla, Zacatín y Cuesta de Gomérez
+
+- **Documentado (✅, según Irving):** Irving llegó a la Alhambra en la primavera de 1829, desde Sevilla y a caballo (ya había estado en Granada en 1828, según la introducción de Pennell). Pasó por Vivarrambla, «antes escenario de justas moriscas», por el Zacatín, que en tiempos de los moros era el gran bazar, cruzó una plaza ante el palacio del capitán general y subió por la calle de los Gomeres, que debe su nombre a una familia morisca de crónica y romance. Arriba, la Puerta de las Granadas, que mandó hacer Carlos V. Allí se le ofreció de guía Mateo Ximénez, «hijo de la Alhambra». Desde la cuesta se ven, al otro lado del barranco, las Torres Bermejas, de origen que «nadie sabe».
+- **Discrepancia:** Irving recoge que las Torres Bermejas serían romanas o fenicias: es lo que se decía en 1829, no un dato. Hay que buscar su fecha en un estudio actual.
+- **Potencial:** el hilo de la ruta piloto: andar hoy por donde subió él.
+- **Fuentes consultadas:** Irving, *The Alhambra*, «The Journey» e introducción.
+- **Pendiente:** qué plaza es la del «palacio del capitán general» (no se da por hecho que sea Plaza Nueva).
+
+### La Puerta de los Siete Suelos y el Belludo
+
+- **Documentado (✅, según Irving):** puerta tapiada en una torre de la muralla sur. Mateo decía que por ella salió Boabdil al rendir la ciudad. Los franceses la volaron con pólvora al abandonar la fortaleza; en 1829 el arco seguía en pie, cerrado con piedras sueltas.
+- **Leyenda (✅):** de la torre sale de noche el *Belludo*, un caballo sin cabeza perseguido por seis perros, que guarda el tesoro de un rey moro. Con él asustaban a los niños. Unos decían que era el alma de un rey que mató a sus seis hijos.
+- **Potencial:** alto para una parada opcional o para la ruta de leyendas nocturnas.
+- **Documentado (✅, Patronato):** la Puerta de los Siete Suelos (*Bab al-Gudur*) es una de las cuatro puertas exteriores del recinto, del siglo XIV, sobre otra anterior. Por ella entraron las primeras tropas castellanas el 2 de enero de 1492. Las tropas napoleónicas la volaron en su retirada, en 1812, y se reconstruyó en los años sesenta del siglo XX con grabados y fotografías antiguas. Suele estar cerrada por conservación; en junio de 2018 se abrió con entrada.
+- **Discrepancia:** el Patronato atribuye su nombre popular a la leyenda de Irving; Irving dice que así la llamaban ya los vecinos.
+- **Fuentes consultadas:** Irving, *The Alhambra*, capítulos sobre la torre y «Legend of the Moor's Legacy»; Patronato de la Alhambra, página de la puerta y nota de prensa del 5 de junio de 2018.
+- **Pendiente:** si el paseo por la cara exterior de la muralla, desde donde se ve, es de acceso libre.
+
+### Los libros plúmbeos: la Torre Turpiana y el Sacromonte
+
+- **Documentado (✅, testimonio del XIX):** en el coro de la catedral, del lado de la capilla de San Miguel, una inscripción recuerda que allí estuvo la Torre Turpiana, entre cuyos escombros aparecieron unos documentos «cuya legitimidad no puede conciliarse con las reglas de la crítica» (Lafuente, 1843). En febrero de 1595, unos hombres que buscaban tesoros de los moros en el cerro del actual Sacromonte encontraron un subterráneo y unas láminas con letras latinas. El arzobispo Pedro de Castro siguió excavando; aparecieron más documentos y reliquias que los teólogos de entonces dieron por auténticos. Cofradías, gremios y particulares llenaron la ladera de cruces, «muchas de las cuales se ven aún», y el arzobispo fundó la colegiata y el colegio de San Dionisio Areopagita (Lafuente, *Historia*, 1852).
+- **Documentado (✅, Godoy Alcántara, 1868):** el 19 de marzo de 1588, al derribar un torreón viejo para despejar el solar de la catedral, los obreros hallaron entre los escombros una caja de plomo con reliquias y un pergamino: una profecía de san Juan, en árabe y castellano, que san Cecilio habría traído de Tierra Santa. Pedro de Valencia lo dio por «viejo, pero no antiguo». En febrero de 1595, en las galerías del cerro, apareció una tira de plomo enrollada que solo supo leer un jesuita; siguieron láminas de mártires y el libro de san Tesifón, cinco hojas de plomo del tamaño de una hostia. Una lámina unió el cerro con la torre a través de san Cecilio. El camino se llenó de peregrinos y cruces (686 a 27 de junio, según el marqués de Estepa, 1632). Hasta finales de 1597 siguieron saliendo libros, en árabe y con el sello de Salomón. El rey los llevó a Madrid; un breve de 1641 los mandó a Roma, y el 28 de septiembre de 1682 se publicó la decisión del papa: «ficciones humanas, fabricadas para ruina de la fe católica».
+- **Interpretación (✅ como hipótesis de Godoy):** «en mi sentir», los autores fueron Miguel de Luna y Alonso del Castillo, traductores hijos de moriscos, que buscarían acercar las dos creencias para aliviar la situación de los suyos. Godoy escribe con prejuicios de su tiempo que el guion no repite.
+- **Pendiente (🔶):** contrastar la autoría con los estudios actuales y dónde están hoy los libros (se dice que volvieron a Granada en 2000, sin fuente leída). Si sigue la inscripción del coro.
+- **Naturalezas:** hecho (hallazgos, fundación), interpretación (autoría de la falsificación), creencia histórica.
+- **Potencial:** muy alto. Ruta propia de Misterio entre la catedral y el Sacromonte. **Tema sensible:** los moriscos y la persecución (normas, §7).
+- **Fuentes consultadas:** Lafuente, *El libro del viajero*, 1843 (capítulo de la catedral y del Sacromonte); Lafuente, *Historia de Granada*, ed. 1852, vol. 2, capítulo de la colegiata del Sacromonte; Godoy Alcántara, *Historia crítica de los falsos cronicones*, 1868, capítulos I y II.
+- **Guion:** [Los libros de plomo](../../content/cities/granada/libros-de-plomo/README.md), en borrador.
+
+### Mariana Pineda
+
+- **Documentado (✅, testimonio de 1843):** el ayuntamiento levantó un monumento «a la ilustre D.ª Mariana Pineda» junto al teatro y el paseo del Genil. En el campo del Triunfo, junto a la columna de la Inmaculada de Alonso de Mena, se alzó durante años el cadalso; una cruz modesta marcaba entonces el sitio donde, dice Lafuente, unos jueces «sacrificaron a una mujer sin ventura».
+- **Pendiente (🔶):** la fecha de la ejecución (26 de mayo de 1831), la bandera bordada, la casa de la calle del Águila y el beaterio de Santa María Egipciaca. Si el monumento de 1843 es la estatua actual de la plaza de Mariana Pineda.
+- **Naturalezas:** hecho documentado; recreación solo con voces anónimas.
+- **Potencial:** alto, para la Crónica negra. **Tema sensible:** ejecución de una mujer por motivos políticos (normas, §7).
+- **Fuentes consultadas:** Lafuente, *El libro del viajero*, 1843 (parroquia de las Angustias y campo del Triunfo).
+
+### El incendio de la Alcaicería y la Casa del Carbón
+
+- **Documentado (✅, testimonio del mismo año):** la Alcaicería era un recinto cerrado de calles estrechas, «un laberinto», donde se vendían sedas, alfombras y tejidos. Ardió de madrugada, a las dos, en julio de 1843: unos milicianos de guardia en Bib-Rambla que tocaban la guitarra vieron la columna de humo; tocó a rebato la campana de la Vela; los bomberos tuvieron que esquivar los perros de presa sueltos que guardaban las calles; el fuego tardó seis horas en cortarse. Enfrente, por un puentecillo, se pasaba a la Casa del Carbón, llamada así porque allí se guardaba el carbón hasta que se autorizaba su venta.
+- **Discrepancia:** el OCR de la guía dice «30 de julio»; otras referencias dan el 20. Hay que cotejar la imagen de la página.
+- **Discrepancia 2:** Lafuente deriva *alcaicería* de «casa del César». Es una etimología de su época: comprobarla en un diccionario académico antes de contarla como dato.
+- **Casa del Carbón: dos versiones (✅).** Lafuente la creía un cuartel de la caballería de guardia de los reyes nazaríes; el Patronato la describe como la Alhóndiga Nueva (*al-funduq al-yadida*), de la primera mitad del siglo XIV: almacén y venta de trigo y alojamiento de mercaderes, sin ventanas, con 22 habitaciones por piso y una única puerta que se cerraba al ponerse el sol hasta el amanecer. Coinciden en que luego fue teatro (corral de comedias desde 1531, según el Patronato) y casa de vecinos. El nombre: para Lafuente, el carbón que se guardaba hasta autorizarse su venta; para el Patronato, el almacén de carbón de la planta baja cuando fue corral de vecinos, en el siglo XVII. Monumento nacional en 1887, con 36 familias dentro; Torres Balbás lo adquirió con dinero de las entradas de la Alhambra y lo restauró en 1929-1931. La página del RAE no se pudo abrir desde este entorno (pide un navegador), así que la etimología sigue sin comprobar y el guion no la cuenta.
+- **Potencial:** muy alto para «Lo que ya no está» y para la ruta de oficios (la seda).
+- **Fuentes consultadas:** Lafuente, *El libro del viajero*, 1843, capítulo del Zacatín y la Alcaicería; Patronato de la Alhambra, página del Corral del Carbón.
+
+### La Puerta de las Orejas, en Bib-Rambla
+
+- **Documentado (✅, testimonio de 1843):** la puerta de Bib-Rambla conservaba sus arcos y, encima, una capilla de la Virgen. Se llamó de las Orejas porque, en unas fiestas por la proclamación de Felipe IV, se hundió un tablado lleno de gente junto a ella, murieron algunas personas y unos ladrones, para robar los pendientes, cortaron las orejas a varias señoras. Antes se llamaba de los Cuchillos, porque allí colgaba el concejo los puñales que confiscaba.
+- **Discrepancia:** el OCR da 1631, pero Felipe IV fue proclamado en 1621 (🔶): cotejar la página.
+- **Documentado (✅, Patronato):** Bab al-Ramla, «puerta del arenal», por los depósitos del Darro; ya en el siglo XI debió de existir una puerta menor. El Patronato da dos explicaciones más del nombre de las Orejas: en su ficha, «según suposiciones», que allí se exponían los miembros de los ajusticiados; en un artículo de Ángel Rodríguez Aguilera (blog del Patronato, 2021), que tras la conquista se puso allí el peso de la harina y se aplicaba la «pena de orejas» a los molineros tramposos. El ayuntamiento planteó derribarla en 1873; fue declarada monumento nacional en 1881 y aun así se demolió en 1884, alegando el riesgo de cólera. Torres Balbás la reconstruyó en 1933 en el bosque de la Alhambra, a la izquierda pasada la Puerta de las Granadas; en 2016 aparecieron restos de un torreón en la esquina de las calles Arco de las Orejas y Salamanca.
+- **Potencial:** alto, con tono de crónica negra para adultos.
+- **Fuentes consultadas:** Lafuente, *El libro del viajero*, 1843, capítulo de Bib-Rambla; Patronato de la Alhambra: ficha de la Puerta de Bibarrambla, nota de prensa de 2020 y artículo del blog de 2021.
+
+### El Cristo de los Favores, en el Campo del Príncipe
+
+- **Documentado (✅, testimonio de 1885):** cruz con Cristo en el Campo del Príncipe, venerada como Cristo o Señor de los Favores (Afán de Ribera, 1883).
+- **Leyenda y su desmentido (✅):** se decía que allí cayó del caballo y murió el príncipe don Juan, enterrado en la Capilla Real. Valladar lo desmiente en 1885: don Juan murió en Salamanca y está enterrado en Ávila; en la Capilla Real está el infante don Miguel. Sí murió de una caída de caballo otro príncipe, Alfonso de Portugal, pero en Santarém. Valladar propone otra explicación: en la cruz se lee, con trabajo, que se acabó en 1682, y en la peste de 1679 el barrio fue de los que menos sufrieron, por lo que los vecinos hicieron votos. Añade que se cree que hay una bóveda debajo, «pero esto no está comprobado». Para el nombre de la plaza da otra pista: Hernando de Baeza cuenta que en una huerta del pago de Albusnet (calle de Molinos, Campo, Realejo, Santo Domingo) se depositó el cadáver de un príncipe árabe.
+- **Los favores de 1883 (✅, testimonio):** un viernes por la noche, la calle de Molinos y los alrededores de San Cecilio llenos de gente de todas las clases; los faroles los pagaban los humildes. Se contaban dos milagros recientes: un artista casi baldado que volvió a encender su vela y un niño que se ahogaba por una enfermedad de la garganta y despertó curado al amanecer. Una nota añade que el arzobispo dispuso que la fiesta se celebrara cada año el 3 de mayo.
+- **Pendiente (🔶):** la costumbre de pedir tres favores el Viernes Santo y su origen.
+- **Naturalezas:** hecho (la cruz), leyenda (el príncipe), interpretación (el voto por la peste).
+- **Potencial:** muy alto: un caso de leyenda desmontada por un cronista del XIX.
+- **Fuentes consultadas:** Afán de Ribera, *Fiestas populares*, 1885: carta-prólogo de Valladar y capítulo «Al Señor del Campo».
+
+### La Casa de los Tiros y San Cecilio, en el Realejo
+
+- **Documentado (✅, testimonio de 1843):** junto a la calle de Santa Escolástica, camino del Realejo, una casa particular «fundada en forma de fortaleza por los descendientes de la casa de Granada», con pinturas caprichosas y emblemas de guerra (Lafuente, 1843). En 1814 era de los marqueses de Campotéjar (Echeverría).
+- **Tradición (✅, testimonio de 1814):** el granadino del diálogo de Echeverría dice que «no había casa fuerte en la ciudad que no tuviese comunicación con la Alhambra»; de la Casa de los Tiros salían dos pasadizos, uno al cuerpo de guardia antiguo y otro bajo la Plaza de Armas. Otro, bajo la Plaza Nueva, era tan ancho que cabían dos hombres de frente. Cuando el forastero le pide la historia de un encantado ligada a otro pasadizo, se niega a contarla.
+- **Documentado (✅, testimonio de 1843):** la parroquia de San Cecilio, en el Campo del Príncipe, podía tocar su campana los días de Semana Santa en que las demás no podían, porque había memoria de que los cristianos celebraban allí sus ritos bajo los musulmanes; la guía añade que vivían, con los judíos, en el barrio de esa parroquia.
+- **Pendiente (🔶):** el origen del nombre «de los Tiros», el uso actual de la casa y si San Cecilio conserva el privilegio.
+- **Fuentes consultadas:** Lafuente, *El libro del viajero*, 1843 (catedral, parroquias y nota de la calle de Santa Escolástica); Echeverría, *Paseos*, 1814 (paseo de las minas).
+
+### La Capilla Real
+
+- **Documentado (✅, según Lafuente):** bajo los sepulcros de los Reyes Católicos y de Felipe y Juana hay una bóveda con cinco cajas de plomo: las de Fernando e Isabel, las de Felipe y Juana y una pequeña del príncipe don Miguel. La capilla se acabó en 1525, según la inscripción de sus muros.
+- **Documentado (✅, testimonio de 1843):** arrimada a la pared de la Capilla Real, frente a la casa del ayuntamiento, había una columna de piedra parda de Sierra Elvira con una dedicatoria latina del municipio *florentino iliberritano* a Furia Sabina Tranquilina, esposa del emperador Gordiano III. Se encontró a fines del siglo XVI al excavar los cimientos de una casa junto al aljibe del Rey, más arriba del convento de Santa Isabel la Real, y el ayuntamiento la trasladó allí.
+- **Pendiente (🔶):** dónde está hoy la columna.
+- **Potencial:** ruta de la ciudad después de 1492, y prueba de la Iliberri romana para la ruta de capas.
+- **Fuentes consultadas:** Lafuente, *Historia de Granada*, ed. 1852, vol. 2, capítulo de la Capilla Real; Lafuente, *El libro del viajero*, 1843, capítulo de la Capilla Real (inscripción transcrita).
+
+### Tradiciones del Albaicín de Afán de Ribera
+
+- **Documentado (✅ existencia de las leyendas):** *Las noches del Albaicín* (1885) reúne tradiciones situadas en lugares del barrio: la Cruz de la Rauda, la Piedra Negra, la Casa del Gato, el Aljibe de la Vieja (en la placeta del Mentidero, hacia 1640, con los telares de cintas que se mandaban a América), la Buñolera, el Arco de las Monjas, la Virgen del Lavadero, la Casa de la Columna, la Casa de los Corazones, el Balcón Maldito, la Casa del Miedo, la Casa de los Telarones, el Palacio de la Sultana y la Placeta del Abad.
+- **Naturaleza:** leyendas literarias de autor. Se cuentan como tales, con su firma.
+- **Pendiente:** situar cada una en el plano actual y leerlas enteras.
+- **Fuentes consultadas:** Afán de Ribera, *Las noches del Albaicín*, 1885.
+
+### Fiestas del siglo XIX
+
+- **Documentado (✅, testimonio de 1885):** el **dos de enero**, la campana de la Vela y el pendón que el regidor decano tremolaba desde el balcón del ayuntamiento; las parejas tiraban juntas de la cuerda de la campana. El **día de la Cruz**, las mozas pedían permiso para poner una cruz en el patio de su corral de vecinos. En el **Corpus**, las Carocas en la plaza, la Tarasca y la procesión por Bib-Rambla y el Zacatín.
+- **Tema sensible:** la fiesta del dos de enero celebra una conquista y hoy se discute. Una ruta debe contar las dos miradas.
+- **Fuentes consultadas:** Afán de Ribera, *Fiestas populares*, 1885: «El dos de enero», «El día de la cruz» y «El Corpus en Granada».
+
+## 5. Rutas candidatas
+
+Veinte, como en Córdoba, con las mismas seis temáticas. Los puntos son **candidatos** y el itinerario se fijará después de verificar y de la prueba de GPS. El detalle de lugares y su estado está en [`content/cities/granada/city.json`](../../content/cities/granada/city.json).
+
+| Temática | Ruta | Puntos candidatos | Estado |
+|---|---|---|---|
+| Misterio | **La mano y la llave** | Cuesta de Gomérez ✅, Puerta de las Granadas ✅, Puerta de la Justicia ✅, Puerta de los Siete Suelos ✅ (acceso 🔶) | Guion en borrador |
+| Misterio | **Los libros de plomo** | Catedral ✅ (inscripción 🔶), Camino del Sacromonte ✅ (cruces 🔶), Abadía del Sacromonte ✅ | Guion en borrador |
+| Misterio | **Crónica negra** | Campo del Triunfo ✅, plaza de Mariana Pineda ✅ (estatua 🔶), calle del Águila 🔶 | Investigación |
+| Misterio | **Noches del Albaicín** | Aljibe de la Vieja, Cruz de la Rauda, Arco de las Monjas, Placeta del Abad (✅ leyenda, sitio 🔶) | Investigación |
+| Misterio | **Tres favores en el Realejo** | Casa de los Tiros ✅, San Cecilio ✅, Cristo de los Favores ✅ | Guion en borrador |
+| Misterio | **Orejas, cuchillos y fuego** | Sitio del Arco de las Orejas ✅, Alcaicería ✅, Corral del Carbón ✅ | Guion en borrador |
+| Capas | **De Iliberri a Garnata** | Columna de Furia Sabina Tranquilina ✅ (dónde está hoy 🔶), aljibe del Rey 🔶, Puerta Monaita ✅, Puerta de Elvira 🔶, Bañuelo 🔶 | Idea |
+| Capas | **La ciudad nazarí** | Alcaicería ✅, Corral del Carbón ✅, Madraza 🔶 | Idea |
+| Capas | **Después de 1492** | Capilla Real ✅, Catedral ✅, Chancillería 🔶, Hospital Real 🔶 | Idea |
+| Capas | **Lo que ya no está** | Alcaicería ✅, Puerta de las Orejas ✅, Darro embovedado 🔶, Gran Vía 🔶 | Idea |
+| Capas | **El agua del Albaicín** | Aljibes del Albaicín 🔶, plaza de los Aljibes ✅ (acceso 🔶) | Idea |
+| Amor y palabra | **Irving y los viajeros** | Puerta de las Granadas ✅, Torres Bermejas ✅, la Alhambra de 1829 ✅ | Idea |
+| Amor y palabra | **La Granada de Lorca** | Huerta de San Vicente 🔶, Rinconcillo 🔶 | Idea |
+| Amor y palabra | **Versos en las paredes** | Poemas de la Alhambra 🔶, Madraza 🔶, Los Mártires 🔶 | Idea |
+| Oficios y sabores | **Sedas, cintas y taracea** | Alcaicería ✅, telares del Albaicín ✅ (literario), taracea 🔶, Fajalauza 🔶 | Idea |
+| Oficios y sabores | **Mercados y tapas** | Alhóndiga 🔶, Corral del Carbón ✅, mercado de San Agustín 🔶 | Idea |
+| De temporada | **Cruces y Corpus** | Patios y cruces ✅, Bib-Rambla en Corpus ✅ | Investigación |
+| De temporada | **Fiestas de invierno** | Torre de la Vela el dos de enero ✅, ayuntamiento ✅ | Investigación |
+| En familia | **Misión: la mano y la llave** | Puerta de la Justicia ✅ (paso libre y llave visible 🔶) | Guion en borrador |
+| En familia | **Guardianes del agua** | Aljibes del Albaicín 🔶 | Idea |
+
+## 6. Recomendación para el piloto
+
+Empezar por **La mano y la llave** (Misterio, unos 45 minutos): sube por donde subió Irving, cuenta tres leyendas de un libro de dominio público y termina en una puerta que se ve sin entrada. Ya está escrita en borrador ([guiones](../../content/cities/granada/mano-y-llave/README.md)), sin grabar ni probar sobre el terreno. La segunda, **Tres favores en el Realejo**, también está escrita en borrador ([guiones](../../content/cities/granada/tres-favores/README.md)): una leyenda desmontada por un cronista del XIX, con fuentes de 1814, 1843 y 1885. Hay otras dos en borrador: **Orejas, cuchillos y fuego** ([guiones](../../content/cities/granada/orejas-y-fuego/README.md)), corta y en el centro, y **Los libros de plomo** ([guiones](../../content/cities/granada/libros-de-plomo/README.md)), la más larga (casi 3 km, con cuesta), que sigue el estudio de Godoy Alcántara de 1868. Y la versión para familias de la primera, **Misión: la mano y la llave** ([guiones](../../content/cities/granada/mision-mano-y-llave/README.md)): tres pistas en la Puerta de la Justicia para niños y niñas de 7 a 12 años.
+
+Granada sigue como `propuesta` en `catalog.json`, así que la app no la enseña todavía: pasa a `activa` cuando haya al menos una ruta que se pueda recorrer, con sus puntos en el mapa.
+
+## 7. Próximos pasos de investigación
+
+1. Leer estudios recientes en Digibug, las revistas de la UGR y *Al-Qantara* desde un ordenador (desde este entorno no se abren: piden un navegador o fallan por el certificado), y comprobar sobre el terreno los accesos libres de la Alhambra.
+2. Cotejar en la imagen escaneada las fechas que el OCR deja en duda (incendio de la Alcaicería, Puerta de las Orejas).
+3. Leer en estudios actuales los libros plúmbeos (sobre todo la autoría y dónde están hoy), Mariana Pineda y las Torres Bermejas.
+4. Situar en el plano las tradiciones de *Las noches del Albaicín*.
+5. Puntos de cada parada (`places.json`) y mapa de calles (`map.json`): hechos para las cinco rutas escritas, con las mismas herramientas que Córdoba; el mapa ya llega al Sacromonte. Hay que ampliarlos con cada ruta nueva.
+6. Fotos de portada de Wikimedia Commons con licencia libre.

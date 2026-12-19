@@ -1,0 +1,191 @@
+{
+ "route": "qurtuba",
+ "sources": {
+  "ladera": {
+   "file": "ladera.mp3",
+   "level": -36,
+   "loop": true
+  },
+  "fuente": {
+   "file": "fuente.mp3",
+   "level": -33,
+   "loop": true
+  },
+  "asombro": {
+   "file": "musica_asombro.mp3",
+   "level": -34
+  },
+  "capa": {
+   "file": "capa.mp3",
+   "level": -26
+  },
+  "excavacion": {
+   "file": "excavacion.mp3",
+   "level": -27
+  },
+  "cincel": {
+   "file": "cincel.mp3",
+   "level": -27
+  }
+ },
+ "blocks": {
+  "00-presentacion": {
+   "lead": 2.5,
+   "beds": [
+    {
+     "src": "ladera",
+     "from": "start",
+     "to": "end"
+    }
+   ],
+   "fx": [
+    {
+     "after": [
+      "era",
+      1
+     ],
+     "src": "capa",
+     "gap": 3.2
+    }
+   ]
+  },
+  "01-la-ciudad-brillante": {
+   "lead": 2.5,
+   "tail": 4.5,
+   "beds": [
+    {
+     "src": "ladera",
+     "from": "start",
+     "to": "end"
+    },
+    {
+     "src": "asombro",
+     "from": {
+      "before": [
+       "Madinat",
+       1
+      ]
+     },
+     "to": "end",
+     "fade_in": 2.5
+    }
+   ],
+   "fx": [
+    {
+     "after": [
+      "delante",
+      1
+     ],
+     "src": "excavacion",
+     "gap": 2.6
+    }
+   ]
+  },
+  "02-casa-de-yafar": {
+   "lead": 2.5,
+   "beds": [
+    {
+     "src": "ladera",
+     "from": "start",
+     "to": "end"
+    }
+   ],
+   "fx": [
+    {
+     "after": [
+      "decoración",
+      1
+     ],
+     "src": "cincel",
+     "gap": 2.6
+    }
+   ]
+  },
+  "03-salon-rico": {
+   "lead": 2.5,
+   "beds": [
+    {
+     "src": "ladera",
+     "from": "start",
+     "to": "end"
+    },
+    {
+     "src": "fuente",
+     "from": {
+      "before": [
+       "Los",
+       1
+      ]
+     },
+     "to": {
+      "after": [
+       "pequeños",
+       1
+      ]
+     },
+     "fade_in": 2.0,
+     "fade_out": 2.5
+    },
+    {
+     "src": "asombro",
+     "from": {
+      "after": [
+       "pequeños",
+       1
+      ]
+     },
+     "to": {
+      "after": [
+       "texto",
+       1
+      ]
+     },
+     "fade_in": 2.5,
+     "fade_out": 2.5
+    }
+   ]
+  },
+  "04-la-caida": {
+   "lead": 2.5,
+   "beds": [
+    {
+     "src": "ladera",
+     "from": "start",
+     "to": "end"
+    }
+   ],
+   "fx": [
+    {
+     "after": [
+      "1911",
+      1
+     ],
+     "src": "excavacion",
+     "gap": 2.6
+    }
+   ]
+  },
+  "05-cierre": {
+   "lead": 2.5,
+   "tail": 5.0,
+   "beds": [
+    {
+     "src": "ladera",
+     "from": "start",
+     "to": "end"
+    },
+    {
+     "src": "asombro",
+     "from": {
+      "before": [
+       "Lo",
+       1
+      ]
+     },
+     "to": "end",
+     "fade_in": 2.5
+    }
+   ]
+  }
+ }
+}

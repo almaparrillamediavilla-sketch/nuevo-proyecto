@@ -1,0 +1,23 @@
+{
+ "flow": "FrwvZgad6yupE4K8aaBC",
+ "generated": "2026-12-06",
+ "plan": "Creator (de pago)",
+ "credit": "Efectos generados con ElevenLabs (elevenlabs.io)",
+ "note": "El sonido nuevo de la ruta, uno de los cuatro de «Amor y palabra» generados al grabarla. El ambiente de día, el laúd, la noche, la serenata y la guitarra son los de otras rutas (sus fichas están en sus manifiestos y en sus sonido.json), reutilizados.",
+ "sound": [
+  {
+   "file": "hoguera.mp3",
+   "piece": "Efecto · libros que arden",
+   "id": "a7PnJs66ncwT5fadsz9d",
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "A pile of old paper books and parchment catching fire and burning, crackling flames and pages curling, outdoors, calm, no voices, no music",
+   "duration": 4,
+   "loop": false,
+   "prompt_influence": 0.3,
+   "credits": 13.0,
+   "blocks": [
+    "04-ibn-hazm"
+   ]
+  }
+ ]
+}

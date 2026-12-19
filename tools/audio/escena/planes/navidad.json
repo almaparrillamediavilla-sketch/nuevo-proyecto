@@ -1,0 +1,161 @@
+{
+ "route": "navidad",
+ "sources": {
+  "fanfarria": {
+   "file": "fanfarria.mp3",
+   "level": -24
+  },
+  "plaza": {
+   "file": "plaza.mp3",
+   "level": -33,
+   "loop": true
+  },
+  "plaza_baja": {
+   "file": "plaza.mp3",
+   "level": -38,
+   "loop": true
+  },
+  "tambores": {
+   "file": "tambores.mp3",
+   "level": -24
+  },
+  "arcabuces": {
+   "file": "arcabuces.mp3",
+   "level": -26
+  },
+  "ristra": {
+   "file": "ristra.mp3",
+   "level": -25
+  },
+  "cohetes": {
+   "file": "cohetes-aplausos.mp3",
+   "level": -25
+  }
+ },
+ "blocks": {
+  "00-presentacion": {},
+  "01-calleja-de-los-pastores": {},
+  "02-la-navidad-de-1571": {
+   "lead": 4.0,
+   "quiet": "-40dB",
+   "beds": [
+    {
+     "src": "fanfarria",
+     "from": "start",
+     "to": {
+      "after": [
+       "Lepanto",
+       1
+      ]
+     },
+     "fade_in": 0.05,
+     "fade_out": 1.5
+    },
+    {
+     "src": "plaza",
+     "from": {
+      "before": [
+       "Imaginemos",
+       1
+      ]
+     },
+     "to": {
+      "after": [
+       "sonar",
+       1
+      ]
+     },
+     "fade_in": 2.0,
+     "fade_out": 2.5
+    },
+    {
+     "src": "plaza_baja",
+     "from": {
+      "after": [
+       "sonar",
+       1
+      ]
+     },
+     "to": {
+      "before": [
+       "último",
+       1
+      ]
+     },
+     "fade_in": 2.5,
+     "fade_out": 1.5
+    },
+    {
+     "src": "plaza",
+     "from": {
+      "before": [
+       "último",
+       1
+      ]
+     },
+     "to": "end",
+     "fade_in": 1.5,
+     "fade_out": 4.0
+    }
+   ],
+   "fx": [
+    {
+     "after": [
+      "sonar",
+      1
+     ],
+     "src": "tambores",
+     "gap": 3.0
+    },
+    {
+     "after": [
+      "Mendoza",
+      1
+     ],
+     "src": "arcabuces",
+     "gap": 3.6
+    },
+    {
+     "after": [
+      "verdad",
+      1
+     ],
+     "src": "ristra",
+     "gap": 3.6
+    },
+    {
+     "after": [
+      "otra",
+      1
+     ],
+     "src": "cohetes",
+     "gap": 4.2
+    },
+    {
+     "after": [
+      "escena",
+      2
+     ],
+     "src": "fanfarria",
+     "gap": 0.8
+    }
+   ],
+   "tail": 8.5
+  },
+  "03-zambombas-y-turron": {
+   "cut_noise": "-34dB"
+  },
+  "04-cierre": {
+   "quiet": "-40dB",
+   "gaps": [
+    {
+     "after": [
+      "zambombas",
+      1
+     ],
+     "gap": 0.5
+    }
+   ]
+  }
+ }
+}

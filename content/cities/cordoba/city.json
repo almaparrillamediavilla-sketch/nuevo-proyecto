@@ -1,0 +1,315 @@
+{
+ "id": "cordoba",
+ "name": "Córdoba",
+ "tagline": "Corduba, Qurtuba, Córdoba: la misma ciudad escrita encima de sí misma.",
+ "research": "docs/content/cordoba-research.md",
+ "routes": [
+  {
+   "id": "cor.exp.se-cuenta-se-sabe",
+   "title": "Lo que se cuenta y lo que se sabe",
+   "theme": "misterio",
+   "status": "disponible",
+   "scripts": "pilot-r1",
+   "cover": "se-cuenta-se-sabe",
+   "pitch": "Cuatro leyendas de Córdoba y lo que dicen los documentos de cada una.",
+   "places": [
+    {"name": "Torre de la Malmuerta", "check": "contrastado"},
+    {"name": "Plaza de Capuchinos y Cristo de los Faroles", "check": "contrastado"},
+    {"name": "Cuesta del Bailío", "check": "contrastado"},
+    {"name": "Plaza del Potro", "check": "contrastado", "note": "Parada opcional"}
+   ]
+  },
+  {
+   "id": "cor.exp.cronica-negra",
+   "title": "Crónica negra",
+   "theme": "misterio",
+   "status": "disponible",
+   "scripts": "cronica-negra",
+   "minutes": "60 min (estimado)",
+   "cover": "cronica-negra",
+   "pitch": "Un crimen de honra que Córdoba convirtió en canción y un inquisidor al que llamaron el Tenebroso. Solo lo que consta en los papeles.",
+   "sensitive": "Violencia contra una mujer, persecución religiosa y condenas a la hoguera. Recomendada a partir de 14 años.",
+   "places": [
+    {"name": "Torre de la Malmuerta: el crimen de los comendadores", "check": "contrastado", "note": "Falta cotejar el caso en la edición de Laplana Gil"},
+    {"name": "Alcázar de los Reyes Cristianos: las celdas", "check": "contrastado"},
+    {"name": "Del lado del río: la huida de Lucero", "check": "contrastado"}
+   ]
+  },
+  {
+   "id": "cor.exp.calles-con-leyenda",
+   "title": "Calles con nombre de leyenda",
+   "theme": "misterio",
+   "status": "disponible",
+   "scripts": "calles-con-leyenda",
+   "minutes": "60 min (estimado)",
+   "cover": "calles-con-leyenda",
+   "pitch": "Una calle que se mide con un pañuelo, otra que recuerda siete cabezas y un laberinto que olió a perfume. ¿Qué hay de leyenda y qué de papeles?",
+   "places": [
+    {"name": "Calleja del Pañuelo", "check": "contrastado", "note": "Las leyendas, según Ramírez de Arellano; sin documento"},
+    {"name": "Calle Cabezas: los siete infantes de Lara", "check": "contrastado", "note": "Tradición cordobesa de una leyenda castellana"},
+    {"name": "Arco del Portillo", "check": "contrastado", "note": "Escritura de 1496 citada por Ramírez de Arellano"},
+    {"name": "Las Siete Revueltas", "check": "pendiente", "note": "Falta identificar la obra de Juan del Pino"}
+   ]
+  },
+  {
+   "id": "cor.exp.angel-custodio",
+   "title": "Tras el ángel custodio",
+   "theme": "misterio",
+   "status": "disponible",
+   "scripts": "angel-custodio",
+   "minutes": "60 min (estimado)",
+   "cover": "angel-custodio",
+   "pitch": "Un cura enfermo, cinco jinetes y un juramento escrito en piedra: por qué Córdoba tiene a un ángel por guarda.",
+   "places": [
+    {"name": "Iglesia del Juramento: la tradición del padre Roelas", "check": "contrastado", "note": "Tradición religiosa, contada como tal"},
+    {"name": "San Pedro: los huesos de los mártires", "check": "contrastado"},
+    {"name": "Triunfo junto a la Puerta del Puente", "check": "pendiente", "note": "Fechas solo en una fuente orientativa"}
+   ]
+  },
+  {
+   "id": "cor.exp.tesoros-y-enigmas",
+   "title": "Tesoros y enigmas",
+   "theme": "misterio",
+   "status": "disponible",
+   "scripts": "tesoros-y-enigmas",
+   "minutes": "45 min (estimado)",
+   "cover": "tesoros-y-enigmas",
+   "pitch": "Un asesino que se esfumó, dos caras de piedra con un recado y una calle con tesoro. Casos raros que Córdoba lleva siglos contando.",
+   "places": [
+    {"name": "Puerta de Gallegos: el duelo fingido", "check": "contrastado", "note": "Leyenda de los «Casos raros de Córdoba»"},
+    {"name": "Torre de San Nicolás de la Villa", "check": "pendiente", "note": "Falta una segunda fuente para el pleito"},
+    {"name": "Calle del Tesoro y plaza de la Trinidad", "check": "contrastado", "note": "Consta la creencia, no el tesoro"}
+   ]
+  },
+  {
+   "id": "cor.exp.faroles",
+   "title": "A la luz de los faroles",
+   "theme": "misterio",
+   "status": "disponible",
+   "scripts": "faroles",
+   "minutes": "45 min (estimado)",
+   "cover": "faroles",
+   "pitch": "Para hacer de noche: cuando las calles se alumbraban con los faroles de los santos, un farol demasiado alto y un fantasma que salía de una alcantarilla.",
+   "places": [
+    {"name": "Plaza de Don Gome: el farol del marqués", "check": "contrastado", "note": "Una sola fuente"},
+    {"name": "Calle Osario: la alcantarilla y la ternera sin cabeza", "check": "pendiente", "note": "Falta localizar la antigua calle del Caño"},
+    {"name": "Plaza de Capuchinos y Cristo de los Faroles", "check": "contrastado"},
+    {"name": "Luz y tranquilidad de cada punto de noche", "check": "por-investigar"}
+   ]
+  },
+  {
+   "id": "cor.exp.corduba-qurtuba",
+   "title": "De Corduba a Qurtuba",
+   "theme": "capas",
+   "status": "disponible",
+   "scripts": "corduba-qurtuba",
+   "minutes": "75 min (estimado)",
+   "cover": "corduba-qurtuba",
+   "pitch": "Leer la ciudad por épocas: lo romano, lo omeya y lo que vino después, en el mismo paseo.",
+   "places": [
+    {"name": "Templo romano de la calle Claudio Marcelo", "check": "pendiente", "note": "Fuentes orientativas"},
+    {"name": "Mezquita-Catedral, por fuera", "check": "pendiente", "note": "Fuentes orientativas"},
+    {"name": "Puerta del Puente", "check": "pendiente", "note": "Fuentes orientativas"},
+    {"name": "Puente Romano y Molino de la Albolafia", "check": "pendiente", "note": "Fuentes orientativas"},
+    {"name": "Mausoleo romano y Puerta de Almodóvar", "check": "pendiente", "note": "Fuera de esta versión de la ruta"},
+    {"name": "Plano de 1811 como capa del mapa", "check": "contrastado"}
+   ]
+  },
+  {
+   "id": "cor.exp.qurtuba",
+   "title": "Qurtuba, capital omeya",
+   "theme": "capas",
+   "status": "disponible",
+   "scripts": "qurtuba",
+   "minutes": "60 min en el yacimiento (estimado), sin contar el viaje",
+   "cover": "qurtuba",
+   "pitch": "Medina Azahara, la ciudad brillante del califa: qué queda en pie, qué se ha reconstruido y qué solo conocemos por los textos.",
+   "places": [
+    {"name": "Medina Azahara", "check": "pendiente", "note": "A unos 8 km del centro: se escucha dentro del conjunto arqueológico. Una sola fuente orientativa; falta comprobar el recorrido de la visita."}
+   ]
+  },
+  {
+   "id": "cor.exp.ciudad-1236",
+   "title": "La ciudad después de 1236",
+   "theme": "capas",
+   "status": "disponible",
+   "scripts": "ciudad-1236",
+   "minutes": "75 min (estimado)",
+   "cover": "ciudad-1236",
+   "pitch": "Una iglesia sobre algo que ya no está, otra con un alminar dentro y una sinagoga escondida tras un altar: Córdoba después de 1236.",
+   "places": [
+    {"name": "Iglesia de Santa Marina", "check": "pendiente", "note": "Fuentes orientativas"},
+    {"name": "Iglesia de San Lorenzo", "check": "pendiente", "note": "Fuentes orientativas"},
+    {"name": "Sinagoga", "check": "pendiente", "note": "Fuentes orientativas"}
+   ]
+  },
+  {
+   "id": "cor.exp.lo-que-ya-no-esta",
+   "title": "Lo que ya no está",
+   "theme": "capas",
+   "status": "disponible",
+   "scripts": "lo-que-ya-no-esta",
+   "minutes": "60 min (estimado, sin Cercadilla)",
+   "cover": "lo-que-ya-no-esta",
+   "pitch": "Una puerta derribada para que pasara la feria, otra que no sabemos si es ella misma y un palacio romano bajo la estación del AVE.",
+   "places": [
+    {"name": "Puerta de Gallegos: la puerta derribada en 1864", "check": "contrastado"},
+    {"name": "Muralla de la calle Cairuán y Puerta de Almodóvar", "check": "pendiente", "note": "Fuentes orientativas"},
+    {"name": "Puerta de Sevilla", "check": "pendiente", "note": "Las fuentes no coinciden en si es original"},
+    {"name": "Cercadilla", "check": "contrastado", "note": "Junto a la estación, lejos del casco: parada opcional"},
+    {"name": "Plano de 1811 («Plano de los Franceses»)", "check": "contrastado", "note": "Para la capa histórica del mapa"},
+    {"name": "Fotografías antiguas con derechos claros", "check": "por-investigar"}
+   ]
+  },
+  {
+   "id": "cor.exp.rio-y-molinos",
+   "title": "El río y sus molinos",
+   "theme": "capas",
+   "status": "disponible",
+   "scripts": "rio-y-molinos",
+   "minutes": "50 min (estimado)",
+   "cover": "rio-y-molinos",
+   "pitch": "Molinos que cambiaron de oficio, calles recorridas en barca y madera bajando hasta Sevilla: el Guadalquivir como motor, amenaza y camino.",
+   "places": [
+    {"name": "Molino de Martos", "check": "pendiente", "note": "Fuente orientativa"},
+    {"name": "Las riadas, en la Ribera", "check": "contrastado", "note": "Según manuscritos copiados por Ramírez de Arellano"},
+    {"name": "El río desde el Puente Romano", "check": "contrastado"},
+    {"name": "Molino de la Albolafia", "check": "pendiente", "note": "Fuente orientativa"}
+   ]
+  },
+  {
+   "id": "cor.exp.historias-de-amor",
+   "title": "Historias de amor",
+   "theme": "amor-y-palabra",
+   "status": "disponible",
+   "scripts": "historias-de-amor",
+   "minutes": "45 min (estimado)",
+   "cover": "historias-de-amor",
+   "pitch": "Dos poetas cuyas manos no llegan a tocarse, una vecina sin sitio para sus macetas y un galán que abrazó a quien no debía.",
+   "places": [
+    {"name": "Monumento a los Enamorados", "check": "contrastado", "note": "Wallada e Ibn Zaydún, siglo XI. Fuentes orientativas para los detalles de su relación."},
+    {"name": "Calleja de las Flores", "check": "pendiente", "note": "Felisa y sus macetas, 1939. Solo en Wikipedia: falta contrastar."},
+    {"name": "Calle Valdés Leal, la antigua Abrazamozas", "check": "contrastado", "note": "Leyenda recogida por Ramírez de Arellano, que la llama «ridícula tradición»."}
+   ]
+  },
+  {
+   "id": "cor.exp.poetas",
+   "title": "Poetas en la calle",
+   "theme": "amor-y-palabra",
+   "status": "disponible",
+   "scripts": "poetas",
+   "minutes": "60 min (45 sin Ibn Hazm, estimado)",
+   "cover": "poetas",
+   "pitch": "En 1862 Córdoba se llenó de calles con nombre de poeta. Quién hay detrás de cada rótulo, y dónde murió Góngora.",
+   "places": [
+    {"name": "Calle Lucano", "check": "contrastado", "note": "Los nombres antiguos, en Ramírez de Arellano; la vida del poeta, solo en Wikipedia."},
+    {"name": "Calle Juan de Mena", "check": "contrastado", "note": "La calle del Hilete, en Ramírez de Arellano."},
+    {"name": "Plaza de la Trinidad, casa donde murió Góngora", "check": "contrastado", "note": "Casa y partida de entierro en Ramírez de Arellano; falta localizar la casa hoy."},
+    {"name": "Monumento a Ibn Hazm (opcional)", "check": "pendiente", "note": "Solo en Wikipedia: falta contrastar."}
+   ]
+  },
+  {
+   "id": "cor.exp.sabios",
+   "title": "Los sabios de Córdoba",
+   "theme": "amor-y-palabra",
+   "status": "disponible",
+   "scripts": "sabios",
+   "minutes": "30 min (estimado)",
+   "cover": "sabios",
+   "pitch": "Séneca, Averroes y Maimónides, delante de sus estatuas: lo que se sabe de su vida aquí, que es poco, y por qué ninguno murió en Córdoba.",
+   "places": [
+    {"name": "Estatua de Séneca, en la Puerta de Almodóvar", "check": "pendiente", "note": "Solo en Wikipedia: falta contrastar."},
+    {"name": "Estatua de Averroes, en la calle Cairuán", "check": "pendiente", "note": "Solo en Wikipedia: falta contrastar."},
+    {"name": "Estatua de Maimónides, junto a la Sinagoga", "check": "pendiente", "note": "Solo en Wikipedia: falta contrastar."}
+   ]
+  },
+  {
+   "id": "cor.exp.manos",
+   "title": "Manos de Córdoba",
+   "theme": "oficios-y-sabores",
+   "status": "disponible",
+   "scripts": "manos",
+   "minutes": "30 min (estimado)",
+   "cover": "manos",
+   "pitch": "Los oficios que se quedaron en el nombre de las calles: pieles, esparto y plata. Y dos palabras que Córdoba regaló al mundo.",
+   "places": [
+    {"name": "Calle Lineros y calle de las Badanas", "check": "contrastado", "note": "Plateros, curtidos y guarnicioneros en el siglo XIX, según Ramírez de Arellano."},
+    {"name": "Callejas de San Eloy", "check": "contrastado", "note": "El hospital de los plateros. Falta comprobar que conserven el nombre."},
+    {"name": "La Espartería", "check": "contrastado", "note": "Falta comprobar el nombre actual de la calle."}
+   ]
+  },
+  {
+   "id": "cor.exp.tabernas",
+   "title": "Tabernas y mercados con historia",
+   "theme": "oficios-y-sabores",
+   "status": "disponible",
+   "scripts": "tabernas",
+   "minutes": "30 min (estimado)",
+   "cover": "tabernas",
+   "pitch": "Una posada con una leyenda de las que no dejan dormir, la plaza que fue mercado, coso y patíbulo, y un mercado que fue cárcel.",
+   "places": [
+    {"name": "La posada del Potro", "check": "contrastado", "note": "Leyenda recogida por Ramírez de Arellano, que la tiene por fabulosa."},
+    {"name": "Plaza de la Corredera", "check": "pendiente", "note": "Solo en Wikipedia: falta contrastar."},
+    {"name": "Mercado de la Corredera", "check": "pendiente", "note": "Solo en Wikipedia: falta contrastar."}
+   ]
+  },
+  {
+   "id": "cor.exp.mayo",
+   "title": "Mayo: cruces, patios y feria",
+   "theme": "temporada",
+   "status": "disponible",
+   "scripts": "mayo",
+   "minutes": "30 min (60 con la feria, estimado)",
+   "cover": "mayo",
+   "pitch": "Tres patios en 1921 y un millón de visitantes hoy, la señora de bronce que riega las macetas y una feria que empezó con ganado.",
+   "places": [
+    {"name": "Calle Empedrada", "check": "pendiente", "note": "Uno de los tres patios del concurso de 1921. Solo en Wikipedia: falta contrastar."},
+    {"name": "La Regaora, en la Puerta del Rincón", "check": "pendiente", "note": "Monumento de 2014 a quienes cuidan los patios."},
+    {"name": "Paseo de la Victoria (opcional)", "check": "pendiente", "note": "Donde estuvo la feria de 1820 a 1994."}
+   ]
+  },
+  {
+   "id": "cor.exp.navidad",
+   "title": "Córdoba en Navidad",
+   "theme": "temporada",
+   "status": "disponible",
+   "scripts": "navidad",
+   "minutes": "25 min (estimado)",
+   "cover": "navidad",
+   "pitch": "Vecinos que hacían de pastores, la Navidad de 1571 con un pelícano que daba vino y una plaza llena de zambombas y turrón.",
+   "places": [
+    {"name": "Calleja de los Pastores, en la calle Arca del Agua", "check": "contrastado", "note": "Las pastoradas, según Ramírez de Arellano. Falta comprobar que la calleja existe."},
+    {"name": "Plaza de la Corredera", "check": "contrastado", "note": "Las fiestas de 1571 y el mercado de Navidad del siglo XIX, según Ramírez de Arellano."}
+   ]
+  },
+  {
+   "id": "cor.exp.mision-malmuerta",
+   "title": "Misión Malmuerta",
+   "theme": "en-familia",
+   "status": "disponible",
+   "scripts": "mision-malmuerta",
+   "minutes": "20 min",
+   "cover": "mision-malmuerta",
+   "pitch": "Tres pistas delante de la torre: contar sus lados, encontrar la lápida y descubrir quién la pagó. Y decidir qué es leyenda.",
+   "places": [
+    {"name": "Torre de la Malmuerta", "check": "contrastado", "note": "Mismos datos y fuentes que la ruta piloto. Torre junto a calles con tráfico: mirar desde la acera."}
+   ]
+  },
+  {
+   "id": "cor.exp.guardianes-del-puente",
+   "title": "Guardianes del puente",
+   "theme": "en-familia",
+   "status": "disponible",
+   "scripts": "guardianes-del-puente",
+   "minutes": "40 min (estimado)",
+   "cover": "guardianes-del-puente",
+   "pitch": "Cuatro pistas entre la Puerta del Puente y la Calahorra para descubrir quién vigila la ciudad: una puerta, un puente, una torre y, según la tradición, un ángel.",
+   "places": [
+    {"name": "Puerta del Puente", "check": "pendiente", "note": "Fuente orientativa"},
+    {"name": "Puente Romano y su san Rafael", "check": "pendiente", "note": "Fuente orientativa"},
+    {"name": "Torre de la Calahorra", "check": "pendiente", "note": "Fuente orientativa"},
+    {"name": "Triunfo de san Rafael: la tradición del ángel custodio", "check": "pendiente", "note": "Tradición religiosa, contada como tal. Junto a calles con tráfico."}
+   ]
+  }
+ ]
+}

@@ -1,0 +1,80 @@
+{
+ "flow": "FrwvZgad6yupE4K8aaBC",
+ "generated": "2026-12-06",
+ "plan": "Creator (de pago)",
+ "credit": "Efectos generados con ElevenLabs (elevenlabs.io)",
+ "note": "Los cinco sonidos nuevos de la ruta, generados al grabar la voz. El ambiente de día es el de las rutas de misterio (id ulgur9l30iE38Atms6kw, su ficha está en ../../calles-con-leyenda/audio/manifest.json), reutilizado.",
+ "sound": [
+  {
+   "file": "cuero.mp3",
+   "piece": "Efecto · taller de cuero",
+   "id": "Q4S4kdzsZ70ZAb48kHUP",
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Old leather workshop: a wooden mallet tapping on thick leather, then a sharp knife slicing through hide on a wooden bench, quiet room, no voices, no music",
+   "duration": 3.48,
+   "loop": false,
+   "prompt_influence": 0.3,
+   "credits": 11.67,
+   "blocks": [
+    "01-lineros-y-badanas"
+   ]
+  },
+  {
+   "file": "platero.mp3",
+   "piece": "Efecto · martillo de platero",
+   "id": "VTJCOeGYTl6wNM7pXpQK",
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Silversmith at work: a small hammer tapping delicately and rhythmically on silver over a metal anvil, fine bright metallic taps, quiet workshop, no voices, no music",
+   "duration": 3,
+   "loop": false,
+   "prompt_influence": 0.3,
+   "credits": 10.0,
+   "blocks": [
+    "02-callejas-de-san-eloy"
+   ]
+  },
+  {
+   "file": "esparto.mp3",
+   "piece": "Efecto · manos trenzando esparto",
+   "id": "WXCOmXVBbZ0t5q7AkC3E",
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Hands braiding dry esparto grass fibres, crisp rustling and creaking of stiff plant fibres being twisted and pulled tight, close and intimate, no voices, no music",
+   "duration": 3,
+   "loop": false,
+   "prompt_influence": 0.3,
+   "credits": 10.0,
+   "blocks": [
+    "03-la-esparteria"
+   ]
+  },
+  {
+   "file": "tundir.mp3",
+   "piece": "Efecto · máquina de tundir",
+   "id": "5sV9fB4P8pumVbwGqpRG",
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Nineteenth-century cloth shearing machine running: steady mechanical clatter of iron gears and rotating blades, rhythmic, in an old textile mill, no voices, no music",
+   "duration": 3,
+   "loop": false,
+   "prompt_influence": 0.3,
+   "credits": 10.0,
+   "blocks": [
+    "03-la-esparteria"
+   ]
+  },
+  {
+   "file": "guitarra.mp3",
+   "piece": "Música · frase de guitarra",
+   "id": "9o6Vabsr6JXNp2iv0GBR",
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "A short nostalgic Spanish classical guitar phrase, solo nylon-string guitar, slow and tender melody in a minor key that resolves and fades out gently on a soft final chord, no other instruments, no voices",
+   "duration": 7,
+   "loop": false,
+   "prompt_influence": 0.3,
+   "credits": 23.33,
+   "blocks": [
+    "02-callejas-de-san-eloy",
+    "04-cierre"
+   ]
+  }
+ ]
+}

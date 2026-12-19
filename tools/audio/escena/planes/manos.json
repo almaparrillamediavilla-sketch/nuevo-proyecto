@@ -1,0 +1,141 @@
+{
+ "route": "manos",
+ "sources": {
+  "dia": {
+   "file": "amb_dia.mp3",
+   "level": -36,
+   "loop": true
+  },
+  "cuero": {
+   "file": "cuero.mp3",
+   "level": -27
+  },
+  "platero": {
+   "file": "platero.mp3",
+   "level": -27
+  },
+  "esparto": {
+   "file": "esparto.mp3",
+   "level": -27
+  },
+  "tundir": {
+   "file": "tundir.mp3",
+   "level": -27
+  },
+  "guitarra": {
+   "file": "guitarra.mp3",
+   "level": -26
+  }
+ },
+ "blocks": {
+  "00-presentacion": {
+   "lead": 2.5,
+   "beds": [
+    {
+     "src": "dia",
+     "from": "start",
+     "to": "end"
+    }
+   ]
+  },
+  "01-lineros-y-badanas": {
+   "lead": 2.5,
+   "beds": [
+    {
+     "src": "dia",
+     "from": "start",
+     "to": "end"
+    }
+   ],
+   "fx": [
+    {
+     "after": [
+      "guarnicioneros",
+      1
+     ],
+     "src": "cuero",
+     "gap": 3.0
+    }
+   ]
+  },
+  "02-callejas-de-san-eloy": {
+   "lead": 2.5,
+   "tail": 7.5,
+   "beds": [
+    {
+     "src": "dia",
+     "from": "start",
+     "to": "end"
+    }
+   ],
+   "fx": [
+    {
+     "after": [
+      "setenta",
+      2
+     ],
+     "src": "platero",
+     "gap": 2.6
+    },
+    {
+     "after": [
+      "no",
+      6
+     ],
+     "src": "guitarra",
+     "gap": 0
+    }
+   ]
+  },
+  "03-la-esparteria": {
+   "lead": 2.5,
+   "tail": 4.0,
+   "beds": [
+    {
+     "src": "dia",
+     "from": "start",
+     "to": "end"
+    }
+   ],
+   "fx": [
+    {
+     "after": [
+      "Espartería",
+      1
+     ],
+     "src": "esparto",
+     "gap": 2.6
+    },
+    {
+     "after": [
+      "barato",
+      1
+     ],
+     "src": "tundir",
+     "gap": 0
+    }
+   ]
+  },
+  "04-cierre": {
+   "lead": 2.5,
+   "tail": 7.5,
+   "beds": [
+    {
+     "src": "dia",
+     "from": "start",
+     "to": "end"
+    }
+   ],
+   "fx": [
+    {
+     "after": [
+      "manos",
+      1
+     ],
+     "src": "guitarra",
+     "gap": 0
+    }
+   ]
+  }
+ }
+}

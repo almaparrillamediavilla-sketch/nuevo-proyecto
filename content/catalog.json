@@ -1,0 +1,82 @@
+{
+ "themes": [
+  {
+   "id": "misterio",
+   "name": "Misterio",
+   "pitch": "Leyendas, sucesos y lo que hay detrás de cada uno.",
+   "color": "lila"
+  },
+  {
+   "id": "capas",
+   "name": "Capas",
+   "pitch": "La ciudad leída por épocas, de abajo arriba.",
+   "color": "amarillo"
+  },
+  {
+   "id": "amor-y-palabra",
+   "name": "Amor y palabra",
+   "pitch": "Amores, poetas y sabios que dejaron rastro en la calle.",
+   "color": "coral"
+  },
+  {
+   "id": "oficios-y-sabores",
+   "name": "Oficios y sabores",
+   "pitch": "Lo que la ciudad hace con las manos y lo que se come.",
+   "color": "lima"
+  },
+  {
+   "id": "temporada",
+   "name": "De temporada",
+   "pitch": "Rutas que solo existen unas semanas al año.",
+   "color": "celeste"
+  },
+  {
+   "id": "en-familia",
+   "name": "En familia",
+   "pitch": "Misiones cortas para recorrer con peques.",
+   "color": "menta"
+  }
+ ],
+ "cities": [
+  {
+   "id": "cordoba",
+   "name": "Córdoba",
+   "region": "Andalucía",
+   "status": "activa",
+   "center": {
+    "lat": 37.89,
+    "lon": -4.78
+   }
+  },
+  {
+   "id": "toledo",
+   "name": "Toledo",
+   "region": "Castilla-La Mancha",
+   "status": "propuesta",
+   "center": {
+    "lat": 39.8667,
+    "lon": -4.0333
+   }
+  },
+  {
+   "id": "granada",
+   "name": "Granada",
+   "region": "Andalucía",
+   "status": "propuesta",
+   "center": {
+    "lat": 37.175,
+    "lon": -3.6
+   }
+  },
+  {
+   "id": "sevilla",
+   "name": "Sevilla",
+   "region": "Andalucía",
+   "status": "propuesta",
+   "center": {
+    "lat": 37.3886,
+    "lon": -5.995
+   }
+  }
+ ]
+}

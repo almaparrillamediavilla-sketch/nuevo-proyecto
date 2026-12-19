@@ -1,0 +1,112 @@
+{
+ "flow": "FrwvZgad6yupE4K8aaBC",
+ "generated": "2026-12-06",
+ "plan": "Gratuito: uso no comercial y con atribución a ElevenLabs",
+ "credit": "Efectos generados con ElevenLabs (elevenlabs.io)",
+ "note": "Sonido generado antes que la voz. Se mezcla al grabar la ruta (D-11); los niveles se ajustan en la mezcla.",
+ "sound": [
+  {
+   "file": "mision.mp3",
+   "piece": "Música · toque de misión",
+   "id": "8SfP7ppbBowGs9dpWs59",
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short playful kids' adventure mission sting, plucky pizzicato strings and bright xylophone, curious and fun, ends cleanly, no voices",
+   "duration": 3.03,
+   "loop": false,
+   "prompt_influence": 0.3,
+   "credits": 10,
+   "blocks": [
+    "00-presentacion",
+    "01-pista-los-lados",
+    "02-pista-la-lapida",
+    "03-pista-quien-pago"
+   ]
+  },
+  {
+   "file": "acierto.mp3",
+   "piece": "Efecto · acierto",
+   "id": "ifP4jPJYhXcH2vQpnPvo",
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Cheerful correct-answer chime for a children's game, quick rising xylophone arpeggio with a soft sparkle, no voices",
+   "duration": 2.04,
+   "loop": false,
+   "prompt_influence": 0.3,
+   "credits": 6.67,
+   "blocks": [
+    "01-pista-los-lados",
+    "02-pista-la-lapida"
+   ]
+  },
+  {
+   "file": "galope.mp3",
+   "piece": "Efecto · caballo al galope bajo el arco",
+   "id": "XTnQkrv618VeJf74VUUP",
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "A single horse galloping past through a stone archway, hoofbeats on cobblestones with a short echo under the arch, approaching and quickly fading away, no voices",
+   "duration": 4.05,
+   "loop": false,
+   "prompt_influence": 0.3,
+   "credits": 13.33,
+   "blocks": [
+    "02-pista-la-lapida"
+   ]
+  },
+  {
+   "file": "tesoro.mp3",
+   "piece": "Efecto · brillo del tesoro",
+   "id": "CMnncz9M1GBW0zWuifGs",
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Magical treasure reveal for kids, glittering sparkle shimmer with a few gold coins jingling, bright and happy, no voices",
+   "duration": 2.51,
+   "loop": false,
+   "prompt_influence": 0.3,
+   "credits": 8.33,
+   "blocks": [
+    "02-pista-la-lapida"
+   ]
+  },
+  {
+   "file": "monedas.mp3",
+   "piece": "Efecto · monedas en una hucha",
+   "id": "UCh685EshKshVx80GiXv",
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "A few coins dropping one by one into a ceramic piggy bank, bright clinks, playful, close-up",
+   "duration": 2.04,
+   "loop": false,
+   "prompt_influence": 0.3,
+   "credits": 6.67,
+   "blocks": [
+    "03-pista-quien-pago"
+   ]
+  },
+  {
+   "file": "misterio.mp3",
+   "piece": "Música · toque de misterio",
+   "id": "jfVt18yjwKRP4qnZbWJa",
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short curious mystery sting for a children's story, playful tiptoeing pizzicato strings ending on an unresolved questioning note, light and funny, not scary, no voices",
+   "duration": 3.03,
+   "loop": false,
+   "prompt_influence": 0.3,
+   "credits": 10,
+   "blocks": [
+    "03-pista-quien-pago",
+    "04-cierre"
+   ]
+  },
+  {
+   "file": "cumplida.mp3",
+   "piece": "Música · fanfarria de misión cumplida",
+   "id": "3TuJePHZUm6YnAvxQYz1",
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short cheerful victory fanfare for a kids' mission accomplished, bright brass and xylophone with a snare roll, triumphant and fun, ends cleanly, no voices",
+   "duration": 4.05,
+   "loop": false,
+   "prompt_influence": 0.3,
+   "credits": 13.33,
+   "blocks": [
+    "04-cierre"
+   ]
+  }
+ ]
+}

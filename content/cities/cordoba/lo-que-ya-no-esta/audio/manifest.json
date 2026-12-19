@@ -1,0 +1,276 @@
+{
+ "voices": [
+  {
+   "provider": "ElevenLabs",
+   "model": "eleven_v4",
+   "role": "Narrador",
+   "name": "Mario - Warm and Deep Storyteller",
+   "voice_id": "8lbMAldPdNgaVy6tKwSs"
+  }
+ ],
+ "flow": "FrwvZgad6yupE4K8aaBC",
+ "generated": "2026-12-06",
+ "plan": "Creator (de pago)",
+ "credit": "Voz, música y efectos generados con ElevenLabs (elevenlabs.io)",
+ "mixer": "tools/audio/escena/ruta.py (plan: tools/audio/escena/planes/lo-que-ya-no-esta.json)",
+ "sound": [
+  {
+   "piece": "Efecto · derribo lejano",
+   "id": "7Qg8DZuDT5Q64MCgaqcP",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 12.0,
+   "note": "generado al grabar la voz, con el plan Creator",
+   "blocks": [
+    "01-puerta-de-gallegos"
+   ]
+  },
+  {
+   "piece": "Ambiente · día en el casco antiguo (20 s, en bucle)",
+   "id": "ulgur9l30iE38Atms6kw",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "el de las rutas de misterio, reutilizado",
+   "blocks": [
+    "00-presentacion",
+    "01-puerta-de-gallegos",
+    "02-calle-cairuan",
+    "03-puerta-de-sevilla",
+    "04-cercadilla",
+    "05-cierre-largo",
+    "05-cierre-corto"
+   ]
+  },
+  {
+   "piece": "Efecto · libro viejo que se abre",
+   "id": "K73Zlz0duDrn41Tdtlco",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "el de «Tesoros y enigmas», reutilizado",
+   "blocks": [
+    "01-puerta-de-gallegos"
+   ]
+  },
+  {
+   "piece": "Música · toque de capa",
+   "id": "yJ7bJDf4VyRrbDGESB85",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "el de «De Corduba a Qurtuba», reutilizado",
+   "blocks": [
+    "03-puerta-de-sevilla"
+   ]
+  },
+  {
+   "piece": "Efecto · excavación",
+   "id": "DAd76PAhK2fyHSA9UAHB",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "la de «De Corduba a Qurtuba», reutilizada",
+   "blocks": [
+    "04-cercadilla"
+   ]
+  },
+  {
+   "piece": "Música · frase de guitarra española",
+   "id": "9o6Vabsr6JXNp2iv0GBR",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "la de «Manos de Córdoba», reutilizada",
+   "blocks": [
+    "05-cierre-largo",
+    "05-cierre-corto"
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "id": "00-presentacion",
+   "file": "00-presentacion.mp3",
+   "paragraphs": 4,
+   "fingerprint": "85e808b3",
+   "duration": 32.104,
+   "starts": [
+    2.5,
+    4.66,
+    16.18,
+    27.22
+   ],
+   "ends": [
+    4.213,
+    15.338,
+    25.991,
+    30.34
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "ambiente de día del casco antiguo de principio a fin. Voz a -19 LUFS, ambiente atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "r0o8edEMvfWSjuWkvw1N",
+    "generation": "HckV7GHHhGMGZcS7yqur",
+    "credits": 430
+   }
+  },
+  {
+   "id": "01-puerta-de-gallegos",
+   "file": "01-puerta-de-gallegos.mp3",
+   "paragraphs": 5,
+   "fingerprint": "c7978855",
+   "duration": 75.468,
+   "starts": [
+    2.5,
+    25.86,
+    34.34,
+    48.66,
+    71.3
+   ],
+   "ends": [
+    24.879,
+    33.501,
+    47.768,
+    70.326,
+    73.7
+   ],
+   "timing": "palabras de ElevenLabs Scribe, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "ambiente de día de principio a fin; un libro viejo que se abre tras «una puerta con muchas vidas» y un derribo lejano tras «la derribaron por completo», cada uno en un silencio abierto. Voz a -19 LUFS, ambiente y efectos atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "F3TcEVfypFtJDNj6vRoe",
+    "generation": "COB9qrJnhfk7wOTRbdGJ",
+    "credits": 912
+   }
+  },
+  {
+   "id": "02-calle-cairuan",
+   "file": "02-calle-cairuan.mp3",
+   "paragraphs": 4,
+   "fingerprint": "b175e794",
+   "duration": 57.548,
+   "starts": [
+    2.5,
+    18.057,
+    33.675,
+    51.035
+   ],
+   "ends": [
+    17.338,
+    32.949,
+    49.505,
+    55.78
+   ],
+   "timing": "palabras de ElevenLabs Scribe, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "ambiente de día de principio a fin. Voz a -19 LUFS, ambiente atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "ppUMP9oiqlHOHKgDTmGE",
+    "generation": "tewk94cJm0jJD3zwCJ7P",
+    "credits": 805
+   }
+  },
+  {
+   "id": "03-puerta-de-sevilla",
+   "file": "03-puerta-de-sevilla.mp3",
+   "paragraphs": 5,
+   "fingerprint": "d9561c74",
+   "duration": 53.629,
+   "starts": [
+    2.5,
+    13.354,
+    20.317,
+    28.82,
+    39.78
+   ],
+   "ends": [
+    12.698,
+    19.616,
+    24.62,
+    38.878,
+    51.86
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "ambiente de día de principio a fin; el toque de capa tras «¿Es la puerta original?», en un silencio abierto. Voz a -19 LUFS, ambiente y música atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "MQs7j7xvy5eHopTmSb8W",
+    "generation": "TlMC8EIW42kB8alvwR7L",
+    "credits": 669
+   }
+  },
+  {
+   "id": "04-cercadilla",
+   "file": "04-cercadilla.mp3",
+   "paragraphs": 6,
+   "fingerprint": "7f5349d2",
+   "duration": 68.389,
+   "starts": [
+    2.5,
+    5.414,
+    24.965,
+    40.904,
+    57.343,
+    63.98
+   ],
+   "ends": [
+    4.66,
+    21.759,
+    40.118,
+    55.636,
+    63.356,
+    66.62
+   ],
+   "timing": "palabras de ElevenLabs Scribe, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "ambiente de día de principio a fin; la excavación tras «salas, mosaicos», en un silencio abierto. Voz a -19 LUFS, ambiente y efectos atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "mrYou7WTBO5OOGeEdBHw",
+    "generation": "6w55K7fBxzEUl3jgb5al",
+    "credits": 869
+   }
+  },
+  {
+   "id": "05-cierre-largo",
+   "file": "05-cierre-largo.mp3",
+   "paragraphs": 2,
+   "fingerprint": "4b6103c8",
+   "duration": 28.839,
+   "starts": [
+    2.5,
+    15.78
+   ],
+   "ends": [
+    15.163,
+    21.38
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "ambiente de día de principio a fin; la frase de guitarra tras «Solo hay que saber dónde mirar», mientras el ambiente se va. Voz a -19 LUFS, ambiente y música atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "hekUwdcP27GATKanMBTC",
+    "generation": "3TwVDHh9F6DxgmNVrQ3g",
+    "credits": 279
+   }
+  },
+  {
+   "id": "05-cierre-corto",
+   "file": "05-cierre-corto.mp3",
+   "paragraphs": 2,
+   "fingerprint": "482b91be",
+   "duration": 25.887,
+   "starts": [
+    2.5,
+    12.82
+   ],
+   "ends": [
+    12.139,
+    18.42
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "ambiente de día de principio a fin; la frase de guitarra tras «Solo hay que saber dónde mirar», mientras el ambiente se va. Voz a -19 LUFS, ambiente y música atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "DCzawik9xoytxYI0gldp",
+    "generation": "rWnQvNu6JNTGyJrEMkNe",
+    "credits": 242
+   }
+  }
+ ]
+}

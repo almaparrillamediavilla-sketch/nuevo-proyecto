@@ -1,0 +1,150 @@
+{
+ "route": "guardianes-del-puente",
+ "sources": {
+  "mision": {
+   "file": "mision.mp3",
+   "level": -25
+  },
+  "acierto": {
+   "file": "acierto.mp3",
+   "level": -26
+  },
+  "angel": {
+   "file": "angel.mp3",
+   "level": -27
+  },
+  "levadizo": {
+   "file": "levadizo.mp3",
+   "level": -27
+  },
+  "misterio": {
+   "file": "misterio.mp3",
+   "level": -26
+  },
+  "cumplida": {
+   "file": "cumplida.mp3",
+   "level": -24
+  }
+ },
+ "blocks": {
+  "00-presentacion": {
+   "lead": 3.6,
+   "fx": [
+    {
+     "at": 0.3,
+     "src": "mision"
+    }
+   ]
+  },
+  "01-la-puerta": {
+   "lead": 3.6,
+   "fx": [
+    {
+     "at": 0.3,
+     "src": "mision"
+    },
+    {
+     "after": [
+      "alrededor",
+      2
+     ],
+     "src": "acierto",
+     "gap": 2.0
+    }
+   ]
+  },
+  "02-el-puente": {
+   "lead": 3.6,
+   "fx": [
+    {
+     "at": 0.3,
+     "src": "mision"
+    },
+    {
+     "after": [
+      "diecisiete",
+      1
+     ],
+     "src": "acierto",
+     "gap": 2.0
+    },
+    {
+     "after": [
+      "ángel",
+      1
+     ],
+     "src": "angel",
+     "gap": 2.4
+    }
+   ]
+  },
+  "03-la-torre": {
+   "lead": 3.6,
+   "fx": [
+    {
+     "at": 0.3,
+     "src": "mision"
+    },
+    {
+     "after": [
+      "pasara",
+      1
+     ],
+     "src": "levadizo",
+     "gap": 3.8
+    }
+   ],
+   "breath": true
+  },
+  "04-el-gran-angel": {
+   "lead": 3.6,
+   "fx": [
+    {
+     "at": 0.3,
+     "src": "mision"
+    },
+    {
+     "after": [
+      "historia",
+      1
+     ],
+     "src": "misterio",
+     "gap": 3.2
+    },
+    {
+     "after": [
+      "ciudad",
+      1
+     ],
+     "src": "angel",
+     "gap": 2.4
+    },
+    {
+     "after": [
+      "Rafael",
+      3
+     ],
+     "src": "acierto",
+     "gap": 2.0
+    }
+   ]
+  },
+  "05-cierre": {
+   "lead": 4.6,
+   "fx": [
+    {
+     "at": 0.3,
+     "src": "cumplida"
+    },
+    {
+     "after": [
+      "encontrar",
+      1
+     ],
+     "src": "misterio",
+     "gap": 3.2
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "route": "cronica-negra",
+ "sources": {
+  "musica": {"file": "musica_larga.wav", "level": -33},
+  "carcel": {"file": "amb_carcel.mp3", "level": -33, "loop": true},
+  "multitud": {"file": "amb_multitud.mp3", "level": -30},
+  "puerta": {"file": "fx_puerta_pesada.mp3", "level": -27},
+  "puerta_cierra": {"file": "fx_puerta_cierra.mp3", "level": -25},
+  "rio": {"file": "amb_rio.mp3", "level": -31, "loop": true}
+ },
+ "blocks": {
+  "00-presentacion": {
+   "beds": [{"src": "musica", "from": "start", "to": "end"}]
+  },
+  "01-torre-de-la-malmuerta": {
+   "beds": [{"src": "musica", "from": {"before": ["Córdoba", 1]}, "to": {"after": ["Hinestrosa", 1]}, "cut": true}],
+   "gaps": [{"after": ["Hinestrosa", 1], "gap": 0.8}]
+  },
+  "02-alcazar": {
+   "fx": [{"after": ["celdas", 1], "src": "puerta", "gap": 3.2}],
+   "beds": [
+    {"src": "musica", "from": {"before": ["En", 1]}, "to": {"after": ["quemadero", 1]}, "cut": true},
+    {"src": "carcel", "from": {"before": ["Imaginemos", 1]}, "to": {"before": ["Hasta", 1]}, "fade_in": 2.5, "fade_out": 1.5}
+   ],
+   "gaps": [{"after": ["quemadero", 1], "gap": 1.5}]
+  },
+  "03-la-puerta-del-rio": {
+   "beds": [
+    {"src": "multitud", "from": {"before": ["Imaginemos", 1]}, "to": {"after": ["inquisidores", 2]}, "fade_in": 14.0, "cut": true},
+    {"src": "rio", "from": {"after": ["río", 2]}, "to": {"after": ["escena", 2]}, "fade_in": 3.0, "fade_out": 2.0},
+    {"src": "musica", "from": {"before": ["El", 4]}, "to": "end"}
+   ],
+   "gaps": [{"after": ["inquisidores", 2], "gap": 0.9}],
+   "fx": [{"after": ["río", 2], "src": "puerta_cierra", "gap": 5.0}],
+   "tail": 3.0
+  },
+  "04-cierre": {
+   "beds": [{"src": "musica", "from": "start", "to": {"after": ["nombre", 2]}, "cut": true}],
+   "gaps": [{"after": ["nombre", 2], "gap": 0.6}],
+   "tail": 2.5
+  }
+ }
+}

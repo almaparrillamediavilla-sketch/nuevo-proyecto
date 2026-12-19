@@ -1,0 +1,128 @@
+{
+ "route": "ciudad-1236",
+ "sources": {
+  "dia": {
+   "file": "amb_dia.mp3",
+   "level": -36,
+   "loop": true
+  },
+  "asombro": {
+   "file": "musica_asombro.mp3",
+   "level": -34
+  },
+  "capa": {
+   "file": "capa.mp3",
+   "level": -26
+  },
+  "campana": {
+   "file": "fx_campanas.mp3",
+   "level": -30
+  }
+ },
+ "blocks": {
+  "00-presentacion": {
+   "lead": 2.5,
+   "tail": 4.5,
+   "beds": [
+    {
+     "src": "dia",
+     "from": "start",
+     "to": "end"
+    }
+   ],
+   "fx": [
+    {
+     "after": [
+      "aquí",
+      1
+     ],
+     "src": "capa",
+     "gap": 0
+    }
+   ]
+  },
+  "01-santa-marina": {
+   "lead": 2.5,
+   "beds": [
+    {
+     "src": "dia",
+     "from": "start",
+     "to": "end"
+    }
+   ],
+   "fx": [
+    {
+     "after": [
+      "1241",
+      1
+     ],
+     "src": "campana",
+     "gap": 3.0
+    }
+   ]
+  },
+  "02-san-lorenzo": {
+   "lead": 2.5,
+   "beds": [
+    {
+     "src": "dia",
+     "from": "start",
+     "to": "end"
+    }
+   ],
+   "fx": [
+    {
+     "after": [
+      "catorce",
+      1
+     ],
+     "src": "capa",
+     "gap": 3.2
+    }
+   ]
+  },
+  "03-sinagoga": {
+   "lead": 2.5,
+   "tail": 4.5,
+   "beds": [
+    {
+     "src": "dia",
+     "from": "start",
+     "to": "end"
+    }
+   ],
+   "fx": [
+    {
+     "after": [
+      "altar",
+      1
+     ],
+     "src": "capa",
+     "gap": 0
+    }
+   ]
+  },
+  "04-cierre": {
+   "lead": 2.5,
+   "tail": 5.0,
+   "beds": [
+    {
+     "src": "dia",
+     "from": "start",
+     "to": "end"
+    },
+    {
+     "src": "asombro",
+     "from": {
+      "before": [
+       "1236",
+       1
+      ]
+     },
+     "to": "end",
+     "fade_in": 2.5
+    }
+   ]
+  }
+ }
+}
