@@ -63,25 +63,29 @@
       "id": "gra.exp.tres-favores",
       "title": "Tres favores en el Realejo",
       "theme": "misterio",
-      "status": "investigacion",
-      "pitch": "Una cruz a la que se piden favores, un príncipe que nunca murió allí y una casa con forma de fortaleza. El Realejo, entre la leyenda y el cronista que la desmontó.",
+      "status": "en-preparacion",
+      "scripts": "tres-favores",
+      "minutes": "35 min (estimado)",
+      "pitch": "Una casa con túneles hacia la Alhambra, una campana que sonaba cuando las demás callaban y una cruz a la que se piden favores, con un príncipe que nunca murió allí.",
       "places": [
-        { "name": "Campo del Príncipe: el Cristo de los Favores", "check": "contrastado", "note": "La costumbre de los tres favores, pendiente" },
-        { "name": "Casa de los Tiros", "check": "contrastado" },
-        { "name": "Calles del Realejo", "check": "por-investigar" }
+        { "name": "Casa de los Tiros: los túneles de 1814", "check": "contrastado" },
+        { "name": "Iglesia de San Cecilio: la campana", "check": "contrastado", "note": "Falta saber si conserva el privilegio" },
+        { "name": "Campo del Príncipe: el Cristo de los Favores", "check": "contrastado", "note": "La costumbre actual de pedir tres favores no sale en las fuentes leídas" }
       ]
     },
     {
       "id": "gra.exp.orejas-y-fuego",
       "title": "Orejas, cuchillos y fuego",
       "theme": "misterio",
-      "status": "investigacion",
-      "pitch": "Una puerta donde se colgaban puñales confiscados, unas fiestas que acabaron con orejas cortadas y un incendio de madrugada en el mercado de la seda.",
-      "sensitive": "Accidente con muertos y robos violentos.",
+      "status": "en-preparacion",
+      "scripts": "orejas-y-fuego",
+      "minutes": "30 min (estimado)",
+      "pitch": "Una puerta donde se colgaban puñales confiscados y que acabó con un nombre siniestro, un incendio de madrugada en el mercado de la seda y una posada que encerraba a sus huéspedes cada noche.",
+      "sensitive": "Accidente con muertos, robos violentos y castigos crueles. Recomendada para adultos.",
       "places": [
-        { "name": "Bib-Rambla: la Puerta de las Orejas", "check": "contrastado", "note": "Cotejar el año en la página escaneada" },
+        { "name": "Donde estuvo el Arco de las Orejas", "check": "contrastado", "note": "Cotejar el año de las fiestas en la página escaneada" },
         { "name": "Alcaicería: el incendio de 1843", "check": "contrastado", "note": "Cotejar el día en la página escaneada" },
-        { "name": "Corral del Carbón", "check": "contrastado" }
+        { "name": "Corral del Carbón: la puerta que se cerraba de noche", "check": "contrastado", "note": "Falta saber si el patio es de entrada libre" }
       ]
     },
     {

@@ -179,6 +179,29 @@ void main() {
     expect(r.sources.map((s) => s.id), ['F1', 'F2']);
   });
 
+  test('el Realejo: tres paradas, del túnel a la cruz, con tres fuentes', () {
+    final r = loadRealRoute('tres-favores', 'granada');
+    expect(r.title, 'Tres favores en el Realejo');
+    expect(r.stops.map((s) => s.title), [
+      'Casa de los Tiros',
+      'Iglesia de San Cecilio',
+      'Campo del Príncipe: el Cristo de los Favores',
+    ]);
+    expect(r.stops.any((s) => s.optional), isFalse);
+    expect(r.sources.map((s) => s.id), ['F1', 'F2', 'F3']);
+  });
+
+  test('Bib-Rambla: la puerta, el incendio y la alhóndiga, con sus dos fuentes', () {
+    final r = loadRealRoute('orejas-y-fuego', 'granada');
+    expect(r.title, 'Orejas, cuchillos y fuego');
+    expect(r.stops.map((s) => s.title), [
+      'Donde estuvo el Arco de las Orejas',
+      'Alcaicería',
+      'Corral del Carbón',
+    ]);
+    expect(r.sources.map((s) => s.id), ['F1', 'F2']);
+  });
+
   group('todas las rutas con guiones', () {
     final routes = <(String, String)>[
       for (final dir in Directory('../content/cities').listSync().whereType<Directory>())
