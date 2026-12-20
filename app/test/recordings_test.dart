@@ -315,6 +315,7 @@ void main() {
     ('tres-favores', 'Tres favores en el Realejo'),
     ('orejas-y-fuego', 'Orejas, cuchillos y fuego'),
     ('mision-mano-y-llave', 'Misión: la mano y la llave'),
+    ('noches-del-albaicin', 'Noches del Albaicín'),
   ]) {
     wholeRoute(key, name, city: 'granada');
   }

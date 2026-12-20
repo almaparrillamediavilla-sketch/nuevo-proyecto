@@ -6,7 +6,7 @@ Son **leyendas literarias de autor**. La introducción del libro dice que unas s
 
 Tiene violencia de leyenda (una ejecución y dos muertes a puñal), contada sin detalle y cortando la escena antes ([normas, §7.4 y §8.1](../../../../docs/content/editorial-guidelines.md#7-crónica-negra-y-temas-sensibles)). Afán describe a uno de sus personajes con un prejuicio de su época y el guion no lo repite (§7.6). Recomendación: a partir de 12 años.
 
-**Estado:** guiones en `borrador`, sin revisar, sin grabar y sin probar sobre el terreno. La ruta está `en-preparacion` y Granada sigue como ciudad `propuesta`, así que la app todavía no la enseña ([investigación](../../../../docs/content/granada-research.md)).
+**Estado:** guiones en `borrador`, sin revisar ni probar sobre el terreno. Grabada con ElevenLabs el 20 de diciembre de 2026 ([manifiesto de audio](audio/manifest.json)) con estos guiones en borrador: si una comprobación pendiente cambia algo, se vuelve a grabar ese bloque. La ruta está `en-preparacion` y Granada sigue como ciudad `propuesta`, así que la app todavía no la enseña ([investigación](../../../../docs/content/granada-research.md)).
 
 ## Recorrido
 
@@ -25,9 +25,9 @@ Las historias pasan de noche y la ruta gana al atardecer, pero es un barrio de v
 
 ## Voces
 
-Narra Carmelo, la voz de Misterio (D-03). Hablan solo personajes de las leyendas, con las frases que les da Afán: en la conjura de 1705, un conjurado, el portero y los dos espías del techo; en el aljibe, Antón y la tía Salvadora; en la Rauda, Celia y Alí. Las voces se eligen al grabar; para los hombres se pueden repetir las de las otras rutas de Granada. Las personas reales (Yusuf I, Aixa, Muley Hacén, Isabel de Solís, Carlos II) no hablan.
+Narra Carmelo, la voz de Misterio (D-03). Hablan solo personajes de las leyendas, con las frases que les da Afán: en la conjura de 1705, un conjurado, el portero y los dos espías del techo; en el aljibe, Antón y la tía Salvadora; en la Rauda, Celia y Alí. Cada personaje tiene su voz, y el portero repite la del jesuita de «Los libros de plomo»: están en el [manifiesto](audio/manifest.json). Las personas reales (Yusuf I, Aixa, Muley Hacén, Isabel de Solís, Carlos II) no hablan.
 
-Debajo suena el ambiente de día de las rutas de misterio en los tramos y, en cada escena, el de noche de «A la luz de los faroles». El libro viejo se abre al empezar y se cierra al acabar. La cuerda grave de las leyendas entra en las tres escenas con un traidor. Se reutilizan las campanadas de «Tesoros y enigmas», la lluvia de «El río y los molinos» y el galope de «Misión Malmuerta». Efectos nuevos: golpes en una puerta claveteada, un búho lejano, un telar de madera, una lechuza con chapoteo en una cisterna y una ráfaga de viento.
+Debajo suena el ambiente de día de las rutas de misterio en los tramos; en las escenas del arco, el palacio y el aljibe, el de noche de «A la luz de los faroles», y en la de la Rauda, la lluvia de «El río y los molinos», que se lleva una ráfaga de viento. El libro viejo se abre al empezar y se cierra al acabar. La cuerda grave de las leyendas entra en las tres escenas con un traidor. Se reutilizan las campanadas de «Tesoros y enigmas», la lluvia de «El río y los molinos» y el galope de «Misión Malmuerta». Efectos nuevos: golpes en una puerta claveteada, un búho lejano, un telar de madera, una lechuza con chapoteo en una cisterna y una ráfaga de viento.
 
 ## Fuentes
 

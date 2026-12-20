@@ -24,7 +24,7 @@
 
 > Afán la cuenta en verso. Imaginemos la escena. Una noche de diciembre, en tiempos del rey Muley Hacén. Llueve y silba el viento.
 
-🔊 **Ambiente:** la lluvia de invierno de «El río y los molinos», con viento, debajo de toda la escena.
+🔊 **Ambiente:** la lluvia de invierno de «El río y los molinos» debajo de toda la escena (el viento lo pone la ráfaga del final).
 
 > En la torre del Aceituno vive su alcaide, Farag, con su hija Celia, de quince años. Farag quiere casarla con el alcaide de Moclín, que esa noche ha subido a caballo a la torre.
 

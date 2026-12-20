@@ -1,0 +1,677 @@
+{
+ "voices": [
+  {
+   "provider": "ElevenLabs",
+   "model": "eleven_v4",
+   "role": "Narrador",
+   "name": "Carmelo - Mysterious & Deep",
+   "voice_id": "5egO01tkUjEzu7xSSE8M"
+  },
+  {
+   "provider": "ElevenLabs",
+   "model": "eleven_v4",
+   "role": "Conjurado",
+   "name": "Antonio - Young and Expressive",
+   "voice_id": "9iaRiYAiGlZImkI1Ruyh"
+  },
+  {
+   "provider": "ElevenLabs",
+   "model": "eleven_v4",
+   "role": "Portero",
+   "name": "Juanjo Relatos",
+   "voice_id": "DdKbXdRlBmj7Ty7N0FVr"
+  },
+  {
+   "provider": "ElevenLabs",
+   "model": "eleven_v4",
+   "role": "Voz desde el techo",
+   "name": "Danny - Relatable, Expressive and Warm",
+   "voice_id": "wnKyx1zkUEUnfURKiuaP"
+  },
+  {
+   "provider": "ElevenLabs",
+   "model": "eleven_v4",
+   "role": "Espía",
+   "name": "David Martin - Confident and Friendly",
+   "voice_id": "jtfxplhZxnBzQICVwoQn"
+  },
+  {
+   "provider": "ElevenLabs",
+   "model": "eleven_v4",
+   "role": "Antón",
+   "name": "David - Andalus Accent",
+   "voice_id": "LG5CpCuzWTE7pUsAnHo2"
+  },
+  {
+   "provider": "ElevenLabs",
+   "model": "eleven_v4",
+   "role": "Salvadora",
+   "name": "Granny - Cartoonish Old Lady",
+   "voice_id": "M9RTtrzRACmbUzsEMq8p"
+  },
+  {
+   "provider": "ElevenLabs",
+   "model": "eleven_v4",
+   "role": "Celia",
+   "name": "Aitana - Warm, Friendly and Expressive",
+   "voice_id": "AxFLn9byyiDbMn5fmyqu"
+  },
+  {
+   "provider": "ElevenLabs",
+   "model": "eleven_v4",
+   "role": "Alí",
+   "name": "Fernando - Bold, Mature",
+   "voice_id": "qCpeKeRp8nkdJgckZbTo"
+  }
+ ],
+ "flow": "FrwvZgad6yupE4K8aaBC",
+ "generated": "2026-12-20",
+ "plan": "Creator (de pago)",
+ "credit": "Voz, música y efectos generados con ElevenLabs (elevenlabs.io)",
+ "mixer": "tools/audio/escena/ruta.py (plan: tools/audio/escena/planes/noches-del-albaicin.json)",
+ "sound": [
+  {
+   "piece": "Efecto · tres golpes en una puerta claveteada",
+   "id": "UpKcmWNv9MANJEy5Jh8j",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 6.666,
+   "note": "generado al grabar la ruta, con el plan Creator",
+   "blocks": [
+    "01-arco-de-las-monjas"
+   ]
+  },
+  {
+   "piece": "Efecto · búho lejano que ulula dos veces",
+   "id": "XDCiQd8T9CPdFL5qitRu",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 8.3325,
+   "note": "generado al grabar la ruta, con el plan Creator",
+   "blocks": [
+    "01-arco-de-las-monjas"
+   ]
+  },
+  {
+   "piece": "Efecto · telar de madera lejano que se apaga",
+   "id": "cwdsN6wuJFVsolmViRDQ",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 11.6655,
+   "note": "generado al grabar la ruta, con el plan Creator",
+   "blocks": [
+    "03-aljibe-de-la-vieja"
+   ]
+  },
+  {
+   "piece": "Efecto · lechuza y chapoteo hondo en un aljibe",
+   "id": "9pP622nGRByUAcZxe3JL",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 9.999,
+   "note": "generado al grabar la ruta, con el plan Creator",
+   "blocks": [
+    "03-aljibe-de-la-vieja"
+   ]
+  },
+  {
+   "piece": "Efecto · ráfaga de viento que se apaga en silencio",
+   "id": "MDqG5W0HCTlW7GFij0zP",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 8.3325,
+   "note": "generado al grabar la ruta, con el plan Creator",
+   "blocks": [
+    "04-cruz-de-la-rauda"
+   ]
+  },
+  {
+   "piece": "Ambiente · día en el casco antiguo (20 s, en bucle)",
+   "id": "ulgur9l30iE38Atms6kw",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "el de las rutas de misterio de Córdoba, reutilizado",
+   "blocks": [
+    "00-presentacion",
+    "01-arco-de-las-monjas",
+    "02-palacio-de-la-sultana",
+    "03-aljibe-de-la-vieja",
+    "04-cruz-de-la-rauda",
+    "05-cierre"
+   ]
+  },
+  {
+   "piece": "Ambiente · noche en una calle estrecha (12 s, en bucle)",
+   "id": "HG4Sex4sGDHpAJS6ocPw",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "el de «A la luz de los faroles», reutilizado. Se generó con el plan gratuito (uso no comercial y con atribución): hay que volver a generarlo antes de publicar (D-08).",
+   "blocks": [
+    "01-arco-de-las-monjas",
+    "02-palacio-de-la-sultana",
+    "03-aljibe-de-la-vieja"
+   ]
+  },
+  {
+   "piece": "Música · cuerda grave de la leyenda del Potro",
+   "id": "hgYKSggYESMLxdRIiSvR",
+   "model": "eleven_music_v2_5",
+   "credits": 0,
+   "note": "la de las leyendas de misterio de Córdoba, reutilizada. Se generó con el plan gratuito (uso no comercial y con atribución): hay que volver a generarlo antes de publicar (D-08).",
+   "blocks": [
+    "01-arco-de-las-monjas",
+    "02-palacio-de-la-sultana",
+    "04-cruz-de-la-rauda"
+   ]
+  },
+  {
+   "piece": "Efecto · libro viejo que se abre y pasa páginas",
+   "id": "K73Zlz0duDrn41Tdtlco",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "el de «Tesoros y enigmas», reutilizado",
+   "blocks": [
+    "00-presentacion"
+   ]
+  },
+  {
+   "piece": "Efecto · campanada lejana",
+   "id": "Psy4CF0ch93713s1J9Yk",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "la de «Tesoros y enigmas», reutilizada: un solo toque repetido tres veces (a 0, 1,8 y 3,6 s) y apagado a los 5,5 s",
+   "blocks": [
+    "03-aljibe-de-la-vieja"
+   ]
+  },
+  {
+   "piece": "Ambiente · lluvia de invierno sobre el río (12 s, en bucle)",
+   "id": "FEPozA0VDB9qD94O3tKf",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "la de «El río y los molinos», reutilizada",
+   "blocks": [
+    "04-cruz-de-la-rauda"
+   ]
+  },
+  {
+   "piece": "Efecto · caballo al galope bajo el arco",
+   "id": "XTnQkrv618VeJf74VUUP",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "el de «Misión Malmuerta», reutilizado y más bajo, para que suene lejano. Se generó con el plan gratuito (uso no comercial y con atribución): hay que volver a generarlo antes de publicar (D-08).",
+   "blocks": [
+    "04-cruz-de-la-rauda"
+   ]
+  },
+  {
+   "piece": "Efecto · libro viejo que se cierra",
+   "id": "oJcmgXGjDjL9ZI9bJhxs",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "el de «Tesoros y enigmas», reutilizado",
+   "blocks": [
+    "05-cierre"
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "id": "00-presentacion",
+   "file": "00-presentacion.mp3",
+   "paragraphs": 5,
+   "fingerprint": "5366c01b",
+   "duration": 57.913,
+   "starts": [
+    4.88,
+    15.04,
+    31.904,
+    42.004,
+    52.4
+   ],
+   "ends": [
+    14.448,
+    30.779,
+    40.983,
+    51.827,
+    56.16
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "el ambiente de día de principio a fin; un libro viejo que se abre antes de la primera palabra. Voz a -19 LUFS, ambiente, música y efectos atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "KmPa5VH0JvvL6Eu2K4hn",
+    "generation": "0Z7iocAzlg1t1bliT4BY",
+    "credits": 392
+   }
+  },
+  {
+   "id": "01-arco-de-las-monjas",
+   "file": "01-arco-de-las-monjas.mp3",
+   "paragraphs": 19,
+   "fingerprint": "e33a956a",
+   "duration": 210.207,
+   "speakers": [
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Conjurado",
+    "Portero",
+    "Narrador",
+    "Narrador",
+    "Voz desde el techo",
+    "Espía",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador"
+   ],
+   "starts": [
+    1.9,
+    11.34,
+    32.22,
+    40.38,
+    61.473,
+    81.34,
+    89.476,
+    91.88,
+    93.88,
+    111.384,
+    118.309,
+    121.06,
+    123.935,
+    130.052,
+    151.38,
+    153.737,
+    175.34,
+    182.7,
+    199.863
+   ],
+   "ends": [
+    10.356,
+    31.52,
+    39.348,
+    60.425,
+    78.298,
+    88.399,
+    90.987,
+    92.829,
+    109.988,
+    117.474,
+    120.08,
+    122.806,
+    129.22,
+    150.396,
+    152.957,
+    171.94,
+    181.164,
+    198.83,
+    208.46
+   ],
+   "timing": "palabras de cada toma (de ElevenLabs o, en las que no las traían, de ElevenLabs Scribe), desplazadas en la mezcla",
+   "mix": "el ambiente de día, que deja paso al de noche en «Imaginemos la escena» y vuelve en «Unos pasos más allá»; tres golpes en una puerta claveteada tras «en el empedrado» y un búho lejano que ulula dos veces tras «domina el arco», en silencios abiertos; la cuerda grave desde «en la memoria» hasta el final. Cinco voces: el narrador, el conjurado, el portero, la voz desde el techo y el espía. Voz a -19 LUFS, ambiente, música y efectos atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "credits": 1294,
+    "generations": [
+     {
+      "piece": "Narrador 1",
+      "session": "mdHPu9NoylxgM2YEY0eF",
+      "id": "LSheNN7ajQceSZT1b2hj",
+      "model": "eleven_v4",
+      "credits": 554
+     },
+     {
+      "piece": "Conjurado",
+      "session": "MxoI7x8xJLHd2hk3fija",
+      "id": "PH7SbUZnVMq1Ds8ofQFm",
+      "model": "eleven_v4",
+      "credits": 18
+     },
+     {
+      "piece": "Portero",
+      "session": "rMYZiGotxRB4kLgifoBc",
+      "id": "xXaAVCBl3DSAAhbvXGbV",
+      "model": "eleven_v4",
+      "credits": 10
+     },
+     {
+      "piece": "Narrador 2",
+      "session": "vdAQfSufJ9my8oO2MRlN",
+      "id": "Zn2GpguQk4QRlZKfzMlq",
+      "model": "eleven_v4",
+      "credits": 149
+     },
+     {
+      "piece": "Voz desde el techo",
+      "session": "UEvwPthOAdkM7L4QXNdM",
+      "id": "hI4PIGafg0iogXkenJ4J",
+      "model": "eleven_v4",
+      "credits": 20
+     },
+     {
+      "piece": "Espía",
+      "session": "FZCkvZei3W9nuzhs9aOy",
+      "id": "SoH3ndu5sFkX0AQHSZcr",
+      "model": "eleven_v4",
+      "credits": 21
+     },
+     {
+      "piece": "Narrador 3",
+      "session": "cvynd1KWd8FZ6Xk30Z3s",
+      "id": "HvtlTfB2C8wAZXqkuEeZ",
+      "model": "eleven_v4",
+      "credits": 522
+     }
+    ]
+   }
+  },
+  {
+   "id": "02-palacio-de-la-sultana",
+   "file": "02-palacio-de-la-sultana.mp3",
+   "paragraphs": 15,
+   "fingerprint": "6af884ef",
+   "duration": 192.914,
+   "starts": [
+    1.5,
+    12.14,
+    17.58,
+    40.474,
+    55.985,
+    68.202,
+    81.9,
+    97.922,
+    109.068,
+    112.622,
+    137.96,
+    153.96,
+    159.822,
+    173.84,
+    184.52
+   ],
+   "ends": [
+    11.08,
+    16.75,
+    39.481,
+    55.039,
+    67.333,
+    80.935,
+    97.212,
+    108.037,
+    110.546,
+    136.797,
+    153.13,
+    159.079,
+    172.856,
+    183.512,
+    191.16
+   ],
+   "timing": "palabras de ElevenLabs Scribe, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "el ambiente de día, que deja paso al de noche en «Cuenta que el rey» y vuelve tras «Hasta aquí, la leyenda», en un silencio abierto; la cuerda grave desde «el capitán favorito del rey» hasta el final de la leyenda. Voz a -19 LUFS, ambiente, música y efectos atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "GSvqtO5LnlGU9OS8nNVc",
+    "generation": "oCNxqwYB8A9xuo2fH3Gs",
+    "credits": 1216
+   }
+  },
+  {
+   "id": "03-aljibe-de-la-vieja",
+   "file": "03-aljibe-de-la-vieja.mp3",
+   "paragraphs": 20,
+   "fingerprint": "e9d3d601",
+   "duration": 262.687,
+   "speakers": [
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Antón",
+    "Narrador",
+    "Salvadora",
+    "Narrador",
+    "Narrador",
+    "Salvadora",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador"
+   ],
+   "starts": [
+    1.772,
+    6.241,
+    28.62,
+    38.38,
+    54.12,
+    62.8,
+    67.224,
+    77.16,
+    84.129,
+    113.72,
+    119.2,
+    130.52,
+    158.638,
+    169.96,
+    173.56,
+    187.0,
+    207.128,
+    220.44,
+    241.72,
+    253.4
+   ],
+   "ends": [
+    5.652,
+    27.923,
+    37.487,
+    49.943,
+    61.869,
+    66.309,
+    76.32,
+    82.976,
+    112.798,
+    118.348,
+    124.514,
+    157.623,
+    164.804,
+    172.74,
+    186.058,
+    205.342,
+    219.408,
+    240.693,
+    252.688,
+    260.92
+   ],
+   "timing": "palabras de cada toma (de ElevenLabs o, en las que no las traían, de ElevenLabs Scribe), desplazadas en la mezcla",
+   "mix": "el ambiente de día, que deja paso al de noche en «Imaginemos la escena» y vuelve en «La Iglesia»; un telar de madera lejano que se apaga tras «las cintas que se mandan a América», tres campanadas lentas tras «Eran las doce» y una lechuza con un chapoteo hondo en una cisterna tras «se hundió en el aljibe», en silencios abiertos. Tres voces: el narrador, Antón y la tía Salvadora. Voz a -19 LUFS, ambiente, música y efectos atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "credits": 1753,
+    "generations": [
+     {
+      "piece": "Narrador 1",
+      "session": "2hHMKNa2cNrxc8TFMzjI",
+      "id": "xnkPL9lg0bHREwYVDOpE",
+      "model": "eleven_v4",
+      "credits": 395
+     },
+     {
+      "piece": "Antón",
+      "session": "1eTFrkvWxWKHK093Ax1e",
+      "id": "ouzjVMa67TNeN49hBSjQ",
+      "model": "eleven_v4",
+      "credits": 38
+     },
+     {
+      "piece": "Narrador 2",
+      "session": "bXeR1MMWfIP1lOwFYH6i",
+      "id": "ufgRFeoMPpe3OgUuRfyx",
+      "model": "eleven_v4",
+      "credits": 63
+     },
+     {
+      "piece": "Salvadora 1",
+      "session": "3FmEhaymdCxd922VUX6x",
+      "id": "4TETCcHd4OgcCPZtxuIo",
+      "model": "eleven_v4",
+      "credits": 121
+     },
+     {
+      "piece": "Narrador 3",
+      "session": "x2C0L8chpn0AN8mJ6RoR",
+      "id": "jnWPdykSLRoe8RXtzLPL",
+      "model": "eleven_v4",
+      "credits": 223
+     },
+     {
+      "piece": "Salvadora 2",
+      "session": "A4oPZ20oiOJTgKgd7bIY",
+      "id": "TRhb8Bx1jZWhXLge3fpe",
+      "model": "eleven_v4",
+      "credits": 100
+     },
+     {
+      "piece": "Narrador 4",
+      "session": "7xHnNV5ZqPDLsbYGWQzq",
+      "id": "teCAKS5YLWenkgFvdwn2",
+      "model": "eleven_v4",
+      "credits": 813
+     }
+    ]
+   }
+  },
+  {
+   "id": "04-cruz-de-la-rauda",
+   "file": "04-cruz-de-la-rauda.mp3",
+   "paragraphs": 18,
+   "fingerprint": "bdee3acf",
+   "duration": 214.988,
+   "speakers": [
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Celia",
+    "Alí",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador"
+   ],
+   "starts": [
+    1.5,
+    6.238,
+    20.316,
+    35.82,
+    43.203,
+    53.82,
+    68.647,
+    89.04,
+    95.88,
+    100.46,
+    107.26,
+    123.82,
+    144.26,
+    157.407,
+    159.641,
+    176.962,
+    196.1,
+    209.46
+   ],
+   "ends": [
+    5.74,
+    19.814,
+    35.193,
+    42.528,
+    53.147,
+    65.535,
+    88.47,
+    94.853,
+    99.713,
+    105.958,
+    123.02,
+    143.58,
+    156.357,
+    158.98,
+    176.397,
+    191.139,
+    208.793,
+    213.22
+   ],
+   "timing": "palabras de cada toma (de ElevenLabs o, en las que no las traían, de ElevenLabs Scribe), desplazadas en la mezcla",
+   "mix": "el ambiente de día hasta «Imaginemos la escena»; desde ahí, la lluvia de invierno debajo de toda la leyenda; un galope lejano tras «ha subido a caballo a la torre», en un silencio abierto; la cuerda grave desde «el puñal desnudo», cortada en seco tras «Celia grita y huye»; tras «detrás de la cruz», una ráfaga de viento en un silencio abierto que se lleva la lluvia, y la interpretación final va sin ambiente. Tres voces: el narrador, Celia y Alí. Voz a -19 LUFS, ambiente, música y efectos atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "credits": 1338,
+    "generations": [
+     {
+      "piece": "Narrador 1",
+      "session": "Fe6cOckJ2PkikbOsl82H",
+      "id": "iQ0vQFi1WbnstawwKOPv",
+      "model": "eleven_v4",
+      "credits": 612
+     },
+     {
+      "piece": "Celia",
+      "session": "qWZeY2irZoe9OtXluEN8",
+      "id": "1pbf0XzTn2RhqGSPDuqc",
+      "model": "eleven_v4",
+      "credits": 37
+     },
+     {
+      "piece": "Alí",
+      "session": "YvN3qCmVQMNl7eZHdLhz",
+      "id": "Jbdw9FpVF0F2p0NnIcVB",
+      "model": "eleven_v4",
+      "credits": 48
+     },
+     {
+      "piece": "Narrador 2",
+      "session": "5ZLlvHDI6kn80CQbKOlf",
+      "id": "OAlrmtkeAu4ax0N4r8rM",
+      "model": "eleven_v4",
+      "credits": 641
+     }
+    ]
+   }
+  },
+  {
+   "id": "05-cierre",
+   "file": "05-cierre.mp3",
+   "paragraphs": 4,
+   "fingerprint": "be46f2e4",
+   "duration": 51.069,
+   "starts": [
+    1.5,
+    20.94,
+    31.322,
+    40.122
+   ],
+   "ends": [
+    19.325,
+    28.535,
+    39.497,
+    48.1
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "el ambiente de día de principio a fin; el libro que se cierra tras «su libro no lo dice», en un silencio abierto. Voz a -19 LUFS, ambiente, música y efectos atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "YL7nqJQOPxswxVUZyM4e",
+    "generation": "8KVq1HNRVXNXmBAJTFC0",
+    "credits": 286
+   }
+  }
+ ]
+}
