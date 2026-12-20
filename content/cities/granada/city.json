@@ -70,6 +70,7 @@
       "status": "en-preparacion",
       "scripts": "tres-favores",
       "minutes": "35 min (estimado)",
+      "cover": "tres-favores",
       "pitch": "Una casa con túneles hacia la Alhambra, una campana que sonaba cuando las demás callaban y una cruz a la que se piden favores, con un príncipe que nunca murió allí.",
       "places": [
         { "name": "Casa de los Tiros: los túneles de 1814", "check": "contrastado" },
