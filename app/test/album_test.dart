@@ -302,6 +302,18 @@ void main() {
     expect(stickers, {for (final s in a.stickers) s.id});
   });
 
+  test('el código de cada ruta en los cromos no se repite en ninguna ciudad', () {
+    final routeOf = <String, String>{};
+    for (final f in Directory('../tools/album/ciudades').listSync().whereType<File>()) {
+      final json = jsonDecode(f.readAsStringSync()) as Map<String, Object?>;
+      for (final c in json['cromos']! as List) {
+        final code = ((c as Map)['file'] as String).split('-').first;
+        final route = '${f.uri.pathSegments.last}:${(c['stop'] as String).split('/').first}';
+        expect(routeOf.putIfAbsent(code, () => route), route, reason: code);
+      }
+    }
+  });
+
   test('album.json solo nombra paradas y pegatinas que existen', () {
     final json = jsonDecode(
       File('../content/cities/cordoba/album/album.json').readAsStringSync(),

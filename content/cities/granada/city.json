@@ -54,13 +54,16 @@
       "id": "gra.exp.noches-del-albaicin",
       "title": "Noches del Albaicín",
       "theme": "misterio",
-      "status": "investigacion",
-      "pitch": "Un aljibe con fantasma, una cruz en un cementerio que ya no existe, un arco de monjas: las leyendas que Afán de Ribera recogió por las calles del barrio.",
+      "status": "en-preparacion",
+      "scripts": "noches-del-albaicin",
+      "minutes": "40 min (estimado)",
+      "pitch": "Un arco donde se posaba un búho, un palacio con nombre de sultana honesta, un aljibe donde una sombra reparte higos de oro y una cruz en un cementerio que ya no existe: cuatro noches del libro de Afán de Ribera.",
+      "sensitive": "Una ejecución y dos muertes a puñal, de leyenda y contadas sin detalle. Recomendada a partir de 12 años.",
       "places": [
-        { "name": "El Aljibe de la Vieja", "check": "contrastado", "note": "Existe la leyenda; falta situarla en el plano" },
-        { "name": "La Cruz de la Rauda", "check": "contrastado", "note": "Existe la leyenda; falta situarla en el plano" },
-        { "name": "El Arco de las Monjas", "check": "contrastado", "note": "Existe la leyenda; falta situarla en el plano" },
-        { "name": "La Placeta del Abad", "check": "contrastado", "note": "Existe la leyenda; falta situarla en el plano" }
+        { "name": "Callejón de las Monjas: el arco de la conjura", "check": "contrastado", "note": "Leyenda de Afán; falta ver si el arco sigue en pie" },
+        { "name": "Dar al-Horra: la casa de la Honesta", "check": "contrastado", "note": "Falta una fuente oficial actual sobre el palacio" },
+        { "name": "El Aljibe de la Vieja: los higos de oro", "check": "contrastado", "note": "Falta ver si se conserva la boca del aljibe" },
+        { "name": "La Cruz de la Rauda: el cementerio que ya no existe", "check": "contrastado", "note": "Falta ver si hay hoy una cruz en la calle" }
       ]
     },
     {

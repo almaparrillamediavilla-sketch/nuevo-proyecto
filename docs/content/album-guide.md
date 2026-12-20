@@ -4,7 +4,7 @@ Cómo se ilustran los cromos, las pegatinas y los fondos de página del álbum d
 
 El álbum sigue el estilo de la referencia elegida en diciembre de 2026: papel crema, lila, cromos con borde blanco y una etiqueta lila con el nombre, huecos con estrella y número, una onda lila al pie y cada página con su propio fondo. Todo eso lo dibuja la app, igual que el acabado de cada cromo, el troquel de las pegatinas y una escena de fondo para cada página según su temática. Aquí solo se hacen las ilustraciones.
 
-Se hacen con Google Flow en el ordenador. **El prompt de cada una, listo para copiar y pegar, está en un archivo por ciudad**: [Córdoba](album-prompts-cordoba.md), con 68 cromos, 24 pegatinas y un fondo, y [Granada](album-prompts-granada.md), con 16 cromos, una pegatina y un fondo. Salen de `tools/album/ciudades/<ciudad>.json`, donde está qué dibuja cada cromo, pegatina de sitio y fondo de esa ciudad, y de [`tools/album/prompts.json`](../../tools/album/prompts.json), con lo común a todas (el estilo, las reglas y las pegatinas de temática y de nivel), con `python3 tools/album/prompts.py --ciudad <ciudad>` (sin `--ciudad`, Córdoba). Mientras un cromo no tiene la suya, la app lo dibuja con el motivo de su sello; mientras una página no tiene fondo hecho, lleva su escena dibujada. El álbum funciona sin ninguna. Las primeras, los cinco cromos de la Torre de la Malmuerta y su pegatina, entraron el 18 de diciembre de 2026, y ese mismo día 24 cromos más de nueve rutas; en los prompts van marcadas las que ya están en la app.
+Se hacen con Google Flow en el ordenador. **El prompt de cada una, listo para copiar y pegar, está en un archivo por ciudad**: [Córdoba](album-prompts-cordoba.md), con 68 cromos, 24 pegatinas y un fondo, y [Granada](album-prompts-granada.md), con 20 cromos, una pegatina y un fondo. Salen de `tools/album/ciudades/<ciudad>.json`, donde está qué dibuja cada cromo, pegatina de sitio y fondo de esa ciudad, y de [`tools/album/prompts.json`](../../tools/album/prompts.json), con lo común a todas (el estilo, las reglas y las pegatinas de temática y de nivel), con `python3 tools/album/prompts.py --ciudad <ciudad>` (sin `--ciudad`, Córdoba). Mientras un cromo no tiene la suya, la app lo dibuja con el motivo de su sello; mientras una página no tiene fondo hecho, lleva su escena dibujada. El álbum funciona sin ninguna. Las primeras, los cinco cromos de la Torre de la Malmuerta y su pegatina, entraron el 18 de diciembre de 2026, y ese mismo día 24 cromos más de nueve rutas; en los prompts van marcadas las que ya están en la app.
 
 ## 1. Qué se dibuja y qué no
 
@@ -77,7 +77,7 @@ Los de Granada no repiten ninguno de Córdoba:
 |---|---|---|---|
 | `ml` | La mano y la llave | `of` | Orejas, cuchillos y fuego |
 | `tf` | Tres favores en el Realejo | `lp` | Los libros de plomo |
-| `mi` | Misión: la mano y la llave | | |
+| `mi` | Misión: la mano y la llave | `ab` | Noches del Albaicín |
 
 ## 5. Un sitio, varias historias
 

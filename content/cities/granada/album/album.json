@@ -19,6 +19,14 @@
       "finish": "holo"
     },
     {
+      "stop": "noches-del-albaicin/03-aljibe-de-la-vieja",
+      "finish": "oro"
+    },
+    {
+      "stop": "noches-del-albaicin/04-cruz-de-la-rauda",
+      "finish": "holo"
+    },
+    {
       "stop": "tres-favores/01-casa-de-los-tiros",
       "finish": "holo"
     },

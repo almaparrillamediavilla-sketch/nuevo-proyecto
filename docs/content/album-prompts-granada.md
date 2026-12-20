@@ -6,7 +6,7 @@ Cada bloque es un prompt entero: se copia y se pega en Flow tal cual. Llevan el 
 
 Al descargar cada imagen, se le pone el nombre del archivo que va delante de su prompt (`ml-01.png`). El acabado lo pinta la app encima: la imagen de Flow va sin brillos, sin oro y sin marco.
 
-En total: 16 cromos, 1 pegatina y 1 fondo. Ya están en la app: ninguno. Van marcados, y su prompt se queda por si hay que repetirlos.
+En total: 20 cromos, 1 pegatina y 1 fondo. Ya están en la app: ninguno. Van marcados, y su prompt se queda por si hay que repetirlos.
 
 ## Cromos
 
@@ -94,6 +94,56 @@ Ojo: Las luces, con línea clara: es lo que la gente dijo ver. En los libros, c�
 
 ```
 Un arca de madera antigua con tres cerraduras, abierta, y un candado limado que cuelga partido. Dentro, unos libros pequeños de hojas de plomo con círculos y estrellas grabados. Detrás, en el monte, unas luces suaves dibujadas solo con una línea clara y transparente, como un sueño.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
+```
+
+### Noches del Albaicín
+
+**`ab-01` · El Arco de las Monjas** · escena · cromo con brillo
+
+Ojo: Sin ahorcados, sin cartel y sin personas: la conjura es una leyenda de Afán. Sale solo el búho de lo que se contaba después.
+
+```
+De noche, un callejón estrecho y empedrado entre tapias altas y viejas. Por encima lo cruza un arco de ladrillo y piedra que lleva agua, como un acueducto pequeño, y sobre él se mece un ciprés oscuro. Detrás, el torreón de una muralla antigua y, en lo alto del torreón, un búho enorme que mira hacia abajo bajo la luna. En el suelo del callejón, un pliego de papel doblado y cerrado con lacre rojo.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
+```
+
+**`ab-02` · El Palacio de la Sultana** · objeto · cromo con brillo
+
+Ojo: Sin el rey, la sultana ni nadie: Yusuf I es una persona real y la historia es una leyenda de Afán. Sin letras árabes en los muros: la imagen las inventaría.
+
+```
+De noche, una ventana de palacio nazarí de dos arcos, con una columnita de mármol blanco en el centro y celosías de madera. Por ella entra la luz de la luna llena. En el alféizar, dos joyas del pelo con cintas de colores, cruzadas una sobre otra como recién cambiadas. Detrás, apenas, un patio pequeño con una alberca que refleja la luna.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
+```
+
+**`ab-03` · El Aljibe de la Vieja** · escena · cromo dorado
+
+Ojo: Sin la vieja, sin fantasmas con cara y sin la paliza: los higos de oro y la lechuza cuentan la leyenda. Las sombras, con línea clara.
+
+```
+De noche, en una placeta pequeña entre tapias de huertos, la boca de un aljibe con un arco de medio punto y una losa de piedra oscura. Encima, una higuera enorme cargada de higos que brillan: unos de oro y otros de piedras preciosas de colores. De la boca del aljibe sale volando una lechuza blanca con las alas abiertas. Junto al aljibe, un cántaro de barro. Alrededor de la higuera bailan en corro unas sombras suaves, dibujadas solo con una línea clara y transparente, como un sueño.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
+```
+
+**`ab-04` · La Cruz de la Rauda** · objeto · cromo holográfico
+
+Ojo: Sin el crimen, sin puñales y sin cuerpos. La sombra que crece, con línea clara y sin cara. Del cementerio solo quedan unas tapias caídas.
+
+```
+De noche y con niebla, en la falda de un cerro, una cruz tosca de piedra, sola, entre chumberas y tapias bajas medio caídas. Enganchado en una chumbera, un lienzo rojo que agita el viento. Arriba, en lo alto del cerro, la silueta de una torre con una ventana iluminada. Detrás de la cruz se alarga una sombra dibujada solo con una línea clara y transparente.
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 

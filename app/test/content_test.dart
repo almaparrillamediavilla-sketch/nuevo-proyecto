@@ -214,6 +214,19 @@ void main() {
     expect(r.sources.map((s) => s.id), ['F1', 'F2']);
   });
 
+  test('el Albaicín alto: cuatro tradiciones de Afán, con tres fuentes', () {
+    final r = loadRealRoute('noches-del-albaicin', 'granada');
+    expect(r.title, 'Noches del Albaicín');
+    expect(r.stops.map((s) => s.title), [
+      'El Arco de las Monjas',
+      'El Palacio de la Sultana',
+      'El Aljibe de la Vieja',
+      'La Cruz de la Rauda',
+    ]);
+    expect(r.stops.any((s) => s.optional), isFalse);
+    expect(r.sources.map((s) => s.id), ['F1', 'F2', 'F3']);
+  });
+
   test('misión en la Puerta de la Justicia: tres pistas en el mismo sitio', () {
     final r = loadRealRoute('mision-mano-y-llave', 'granada');
     expect(r.title, 'Misión: la mano y la llave');

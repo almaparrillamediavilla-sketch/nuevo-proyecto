@@ -137,9 +137,12 @@
 ### Tradiciones del Albaicín de Afán de Ribera
 
 - **Documentado (✅ existencia de las leyendas):** *Las noches del Albaicín* (1885) reúne tradiciones situadas en lugares del barrio: la Cruz de la Rauda, la Piedra Negra, la Casa del Gato, el Aljibe de la Vieja (en la placeta del Mentidero, hacia 1640, con los telares de cintas que se mandaban a América), la Buñolera, el Arco de las Monjas, la Virgen del Lavadero, la Casa de la Columna, la Casa de los Corazones, el Balcón Maldito, la Casa del Miedo, la Casa de los Telarones, el Palacio de la Sultana y la Placeta del Abad.
-- **Naturaleza:** leyendas literarias de autor. Se cuentan como tales, con su firma.
-- **Pendiente:** situar cada una en el plano actual y leerlas enteras.
-- **Fuentes consultadas:** Afán de Ribera, *Las noches del Albaicín*, 1885.
+- **Naturaleza:** leyendas literarias de autor. Se cuentan como tales, con su firma. La introducción, firmada por Baltasar M. Durán, dice que unas son consejas de las viejas del barrio y otras, invenciones del poeta.
+- **Leídas enteras y situadas en el plano (20 de diciembre de 2026):** el Arco de las Monjas (el acueducto del convento de Santa Isabel la Real, en el callejón de las Monjas; F1 da el camino desde la placeta de San Miguel Bajo), el Palacio de la Sultana (Dar al-Horra, en el mismo callejón), el Aljibe de la Vieja (la placeta del Aljibe de la Vieja, junto a la del Mentidero; las dos conservan el nombre) y la Cruz de la Rauda (la calle Cruz de la Rauda, al pie del cerro de San Miguel). Con ellas está escrita la ruta **Noches del Albaicín**.
+- **Fuera de la ruta:** «La Placeta del Abad» es un cuento de enredo con una gitana hechicera, y «Harpagón», el castigo de un usurero judío; las dos se apoyan en estereotipos (§7.6 de las normas).
+- **Documentado aparte (✅):** Lafuente Alcántara llama a la sultana Aixa «la Horra (casta u honesta)» (*Historia de Granada*, ed. 1852, vol. 2), y la guía de 1843 cuenta que la ermita de San Miguel el Alto se levantó sobre el torreón morisco del Aceituno, que los franceses la destruyeron en 1810 y que el arzobispo Moscoso y Peralta la reconstruyó.
+- **Pendiente:** si siguen el arco, la boca del aljibe y una cruz en la calle de la Rauda; una fuente oficial actual sobre Dar al-Horra; cotejar en la página escaneada las fechas y las notas que el OCR lee mal.
+- **Fuentes consultadas:** Afán de Ribera, *Las noches del Albaicín*, 1885; Lafuente Alcántara, *El libro del viajero en Granada*, 1843, y *Historia de Granada*, ed. 1852, vol. 2.
 
 ### Fiestas del siglo XIX
 
@@ -156,7 +159,7 @@ Veinte, como en Córdoba, con las mismas seis temáticas. Los puntos son **candi
 | Misterio | **La mano y la llave** | Cuesta de Gomérez ✅, Puerta de las Granadas ✅, Puerta de la Justicia ✅, Puerta de los Siete Suelos ✅ (acceso 🔶) | Guion en borrador |
 | Misterio | **Los libros de plomo** | Catedral ✅ (inscripción 🔶), Camino del Sacromonte ✅ (cruces 🔶), Abadía del Sacromonte ✅ | Guion en borrador |
 | Misterio | **Crónica negra** | Campo del Triunfo ✅, plaza de Mariana Pineda ✅ (estatua 🔶), calle del Águila 🔶 | Investigación |
-| Misterio | **Noches del Albaicín** | Aljibe de la Vieja, Cruz de la Rauda, Arco de las Monjas, Placeta del Abad (✅ leyenda, sitio 🔶) | Investigación |
+| Misterio | **Noches del Albaicín** | Arco de las Monjas ✅ (si sigue en pie 🔶), Dar al-Horra ✅, Aljibe de la Vieja ✅ (la boca 🔶), Cruz de la Rauda ✅ (la cruz 🔶) | Guion en borrador |
 | Misterio | **Tres favores en el Realejo** | Casa de los Tiros ✅, San Cecilio ✅, Cristo de los Favores ✅ | Guion en borrador |
 | Misterio | **Orejas, cuchillos y fuego** | Sitio del Arco de las Orejas ✅, Alcaicería ✅, Corral del Carbón ✅ | Guion en borrador |
 | Capas | **De Iliberri a Garnata** | Columna de Furia Sabina Tranquilina ✅ (dónde está hoy 🔶), aljibe del Rey 🔶, Puerta Monaita ✅, Puerta de Elvira 🔶, Bañuelo 🔶 | Idea |
@@ -178,7 +181,9 @@ Veinte, como en Córdoba, con las mismas seis temáticas. Los puntos son **candi
 
 Empezar por **La mano y la llave** (Misterio, unos 45 minutos): sube por donde subió Irving, cuenta tres leyendas de un libro de dominio público y termina en una puerta que se ve sin entrada. Ya está escrita en borrador ([guiones](../../content/cities/granada/mano-y-llave/README.md)), sin probar sobre el terreno. La segunda, **Tres favores en el Realejo**, también está escrita en borrador ([guiones](../../content/cities/granada/tres-favores/README.md)): una leyenda desmontada por un cronista del XIX, con fuentes de 1814, 1843 y 1885. Hay otras dos en borrador: **Orejas, cuchillos y fuego** ([guiones](../../content/cities/granada/orejas-y-fuego/README.md)), corta y en el centro, y **Los libros de plomo** ([guiones](../../content/cities/granada/libros-de-plomo/README.md)), la más larga (casi 3 km, con cuesta), que sigue el estudio de Godoy Alcántara de 1868. Y la versión para familias de la primera, **Misión: la mano y la llave** ([guiones](../../content/cities/granada/mision-mano-y-llave/README.md)): tres pistas en la Puerta de la Justicia para niños y niñas de 7 a 12 años.
 
-Las cinco están grabadas con ElevenLabs desde el 20 de diciembre de 2026, con voz, ambientes y efectos (cada una tiene su `audio/manifest.json`), y las cinco tienen foto de portada de Wikimedia Commons, con su licencia en `content/photos/photos.json`. Los prompts de Flow de su álbum están escritos ([album-prompts-granada.md](album-prompts-granada.md)); faltan las imágenes. Se grabaron con los guiones en borrador: si una comprobación pendiente cambia algo, se vuelve a grabar ese bloque.
+Hay una sexta en borrador, **Noches del Albaicín** ([guiones](../../content/cities/granada/noches-del-albaicin/README.md)): cuatro tradiciones de Afán de Ribera por el Albaicín alto, algo más de 1 km. Está sin grabar y sin foto de portada.
+
+Las cinco primeras están grabadas con ElevenLabs desde el 20 de diciembre de 2026, con voz, ambientes y efectos (cada una tiene su `audio/manifest.json`), y las cinco tienen foto de portada de Wikimedia Commons, con su licencia en `content/photos/photos.json`. Los prompts de Flow de su álbum están escritos ([album-prompts-granada.md](album-prompts-granada.md)); faltan las imágenes. Se grabaron con los guiones en borrador: si una comprobación pendiente cambia algo, se vuelve a grabar ese bloque.
 
 Granada sigue como `propuesta` en `catalog.json`, así que la app no la enseña todavía. Ya hay rutas grabadas y con sus puntos en el mapa; para activarla falta revisar los guiones, pasar al menos una ruta a `disponible` y decidirlo.
 
@@ -187,6 +192,6 @@ Granada sigue como `propuesta` en `catalog.json`, así que la app no la enseña 
 1. Leer estudios recientes en Digibug, las revistas de la UGR y *Al-Qantara* desde un ordenador (desde este entorno no se abren: piden un navegador o fallan por el certificado), y comprobar sobre el terreno los accesos libres de la Alhambra.
 2. Cotejar en la imagen escaneada las fechas que el OCR deja en duda (incendio de la Alcaicería, Puerta de las Orejas).
 3. Leer en estudios actuales los libros plúmbeos (sobre todo la autoría y dónde están hoy), Mariana Pineda y las Torres Bermejas.
-4. Situar en el plano las tradiciones de *Las noches del Albaicín*.
-5. Puntos de cada parada (`places.json`) y mapa de calles (`map.json`): hechos para las cinco rutas escritas, con las mismas herramientas que Córdoba; el mapa ya llega al Sacromonte. Hay que ampliarlos con cada ruta nueva.
-6. Fotos de portada de Wikimedia Commons con licencia libre: hechas para las cinco rutas.
+4. Situar en el plano las demás tradiciones de *Las noches del Albaicín* (las cuatro de la ruta ya lo están).
+5. Puntos de cada parada (`places.json`) y mapa de calles (`map.json`): hechos para las seis rutas escritas, con las mismas herramientas que Córdoba; el mapa ya llega al Sacromonte y al Albaicín alto. Hay que ampliarlos con cada ruta nueva.
+6. Fotos de portada de Wikimedia Commons con licencia libre: hechas para las cinco primeras rutas. Falta la de «Noches del Albaicín» (Commons respondía «demasiadas peticiones» el 20 de diciembre).
