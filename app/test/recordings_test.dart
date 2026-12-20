@@ -306,40 +306,56 @@ void main() {
     ('poetas', 'Poetas en la calle'),
     ('sabios', 'Los sabios de Córdoba'),
   ]) {
-    test('«$name» está grabada entera y cuadra con sus guiones', () {
-      final route = loadRealRoute(key);
-      final dir = '../content/cities/cordoba/$key/audio';
-      final m = jsonDecode(File('$dir/manifest.json').readAsStringSync()) as Map<String, Object?>;
-      final prefix = 'assets/content/audio/$key--';
-      final r = Recordings.fromManifest(
-        m,
-        route,
-        asset: (file) => '$prefix$file',
-        available: {
-          for (final f in Directory(dir).listSync().whereType<File>())
-            '$prefix${f.uri.pathSegments.last}',
-        },
-      );
-      expect(r.skipped, isEmpty, reason: 'toda la ruta está grabada');
-      expect(r.complete, isTrue);
-      // En orden, como suena: si un párrafo está grabado en más de un bloque
-      // («Hasta aquí, la escena.»), se elige el del bloque en curso.
-      RecordedClip? last;
-      for (final MapEntry(key: id, value: paragraphs) in Recordings.blocksOf(route).entries) {
-        final clips = [for (final p in paragraphs) last = r.find(p, after: last)!.clip];
-        expect({for (final c in clips) c.asset}, {'$prefix$id.mp3'});
-        expect(clips.first.start, Duration.zero);
-        for (var i = 1; i < clips.length; i++) {
-          expect(clips[i].start, clips[i - 1].end);
-          expect(clips[i].start, greaterThan(clips[i - 1].speechEnd));
-          expect(clips[i].start, lessThan(clips[i].speechStart));
-        }
-        // Hay aire antes de la voz y después: el sonido entra y sale.
-        expect(clips.first.speechStart, greaterThan(const Duration(seconds: 1)));
-        expect(clips.last.end - clips.last.speechEnd, greaterThan(const Duration(seconds: 1)));
-      }
-    });
+    wholeRoute(key, name);
   }
+  // Granada: grabadas antes de que la ciudad se active.
+  for (final (key, name) in [
+    ('mano-y-llave', 'La mano y la llave'),
+    ('libros-de-plomo', 'Los libros de plomo'),
+    ('tres-favores', 'Tres favores en el Realejo'),
+    ('orejas-y-fuego', 'Orejas, cuchillos y fuego'),
+    ('mision-mano-y-llave', 'Misión: la mano y la llave'),
+  ]) {
+    wholeRoute(key, name, city: 'granada');
+  }
+}
+
+/// Una ruta grabada entera y mezclada: cada párrafo tiene su trozo, en orden,
+/// con aire antes y después de la voz.
+void wholeRoute(String key, String name, {String city = 'cordoba'}) {
+  test('«$name» está grabada entera y cuadra con sus guiones', () {
+    final route = loadRealRoute(key, city);
+    final dir = '../content/cities/$city/$key/audio';
+    final m = jsonDecode(File('$dir/manifest.json').readAsStringSync()) as Map<String, Object?>;
+    final prefix = 'assets/content/audio/$key--';
+    final r = Recordings.fromManifest(
+      m,
+      route,
+      asset: (file) => '$prefix$file',
+      available: {
+        for (final f in Directory(dir).listSync().whereType<File>())
+          '$prefix${f.uri.pathSegments.last}',
+      },
+    );
+    expect(r.skipped, isEmpty, reason: 'toda la ruta está grabada');
+    expect(r.complete, isTrue);
+    // En orden, como suena: si un párrafo está grabado en más de un bloque
+    // («Hasta aquí, la escena.»), se elige el del bloque en curso.
+    RecordedClip? last;
+    for (final MapEntry(key: id, value: paragraphs) in Recordings.blocksOf(route).entries) {
+      final clips = [for (final p in paragraphs) last = r.find(p, after: last)!.clip];
+      expect({for (final c in clips) c.asset}, {'$prefix$id.mp3'});
+      expect(clips.first.start, Duration.zero);
+      for (var i = 1; i < clips.length; i++) {
+        expect(clips[i].start, clips[i - 1].end);
+        expect(clips[i].start, greaterThan(clips[i - 1].speechEnd));
+        expect(clips[i].start, lessThan(clips[i].speechStart));
+      }
+      // Hay aire antes de la voz y después: el sonido entra y sale.
+      expect(clips.first.speechStart, greaterThan(const Duration(seconds: 1)));
+      expect(clips.last.end - clips.last.speechEnd, greaterThan(const Duration(seconds: 1)));
+    }
+  });
 }
 
 class _MuteNarrator extends FakeNarrator {

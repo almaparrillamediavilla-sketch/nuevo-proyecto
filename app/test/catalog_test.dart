@@ -75,6 +75,11 @@ void main() {
     for (final t in asActive.topics) {
       expect(granada.routes.any((r) => r.topic.id == t.id), isTrue, reason: t.id);
     }
+    // Las portadas que ya tiene son fotos de photos.json.
+    final photos = PhotoIndex.parse(read('photos/photos.json'), dir: '../content/photos');
+    for (final r in granada.routes.where((r) => r.cover != null)) {
+      expect(photos[r.cover], isNotNull, reason: 'portada de ${r.id}');
+    }
     // Hasta que se pueda recorrer una ruta, Granada no se activa.
     expect(granada.routes.where((r) => r.playable), isEmpty);
   });

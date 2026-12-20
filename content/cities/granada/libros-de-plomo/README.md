@@ -2,9 +2,9 @@
 
 De la catedral al Sacromonte: un pergamino que apareció en 1588 entre los escombros de una torre vieja, unas hojas de plomo que salieron de las cuevas de un cerro en 1595 y una ciudad entera que subió a verlas y llenó la ladera de cruces. Noventa y cuatro años después de la caja de plomo, Roma los declaró «ficciones humanas». Misterio, tono de **tensión** ([normas, §8.2](../../../../docs/content/editorial-guidelines.md#82-contar-no-leer)).
 
-Toca a los moriscos de Granada después de la guerra de las Alpujarras ([normas, §7.6](../../../../docs/content/editorial-guidelines.md#7-crónica-negra-y-temas-sensibles)). Quién hizo los libros se cuenta como la hipótesis de Godoy Alcántara, que él mismo presenta como su opinión, sin repetir los juicios despectivos de su época. Falta contrastarla con los estudios actuales antes de grabar.
+Toca a los moriscos de Granada después de la guerra de las Alpujarras ([normas, §7.6](../../../../docs/content/editorial-guidelines.md#7-crónica-negra-y-temas-sensibles)). Quién hizo los libros se cuenta como la hipótesis de Godoy Alcántara, que él mismo presenta como su opinión, sin repetir los juicios despectivos de su época. Falta contrastarla con los estudios actuales antes de dar la ruta por buena.
 
-**Estado:** guiones en `borrador`, sin revisar ni probar sobre el terreno y sin grabar. La ruta está `en-preparacion` y Granada sigue como ciudad `propuesta`, así que la app todavía no la enseña ([investigación](../../../../docs/content/granada-research.md)).
+**Estado:** guiones en `borrador`, sin revisar ni probar sobre el terreno. Grabada con ElevenLabs el 20 de diciembre de 2026 ([manifiesto de audio](audio/manifest.json)) con estos guiones en borrador: si una comprobación pendiente cambia algo, se vuelve a grabar ese bloque. La ruta está `en-preparacion` y Granada sigue como ciudad `propuesta`, así que la app todavía no la enseña ([investigación](../../../../docs/content/granada-research.md)).
 
 ## Recorrido
 
@@ -22,7 +22,7 @@ Es la ruta más larga de Granada y la que más sube. Según el mapa, unos 1.250 
 
 Narra Carmelo, la voz de Misterio (D-03). En la escena del hallazgo de 1595, un jesuita lee en voz alta la primera lámina: dice solo las palabras latinas que Godoy da como su lectura. Las demás personas reales (el arzobispo Pedro de Castro, Pedro de Valencia, el marqués de Estepa, Miguel de Luna y Alonso del Castillo) no hablan con voz propia: se cuenta lo que hicieron o escribieron.
 
-Debajo suena el ambiente de día de las rutas de misterio; en la escena de las galerías, un goteo de agua bajo tierra. El libro viejo se abre al empezar y se cierra al acabar. Efectos nuevos: piedras que caen con un golpe metálico, un pico con eco de galería, salvas de artillería lejanas con campanas y una campana grave sola para la condena.
+Debajo suena el ambiente de día de las rutas de misterio; en la escena de las galerías, un goteo de agua bajo tierra. El libro viejo se abre al empezar y se cierra al acabar. Efectos nuevos: piedras que caen con un golpe metálico, un pico con eco de galería, salvas de artillería lejanas con campanas. La campanada sola de la condena es la de «Tesoros y enigmas».
 
 ## Fuentes
 
@@ -33,6 +33,6 @@ Consultadas el 19 de diciembre de 2026.
 | F1 | Lafuente Alcántara, M. *El libro del viajero en Granada*. Granada, 1843. Texto en [Internet Archive](https://archive.org/details/ellibrodelviaje00alcgoog) | Guía de viaje | Leídos el capítulo de la catedral (la inscripción del coro) y el de la colegiata del Sacromonte |
 | F2 | Godoy Alcántara, J. *Historia crítica de los falsos cronicones*. Madrid, Rivadeneyra, 1868. Obra premiada por la Real Academia de la Historia. Texto en [Internet Archive](https://archive.org/details/historiacrticad00alcgoog) | Estudio histórico crítico del siglo XIX, con citas de documentos de los siglos XVI y XVII | Leídos el capítulo I en lo que toca a la torre Turpiana (págs. 4-7) y el capítulo II, sobre los libros plúmbeos (págs. 44-52, 103-105 y 121-127) |
 
-Las dos son de dominio público y se han leído en el texto reconocido por OCR, que tiene errores: los años, las cifras y las citas se cotejan en la página escaneada antes de grabar. Las citas se han pasado a ortografía actual. La *Historia de Granada* de Lafuente (1852) repite lo que dice la guía de 1843 sobre el Sacromonte y no se cita aparte.
+Las dos son de dominio público y se han leído en el texto reconocido por OCR, que tiene errores: los años, las cifras y las citas se cotejan en la página escaneada antes de dar la ruta por buena. Las citas se han pasado a ortografía actual. La *Historia de Granada* de Lafuente (1852) repite lo que dice la guía de 1843 sobre el Sacromonte y no se cita aparte.
 
-Los estudios actuales sobre los libros plúmbeos (de Mercedes García-Arenal, Manuel Barrios Aguilera y otros) están en webs que no se pueden abrir desde este entorno: Al-Qantara falla por el certificado y las de la Universidad de Granada piden un navegador. Hay que leerlos antes de grabar, sobre todo para la autoría y para saber dónde están hoy los libros.
+Los estudios actuales sobre los libros plúmbeos (de Mercedes García-Arenal, Manuel Barrios Aguilera y otros) están en webs que no se pueden abrir desde este entorno: Al-Qantara falla por el certificado y las de la Universidad de Granada piden un navegador. Hay que leerlos antes de dar la ruta por buena, sobre todo para la autoría y para saber dónde están hoy los libros.

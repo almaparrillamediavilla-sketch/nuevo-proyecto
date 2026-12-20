@@ -11,6 +11,7 @@
       "status": "en-preparacion",
       "scripts": "mano-y-llave",
       "minutes": "45 min (estimado, cuesta arriba)",
+      "cover": "mano-y-llave",
       "pitch": "Sube a la Alhambra por donde subió Washington Irving en 1829 y escucha lo que le contaron: un hechizo que espera a que una mano de piedra agarre una llave.",
       "places": [
         { "name": "Cuesta de Gomérez: la subida de Irving", "check": "contrastado" },
@@ -26,6 +27,7 @@
       "status": "en-preparacion",
       "scripts": "libros-de-plomo",
       "minutes": "80 min (estimado)",
+      "cover": "libros-de-plomo",
       "pitch": "Un pergamino entre los escombros de una torre vieja, unas hojas de plomo en las cuevas de un cerro y una ciudad entera que subió a verlas. Roma tardó noventa y cuatro años en llamarlas «ficciones».",
       "sensitive": "Habla de los moriscos de Granada después de la guerra de las Alpujarras y de una falsificación religiosa.",
       "places": [
@@ -82,6 +84,7 @@
       "status": "en-preparacion",
       "scripts": "orejas-y-fuego",
       "minutes": "30 min (estimado)",
+      "cover": "orejas-y-fuego",
       "pitch": "Una puerta donde se colgaban puñales confiscados y que acabó con un nombre siniestro, un incendio de madrugada en el mercado de la seda y una posada que encerraba a sus huéspedes cada noche.",
       "sensitive": "Accidente con muertos, robos violentos y castigos crueles. Recomendada para adultos.",
       "places": [
@@ -245,6 +248,7 @@
       "status": "en-preparacion",
       "scripts": "mision-mano-y-llave",
       "minutes": "20 min (estimado)",
+      "cover": "mision-mano-y-llave",
       "pitch": "Tres pistas en la Puerta de la Justicia: encontrar una mano de piedra, buscar la llave que, según la leyenda, quiere alcanzar, y decidir qué es verdad y qué es leyenda.",
       "places": [
         { "name": "Puerta de la Justicia", "check": "contrastado", "note": "Mismos datos que «La mano y la llave». Falta comprobar si el paso es libre y si la llave se ve sin entrada" }

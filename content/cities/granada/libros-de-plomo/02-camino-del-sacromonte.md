@@ -18,7 +18,7 @@
 
 ### 2.2 · Recreación · F2
 
-🔊 **Ambiente:** el de día de las rutas de misterio se apaga; entra un goteo de agua en una galería subterránea, muy bajo, hasta «salvas de artillería».
+🔊 **Ambiente:** el de día de las rutas de misterio se apaga; entra un goteo de agua en una galería subterránea, muy bajo, hasta «Hubo fiestas».
 
 > Lo que viene es una escena. Sale del estudio de Godoy, que la reconstruyó con los papeles de la época.
 >

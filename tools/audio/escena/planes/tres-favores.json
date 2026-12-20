@@ -1,0 +1,202 @@
+{
+ "route": "tres-favores",
+ "sources": {
+  "dia": {
+   "file": "amb_dia.mp3",
+   "level": -36,
+   "loop": true
+  },
+  "noche": {
+   "file": "amb_noche.mp3",
+   "level": -34,
+   "loop": true
+  },
+  "musica": {
+   "file": "musica_larga.wav",
+   "level": -33
+  },
+  "libro_abre": {
+   "file": "fx_libro_abre.mp3",
+   "level": -29
+  },
+  "libro_cierra": {
+   "file": "fx_libro_cierra.mp3",
+   "level": -28
+  },
+  "pasos": {
+   "file": "pasos_eco.mp3",
+   "level": -30
+  },
+  "campanas": {
+   "file": "fx_campanas_tres.mp3",
+   "level": -30
+  },
+  "murmullo": {
+   "file": "murmullo.mp3",
+   "level": -37,
+   "loop": true
+  },
+  "farolillo": {
+   "file": "farolillo.mp3",
+   "level": -38,
+   "loop": true
+  }
+ },
+ "blocks": {
+  "00-presentacion": {
+   "lead": 4.8,
+   "beds": [
+    {
+     "src": "dia",
+     "from": "start",
+     "to": "end"
+    }
+   ],
+   "fx": [
+    {
+     "at": 0.4,
+     "src": "libro_abre"
+    }
+   ]
+  },
+  "01-casa-de-los-tiros": {
+   "beds": [
+    {
+     "src": "dia",
+     "from": "start",
+     "to": "end"
+    }
+   ],
+   "fx": [
+    {
+     "after": [
+      "debajo",
+      1
+     ],
+     "src": "pasos",
+     "gap": 3.0
+    }
+   ]
+  },
+  "02-san-cecilio": {
+   "beds": [
+    {
+     "src": "dia",
+     "from": "start",
+     "to": {
+      "before": [
+       "Cuarenta",
+       1
+      ]
+     },
+     "fade_out": 2.5
+    },
+    {
+     "src": "noche",
+     "from": {
+      "before": [
+       "Cuarenta",
+       1
+      ]
+     },
+     "to": "end",
+     "fade_in": 2.5
+    },
+    {
+     "src": "murmullo",
+     "from": {
+      "before": [
+       "Cuarenta",
+       1
+      ]
+     },
+     "to": "end",
+     "fade_in": 3.0
+    },
+    {
+     "src": "farolillo",
+     "from": {
+      "before": [
+       "Cuarenta",
+       1
+      ]
+     },
+     "to": "end",
+     "fade_in": 3.0
+    }
+   ],
+   "fx": [
+    {
+     "after": [
+      "fieles",
+      1
+     ],
+     "src": "campanas",
+     "gap": 5.0
+    }
+   ],
+   "gaps": [
+    {
+     "after": [
+      "tres",
+      2
+     ],
+     "gap": 1.5
+    }
+   ],
+   "tail": 2.5
+  },
+  "03-cristo-de-los-favores": {
+   "beds": [
+    {
+     "src": "noche",
+     "from": "start",
+     "to": "end"
+    },
+    {
+     "src": "musica",
+     "from": "start",
+     "to": {
+      "after": [
+       "ahí",
+       1
+      ]
+     },
+     "fade_out": 3.0
+    },
+    {
+     "src": "murmullo",
+     "from": {
+      "before": [
+       "Los",
+       1
+      ]
+     },
+     "to": "end",
+     "fade_in": 3.0
+    }
+   ],
+   "tail": 2.5
+  },
+  "04-cierre": {
+   "beds": [
+    {
+     "src": "noche",
+     "from": "start",
+     "to": "end"
+    }
+   ],
+   "fx": [
+    {
+     "after": [
+      "aquí",
+      1
+     ],
+     "src": "libro_cierra",
+     "gap": 1.5
+    }
+   ],
+   "tail": 2.5
+  }
+ }
+}

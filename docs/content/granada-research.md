@@ -176,9 +176,11 @@ Veinte, como en Córdoba, con las mismas seis temáticas. Los puntos son **candi
 
 ## 6. Recomendación para el piloto
 
-Empezar por **La mano y la llave** (Misterio, unos 45 minutos): sube por donde subió Irving, cuenta tres leyendas de un libro de dominio público y termina en una puerta que se ve sin entrada. Ya está escrita en borrador ([guiones](../../content/cities/granada/mano-y-llave/README.md)), sin grabar ni probar sobre el terreno. La segunda, **Tres favores en el Realejo**, también está escrita en borrador ([guiones](../../content/cities/granada/tres-favores/README.md)): una leyenda desmontada por un cronista del XIX, con fuentes de 1814, 1843 y 1885. Hay otras dos en borrador: **Orejas, cuchillos y fuego** ([guiones](../../content/cities/granada/orejas-y-fuego/README.md)), corta y en el centro, y **Los libros de plomo** ([guiones](../../content/cities/granada/libros-de-plomo/README.md)), la más larga (casi 3 km, con cuesta), que sigue el estudio de Godoy Alcántara de 1868. Y la versión para familias de la primera, **Misión: la mano y la llave** ([guiones](../../content/cities/granada/mision-mano-y-llave/README.md)): tres pistas en la Puerta de la Justicia para niños y niñas de 7 a 12 años.
+Empezar por **La mano y la llave** (Misterio, unos 45 minutos): sube por donde subió Irving, cuenta tres leyendas de un libro de dominio público y termina en una puerta que se ve sin entrada. Ya está escrita en borrador ([guiones](../../content/cities/granada/mano-y-llave/README.md)), sin probar sobre el terreno. La segunda, **Tres favores en el Realejo**, también está escrita en borrador ([guiones](../../content/cities/granada/tres-favores/README.md)): una leyenda desmontada por un cronista del XIX, con fuentes de 1814, 1843 y 1885. Hay otras dos en borrador: **Orejas, cuchillos y fuego** ([guiones](../../content/cities/granada/orejas-y-fuego/README.md)), corta y en el centro, y **Los libros de plomo** ([guiones](../../content/cities/granada/libros-de-plomo/README.md)), la más larga (casi 3 km, con cuesta), que sigue el estudio de Godoy Alcántara de 1868. Y la versión para familias de la primera, **Misión: la mano y la llave** ([guiones](../../content/cities/granada/mision-mano-y-llave/README.md)): tres pistas en la Puerta de la Justicia para niños y niñas de 7 a 12 años.
 
-Granada sigue como `propuesta` en `catalog.json`, así que la app no la enseña todavía: pasa a `activa` cuando haya al menos una ruta que se pueda recorrer, con sus puntos en el mapa.
+Las cinco están grabadas con ElevenLabs desde el 20 de diciembre de 2026, con voz, ambientes y efectos (cada una tiene su `audio/manifest.json`), y cuatro tienen ya foto de portada; falta la de «Tres favores en el Realejo». Se grabaron con los guiones en borrador: si una comprobación pendiente cambia algo, se vuelve a grabar ese bloque.
+
+Granada sigue como `propuesta` en `catalog.json`, así que la app no la enseña todavía. Ya hay rutas grabadas y con sus puntos en el mapa; para activarla falta revisar los guiones, pasar al menos una ruta a `disponible` y decidirlo.
 
 ## 7. Próximos pasos de investigación
 
@@ -187,4 +189,4 @@ Granada sigue como `propuesta` en `catalog.json`, así que la app no la enseña 
 3. Leer en estudios actuales los libros plúmbeos (sobre todo la autoría y dónde están hoy), Mariana Pineda y las Torres Bermejas.
 4. Situar en el plano las tradiciones de *Las noches del Albaicín*.
 5. Puntos de cada parada (`places.json`) y mapa de calles (`map.json`): hechos para las cinco rutas escritas, con las mismas herramientas que Córdoba; el mapa ya llega al Sacromonte. Hay que ampliarlos con cada ruta nueva.
-6. Fotos de portada de Wikimedia Commons con licencia libre.
+6. Fotos de portada de Wikimedia Commons con licencia libre: hechas para cuatro rutas; falta la de «Tres favores en el Realejo» (la Casa de los Tiros o el Cristo de los Favores).

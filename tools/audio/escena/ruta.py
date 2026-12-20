@@ -157,9 +157,16 @@ def mix_block(bid, plan, sources, paragraphs):
     quiet = silences(take, noise=plan.get('quiet', '-45dB'))
     raw = decoded(take)
     # Los tiempos de palabra a veces alargan la última palabra de un párrafo
-    # sobre la pausa: el final se lleva al comienzo real del silencio.
+    # sobre la pausa: el final se lleva al comienzo real del silencio. No vale
+    # un silencio que acaba antes de que empiece esa última palabra (un «Esta.»
+    # corto tras una pausa): el corte quedaría delante de ella.
+    lasts, i = [], 0
+    for p in paragraphs:
+        i += len(p.split())
+        lasts.append(toks[i - 1]['start'])
     for k in range(1, len(starts)):
-        near = [q for q in quiet if q[1] > ends[k - 1] - 0.6 and q[0] < starts[k] + 0.15]
+        near = [q for q in quiet if q[1] > max(ends[k - 1] - 0.6, lasts[k - 1])
+                and q[0] < starts[k] + 0.15]
         if near:
             q = max(near, key=lambda q: q[1] - q[0])
             ends[k - 1] = min(ends[k - 1], q[0])

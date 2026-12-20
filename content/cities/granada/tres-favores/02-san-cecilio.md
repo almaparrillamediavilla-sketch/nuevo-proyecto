@@ -16,7 +16,7 @@
 >
 > En mil ochocientos cuarenta y tres tenía un privilegio raro. En los días de Semana Santa en que las demás iglesias no podían tocar sus campanas, ella sí podía tocar la suya para llamar a los fieles.
 
-🔊 **Efecto:** tras «tocar la suya», una campana sola, a lo lejos, tres toques lentos; después, silencio.
+🔊 **Efecto:** tras «para llamar a los fieles», una campana sola, a lo lejos, tres toques lentos; después, silencio.
 
 ### 2.2 · Leyenda · F2
 

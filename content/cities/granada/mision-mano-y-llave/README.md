@@ -6,7 +6,7 @@ Usa los mismos datos y fuentes que la parada de la Puerta de la Justicia en [«L
 
 **Seguridad:** por la puerta pasa mucha gente. El guion pide a los adultos colocarse a un lado, sin cortar el paso, y no subirse a los muros.
 
-**Estado:** guiones en `borrador`, sin revisar ni probar sobre el terreno ni con niños, y sin grabar. La ruta está `en-preparacion` y Granada sigue como ciudad `propuesta`, así que la app todavía no la enseña ([investigación](../../../../docs/content/granada-research.md)). Falta comprobar si el paso por la puerta es libre y si la llave se ve sin entrada: si no, la pista 2 se reescribe.
+**Estado:** guiones en `borrador`, sin revisar ni probar sobre el terreno ni con niños. Grabada con ElevenLabs el 20 de diciembre de 2026 ([manifiesto de audio](audio/manifest.json)) con estos guiones en borrador: si una comprobación pendiente cambia algo, se vuelve a grabar ese bloque. La ruta está `en-preparacion` y Granada sigue como ciudad `propuesta`, así que la app todavía no la enseña ([investigación](../../../../docs/content/granada-research.md)). Falta comprobar si el paso por la puerta es libre y si la llave se ve sin entrada: si no, la pista 2 se reescribe.
 
 ## Recorrido
 

@@ -1,0 +1,111 @@
+{
+ "route": "mision-mano-y-llave",
+ "sources": {
+  "mision": {
+   "file": "mision.mp3",
+   "level": -25
+  },
+  "acierto": {
+   "file": "acierto.mp3",
+   "level": -26
+  },
+  "misterio": {
+   "file": "misterio.mp3",
+   "level": -26
+  },
+  "cumplida": {
+   "file": "cumplida.mp3",
+   "level": -24
+  },
+  "lira": {
+   "file": "lira.mp3",
+   "level": -36,
+   "loop": true
+  }
+ },
+ "blocks": {
+  "00-presentacion": {
+   "lead": 3.6,
+   "fx": [
+    {
+     "at": 0.3,
+     "src": "mision"
+    }
+   ]
+  },
+  "01-pista-la-mano": {
+   "lead": 3.6,
+   "fx": [
+    {
+     "at": 0.3,
+     "src": "mision"
+    },
+    {
+     "after": [
+      "piedra",
+      2
+     ],
+     "src": "acierto",
+     "gap": 2.0
+    }
+   ]
+  },
+  "02-pista-la-llave": {
+   "lead": 3.6,
+   "fx": [
+    {
+     "at": 0.3,
+     "src": "mision"
+    },
+    {
+     "after": [
+      "piedra",
+      2
+     ],
+     "src": "acierto",
+     "gap": 2.0
+    }
+   ]
+  },
+  "03-pista-el-guardian-dormido": {
+   "lead": 3.6,
+   "fx": [
+    {
+     "at": 0.3,
+     "src": "misterio"
+    }
+   ],
+   "beds": [
+    {
+     "src": "lira",
+     "from": {
+      "after": [
+       "princesa",
+       1
+      ]
+     },
+     "to": "end",
+     "fade_in": 2.5
+    }
+   ],
+   "gaps": [
+    {
+     "after": [
+      "princesa",
+      1
+     ],
+     "gap": 1.5
+    }
+   ]
+  },
+  "04-cierre": {
+   "lead": 4.6,
+   "fx": [
+    {
+     "at": 0.3,
+     "src": "cumplida"
+    }
+   ]
+  }
+ }
+}

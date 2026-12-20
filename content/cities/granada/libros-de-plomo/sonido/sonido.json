@@ -1,0 +1,65 @@
+{
+ "flow": "FrwvZgad6yupE4K8aaBC",
+ "generated": "2026-12-20",
+ "plan": "Creator (de pago)",
+ "credit": "Efectos generados con ElevenLabs (elevenlabs.io)",
+ "note": "Los sonidos nuevos de «Los libros de plomo» se generaron al grabar las rutas de Granada. El resto (ambiente de día o de noche, música y libro) son los de las rutas de Córdoba, reutilizados: sus fichas están en sus manifiestos.",
+ "sound": [
+  {
+   "file": "piedras.mp3",
+   "piece": "Efecto · piedras que caen y golpe de plomo",
+   "id": "SIj5OstF7vdxU1GBkQ99",
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Old stones and rubble falling and tumbling from a demolished tower, then a dull heavy metallic thud of a lead box hitting the ground, then silence, no voices, no music",
+   "duration": 4,
+   "loop": false,
+   "prompt_influence": 0.3,
+   "credits": 7,
+   "blocks": [
+    "01-catedral"
+   ]
+  },
+  {
+   "file": "goteo.mp3",
+   "piece": "Ambiente · goteo en una galería (15 s, en bucle)",
+   "id": "F8jQ9YBFEOcg7CrtiAAr",
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Water dripping slowly in a dark underground gallery dug into earth and rock, echoing drops, faint hollow air, quiet and enclosed, no voices, no music, seamless loop",
+   "duration": 15,
+   "loop": true,
+   "prompt_influence": 0.3,
+   "credits": 25,
+   "blocks": [
+    "02-camino-del-sacromonte"
+   ]
+  },
+  {
+   "file": "pico.mp3",
+   "piece": "Efecto · pico en una galería y tintineo de metal",
+   "id": "fv2cQJgspqMxgrvt2qxD",
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "A pickaxe striking hard earth twice in an underground gallery with echo, then a small bright metallic clink of thin metal plates touching, no voices, no music",
+   "duration": 4,
+   "loop": false,
+   "prompt_influence": 0.3,
+   "credits": 7,
+   "blocks": [
+    "02-camino-del-sacromonte"
+   ]
+  },
+  {
+   "file": "salvas.mp3",
+   "piece": "Efecto · salvas de artillería y campanas",
+   "id": "zyIh2maiERQuuSWVzA2P",
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Distant celebratory artillery salvos from an old city, several booming cannon shots far away echoing over hills, and church bells ringing joyfully, no voices, no music",
+   "duration": 8,
+   "loop": false,
+   "prompt_influence": 0.3,
+   "credits": 13,
+   "blocks": [
+    "02-camino-del-sacromonte"
+   ]
+  }
+ ]
+}

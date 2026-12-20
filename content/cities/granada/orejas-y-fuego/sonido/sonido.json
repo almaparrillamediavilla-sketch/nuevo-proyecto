@@ -1,0 +1,93 @@
+{
+ "flow": "FrwvZgad6yupE4K8aaBC",
+ "generated": "2026-12-20",
+ "plan": "Creator (de pago)",
+ "credit": "Efectos generados con ElevenLabs (elevenlabs.io)",
+ "note": "Los sonidos nuevos de «Orejas, cuchillos y fuego» se generaron al grabar las rutas de Granada. El resto (ambiente de día o de noche, música y libro) son los de las rutas de Córdoba, reutilizados: sus fichas están en sus manifiestos.",
+ "sound": [
+  {
+   "file": "guitarra.mp3",
+   "piece": "Música · guitarra lejana de noche",
+   "id": "6oDjUyxlt8uQs9rNCcdl",
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "A distant calm Spanish guitar heard at night across old rooftops, gently plucked relaxed melody from a window far away, soft and peaceful, solo guitar, no singing, no voices",
+   "duration": 8,
+   "loop": false,
+   "prompt_influence": 0.3,
+   "credits": 13,
+   "blocks": [
+    "02-alcaiceria"
+   ]
+  },
+  {
+   "file": "fuego.mp3",
+   "piece": "Ambiente · incendio (15 s, en bucle)",
+   "id": "6DpV9QNZ5i8TwPQVU3dS",
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "A large fire burning fiercely at night through a market of old wooden shops full of cloth, loud crackling and roaring flames, wood popping and beams cracking, no voices, no music, seamless loop",
+   "duration": 15,
+   "loop": true,
+   "prompt_influence": 0.3,
+   "credits": 25,
+   "blocks": [
+    "02-alcaiceria"
+   ]
+  },
+  {
+   "file": "rebato.mp3",
+   "piece": "Efecto · campanas a rebato",
+   "id": "1QMqEvGYrCBFcxLXa0Qw",
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "A distant church tower bell ringing a fast urgent alarm at night, then other church bells across the old town join in one after another, far away, no voices, no music",
+   "duration": 10,
+   "loop": false,
+   "prompt_influence": 0.3,
+   "credits": 17,
+   "blocks": [
+    "02-alcaiceria"
+   ]
+  },
+  {
+   "file": "perros.mp3",
+   "piece": "Efecto · perros que ladran a lo lejos",
+   "id": "emeX8j7J6yD9BncSzjkt",
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Several big guard dogs barking loudly in the distance at night in narrow streets, then a few very brief howls, no voices, no music",
+   "duration": 5,
+   "loop": false,
+   "prompt_influence": 0.3,
+   "credits": 8,
+   "blocks": [
+    "02-alcaiceria"
+   ]
+  },
+  {
+   "file": "animales.mp3",
+   "piece": "Ambiente · animales de carga en la paja (15 s, en bucle)",
+   "id": "u0GrmaXf6dbN0vdcrX1o",
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Pack animals at night in the courtyard of an old stone inn: mules and donkeys shifting in straw, soft snorts, hooves rustling straw, an occasional quiet stamp, calm and sleepy, no voices, no music, seamless loop",
+   "duration": 15,
+   "loop": true,
+   "prompt_influence": 0.3,
+   "credits": 25,
+   "blocks": [
+    "03-corral-del-carbon"
+   ]
+  },
+  {
+   "file": "porton.mp3",
+   "piece": "Efecto · portón que se cierra y cerrojo",
+   "id": "0hA13UVdoKH6InMbdPTg",
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "A heavy old wooden gate swinging shut under a stone archway with a deep thud, then a large iron bolt sliding into place, then silence, no voices, no music",
+   "duration": 5,
+   "loop": false,
+   "prompt_influence": 0.3,
+   "credits": 8,
+   "blocks": [
+    "03-corral-del-carbon"
+   ]
+  }
+ ]
+}

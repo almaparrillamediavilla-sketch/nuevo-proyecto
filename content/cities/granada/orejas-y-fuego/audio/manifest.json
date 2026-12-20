@@ -1,0 +1,346 @@
+{
+ "voices": [
+  {
+   "provider": "ElevenLabs",
+   "model": "eleven_v4",
+   "role": "Narrador",
+   "name": "Carmelo - Mysterious & Deep",
+   "voice_id": "5egO01tkUjEzu7xSSE8M"
+  },
+  {
+   "provider": "ElevenLabs",
+   "model": "eleven_v4",
+   "role": "Un nacional",
+   "name": "Fernando",
+   "voice_id": "qCpeKeRp8nkdJgckZbTo"
+  }
+ ],
+ "flow": "FrwvZgad6yupE4K8aaBC",
+ "generated": "2026-12-20",
+ "plan": "Creator (de pago)",
+ "credit": "Voz, música y efectos generados con ElevenLabs (elevenlabs.io)",
+ "mixer": "tools/audio/escena/ruta.py (plan: tools/audio/escena/planes/orejas-y-fuego.json)",
+ "sound": [
+  {
+   "piece": "Música · guitarra lejana de noche",
+   "id": "6oDjUyxlt8uQs9rNCcdl",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 13,
+   "note": "generado al grabar la ruta, con el plan Creator",
+   "blocks": [
+    "02-alcaiceria"
+   ]
+  },
+  {
+   "piece": "Ambiente · incendio (15 s, en bucle)",
+   "id": "6DpV9QNZ5i8TwPQVU3dS",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 25,
+   "note": "generado al grabar la ruta, con el plan Creator",
+   "blocks": [
+    "02-alcaiceria"
+   ]
+  },
+  {
+   "piece": "Efecto · campanas a rebato",
+   "id": "1QMqEvGYrCBFcxLXa0Qw",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 17,
+   "note": "generado al grabar la ruta, con el plan Creator",
+   "blocks": [
+    "02-alcaiceria"
+   ]
+  },
+  {
+   "piece": "Efecto · perros que ladran a lo lejos",
+   "id": "emeX8j7J6yD9BncSzjkt",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 8,
+   "note": "generado al grabar la ruta, con el plan Creator",
+   "blocks": [
+    "02-alcaiceria"
+   ]
+  },
+  {
+   "piece": "Ambiente · animales de carga en la paja (15 s, en bucle)",
+   "id": "u0GrmaXf6dbN0vdcrX1o",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 25,
+   "note": "generado al grabar la ruta, con el plan Creator",
+   "blocks": [
+    "03-corral-del-carbon"
+   ]
+  },
+  {
+   "piece": "Efecto · portón que se cierra y cerrojo",
+   "id": "0hA13UVdoKH6InMbdPTg",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 8,
+   "note": "generado al grabar la ruta, con el plan Creator",
+   "blocks": [
+    "03-corral-del-carbon"
+   ]
+  },
+  {
+   "piece": "Ambiente · día en el casco antiguo (20 s, en bucle)",
+   "id": "ulgur9l30iE38Atms6kw",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "el de las rutas de misterio de Córdoba, reutilizado",
+   "blocks": [
+    "00-presentacion",
+    "01-arco-de-las-orejas",
+    "02-alcaiceria",
+    "03-corral-del-carbon",
+    "04-cierre"
+   ]
+  },
+  {
+   "piece": "Ambiente · noche en una calle estrecha (12 s, en bucle)",
+   "id": "HG4Sex4sGDHpAJS6ocPw",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "el de «A la luz de los faroles», reutilizado. Se generó con el plan gratuito (uso no comercial y con atribución): hay que volver a generarlo antes de publicar (D-08).",
+   "blocks": [
+    "02-alcaiceria"
+   ]
+  },
+  {
+   "piece": "Música · cuerda grave de la leyenda del Potro",
+   "id": "hgYKSggYESMLxdRIiSvR",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "la de las leyendas de misterio de Córdoba, reutilizada. Se generó con el plan gratuito (uso no comercial y con atribución): hay que volver a generarlo antes de publicar (D-08).",
+   "blocks": [
+    "00-presentacion",
+    "01-arco-de-las-orejas",
+    "04-cierre"
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "id": "00-presentacion",
+   "file": "00-presentacion.mp3",
+   "paragraphs": 5,
+   "fingerprint": "f57b549b",
+   "duration": 55.902,
+   "starts": [
+    1.5,
+    20.06,
+    25.607,
+    35.18,
+    49.42
+   ],
+   "ends": [
+    19.532,
+    24.459,
+    34.471,
+    48.688,
+    54.14
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "el ambiente de día de principio a fin; la cuerda grave desde «Esta ruta tiene tres palabras» hasta el final. Voz a -19 LUFS, ambiente y música atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "Z2z8Uhi2RyzVxP46FCmu",
+    "generation": "JxZJ3TwLNvOkD29I8wgs",
+    "credits": 333
+   }
+  },
+  {
+   "id": "01-arco-de-las-orejas",
+   "file": "01-arco-de-las-orejas.mp3",
+   "paragraphs": 14,
+   "fingerprint": "96b4ab17",
+   "duration": 174.132,
+   "starts": [
+    1.5,
+    12.7,
+    28.22,
+    39.661,
+    52.908,
+    59.438,
+    66.94,
+    87.826,
+    99.18,
+    118.524,
+    126.401,
+    140.46,
+    148.22,
+    164.06
+   ],
+   "ends": [
+    12.102,
+    27.406,
+    39.042,
+    51.887,
+    58.688,
+    66.391,
+    86.801,
+    98.207,
+    117.477,
+    125.482,
+    139.893,
+    147.615,
+    163.467,
+    172.38
+   ],
+   "timing": "palabras de ElevenLabs Scribe, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "el ambiente de día de principio a fin; la cuerda grave hasta «ya no está para decirlo». Voz a -19 LUFS, ambiente y música atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "HlbhQ9zbBtvCjBWIHHiW",
+    "generation": "5REwZFiIp1G47yCQos5I",
+    "credits": 1247
+   }
+  },
+  {
+   "id": "02-alcaiceria",
+   "file": "02-alcaiceria.mp3",
+   "paragraphs": 14,
+   "fingerprint": "34675175",
+   "duration": 166.269,
+   "speakers": [
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Un nacional",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador"
+   ],
+   "starts": [
+    1.5,
+    15.9,
+    28.94,
+    35.08,
+    40.885,
+    55.056,
+    64.0,
+    68.806,
+    80.92,
+    92.964,
+    116.22,
+    138.047,
+    148.462,
+    156.088
+   ],
+   "ends": [
+    15.18,
+    27.763,
+    33.03,
+    40.28,
+    52.402,
+    63.062,
+    64.758,
+    80.027,
+    91.99,
+    115.121,
+    137.24,
+    145.773,
+    154.418,
+    163.8
+   ],
+   "timing": "palabras de ElevenLabs de cada toma, desplazadas en la mezcla",
+   "mix": "el ambiente de día hasta «Lo que viene ahora» y desde ahí el de noche hasta el final; una guitarra lejana tras «tocando la guitarra», cortada de golpe en «una columna de humo»; el fuego desde «¡Fuego!» hasta «la Alcaicería estaba en ruinas», donde se apaga; campanas a rebato tras «¡Fuego!» y perros que ladran tras «la Alcaicería tenía guardianes», en silencios abiertos. Dos voces: el narrador y un nacional. Voz a -19 LUFS, ambientes, música y efectos atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "credits": 1000,
+    "generations": [
+     {
+      "piece": "Narrador 1",
+      "session": "JG4g5j8SNshgUt86S4X9",
+      "id": "UuuyGvUIMWpDWPcYXfYF",
+      "model": "eleven_v4",
+      "credits": 400
+     },
+     {
+      "piece": "Un nacional",
+      "session": "VaB7ujV8pzpXskLL4G0T",
+      "id": "smSyg0voKFdSiasJb0NM",
+      "model": "eleven_v4",
+      "credits": 8
+     },
+     {
+      "piece": "Narrador 2",
+      "session": "hVBVVE5hMruKNON2RVDn",
+      "id": "HbhcKkiyG3vVja9VTooy",
+      "model": "eleven_v4",
+      "credits": 592
+     }
+    ]
+   }
+  },
+  {
+   "id": "03-corral-del-carbon",
+   "file": "03-corral-del-carbon.mp3",
+   "paragraphs": 11,
+   "fingerprint": "11cd1110",
+   "duration": 160.549,
+   "starts": [
+    1.5,
+    20.94,
+    33.74,
+    47.82,
+    55.24,
+    68.807,
+    84.22,
+    98.06,
+    113.26,
+    131.42,
+    140.78
+   ],
+   "ends": [
+    20.033,
+    32.84,
+    46.849,
+    51.249,
+    68.353,
+    81.906,
+    97.078,
+    112.248,
+    130.485,
+    139.155,
+    158.78
+   ],
+   "timing": "palabras de ElevenLabs Scribe, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "el ambiente de día hasta «se cerraba» y otra vez desde «lo que no era suyo» hasta el final; un portón que se cierra con cerrojo tras «se cerraba», en un silencio abierto, y animales de carga en la paja durante la recreación. Voz a -19 LUFS, ambientes atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "TNJY415KKZBPKwno0sEt",
+    "generation": "eP3wJFxudd0Qt0ptZiSF",
+    "credits": 1011
+   }
+  },
+  {
+   "id": "04-cierre",
+   "file": "04-cierre.mp3",
+   "paragraphs": 2,
+   "fingerprint": "0b7a7153",
+   "duration": 36.049,
+   "starts": [
+    1.5,
+    21.5
+   ],
+   "ends": [
+    20.584,
+    33.1
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "el ambiente de día y la cuerda grave de principio a fin. Voz a -19 LUFS, ambiente y música atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "uzD6uetanuyfasYwPXXw",
+    "generation": "4ji51fS4qZbAc9r2fLMq",
+    "credits": 210
+   }
+  }
+ ]
+}

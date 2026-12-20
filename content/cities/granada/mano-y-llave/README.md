@@ -4,7 +4,7 @@ La subida a la Alhambra que contó Washington Irving en 1829, desde el pie de la
 
 Las leyendas salen de un solo libro de dominio público; las fechas de las puertas, de la web del Patronato de la Alhambra. El guion separa lo que Irving vio (la cuesta, las puertas, la mano y la llave), lo que le explicaron los entendidos, lo que le contó Mateo y lo que inventó él mismo, la leyenda del astrólogo.
 
-**Estado:** guiones en `borrador`, sin revisar ni probar sobre el terreno y sin grabar. La ruta está `en-preparacion` y Granada sigue como ciudad `propuesta`, así que la app todavía no la enseña ([investigación](../../../../docs/content/granada-research.md)).
+**Estado:** guiones en `borrador`, sin revisar ni probar sobre el terreno. Grabada con ElevenLabs el 20 de diciembre de 2026 ([manifiesto de audio](audio/manifest.json)) con estos guiones en borrador: si una comprobación pendiente cambia algo, se vuelve a grabar ese bloque. La ruta está `en-preparacion` y Granada sigue como ciudad `propuesta`, así que la app todavía no la enseña ([investigación](../../../../docs/content/granada-research.md)).
 
 ## Recorrido
 
@@ -23,7 +23,7 @@ Todo es cuesta arriba. Por las calles y los caminos del bosque, según el mapa, 
 
 Narra Carmelo, la voz de Misterio (D-03). El astrólogo tiene una frase, la que Irving le hace decir ante la puerta, traducida del inglés. Mateo Ximénez es una persona real según la fuente: no habla con voz propia y solo se cita la frase que Irving copió en español.
 
-Debajo suena el ambiente de día de las rutas de misterio hasta la Puerta de las Granadas y, desde ahí, uno de bosque, nuevo. El libro viejo se abre al empezar y se cierra al acabar, como en «Tesoros y enigmas». La cuerda grave de las leyendas entra con el hechizo y el Belludo. Efectos nuevos: un portón que se abre, un bastón contra la piedra, una lira lejana y unos aullidos muy breves.
+Debajo suena el ambiente de día de las rutas de misterio hasta la Puerta de las Granadas y, desde ahí, uno de bosque, nuevo. El libro viejo se abre al empezar y se cierra al acabar, como en «Tesoros y enigmas». La música de asombro de las rutas de misterio va debajo de la escena de 1829 y la cuerda grave de las leyendas entra con el hechizo y el Belludo. Efectos nuevos: un portón que se abre, un bastón contra la piedra, una lira lejana y unos aullidos muy breves.
 
 ## Fuentes
 

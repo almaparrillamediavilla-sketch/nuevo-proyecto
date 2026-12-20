@@ -1,0 +1,354 @@
+{
+ "voices": [
+  {
+   "provider": "ElevenLabs",
+   "model": "eleven_v4",
+   "role": "Narrador",
+   "name": "Carmelo - Mysterious & Deep",
+   "voice_id": "5egO01tkUjEzu7xSSE8M"
+  },
+  {
+   "provider": "ElevenLabs",
+   "model": "eleven_v4",
+   "role": "Un jesuita",
+   "name": "Juanjo Relatos",
+   "voice_id": "DdKbXdRlBmj7Ty7N0FVr"
+  }
+ ],
+ "flow": "FrwvZgad6yupE4K8aaBC",
+ "generated": "2026-12-20",
+ "plan": "Creator (de pago)",
+ "credit": "Voz, música y efectos generados con ElevenLabs (elevenlabs.io)",
+ "mixer": "tools/audio/escena/ruta.py (plan: tools/audio/escena/planes/libros-de-plomo.json)",
+ "sound": [
+  {
+   "piece": "Efecto · piedras que caen y golpe de plomo",
+   "id": "SIj5OstF7vdxU1GBkQ99",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 7,
+   "note": "generado al grabar la ruta, con el plan Creator",
+   "blocks": [
+    "01-catedral"
+   ]
+  },
+  {
+   "piece": "Ambiente · goteo en una galería (15 s, en bucle)",
+   "id": "F8jQ9YBFEOcg7CrtiAAr",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 25,
+   "note": "generado al grabar la ruta, con el plan Creator",
+   "blocks": [
+    "02-camino-del-sacromonte"
+   ]
+  },
+  {
+   "piece": "Efecto · pico en una galería y tintineo de metal",
+   "id": "fv2cQJgspqMxgrvt2qxD",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 7,
+   "note": "generado al grabar la ruta, con el plan Creator",
+   "blocks": [
+    "02-camino-del-sacromonte"
+   ]
+  },
+  {
+   "piece": "Efecto · salvas de artillería y campanas",
+   "id": "zyIh2maiERQuuSWVzA2P",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 13,
+   "note": "generado al grabar la ruta, con el plan Creator",
+   "blocks": [
+    "02-camino-del-sacromonte"
+   ]
+  },
+  {
+   "piece": "Ambiente · día en el casco antiguo (20 s, en bucle)",
+   "id": "ulgur9l30iE38Atms6kw",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "el de las rutas de misterio de Córdoba, reutilizado",
+   "blocks": [
+    "00-presentacion",
+    "01-catedral",
+    "02-camino-del-sacromonte",
+    "03-abadia-del-sacromonte",
+    "04-cierre"
+   ]
+  },
+  {
+   "piece": "Efecto · libro viejo que se abre y pasa páginas",
+   "id": "K73Zlz0duDrn41Tdtlco",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "el de «Tesoros y enigmas», reutilizado",
+   "blocks": [
+    "00-presentacion"
+   ]
+  },
+  {
+   "piece": "Efecto · libro viejo que se cierra",
+   "id": "oJcmgXGjDjL9ZI9bJhxs",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "el de «Tesoros y enigmas», reutilizado",
+   "blocks": [
+    "04-cierre"
+   ]
+  },
+  {
+   "piece": "Efecto · campanada lejana",
+   "id": "Psy4CF0ch93713s1J9Yk",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "la de «Tesoros y enigmas», reutilizada",
+   "blocks": [
+    "03-abadia-del-sacromonte"
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "id": "00-presentacion",
+   "file": "00-presentacion.mp3",
+   "paragraphs": 5,
+   "fingerprint": "d48d2f90",
+   "duration": 54.648,
+   "starts": [
+    4.88,
+    17.122,
+    24.738,
+    40.0,
+    50.32
+   ],
+   "ends": [
+    16.16,
+    24.122,
+    38.821,
+    49.64,
+    52.88
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "el ambiente de día de principio a fin; un libro viejo que se abre antes de la primera palabra. Voz a -19 LUFS, ambiente atenuado bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "6OBdsvhwoVxemriMP8qv",
+    "generation": "1noeabid1RWaGr6mSrz3",
+    "credits": 348
+   }
+  },
+  {
+   "id": "01-catedral",
+   "file": "01-catedral.mp3",
+   "paragraphs": 13,
+   "fingerprint": "694b55db",
+   "duration": 157.597,
+   "starts": [
+    1.5,
+    12.38,
+    22.853,
+    30.018,
+    46.88,
+    60.16,
+    77.728,
+    84.32,
+    100.64,
+    112.8,
+    122.32,
+    136.967,
+    149.04
+   ],
+   "ends": [
+    11.437,
+    19.489,
+    29.086,
+    45.899,
+    59.147,
+    76.546,
+    83.406,
+    99.61,
+    111.9,
+    121.388,
+    136.221,
+    148.014,
+    155.84
+   ],
+   "timing": "palabras de ElevenLabs Scribe, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "el ambiente de día de principio a fin; piedras que caen y un golpe metálico sordo tras «una caja de plomo», en un silencio abierto. Voz a -19 LUFS, ambiente atenuado bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "KXQcxFgvuZwUtOz5NdJz",
+    "generation": "baHeoWn8y1jlkC9FCqnA",
+    "credits": 1052
+   }
+  },
+  {
+   "id": "02-camino-del-sacromonte",
+   "file": "02-camino-del-sacromonte.mp3",
+   "paragraphs": 18,
+   "fingerprint": "1df6c25c",
+   "duration": 216.294,
+   "speakers": [
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Un jesuita",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador"
+   ],
+   "starts": [
+    1.5,
+    14.323,
+    20.6,
+    28.36,
+    44.36,
+    57.74,
+    69.3,
+    74.229,
+    80.567,
+    106.644,
+    113.54,
+    129.48,
+    138.502,
+    152.62,
+    163.997,
+    181.34,
+    189.18,
+    203.02
+   ],
+   "ends": [
+    13.627,
+    18.377,
+    27.445,
+    43.511,
+    54.298,
+    68.388,
+    73.248,
+    79.604,
+    105.94,
+    112.52,
+    125.06,
+    136.467,
+    151.9,
+    162.933,
+    180.381,
+    188.09,
+    202.174,
+    214.54
+   ],
+   "timing": "palabras de ElevenLabs de cada toma, desplazadas en la mezcla",
+   "mix": "el ambiente de día hasta «Lo que viene es una», el goteo de una galería desde ahí hasta «Hubo fiestas» y otra vez el día desde «Hasta aquí, la escena» hasta el final; un pico con eco y un tintineo de metal tras «a golpe de cincel» y salvas de artillería con campanas tras «por las dos caras», en silencios abiertos. Dos voces: el narrador y un jesuita. Voz a -19 LUFS, ambientes y efectos atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "credits": 1322,
+    "generations": [
+     {
+      "piece": "Narrador 1",
+      "session": "gk935V9OObHr4wEqcFW8",
+      "id": "JAYfrfJsCgM6tM7s5rAG",
+      "model": "eleven_v4",
+      "credits": 423
+     },
+     {
+      "piece": "Un jesuita",
+      "session": "akjxb7PDMVTyPoQInNhR",
+      "id": "ozUyRVsDCT0SdG8xeqoe",
+      "model": "eleven_v4",
+      "credits": 24
+     },
+     {
+      "piece": "Narrador 2",
+      "session": "VbhZhMvrDdDv3VIRoruW",
+      "id": "gBNLP9dh0MfAhXY3xABJ",
+      "model": "eleven_v4",
+      "credits": 875
+     }
+    ]
+   }
+  },
+  {
+   "id": "03-abadia-del-sacromonte",
+   "file": "03-abadia-del-sacromonte.mp3",
+   "paragraphs": 15,
+   "fingerprint": "08e73667",
+   "duration": 239.569,
+   "starts": [
+    1.5,
+    16.383,
+    28.738,
+    46.755,
+    54.646,
+    62.406,
+    78.624,
+    104.088,
+    119.958,
+    134.162,
+    150.9,
+    169.6,
+    174.886,
+    193.735,
+    222.88
+   ],
+   "ends": [
+    15.474,
+    27.863,
+    45.82,
+    53.42,
+    61.548,
+    77.695,
+    103.061,
+    119.044,
+    133.128,
+    145.904,
+    168.934,
+    173.914,
+    192.904,
+    221.541,
+    237.88
+   ],
+   "timing": "palabras de ElevenLabs Scribe, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "el ambiente de día de principio a fin; una campanada grave tras «hacer balas», en un silencio abierto. Voz a -19 LUFS, ambiente atenuado bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "o5lIt6jmwNgVmSIHi8ao",
+    "generation": "vKTj5VfVDZrmktjnuCSk",
+    "credits": 1558
+   }
+  },
+  {
+   "id": "04-cierre",
+   "file": "04-cierre.mp3",
+   "paragraphs": 3,
+   "fingerprint": "d01d0627",
+   "duration": 47.464,
+   "starts": [
+    1.5,
+    20.7,
+    36.728
+   ],
+   "ends": [
+    19.765,
+    33.811,
+    45.0
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "el ambiente de día de principio a fin; el libro que se cierra tras «llamado de Valparaíso». Voz a -19 LUFS, ambiente atenuado bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "ua4FY14rjQ9RWGHYADLE",
+    "generation": "VwYbYX1XmW3Pq2edreyr",
+    "credits": 264
+   }
+  }
+ ]
+}

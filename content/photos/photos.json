@@ -159,6 +159,38 @@
    "author": "Vassil",
    "license": "CC0",
    "source": "https://commons.wikimedia.org/wiki/File:Cuir_de_Cordoue_Gemeentemuseum_16022016_02.jpg"
+  },
+  {
+   "id": "mano-y-llave",
+   "file": "mano-y-llave.jpg",
+   "title": "Puerta de la Justicia de la Alhambra",
+   "author": "Javi Guerra Hernando",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Granada-Alhambra-Puerta_de_la_Justicia-1.JPG"
+  },
+  {
+   "id": "mision-mano-y-llave",
+   "file": "mision-mano-y-llave.jpg",
+   "title": "Llave en la segunda portada de la Puerta de la Justicia, Alhambra",
+   "author": "Merymartin",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Detalle_de_la_puerta_de_la_justicia_Alhambra.jpg"
+  },
+  {
+   "id": "orejas-y-fuego",
+   "file": "orejas-y-fuego.jpg",
+   "title": "Portada del Corral del Carbón",
+   "author": "Rumomo",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Corral_del_Carbon_de_Granada_01.jpg"
+  },
+  {
+   "id": "libros-de-plomo",
+   "file": "libros-de-plomo.jpg",
+   "title": "Plaza de la Abadía del Sacromonte",
+   "author": "Jl FilpoC",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Plaza_de_la_Abad%C3%ADa_del_Sacromonte.jpg"
   }
  ]
 }
