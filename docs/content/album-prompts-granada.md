@@ -1,0 +1,241 @@
+# Prompts de Flow para el álbum: Granada
+
+> Este archivo lo escribe `tools/album/prompts.py` a partir de `tools/album/ciudades/granada.json` y `tools/album/prompts.json`: no se edita a mano. Las reglas y el paso a paso están en la [guía del álbum](album-guide.md).
+
+Cada bloque es un prompt entero: se copia y se pega en Flow tal cual. Llevan el estilo **B · Linograbado y acuarela**, el elegido en la prueba de estilos (guía, §3).
+
+Al descargar cada imagen, se le pone el nombre del archivo que va delante de su prompt (`ml-01.png`). El acabado lo pinta la app encima: la imagen de Flow va sin brillos, sin oro y sin marco.
+
+En total: 16 cromos, 1 pegatina y 1 fondo. Ya están en la app: ninguno. Van marcados, y su prompt se queda por si hay que repetirlos.
+
+## Cromos
+
+Imagen **vertical**. Uno por parada; el tipo dice si es un objeto, un personaje o una escena.
+
+### La mano y la llave
+
+**`ml-01` · Cuesta de Gomérez** · escena · cromo con brillo
+
+Ojo: El viajero es Washington Irving, una persona real: pequeño, de espaldas y sin cara. El caballero, con línea clara: es lo que el nombre de la calle le recordaba, no algo que pasara. Sin armas.
+
+```
+Una calle estrecha y retorcida que sube empinada entre casas viejas, vista desde abajo. A media cuesta, pequeño y de espaldas, un viajero con ropa de viaje antigua sube sin prisa. Arriba del todo, al fondo, se adivina una puerta grande de piedra. Sobre los tejados, dibujado solo con una línea clara y transparente, como el recuerdo de un romance, un caballero moro a caballo con un estandarte.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
+```
+
+**`ml-02` · Puerta de las Granadas** · personaje · cromo con brillo
+
+Ojo: Mateo Ximénez es una persona real: de espaldas y sin cara; lo cuenta su capa raída. Los soldados que dormitan no salen: el soldado dormido es un cromo de «Misión: la mano y la llave».
+
+```
+Una puerta maciza de piedra, de arquitectura clásica, con unas granadas de piedra abiertas en lo alto. Delante, al sol, un hombre alto y flaco, de espaldas, envuelto en una capa parda raída y remendada, se vuelve hacia el camino como quien se ofrece de guía. Al fondo, al otro lado de un barranco con árboles, unas torres rojizas sobre una loma.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
+```
+
+**`ml-03` · Puerta de la Justicia** · escena · cromo holográfico
+
+Ojo: Es la leyenda del hechizo que contaba Mateo: la mano que baja y los tesoros, con línea clara. No se dibuja la imagen de la Virgen de encima de la puerta. Se distingue de los cromos de «Misión: la mano y la llave», que son la mano, la llave y el soldado dormido.
+
+```
+Una torre cuadrada de piedra rojiza con un gran arco de herradura. De la clave del arco baja, dibujada solo con una línea clara y transparente, como un sueño, una mano de piedra abierta que se estira hacia una llave antigua que flota más abajo. Bajo el suelo del arco, visto como en corte, unos cofres de tesoro enterrados asoman entre la tierra, también con línea de sueño. Tono de leyenda, misterioso y sereno.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
+```
+
+**`ml-04` · Puerta de los Siete Suelos** · escena · cromo holográfico
+
+Ojo: Es leyenda: el caballo y los perros, con línea clara y de cuento; el cuello del caballo acaba en un remolino de humo, sin herida. No se dibuja al rey ni a sus hijos.
+
+```
+Al ponerse el sol, una torre de muralla en ruinas; en sus cimientos, un arco bajo y oscuro. Del arco sale trotando, dibujado solo con una línea clara y transparente, como un cuento, un caballo sin cabeza, seguido de seis perros pequeños que aúllan. Más gracioso que terrorífico.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
+```
+
+### Los libros de plomo
+
+**`lp-01` · Catedral: donde estuvo la Torre Turpiana** · objeto · cromo con brillo
+
+Ojo: Sin reliquias ni imágenes de santos. El pergamino, con trazos que no se leen.
+
+```
+Entre los escombros de un torreón derribado, ladrillos rotos y piedras, una caja de plomo gris recién abierta; dentro, un pergamino grande enrollado, con trazos que no se leen. Apoyada en los escombros, la pala de un obrero. Al fondo, los andamios de una catedral en obras.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
+```
+
+**`lp-02` · Camino del Sacromonte** · objeto · cromo con brillo
+
+Ojo: Las cruces de la ladera, de madera y sencillas, sin imágenes. Las marcas del plomo no se pueden leer.
+
+```
+Cinco hojas de plomo finísimas, pequeñas y redondas, ensartadas en un hilo de plomo, con marcas grabadas que no se leen. Detrás, la ladera de un cerro con álamos y muchas cruces de madera de todos los tamaños plantadas en la tierra.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
+```
+
+**`lp-03` · Abadía del Sacromonte** · objeto · cromo holográfico
+
+Ojo: Las luces, con línea clara: es lo que la gente dijo ver. En los libros, círculos y estrellas, sin letras. Sin personas.
+
+```
+Un arca de madera antigua con tres cerraduras, abierta, y un candado limado que cuelga partido. Dentro, unos libros pequeños de hojas de plomo con círculos y estrellas grabados. Detrás, en el monte, unas luces suaves dibujadas solo con una línea clara y transparente, como un sueño.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
+```
+
+### Tres favores en el Realejo
+
+**`tf-01` · Casa de los Tiros** · escena · cromo holográfico
+
+Ojo: Los túneles, con línea clara: el libro dice que existen, no que nadie los recorriera. Sin fantasmas: el granadino no quiso contar la historia de encantados. Las figuras de la fachada no salen: el guion no las nombra.
+
+```
+Una casa de muros de piedra con aire de fortaleza, vista como en corte. Arriba, la fachada con ventanas pequeñas y balcones de hierro; abajo, bajo tierra, salen de su sótano dos túneles anchos, uno hacia cada lado, en los que cabrían dos hombres de frente, dibujados solo con una línea clara y transparente, como un sueño. A lo lejos, en lo alto de una colina, la silueta de una fortaleza.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
+```
+
+**`tf-02` · Iglesia de San Cecilio** · escena · cromo con brillo
+
+Ojo: Sin imágenes de devoción ni procesiones: la campana que suena cuando las demás callan, y la gente pequeña, de lejos.
+
+```
+Sobre los tejados de un barrio, al anochecer, varios campanarios con las campanas quietas y en silencio; en uno solo, el de una iglesia sencilla, la campana se mueve y suena, con ondas suaves que se abren en el aire. Abajo, por una calle, una multitud pequeña camina en la misma dirección.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
+```
+
+**`tf-03` · Campo del Príncipe: el Cristo de los Favores** · objeto · cromo dorado
+
+Ojo: No se dibuja el Cristo ni la cruz: es una imagen de devoción. Ni el príncipe ni su caballo, ni el niño enfermo: solo la luz humilde de los faroles y el amanecer.
+
+```
+De noche, bajo árboles viejos, una baranda de hierro sobre unas losas fuertes; colgado de ella, un farolillo encendido que se balancea con la brisa, y al pie de la baranda, una vela encendida. Al fondo, sobre la silueta de una sierra nevada, empieza a clarear el amanecer.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
+```
+
+### Orejas, cuchillos y fuego
+
+**`of-01` · Donde estuvo el Arco de las Orejas** · objeto · cromo con brillo
+
+Ojo: De las tres explicaciones del nombre se dibuja solo la de la harina: ni orejas, ni puñales, ni castigos, ni el tablado hundido. La puerta, con línea clara, porque la derribaron.
+
+```
+En primer plano, una balanza antigua de mercado, de dos platillos: en uno, un saco de harina abierto; en el otro, un puñado de arena que se derrama. Detrás, dibujado solo con una línea clara y transparente, como un recuerdo, un arco de puerta de muralla con su torreón, que ya no está en ese sitio.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
+```
+
+**`of-02` · Alcaicería** · escena · cromo con brillo
+
+Ojo: Sin personas, sin heridos y sin los perros: el fuego se ve de lejos, desde donde lo vieron los que tocaban la guitarra.
+
+```
+Una plaza de noche. En primer plano, una guitarra apoyada en un banco de piedra, dejada de golpe. Al fondo, por encima de los tejados bajos de un laberinto de tiendas diminutas de madera, sube una columna de humo espeso, y un resplandor naranja ilumina el cielo. A lo lejos, en lo alto, una torre con su campana.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
+```
+
+**`of-03` · Corral del Carbón** · objeto · cromo con brillo
+
+```
+Al ponerse el sol, la portada de un edificio de piedra sin ventanas, con un gran arco de herradura y sus dos hojas de madera cerradas. Justo encima de la puerta, una ventanita con la luz de un candil: la del encargado que vigila quién entra y quién sale. Al pie de la puerta, un saco de trigo atado y unos trozos de carbón.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
+```
+
+### Misión: la mano y la llave
+
+**`mi-01` · Pista 1: la mano del arco** · objeto · cromo con brillo
+
+```
+Un gran arco de herradura de piedra visto desde abajo, como cuando se levanta mucho la cabeza para mirar. En la piedra del centro, arriba del todo, una mano abierta grabada, con sus cinco dedos bien separados. Ambiente alegre de juego de pistas.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
+```
+
+**`mi-02` · Pista 2: la llave escondida** · objeto · cromo con brillo
+
+```
+A través de un gran arco de herradura se ve, más adentro, una segunda portada con una llave de piedra grabada en lo alto. Desde fuera, la sombra de una mano se estira hacia la llave y no llega ni de lejos. Ambiente alegre de juego de pistas, con algo de broma.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
+```
+
+**`mi-03` · Pista 3: el guardián dormido** · personaje · cromo holográfico
+
+Ojo: El astrólogo duerme bajo tierra y no se dibuja. Nada que dé miedo: es una ruta para familias.
+
+```
+Un soldado viejo de cuento, con un uniforme sencillo, dormido sentado en un banco de piedra junto a un arco, con la cabeza caída y el gorro ladeado. Del suelo sube, dibujada solo con una línea clara y transparente, como un sueño, una lira pequeña de plata que toca sola, con unas notas de música que flotan. Divertido y tranquilo.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
+```
+
+## Pegatinas
+
+Imagen **cuadrada**, sobre un fondo de un color liso que luego se quita: así la pegatina queda recortada por la silueta del dibujo y la app le pone el borde blanco troquelado. El fondo es verde croma, o azul croma si el dibujo lleva plantas o algo verde. Si Flow no deja el fondo liso, se repite: con sombras o degradados no se recorta bien. Si pinta un borde blanco alrededor del dibujo, no hace falta repetirla: al prepararla se quita.
+
+### Pegatinas de sitio
+
+**`sitio-justicia` · Puerta de la Justicia** · pegatina holográfica
+
+```
+Una torre cuadrada de piedra rojiza con su gran arco de herradura y, pegados a su pie, una mano de piedra abierta, una llave antigua y una lira pequeña de plata.
+
+Ilustración cuadrada de un solo dibujo para recortarlo como pegatina troquelada: todo junto y compacto, con un contorno limpio y cerrado, sin piezas sueltas ni partes muy finas, centrado y con margen alrededor. Fondo de un solo color plano y liso, verde croma (#00B140), sin degradado, sin sombra ni suelo. Sin texto, sin letras, sin números. Sin borde ni marco blanco.
+
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
+```
+
+Las pegatinas de temática y de nivel son las mismas en todas las ciudades. Sus prompts están en [album-prompts-cordoba.md](album-prompts-cordoba.md).
+
+## Fondos de página
+
+Imagen **vertical** (9:16).
+
+**`fondo-mision-mano-y-llave`** · ruta `mision-mano-y-llave`
+
+```
+Un plano de pistas dibujado a mano sobre papel crema. Arriba, un trozo de cielo de noche de verano con estrellas pequeñas y, en un rincón, la silueta pequeña de una torre cuadrada con un gran arco de herradura. Abajo, en una esquina, una mano de piedra abierta, y en la otra, una llave antigua. Un camino de puntos une las tres pistas, y junto a la torre flotan unas notas de música de una lira pequeña. Ambiente alegre de juego de pistas.
+
+Fondo vertical para una página de un álbum de cromos. Sin texto, sin letras, sin números, sin personas. Los detalles, en los bordes y abajo; el centro, claro, liso y tranquilo, porque encima van los cromos. Colores suaves que no compitan con los cromos.
+
+Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
+```

@@ -285,13 +285,20 @@ void main() {
   });
 
   test('cada cromo y cada pegatina tiene su prompt de Flow', () {
-    final prompts =
-        jsonDecode(File('../tools/album/prompts.json').readAsStringSync()) as Map<String, Object?>;
+    Map<String, Object?> read(String path) =>
+        jsonDecode(File('../tools/album/$path').readAsStringSync()) as Map<String, Object?>;
+    // Lo de la ciudad y, aparte, las pegatinas de temática y de nivel, que
+    // son las mismas en todas.
+    final city = read('ciudades/cordoba.json');
+    final shared = read('prompts.json');
     final a = album({}, places: placesWithMap);
     final stops = [for (final p in a.pages) ...p.slots.map((s) => s.stop.id)];
-    final cromos = {for (final c in prompts['cromos']! as List) (c as Map)['stop']: c['file']};
+    final cromos = {for (final c in city['cromos']! as List) (c as Map)['stop']: c['file']};
     expect(cromos.keys.toSet(), stops.toSet());
-    final stickers = {for (final c in prompts['pegatinas']! as List) (c as Map)['id']};
+    final stickers = {
+      for (final c in [...city['pegatinas']! as List, ...shared['pegatinas']! as List])
+        (c as Map)['id'],
+    };
     expect(stickers, {for (final s in a.stickers) s.id});
   });
 

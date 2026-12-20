@@ -1,0 +1,32 @@
+{
+  "about": "Ilustraciones y acabados de los cromos y pegatinas del álbum de Granada. Las ilustraciones se hacen con Google Flow a partir de docs/content/album-guide.md y solo cuentan lo que dice el guion de cada parada: no son imágenes históricas. Cada cromo: la parada (ruta/parada), el archivo de esta carpeta si ya tiene ilustración y su acabado si no es el brillo de todos (oro, plata, holo o purpurina). Mientras una parada no tiene ilustración, la app dibuja el cromo con el motivo de su sello.",
+  "made": "Google Flow",
+  "cromos": [
+    {
+      "stop": "libros-de-plomo/03-abadia-del-sacromonte",
+      "finish": "holo"
+    },
+    {
+      "stop": "mano-y-llave/03-puerta-de-la-justicia",
+      "finish": "holo"
+    },
+    {
+      "stop": "mano-y-llave/04-puerta-de-los-siete-suelos",
+      "finish": "holo"
+    },
+    {
+      "stop": "mision-mano-y-llave/03-pista-el-guardian-dormido",
+      "finish": "holo"
+    },
+    {
+      "stop": "tres-favores/01-casa-de-los-tiros",
+      "finish": "holo"
+    },
+    {
+      "stop": "tres-favores/03-cristo-de-los-favores",
+      "finish": "oro"
+    }
+  ],
+  "stickers": [],
+  "pages": []
+}

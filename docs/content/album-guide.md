@@ -4,7 +4,7 @@ Cómo se ilustran los cromos, las pegatinas y los fondos de página del álbum d
 
 El álbum sigue el estilo de la referencia elegida en diciembre de 2026: papel crema, lila, cromos con borde blanco y una etiqueta lila con el nombre, huecos con estrella y número, una onda lila al pie y cada página con su propio fondo. Todo eso lo dibuja la app, igual que el acabado de cada cromo, el troquel de las pegatinas y una escena de fondo para cada página según su temática. Aquí solo se hacen las ilustraciones.
 
-Se hacen con Google Flow en el ordenador. **El prompt de cada una, listo para copiar y pegar, está en [album-prompts.md](album-prompts.md)**: 68 cromos, 24 pegatinas y un fondo. Sale de [`tools/album/prompts.json`](../../tools/album/prompts.json), donde está qué dibuja cada uno, con `python3 tools/album/prompts.py`. Mientras un cromo no tiene la suya, la app lo dibuja con el motivo de su sello; mientras una página no tiene fondo hecho, lleva su escena dibujada. El álbum funciona sin ninguna. Las primeras, los cinco cromos de la Torre de la Malmuerta y su pegatina, entraron el 18 de diciembre de 2026, y ese mismo día 24 cromos más de nueve rutas; en `album-prompts.md` van marcadas las que ya están en la app.
+Se hacen con Google Flow en el ordenador. **El prompt de cada una, listo para copiar y pegar, está en un archivo por ciudad**: [Córdoba](album-prompts-cordoba.md), con 68 cromos, 24 pegatinas y un fondo, y [Granada](album-prompts-granada.md), con 16 cromos, una pegatina y un fondo. Salen de `tools/album/ciudades/<ciudad>.json`, donde está qué dibuja cada cromo, pegatina de sitio y fondo de esa ciudad, y de [`tools/album/prompts.json`](../../tools/album/prompts.json), con lo común a todas (el estilo, las reglas y las pegatinas de temática y de nivel), con `python3 tools/album/prompts.py --ciudad <ciudad>` (sin `--ciudad`, Córdoba). Mientras un cromo no tiene la suya, la app lo dibuja con el motivo de su sello; mientras una página no tiene fondo hecho, lleva su escena dibujada. El álbum funciona sin ninguna. Las primeras, los cinco cromos de la Torre de la Malmuerta y su pegatina, entraron el 18 de diciembre de 2026, y ese mismo día 24 cromos más de nueve rutas; en los prompts van marcadas las que ya están en la app.
 
 ## 1. Qué se dibuja y qué no
 
@@ -30,7 +30,7 @@ La app pinta encima de cada cromo en color su acabado: **con brillo** (casi todo
 - **Purpurina:** fiestas y flores.
 - **Brillo:** el resto.
 
-Se apunta en `album.json` (§9), y `album-prompts.md` lo dice junto a cada cromo. Las pegatinas de sitio son holográficas; las de temática, con purpurina; las de los dos niveles más altos, de plata y de oro. **La imagen de Flow va sin brillos, sin oro y sin marcos:** el acabado lo pone la app, y uno pintado se pisaría con el suyo.
+Se apunta en `album.json` (§9), y los prompts lo dicen junto a cada cromo. Las pegatinas de sitio son holográficas; las de temática, con purpurina; las de los dos niveles más altos, de plata y de oro. **La imagen de Flow va sin brillos, sin oro y sin marcos:** el acabado lo pone la app, y uno pintado se pisaría con el suyo.
 
 ## 2. Formato
 
@@ -54,7 +54,7 @@ A lápiz pierde algo, porque la acuarela es suave, pero la línea de tinta lo so
 
 ## 4. Los cromos de cada ruta
 
-Cada parada tiene su cromo en [album-prompts.md](album-prompts.md), ruta por ruta y en el orden del álbum, con su archivo, su título, si es un objeto, un personaje o una escena, su acabado y, cuando hace falta, un «Ojo» con lo que no se dibuja. El motivo sale solo de su guion; para cambiarlo, se cambia en `tools/album/prompts.json` y se vuelve a escribir el archivo.
+Cada parada tiene su cromo en los prompts de su ciudad, ruta por ruta y en el orden del álbum, con su archivo, su título, si es un objeto, un personaje o una escena, su acabado y, cuando hace falta, un «Ojo» con lo que no se dibuja. El motivo sale solo de su guion; para cambiarlo, se cambia en `tools/album/ciudades/<ciudad>.json` y se vuelve a escribir el archivo.
 
 El archivo de cada cromo es el código de su ruta y el número de la parada (`mm-01`):
 
@@ -71,9 +71,17 @@ El archivo de cada cromo es el código de su ruta y el número de la parada (`mm
 | `ci` | La ciudad después de 1236 | `na` | Córdoba en Navidad |
 | `mm` | Misión Malmuerta | `gp` | Guardianes del puente |
 
+Los de Granada no repiten ninguno de Córdoba:
+
+| Código | Ruta | Código | Ruta |
+|---|---|---|---|
+| `ml` | La mano y la llave | `of` | Orejas, cuchillos y fuego |
+| `tf` | Tres favores en el Realejo | `lp` | Los libros de plomo |
+| `mi` | Misión: la mano y la llave | | |
+
 ## 5. Un sitio, varias historias
 
-Por 13 sitios pasa más de una ruta, y cada ruta cuenta allí otra cosa. Cada parada es un cromo distinto, y quien junta todos los de un sitio gana su pegatina de sitio (§6). En la app, esos cromos llevan una marca amarilla con un libro y el número de rutas; al abrir uno, salen sus otras historias y se puede saltar a ellas.
+En Córdoba, por 13 sitios pasa más de una ruta, y cada ruta cuenta allí otra cosa. Cada parada es un cromo distinto, y quien junta todos los de un sitio gana su pegatina de sitio (§6). En la app, esos cromos llevan una marca amarilla con un libro y el número de rutas; al abrir uno, salen sus otras historias y se puede saltar a ellas.
 
 Por eso los cromos de un mismo sitio **no pueden parecerse**: cada uno sale de lo que dice su guion. En la Malmuerta, por ejemplo, `mm-01` es la torre y su arco; `mm-02`, la lápida y el jinete de la leyenda; `mm-03`, la hucha de las multas; `r1-01`, la leyenda contra los documentos, y `cn-01`, el pergamino y las coplas.
 
@@ -93,21 +101,25 @@ Por eso los cromos de un mismo sitio **no pueden parecerse**: cada uno sale de l
 | Puerta de Sevilla | 2 | `lo-que-ya-no-esta/03-puerta-de-sevilla`, `poetas/04-ibn-hazm` |
 | Iglesia de San Juan y Todos los Santos | 2 | `poetas/03-plaza-de-la-trinidad`, `tesoros-y-enigmas/03-calle-del-tesoro` |
 
+En Granada, de momento, uno: la Puerta de la Justicia, en «La mano y la llave» (`mano-y-llave/03-puerta-de-la-justicia`) y en las tres pistas de «Misión: la mano y la llave». `ml-03` es la leyenda del hechizo, con la mano que baja y los tesoros; `mi-01`, la mano grabada; `mi-02`, la llave que la mano no alcanza, y `mi-03`, el soldado dormido con la lira.
+
 La lista sale de `places.json` (paradas que comparten punto) y la app la calcula sola: si una ruta nueva pasa por un sitio que ya tiene otra, aparece aquí sin tocar nada, y la prueba `album_test.dart` avisa de que le falta su prompt.
 
 ## 6. Pegatinas
 
-Son de tres clases, y sus prompts están en [album-prompts.md](album-prompts.md):
+Son de tres clases, y sus prompts están con los de los cromos:
 
-- **De sitio** (13, archivo `sitio-…`): el sitio con un detalle pequeño de cada historia que se cuenta allí, sacado de sus guiones. Holográficas.
+- **De sitio** (13 en Córdoba y una en Granada, archivo `sitio-…`): el sitio con un detalle pequeño de cada historia que se cuenta allí, sacado de sus guiones. Holográficas.
 - **De temática** (6, `tema-…`): un objeto que reúne lo de esa temática (un farol con una llave para Misterio, un corte de tierra en capas para Capas). Con purpurina.
 - **De nivel** (5, `nivel-1` a `nivel-5`): un objeto del camino, de las zapatillas del primer paso al libro del que salen estrellas. Las de Guía y Leyenda, de plata y de oro.
+
+Las de sitio son de cada ciudad. Las de temática y de nivel son las mismas en todas: sus prompts van en los de Córdoba y sus ilustraciones, en su álbum (lo dice `compartidas_en` en `prompts.json`), y las demás ciudades las usan sin hacerlas de nuevo.
 
 Todas son un solo dibujo compacto sobre fondo de croma liso, que se recorta por su silueta (§2).
 
 ## 7. Fondos de página (cuando haya tiempo)
 
-Cada página ya tiene una escena dibujada por la app según la temática: cielo de noche con tejados para Misterio, estratos de tierra para Capas, letra de mano y corazones para Amor y palabra, azulejos para Oficios y sabores, guirnaldas y sol para De temporada y un mapa del tesoro para En familia. Un fondo hecho en Flow la sustituye en su página. El motivo sale de la ruta entera, no de una parada, y solo con lo que dicen sus guiones; los detalles van en los bordes y el centro queda claro, porque encima van los cromos. Hoy hay uno, el de «Misión Malmuerta», en [album-prompts.md](album-prompts.md).
+Cada página ya tiene una escena dibujada por la app según la temática: cielo de noche con tejados para Misterio, estratos de tierra para Capas, letra de mano y corazones para Amor y palabra, azulejos para Oficios y sabores, guirnaldas y sol para De temporada y un mapa del tesoro para En familia. Un fondo hecho en Flow la sustituye en su página. El motivo sale de la ruta entera, no de una parada, y solo con lo que dicen sus guiones; los detalles van en los bordes y el centro queda claro, porque encima van los cromos. Hay dos, uno por ruta para familias: el de «Misión Malmuerta» y el de «Misión: la mano y la llave».
 
 ## 8. En Flow, paso a paso
 
@@ -115,7 +127,7 @@ Cada página ya tiene una escena dibujada por la app según la temática: cielo 
 
 1. Entra en Flow, crea un proyecto («Andamira · álbum») y elige **imagen**.
 2. El estilo ya está elegido (§3) y va en cada prompt. Si Flow deja añadir una imagen de referencia, añade `mm-01` a todos los demás, para que salgan de la misma colección.
-3. **Cromos, en vertical,** ruta por ruta en el orden de `album-prompts.md`, saltando los marcados como «ya está en la app». Para ir copiando uno detrás de otro, `python3 tools/album/prompts.py --pendientes prompts-que-faltan.txt` escribe en texto plano solo los que faltan, numerados, con el nombre y el formato de cada uno; ese archivo se deja en la carpeta de Drive.
+3. **Cromos, en vertical,** ruta por ruta en el orden de los prompts de su ciudad, saltando los marcados como «ya está en la app». Para ir copiando uno detrás de otro, `python3 tools/album/prompts.py --ciudad granada --pendientes prompts-que-faltan.txt` escribe en texto plano solo los que faltan, numerados, con el nombre y el formato de cada uno; ese archivo se deja en la carpeta de Drive.
 4. **Pegatinas, en cuadrado.** Comprueba que el fondo ha salido liso, de un solo color y sin sombra. Si Flow pinta además un borde blanco alrededor del dibujo, vale: al prepararla se quita, y la app le pone el suyo.
 5. Si una imagen no cumple el §1 (letras, caras de verdad, algo que el guion no dice, oro pintado), se repite o se corrige en Flow. No se borran marcas de agua.
 6. Descárgalas con el nombre de su archivo (`mm-01.png`, `sitio-malmuerta.png`), súbelas a una carpeta de Google Drive (por ejemplo, «Andamira álbum»), mejor en un `.zip` por tanda, y avisa. Yo las preparo (§9), las reviso en la app y te enseño cómo quedan.
@@ -125,17 +137,17 @@ Cada página ya tiene una escena dibujada por la app según la temática: cielo 
 Desde la raíz del repositorio, con las imágenes de Flow en una carpeta:
 
 ```
-python3 tools/album/preparar.py CARPETA
+python3 tools/album/preparar.py CARPETA --ciudad granada
 ```
 
-Por el nombre de cada archivo sabe qué es y adónde va (`tools/album/prompts.json`):
+Sin `--ciudad`, es Córdoba. Por el nombre de cada archivo sabe qué es y adónde va (`tools/album/ciudades/<ciudad>.json` y, para las pegatinas de temática y de nivel, `tools/album/prompts.json`):
 
 - Recorta los cromos a 600 × 840 por la altura donde hay más dibujo, sin dejar lo que importa debajo de la etiqueta del nombre, que tapa el quinto de abajo. Si el recorte no convence, `--encuadre mm-03=0.8` lo fija a mano (0, arriba del todo; 1, abajo del todo).
 - Recorta los fondos a 720 × 1280.
 - A las pegatinas les quita el fondo de croma, y también el borde blanco si Flow lo ha pintado, y las deja recortadas por su silueta (512 px, con transparencia).
-- Lo guarda todo en WebP en `content/cities/<ciudad>/album/` y lo apunta en su `album.json`.
+- Lo guarda todo en WebP en `content/cities/<ciudad>/album/` y lo apunta en su `album.json`. Las pegatinas de temática y de nivel van siempre al álbum de Córdoba.
 
-Si una imagen tiene un nombre que no conoce, o el fondo de una pegatina no es liso, la deja sin preparar y lo dice. Solo usa Pillow y numpy; no llama a ningún servicio. Luego, desde `app/`, `dart run tool/sync_content.dart` las copia a los recursos de la app, y `python3 tools/album/prompts.py` marca en los prompts las que ya están.
+Si una imagen tiene un nombre que no conoce, o el fondo de una pegatina no es liso, la deja sin preparar y lo dice. Solo usa Pillow y numpy; no llama a ningún servicio. Luego, desde `app/`, `dart run tool/sync_content.dart` las copia a los recursos de la app, y `python3 tools/album/prompts.py --ciudad <ciudad>` marca en los prompts las que ya están.
 
 El `album.json` queda así:
 

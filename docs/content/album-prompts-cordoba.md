@@ -1,10 +1,10 @@
 # Prompts de Flow para el álbum: Córdoba
 
-> Este archivo lo escribe `tools/album/prompts.py` a partir de `tools/album/prompts.json`: no se edita a mano. Las reglas y el paso a paso están en la [guía del álbum](album-guide.md).
+> Este archivo lo escribe `tools/album/prompts.py` a partir de `tools/album/ciudades/cordoba.json` y `tools/album/prompts.json`: no se edita a mano. Las reglas y el paso a paso están en la [guía del álbum](album-guide.md).
 
 Cada bloque es un prompt entero: se copia y se pega en Flow tal cual. Llevan el estilo **B · Linograbado y acuarela**, el elegido en la prueba de estilos (guía, §3).
 
-Al descargar cada imagen, se le pone el nombre del archivo que va delante de su prompt (`mm-01.png`). El acabado lo pinta la app encima: la imagen de Flow va sin brillos, sin oro y sin marco.
+Al descargar cada imagen, se le pone el nombre del archivo que va delante de su prompt (`r1-01.png`). El acabado lo pinta la app encima: la imagen de Flow va sin brillos, sin oro y sin marco.
 
 En total: 68 cromos, 24 pegatinas y 1 fondo. Ya están en la app: 66 cromos, 24 pegatinas y 1 fondo. Van marcados, y su prompt se queda por si hay que repetirlos.
 

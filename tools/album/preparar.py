@@ -6,9 +6,11 @@ Uso, desde la raíz del repositorio:
     python3 tools/album/preparar.py CARPETA [--ciudad cordoba]
 
 CARPETA tiene las imágenes tal como salen de Flow (PNG, JPG o WebP), con el
-nombre del archivo que dice docs/content/album-prompts.md: `mm-01.png`,
-`sitio-malmuerta.png`, `fondo-mision-malmuerta.png`… Qué es cada una lo dice
-tools/album/prompts.json, que también dice a qué parada, pegatina o página va.
+nombre del archivo que dice docs/content/album-prompts-<ciudad>.md: `mm-01.png`,
+`sitio-malmuerta.png`, `fondo-mision-malmuerta.png`… Qué es cada una lo dicen
+tools/album/ciudades/<ciudad>.json y, para las pegatinas de temática y de
+nivel, tools/album/prompts.json, que también dicen a qué parada, pegatina o
+página va.
 
 - Cromo: se recorta a 5:7 y queda en 600 × 840 px. El corte se coloca
   donde hay más dibujo: lo que no cabe se pierde, y en la quinta parte de
@@ -17,7 +19,8 @@ tools/album/prompts.json, que también dice a qué parada, pegatina o página va
   cualquier corte se deja algo importante fuera (una columna con su
   estatua), --entero gp-04 lo mete entero encima de la etiqueta y rellena
   lo que falte con el papel vacío de arriba de la misma imagen. Para que
-  se haga siempre así, "encuadre": "entero" en su entrada de prompts.json.
+  se haga siempre así, "encuadre": "entero" en su entrada de
+  ciudades/<ciudad>.json.
 - Pegatina: se le quita el fondo liso (el color de croma que pide su
   prompt) y queda el dibujo recortado por su silueta, con transparencia, a
   512 px por el lado largo. Si Flow le ha pintado un borde blanco, se le
@@ -25,7 +28,9 @@ tools/album/prompts.json, que también dice a qué parada, pegatina o página va
 - Fondo de página: se recorta a 9:16 y queda en 720 × 1280 px.
 
 Todo sale en WebP en content/cities/<ciudad>/album/, y album.json se
-actualiza: el archivo de cada una, sin tocar su acabado ni lo demás.
+actualiza: el archivo de cada una, sin tocar su acabado ni lo demás. Las
+pegatinas de temática y de nivel, que son las mismas en todas las ciudades,
+van siempre al álbum de la ciudad que dice compartidas_en en prompts.json.
 Después, desde app/: dart run tool/sync_content.dart
 
 Solo usa Pillow y numpy. No llama a ningún servicio.
@@ -43,6 +48,7 @@ from PIL import Image, ImageFilter, ImageOps
 
 ROOT = Path(__file__).resolve().parents[2]
 PROMPTS = Path(__file__).with_name("prompts.json")
+CITIES = Path(__file__).with_name("ciudades")
 SIZES = {"cromo": (600, 840), "fondo": (720, 1280)}
 STICKER_SIDE = 512
 
@@ -271,17 +277,21 @@ def _drop_painted_border(rgb: np.ndarray, background: np.ndarray, most: int = 12
     return _grow(outside)
 
 
-def load_items() -> dict[str, dict]:
-    data = json.loads(PROMPTS.read_text(encoding="utf-8"))
+def load_items(city: str) -> dict[str, dict]:
+    """Cada archivo, con lo que es y la ciudad en cuyo álbum va."""
+    shared = json.loads(PROMPTS.read_text(encoding="utf-8"))
+    data = json.loads((CITIES / f"{city}.json").read_text(encoding="utf-8"))
     items: dict[str, dict] = {}
     for kind, key in (("cromo", "cromos"), ("pegatina", "pegatinas"), ("fondo", "fondos")):
         for item in data[key]:
-            items[item["file"]] = {**item, "kind": kind}
+            items[item["file"]] = {**item, "kind": kind, "city": city}
+    for item in shared["pegatinas"]:
+        items[item["file"]] = {**item, "kind": "pegatina", "city": shared["compartidas_en"]}
     return items
 
 
 def update_album(album_path: Path, done: list[dict]) -> None:
-    album = json.loads(album_path.read_text(encoding="utf-8"))
+    album = json.loads(album_path.read_text(encoding="utf-8")) if album_path.exists() else {}
     album.setdefault("made", "Google Flow")
     for key, field, kind in (("cromos", "stop", "cromo"), ("stickers", "id", "pegatina"),
                              ("pages", "route", "fondo")):
@@ -311,16 +321,17 @@ def main(argv: list[str]) -> int:
         name, _, where = value.partition("=")
         framing[name] = (0.5, min(1.0, max(0.0, float(where))))
 
-    items = load_items()
-    out_dir = ROOT / "content" / "cities" / args.ciudad / "album"
+    items = load_items(args.ciudad)
     done, skipped = [], []
     for path in sorted(args.carpeta.iterdir()):
         if path.suffix.lower() not in {".png", ".jpg", ".jpeg", ".webp"}:
             continue
         item = items.get(path.stem)
         if item is None:
-            skipped.append(f"{path.name}: el nombre no está en prompts.json")
+            skipped.append(f"{path.name}: el nombre no está en los prompts de {args.ciudad}")
             continue
+        out_dir = ROOT / "content" / "cities" / item["city"] / "album"
+        out_dir.mkdir(parents=True, exist_ok=True)
         img = Image.open(path)
         try:
             if item["kind"] == "pegatina":
@@ -343,8 +354,9 @@ def main(argv: list[str]) -> int:
             continue
         done.append(item)
         print(f"{path.name} → {item['kind']} {path.stem}.webp")
-    if done:
-        update_album(out_dir / "album.json", done)
+    for city in sorted({d["city"] for d in done}):
+        update_album(ROOT / "content" / "cities" / city / "album" / "album.json",
+                     [d for d in done if d["city"] == city])
     for line in skipped:
         print("Sin preparar:", line, file=sys.stderr)
     print(f"{len(done)} preparadas, {len(skipped)} sin preparar.")
