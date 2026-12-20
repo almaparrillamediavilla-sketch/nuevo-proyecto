@@ -223,6 +223,7 @@ class RouteDetailPage extends StatelessWidget {
       plan: _plan(state)!,
       listen: route.content.totalDuration,
       label: [route.entry.topic.name, ?state.catalog.cityOf(route.entry)?.name].join(' · '),
+      city: (state.catalog.cityOf(route.entry) ?? state.city)?.name,
     );
     if (go && context.mounted) await startTour(context, route);
   }

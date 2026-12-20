@@ -52,6 +52,7 @@ class _TourPageState extends State<TourPage> with WidgetsBindingObserver {
           storage: state.storage,
           feedback: HapticTourFeedback(),
           places: state.places,
+          city: (state.catalog.cityOf(widget.route.entry) ?? state.city)?.name,
           autoStart: state.autoStart,
         );
     _c = c;

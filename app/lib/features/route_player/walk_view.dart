@@ -6,7 +6,6 @@ import 'package:trigger_engine/trigger_engine.dart';
 import '../../core/album.dart';
 import '../../core/collection.dart';
 import '../../core/content/models.dart';
-import '../../core/services/feedback.dart';
 import '../../core/services/location.dart';
 import '../../core/ui/cromo.dart';
 import '../../core/ui/motion.dart';
@@ -100,7 +99,7 @@ class WalkView extends StatelessWidget {
           children: [
             Expanded(
               child: OutlinedButton.icon(
-                onPressed: () => openInMaps(stop.title),
+                onPressed: () => c.openInMapsApp(stop),
                 icon: const Icon(Icons.map_outlined),
                 label: const Text('Mapa'),
               ),

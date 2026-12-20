@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/content/catalog.dart';
 import '../../core/content/models.dart';
-import '../../core/services/feedback.dart';
 import '../../core/ui/cover.dart';
 import '../../core/ui/pop.dart';
 import '../../core/ui/seal.dart';
@@ -382,7 +381,7 @@ class _NextUp extends StatelessWidget {
             ),
           ),
           TextButton.icon(
-            onPressed: () => openInMaps(next.title),
+            onPressed: () => c.openInMapsApp(next),
             icon: const Icon(Icons.map_outlined, size: 18),
             label: const Text('Mapa'),
           ),

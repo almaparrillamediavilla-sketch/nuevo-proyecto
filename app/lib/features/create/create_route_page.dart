@@ -440,6 +440,7 @@ class _CreateRoutePageState extends State<CreateRoutePage> {
       plan: _planOf(p),
       listen: p.listen,
       label: 'Tu ruta',
+      city: AppScope.of(context).city?.name,
       chapters: chapterStarts(p.chapters),
     );
     if (go && context.mounted) await _start(context, p);
@@ -557,6 +558,7 @@ Future<void> showSavedRoute(BuildContext context, SavedRoute saved) async {
     ),
     listen: chapters.fold(Duration.zero, (d, c) => d + c.listen),
     label: 'Mis rutas',
+    city: state.city?.name,
     chapters: chapterStarts(chapters),
   );
   if (go && context.mounted) await startSavedRoute(context, saved);

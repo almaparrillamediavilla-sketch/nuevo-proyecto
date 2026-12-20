@@ -50,6 +50,7 @@ class TourController extends ChangeNotifier {
     required this.storage,
     required this.feedback,
     this.places = StopPlaces.empty,
+    this.city,
     this.autoStart = false,
     DateTime Function()? clock,
     this.paragraphGap = const Duration(milliseconds: 450),
@@ -65,6 +66,9 @@ class TourController extends ChangeNotifier {
   /// Punto aproximado de cada parada (`places.json`), para las que aún no
   /// tienen uno marcado.
   final StopPlaces places;
+
+  /// Ciudad de la ruta, para buscar en la app de mapas una parada sin punto.
+  final String? city;
 
   /// Las paradas empiezan solas al llegar, sin preguntar (ajuste de la app).
   final bool autoStart;
@@ -137,6 +141,11 @@ class TourController extends ChangeNotifier {
 
   /// Punto con el que se mide la distancia: el aproximado del lugar.
   GeoPoint? _pointFor(String stopId) => places.of(stopId);
+
+  /// Abre la parada en la app de mapas por su punto, no por su título: el de
+  /// una pista («Pista 1: la mano») no es un sitio que el mapa encuentre.
+  Future<bool> openInMapsApp(StopContent stop) =>
+      openInMaps(stop.title, point: _pointFor(stop.id), city: city);
 
   /// Paradas escuchadas en este recorrido.
   Set<String> get completed => Set.unmodifiable(_done);

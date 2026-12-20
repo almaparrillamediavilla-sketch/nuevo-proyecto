@@ -15,6 +15,7 @@ Future<bool> showRouteOverview(
   required RoutePlan plan,
   required Duration listen,
   String? label,
+  String? city,
   Map<int, String> chapters = const {},
 }) async =>
     await Navigator.of(context).push<bool>(
@@ -24,6 +25,7 @@ Future<bool> showRouteOverview(
           plan: plan,
           listen: listen,
           label: label,
+          city: city,
           chapters: chapters,
         ),
       ),
@@ -38,6 +40,7 @@ class RouteOverviewPage extends StatelessWidget {
     required this.plan,
     required this.listen,
     this.label,
+    this.city,
     this.chapters = const {},
   });
 
@@ -49,6 +52,9 @@ class RouteOverviewPage extends StatelessWidget {
 
   /// Temática y ciudad, en la cabecera.
   final String? label;
+
+  /// Ciudad de la ruta, para la etiqueta de cada parada en la app de mapas.
+  final String? city;
 
   /// En las rutas a medida: número de la primera parada de cada historia →
   /// su título.
@@ -148,7 +154,7 @@ class RouteOverviewPage extends StatelessWidget {
                     ? 'Tramo sin medir'
                     : '${formatMeters(s.meters!)} a pie · ${math.max(1, _min(s.walk!))} min',
               ),
-            _StopLine(stop: s),
+            _StopLine(stop: s, city: city),
           ],
         ],
       ),
@@ -298,9 +304,10 @@ class _Line extends StatelessWidget {
 }
 
 class _StopLine extends StatelessWidget {
-  const _StopLine({required this.stop});
+  const _StopLine({required this.stop, this.city});
 
   final PlanStop stop;
+  final String? city;
 
   @override
   Widget build(BuildContext context) {
@@ -339,7 +346,7 @@ class _StopLine extends StatelessWidget {
           ),
           IconButton(
             tooltip: 'Abrir «${s.title}» en la app de mapas',
-            onPressed: () => openInMaps(s.title, point: stop.point),
+            onPressed: () => openInMaps(s.title, point: stop.point, city: city),
             icon: const Icon(Icons.open_in_new),
           ),
         ],

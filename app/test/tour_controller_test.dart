@@ -122,6 +122,7 @@ void main() {
     StopPlaces places = StopPlaces.empty,
     bool autoStart = false,
     RouteContent? content,
+    String? city,
   }) => TourController(
     route: content ?? route,
     narrator: narrator,
@@ -129,6 +130,7 @@ void main() {
     storage: storage,
     feedback: feedback,
     places: places,
+    city: city,
     autoStart: autoStart,
     clock: () => now,
     paragraphGap: Duration.zero,
@@ -446,6 +448,30 @@ void main() {
       await settle();
       expect(storage.stamps.keys, contains(first.id));
       c.dispose();
+    });
+
+    test('«Mapa» abre la pista por su punto, no buscando su título', () async {
+      final opened = <Uri>[];
+      final original = openExternal;
+      openExternal = (uri) async {
+        opened.add(uri);
+        return true;
+      };
+      addTearDown(() => openExternal = original);
+      final game = loadRealRoute('mision-malmuerta');
+      final first = game.stops.first;
+      final c = make(content: game, places: StopPlaces({first.id: torre}), city: 'Córdoba');
+      await c.openInMapsApp(first);
+      expect(opened.single.scheme, 'geo');
+      expect(opened.single.path, '37.889,-4.774', reason: 'el punto de la parada');
+      expect(opened.single.queryParameters['q'], '37.889,-4.774(${first.title}, Córdoba)');
+
+      // Sin punto, busca el nombre en la ciudad de la ruta, no en otra.
+      final g = make(content: game, city: 'Granada');
+      await g.openInMapsApp(first);
+      expect(opened.last.queryParameters['q'], '${first.title}, Granada');
+      c.dispose();
+      g.dispose();
     });
 
     test('al empezar no vuelve a preguntar; «Dar permiso» pregunta una vez', () async {
