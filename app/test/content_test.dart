@@ -361,6 +361,24 @@ void main() {
     expect(speakers, isEmpty);
   });
 
+  test('Mezquita, baño y casa: tres capas de la ciudad musulmana', () {
+    final r = loadRealRoute('mezquita-bano-y-casa', 'granada');
+    expect(r.title, 'Mezquita, baño y casa');
+    expect(r.stops.map((s) => s.title), [
+      'La mezquita escondida',
+      'El baño del Nogal',
+      'Una casa hacia dentro',
+    ]);
+    expect(r.stops.any((s) => s.optional), isFalse);
+    expect(r.sources.map((s) => s.id), ['F1', 'F2', 'F3', 'F4']);
+    final speakers = {
+      for (final s in r.stops)
+        for (final seg in s.segments)
+          for (var i = 0; i < seg.paragraphs.length; i++) seg.speakerOf(i),
+    }..remove(null);
+    expect(speakers, isEmpty);
+  });
+
   test('misión en la Puerta de la Justicia: tres pistas en el mismo sitio', () {
     final r = loadRealRoute('mision-mano-y-llave', 'granada');
     expect(r.title, 'Misión: la mano y la llave');

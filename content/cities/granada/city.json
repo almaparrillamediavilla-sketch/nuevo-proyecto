@@ -121,14 +121,16 @@
     },
     {
       "id": "gra.exp.ciudad-nazari",
-      "title": "La ciudad nazarí",
+      "title": "Mezquita, baño y casa",
       "theme": "capas",
-      "status": "idea",
-      "pitch": "El mercado de la seda, la casa donde dormían los mercaderes y la escuela de los sabios: la Granada de los nazaríes al pie de la colina.",
+      "status": "en-preparacion",
+      "scripts": "mezquita-bano-y-casa",
+      "minutes": "40 min (estimado, 1 km llano junto al río)",
+      "pitch": "Una mezquita que fue catedral, un baño que se salvó cuando una ley mandó derribarlos todos y una casa que se cerraba a la calle y se abría a su patio. La ciudad musulmana que se quedó debajo.",
       "places": [
-        { "name": "Alcaicería", "check": "contrastado" },
-        { "name": "Corral del Carbón", "check": "contrastado" },
-        { "name": "Madraza", "check": "pendiente" }
+        { "name": "El Sagrario: la mezquita mayor", "check": "contrastado" },
+        { "name": "El Bañuelo", "check": "contrastado" },
+        { "name": "Casa del Horno de Oro", "check": "contrastado", "note": "Falta ver si se visita por dentro" }
       ]
     },
     {

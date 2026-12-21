@@ -6,7 +6,7 @@ Cada bloque es un prompt entero: se copia y se pega en Flow tal cual. Granada ti
 
 Al descargar cada imagen, se le pone el nombre del archivo que va delante de su prompt (`ml-01.png`). El acabado lo pinta la app encima: la imagen de Flow va sin brillos, sin oro y sin marco.
 
-En total: 54 cromos, 2 pegatinas y 1 fondo. Ya están en la app: 25 cromos, 1 pegatina y 1 fondo. Van marcados, y su prompt se queda por si hay que repetirlos.
+En total: 57 cromos, 2 pegatinas y 1 fondo. Ya están en la app: 25 cromos, 1 pegatina y 1 fondo. Van marcados, y su prompt se queda por si hay que repetirlos.
 
 ## Cromos
 
@@ -342,6 +342,44 @@ Ojo: Sin personas y sin letras. Dulce y simbólico, como un cuento.
 
 ```
 Una granada abierta con sus granos rojos brillantes, colocada como una corona sobre un pequeño arco de piedra de una puerta de muralla; al fondo, lejos, la silueta azulada de una sierra.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
+```
+
+### Mezquita, baño y casa
+
+**`mb-01` · La mezquita escondida** · escena · cromo con brillo
+
+Ojo: Sin personas y sin letras. Dos épocas a la vez, como una transparencia.
+
+```
+El interior de una mezquita con filas de arcos de herradura blancos y rojos, y encima, como una transparencia superpuesta, las bóvedas y el retablo dorado de una iglesia barroca; luz cálida que entra en rayos.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
+```
+
+**`mb-02` · El baño del Nogal** · objeto · cromo con brillo
+
+Ojo: Sin personas y sin letras. Silencioso, con vapor suave y luz que cae desde arriba.
+
+```
+Una sala de baño árabe con arcos de herradura sobre columnas y una bóveda con pequeñas aberturas por las que caen haces de luz entre el vapor; en el suelo de mármol, una jofaina de cobre, una toalla de lino y una hoja de nogal.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
+```
+
+**`mb-03` · Una casa hacia dentro** · escena · cromo con brillo
+
+Ojo: Sin personas y sin letras. Íntimo y tranquilo.
+
+```
+El patio alargado de una casa nazarí pequeña con una alberca rectangular en el centro y dos pórticos de columnas finas; encima, un segundo piso con una galería de madera y barandillas; macetas y una puerta de madera cerrada al fondo.
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 

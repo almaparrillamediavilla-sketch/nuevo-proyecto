@@ -311,6 +311,23 @@
       "lon": -3.5993467,
       "src": "OpenStreetMap (Overture Maps): final de la calle Elvira, junto a la puerta",
       "near": true
+    },
+    "mezquita-bano-y-casa/01-la-mezquita-escondida": {
+      "lat": 37.176006,
+      "lon": -3.598603,
+      "src": "OpenStreetMap (Overture Maps): calle Oficios, entre la Madraza y el Sagrario",
+      "near": true
+    },
+    "mezquita-bano-y-casa/02-el-bano-del-nogal": {
+      "lat": 37.178461,
+      "lon": -3.592997,
+      "src": "OpenStreetMap (Overture Maps): El Bañuelo"
+    },
+    "mezquita-bano-y-casa/03-una-casa-hacia-dentro": {
+      "lat": 37.179376,
+      "lon": -3.589703,
+      "src": "OpenStreetMap (Overture Maps): calle Horno del Oro; la casa no tiene punto propio",
+      "near": true
     }
   }
 }
