@@ -165,6 +165,35 @@
       "lon": -3.5985629,
       "src": "OpenStreetMap (Overture Maps): centro de la calle Zacatín",
       "near": true
+    },
+    "mariana-pineda/01-la-bandera": {
+      "lat": 37.1729909,
+      "lon": -3.6023761,
+      "src": "OpenStreetMap (Overture Maps): esquina de la calle Águila con la calle Verónica de la Magdalena, donde F3 sitúa la casa"
+    },
+    "mariana-pineda/02-las-recogidas": {
+      "lat": 37.1730257,
+      "lon": -3.6005591,
+      "src": "OpenStreetMap (Overture Maps): punto de la calle Recogidas más cercano a la iglesia de San Antón (37.172892, -3.600482). El beaterio ya no existe",
+      "near": true
+    },
+    "mariana-pineda/03-la-carcel-baja": {
+      "lat": 37.1767319,
+      "lon": -3.5995471,
+      "src": "OpenStreetMap (Overture Maps): punto de la calle Cárcel Baja más cercano a la catedral, delante de la puerta del Perdón",
+      "near": true
+    },
+    "mariana-pineda/04-la-puerta-de-elvira": {
+      "lat": 37.1819488,
+      "lon": -3.5993467,
+      "src": "OpenStreetMap (Overture Maps): final de la calle Elvira, junto a la puerta. El artículo de Wikipedia no trae coordenadas",
+      "near": true
+    },
+    "mariana-pineda/05-la-cruz-de-1840": {
+      "lat": 37.183081,
+      "lon": -3.600712,
+      "src": "OpenStreetMap (Overture Maps): plaza de la Libertad. La cruz está contra la tapia del colegio, sin punto propio en el mapa",
+      "near": true
     }
   }
 }

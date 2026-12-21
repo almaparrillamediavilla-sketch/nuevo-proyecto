@@ -6,7 +6,7 @@ Cada bloque es un prompt entero: se copia y se pega en Flow tal cual. Granada ti
 
 Al descargar cada imagen, se le pone el nombre del archivo que va delante de su prompt (`ml-01.png`). El acabado lo pinta la app encima: la imagen de Flow va sin brillos, sin oro y sin marco.
 
-En total: 29 cromos, 2 pegatinas y 1 fondo. Ya están en la app: 25 cromos, 1 pegatina y 1 fondo. Van marcados, y su prompt se queda por si hay que repetirlos.
+En total: 34 cromos, 2 pegatinas y 1 fondo. Ya están en la app: 25 cromos, 1 pegatina y 1 fondo. Van marcados, y su prompt se queda por si hay que repetirlos.
 
 ## Cromos
 
@@ -94,6 +94,68 @@ Ojo: Las luces, con línea clara: es lo que la gente dijo ver. En los libros, c�
 
 ```
 Un arca de madera antigua con tres cerraduras, abierta, y un candado limado que cuelga partido. Dentro, unos libros pequeños de hojas de plomo con círculos y estrellas grabados. Detrás, en el monte, unas luces suaves dibujadas solo con una línea clara y transparente, como un sueño.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
+```
+
+### Crónica negra
+
+**`mp-01` · La casa de la calle Águila** · objeto · cromo con brillo
+
+Ojo: Sin personas. La bandera, a medio bordar y sin letras: solo el triángulo verde y unos hilos rojos sueltos. Sobrio, de misterio, no de fiesta.
+
+```
+Sobre una mesa de madera, junto a una ventana con reja, un paño de seda morada tensado en un bastidor de bordar, con un triángulo verde en el centro y unas hebras de hilo carmesí que cuelgan de una aguja clavada en la tela; al lado, unas tijeras pequeñas y un dedal.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
+```
+
+**`mp-02` · Las Recogidas** · objeto · cromo con brillo
+
+Ojo: Sin personas y sin imágenes de santos que se reconozcan. Quieto y triste, de luz de tarde.
+
+```
+Una celda sencilla con las paredes encaladas: un reclinatorio de madera gastada delante de una pequeña hornacina vacía con una vela encendida, y una ventana abierta por la que se ven los árboles y los surcos de un huerto.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
+```
+
+**`mp-03` · La cárcel Baja** · objeto · cromo con brillo
+
+Ojo: Sin personas. Nada de cadenas ni de violencia: el silencio y las llaves.
+
+```
+En un pasillo de piedra en penumbra, un aro de hierro con unas llaves grandes y antiguas colgado de un clavo, junto a una puerta de madera gruesa con un ventanuco enrejado; a la luz de un farol de aceite que hay en el suelo.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
+```
+
+**`mp-04` · Por la calle Elvira** · escena · cromo con brillo
+
+Ojo: Sin la mujer ni nadie reconocible: la gente, pequeña y de espaldas. Sobrio, de misterio, sin armas en primer plano.
+
+```
+Un gran arco de piedra de herradura entre dos torres almenadas, visto desde una calle estrecha y larga; en la calle, gente pequeña y de espaldas que mira hacia el arco, unos balcones con mantones y, delante, un tambor militar apoyado en el suelo.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
+```
+
+**`mp-05` · La cruz de 1840** · objeto · cromo con brillo
+
+Ojo: Sin personas y sin cadalso. La inscripción del pedestal, sin letras que se lean. Recogido, de memoria.
+
+```
+Una cruz de hierro sencilla sobre una columna de mármol blanco y un pedestal de piedra gris, en una plaza con el suelo empedrado de guijarros que forman flores y granadas; al fondo, una columna alta con una estatua de la Virgen sobre un jardín, y empiezan a caer unas gotas de lluvia.
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 

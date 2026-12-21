@@ -40,14 +40,19 @@
       "id": "gra.exp.cronica-negra",
       "title": "Crónica negra",
       "theme": "misterio",
-      "status": "investigacion",
-      "pitch": "Una bandera bordada, un juicio y un cadalso en el campo del Triunfo. La historia de Mariana Pineda, solo con lo que consta.",
-      "sensitive": "Ejecución de una mujer por motivos políticos. Recomendada a partir de 14 años.",
+      "status": "en-preparacion",
+      "scripts": "mariana-pineda",
+      "minutes": "60 min (estimado, unos 2 km)",
+      "cover": "mariana-pineda",
+      "pitch": "Una bandera a medio bordar, un juicio y un cadalso en el campo del Triunfo. Los últimos pasos de Mariana Pineda, de su casa a la cruz, solo con lo que consta.",
+      "sensitive": "Ejecución de una mujer por motivos políticos, sin describirla. Recomendada a partir de 14 años.",
       "places": [
-        { "name": "Campo del Triunfo: el cadalso", "check": "contrastado" },
-        { "name": "Plaza de Mariana Pineda: el monumento", "check": "contrastado", "note": "Falta saber si es el de 1843" },
-        { "name": "Calle del Águila: su casa", "check": "pendiente" },
-        { "name": "Beaterio de Santa María Egipciaca", "check": "pendiente" }
+        { "name": "Plaza de Mariana Pineda: la estatua de 1873", "check": "contrastado" },
+        { "name": "Calle Águila, 19: su casa y la bandera", "check": "contrastado" },
+        { "name": "Calle Recogidas: el beaterio de Santa María Egipciaca", "check": "contrastado", "note": "El edificio ya no existe: la parada se hace junto a San Antón" },
+        { "name": "Calle Cárcel Baja: la capilla, frente a la puerta del Perdón", "check": "contrastado" },
+        { "name": "Calle Elvira y puerta de Elvira: la comitiva", "check": "contrastado" },
+        { "name": "Plaza de la Libertad: la cruz de 1840", "check": "contrastado", "note": "No se sabe si la cruz sigue en el punto exacto de 1840" }
       ]
     },
     {

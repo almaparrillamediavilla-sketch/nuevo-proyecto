@@ -240,6 +240,20 @@ void main() {
     expect(r.sources.map((s) => s.id), ['F1', 'F2', 'F3', 'F4', 'F5', 'F6']);
   });
 
+  test('Crónica negra de Granada: de la casa de Mariana Pineda a la cruz, con cinco fuentes', () {
+    final r = loadRealRoute('mariana-pineda', 'granada');
+    expect(r.title, 'Crónica negra');
+    expect(r.stops.map((s) => s.title), [
+      'La casa de la calle Águila',
+      'Las Recogidas',
+      'La cárcel Baja',
+      'Por la calle Elvira',
+      'La cruz de 1840',
+    ]);
+    expect(r.stops.any((s) => s.optional), isFalse);
+    expect(r.sources.map((s) => s.id), ['F1', 'F2', 'F3', 'F4', 'F5']);
+  });
+
   test('misión en la Puerta de la Justicia: tres pistas en el mismo sitio', () {
     final r = loadRealRoute('mision-mano-y-llave', 'granada');
     expect(r.title, 'Misión: la mano y la llave');

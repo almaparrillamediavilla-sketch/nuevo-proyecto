@@ -87,11 +87,13 @@
 
 ### Mariana Pineda
 
-- **Documentado (✅, testimonio de 1843):** el ayuntamiento levantó un monumento «a la ilustre D.ª Mariana Pineda» junto al teatro y el paseo del Genil. En el campo del Triunfo, junto a la columna de la Inmaculada de Alonso de Mena, se alzó durante años el cadalso; una cruz modesta marcaba entonces el sitio donde, dice Lafuente, unos jueces «sacrificaron a una mujer sin ventura».
-- **Pendiente (🔶):** la fecha de la ejecución (26 de mayo de 1831), la bandera bordada, la casa de la calle del Águila y el beaterio de Santa María Egipciaca. Si el monumento de 1843 es la estatua actual de la plaza de Mariana Pineda.
-- **Naturalezas:** hecho documentado; recreación solo con voces anónimas.
-- **Potencial:** alto, para la Crónica negra. **Tema sensible:** ejecución de una mujer por motivos políticos (normas, §7).
-- **Fuentes consultadas:** Lafuente, *El libro del viajero*, 1843 (parroquia de las Angustias y campo del Triunfo).
+- **Documentado (✅, testimonios de 1843 y 1852 y estudios de la UGR de 2008):** hija natural de un caballero nacido en América y de una mujer de Lucena; casada a los quince años, en 1819, y viuda en 1822. Ayudó en 1828 a la fuga de su primo Fernando Álvarez de Sotomayor, vestido de capuchino. El 18 de marzo de 1831 la policía del alcalde del crimen Ramón Pedrosa encontró en su casa de la calle Águila (hoy número 19, sede del Centro Europeo de las Mujeres «Mariana de Pineda») una bandera de seda morada con un triángulo verde, a medio bordar, que el propio Pedrosa había hecho devolverle. Estuvo presa en el beaterio de Santa María Egipciaca, junto a San Antón (derribado), y pasó dos días en capilla en la cárcel Baja, frente a la puerta del Perdón (derribada en 1942; su portada está en la plaza del Padre Suárez). La ejecutaron el 26 de mayo de 1831 en el campo del Triunfo, junto a la Inmaculada. En 1840 se puso en el sitio una cruz y se prohibieron allí las ejecuciones; hoy está en la plaza de la Libertad. Sus restos están desde 1856 en la cripta de la catedral. La estatua de la plaza de Mariana Pineda es de Miguel Marín y se terminó en 1873, sobre el pedestal de 1840-1842: el «monumento» de 1843 era ese pedestal sin estatua.
+- **Rumor (❓):** que Pedrosa la condenó por despecho amoroso. Su abogado lo insinuó y una copla lo repitió; no hay prueba.
+- **Pendiente (🔶):** cotejar con la biografía de Antonina Rodrigo o con Peña y Aguayo (1836) lo que solo da Wikipedia: la fuga disfrazada de anciana, la defensa y la copla.
+- **Naturalezas:** hecho documentado, interpretación y rumor separados; recreación solo con voces anónimas; ella no habla.
+- **Potencial:** alto. **Tema sensible:** ejecución de una mujer por motivos políticos (normas, §7); la ruta no la describe.
+- **Fuentes consultadas:** Lafuente, *El libro del viajero*, 1843 (campo del Triunfo y placeta del teatro); Lafuente, *Historia de Granada*, ed. 1852, t. II, pp. 441-443; Gálvez Ruiz y Sánchez Gómez, *Los lugares de Mariana Pineda* (Digibug, 2008); Gómez Román y Rodríguez Domingo, «El monumento a Mariana Pineda» (*Cuadernos de Arte*, 2008).
+- **Guion:** [Crónica negra](../../content/cities/granada/mariana-pineda/README.md), en borrador y sin grabar.
 
 ### El incendio de la Alcaicería y la Casa del Carbón
 
@@ -162,7 +164,7 @@ Veinte, como en Córdoba, con las mismas seis temáticas. Los puntos son **candi
 |---|---|---|---|
 | Misterio | **La mano y la llave** | Cuesta de Gomérez ✅, Puerta de las Granadas ✅, Puerta de la Justicia ✅, Puerta de los Siete Suelos ✅ (acceso 🔶) | Guion en borrador |
 | Misterio | **Los libros de plomo** | Catedral ✅ (inscripción 🔶), Camino del Sacromonte ✅ (cruces 🔶), Abadía del Sacromonte ✅ | Guion en borrador |
-| Misterio | **Crónica negra** | Campo del Triunfo ✅, plaza de Mariana Pineda ✅ (estatua 🔶), calle del Águila 🔶 | Investigación |
+| Misterio | **Crónica negra** | Plaza de Mariana Pineda ✅, calle Águila 19 ✅ (la lápida de 1870 🔶), calle Recogidas ✅ (beaterio derribado), calle Cárcel Baja ✅, calle y puerta de Elvira ✅, cruz de la plaza de la Libertad ✅ (si sigue en el punto de 1840 🔶) | Guion en borrador, sin grabar |
 | Misterio | **Noches del Albaicín** | Arco de las Monjas ✅ (si sigue en pie 🔶), Dar al-Horra ✅, Aljibe de la Vieja ✅ (la boca 🔶), Cruz de la Rauda ✅ (la cruz 🔶) | Guion en borrador |
 | Misterio | **Tres favores en el Realejo** | Casa de los Tiros ✅, San Cecilio ✅, Cristo de los Favores ✅ | Guion en borrador |
 | Misterio | **Orejas, cuchillos y fuego** | Sitio del Arco de las Orejas ✅, Alcaicería ✅, Corral del Carbón ✅ | Guion en borrador |
@@ -189,7 +191,9 @@ Hay una sexta en borrador, **Noches del Albaicín** ([guiones](../../content/cit
 
 La octava, también de temporada, es **Cruces y Corpus** ([guiones](../../content/cities/granada/cruces-y-corpus/README.md)): el Día de la Cruz del cuento de Afán y el Corpus de las Carocas y la tarasca, del barrio de la Virgen al Zacatín, algo más de 1 km llano. Está escrita en borrador el 21 de diciembre de 2026, con portada (un cuadro de Plácido Francés y Pascual, en dominio público) y sus cuatro cromos en los prompts del álbum, pero **sin grabar**: los créditos de ElevenLabs del mes no llegan para una ruta entera sin pasarse, y se renuevan el 6 de enero de 2027.
 
-Las siete primeras están grabadas con ElevenLabs, con voz, ambientes y efectos (cada una tiene su `audio/manifest.json`): las seis primeras el 20 de diciembre de 2026 y Fiestas de invierno el 21. Las siete tienen foto de portada de Wikimedia Commons (y la octava, la del cuadro), con su licencia en `content/photos/photos.json`: las de Noches del Albaicín (el patio de Dar al-Horra) y Fiestas de invierno (la campana de la Torre de la Vela) entraron el 21 de diciembre. Los prompts de Flow del álbum están escritos ([album-prompts-granada.md](album-prompts-granada.md)); las imágenes de las seis primeras entraron el 21 de diciembre, con un estilo propio, y faltan los cinco cromos de Fiestas de invierno y la pegatina de la Puerta de las Granadas. Se grabaron con los guiones en borrador: si una comprobación pendiente cambia algo, se vuelve a grabar ese bloque.
+La novena es la **Crónica negra** ([guiones](../../content/cities/granada/mariana-pineda/README.md)): los últimos pasos de Mariana Pineda, de su casa de la calle Águila a la cruz de 1840 en la plaza de la Libertad, pasando por las Recogidas, la cárcel Baja y la calle Elvira; algo más de 2 km. Está escrita en borrador el 21 de diciembre de 2026 con cinco fuentes (dos de Lafuente Alcántara y dos estudios de la Universidad de Granada en Digibug, más Wikipedia como orientativa), con sus cinco cromos en los prompts del álbum, y **sin grabar** por la misma razón. No describe la ejecución y se recomienda a partir de 14 años.
+
+Las siete primeras están grabadas con ElevenLabs, con voz, ambientes y efectos (cada una tiene su `audio/manifest.json`): las seis primeras el 20 de diciembre de 2026 y Fiestas de invierno el 21. Las siete tienen foto de portada de Wikimedia Commons (y la octava, la del cuadro), con su licencia en `content/photos/photos.json`: las de Noches del Albaicín (el patio de Dar al-Horra) y Fiestas de invierno (la campana de la Torre de la Vela) entraron el 21 de diciembre. Los prompts de Flow del álbum están escritos ([album-prompts-granada.md](album-prompts-granada.md)); las imágenes de las seis primeras entraron el 21 de diciembre, con un estilo propio, los cinco de Fiestas de invierno, también el 21; faltan la pegatina de la Puerta de las Granadas y los cromos de Cruces y Corpus y de la Crónica negra. Se grabaron con los guiones en borrador: si una comprobación pendiente cambia algo, se vuelve a grabar ese bloque.
 
 Granada sigue como `propuesta` en `catalog.json`, así que la app no la enseña todavía. Ya hay rutas grabadas y con sus puntos en el mapa; para activarla falta revisar los guiones, pasar al menos una ruta a `disponible` y decidirlo.
 
@@ -199,5 +203,5 @@ Granada sigue como `propuesta` en `catalog.json`, así que la app no la enseña 
 2. Cotejar en la imagen escaneada las fechas que el OCR deja en duda (incendio de la Alcaicería, Puerta de las Orejas).
 3. Leer en estudios actuales los libros plúmbeos (sobre todo la autoría y dónde están hoy), Mariana Pineda y las Torres Bermejas.
 4. Situar en el plano las demás tradiciones de *Las noches del Albaicín* (las cuatro de la ruta ya lo están).
-5. Puntos de cada parada (`places.json`) y mapa de calles (`map.json`): hechos para las ocho rutas escritas, con las mismas herramientas que Córdoba; el mapa ya llega al Sacromonte y al Albaicín alto. Hay que ampliarlos con cada ruta nueva.
-6. Fotos de portada de Wikimedia Commons con licencia libre: hechas para las ocho rutas escritas.
+5. Puntos de cada parada (`places.json`) y mapa de calles (`map.json`): hechos para las nueve rutas escritas, con las mismas herramientas que Córdoba; el mapa ya llega al Sacromonte y al Albaicín alto. Hay que ampliarlos con cada ruta nueva.
+6. Fotos de portada de Wikimedia Commons con licencia libre: hechas para las nueve rutas escritas; la de la Crónica negra es el cuadro de Isidoro Lozano (1862) de la despedida en el beaterio, en dominio público.
