@@ -32,7 +32,7 @@
 | Lafuente Alcántara, M. *El libro del viajero en Granada*. Granada, 1843. [Internet Archive](https://archive.org/details/ellibrodelviaje00alcgoog) | Guía del siglo XIX | Calles, puertas, Alcaicería, Bib-Rambla, Mariana Pineda | ✅ Leído en el texto digitalizado (OCR) |
 | Lafuente Alcántara, M. *Historia de Granada*, ed. de 1852, [vol. 1](https://archive.org/details/historiadegranad01lafu) y [vol. 2](https://archive.org/details/historiadegranad02lafu) | Historia del siglo XIX | Sacromonte, Capilla Real, contexto | ✅ Leído en parte (OCR) |
 | Godoy Alcántara, J. *Historia crítica de los falsos cronicones*. Madrid, 1868, premiada por la Real Academia de la Historia. [Internet Archive](https://archive.org/details/historiacrticad00alcgoog) | Estudio crítico del siglo XIX, con citas de documentos de los siglos XVI y XVII | Torre Turpiana y libros plúmbeos | ✅ Leídos el capítulo I (torre Turpiana) y el II (libros plúmbeos) (OCR) |
-| Afán de Ribera, A. J. *Fiestas populares de Granada*. Granada, 1885, con carta-prólogo de F. de P. Valladar. [Internet Archive](https://archive.org/details/fiestaspopulares00afuoft) | Costumbrismo | Dos de enero, Cruces, Corpus, Cristo de los Favores | ✅ Leído en parte (OCR) |
+| Afán de Ribera, A. J. *Fiestas populares de Granada*. Granada, 1885, con carta-prólogo de F. de P. Valladar. [Internet Archive](https://archive.org/details/fiestaspopulares00afuoft) | Costumbrismo | Dos de enero, Reyes, Cruces, Corpus, Cristo de los Favores | ✅ Leído en parte (OCR) |
 | Afán de Ribera, A. J. *Las noches del Albaicín: tradiciones, leyendas y cuentos granadinos*. Madrid, 1885. [Internet Archive](https://archive.org/details/lasnochesdelalba00afuoft) | Leyendas literarias | Ruta de leyendas del Albaicín | ✅ Leído el índice y varios comienzos (OCR) |
 | Echeverría, J. de. *Paseos por Granada y sus contornos*. 1814. [Internet Archive](https://archive.org/details/paseosporgranad00echegoog) | Diálogo entre un granadino y un forastero | Pasadizos de la Alhambra, Casa de los Tiros, Torre Turpiana, Albaicín | ✅ Leído el paseo de las minas (OCR); el resto, pendiente |
 | Pérez de Hita, G. *Guerras civiles de Granada* (ed. de 1913) e Irving, *Chronicle of the Conquest of Granada* | Literatura | Zegríes y abencerrajes, la toma | 🔶 Localizados en Internet Archive; sin leer |
@@ -148,7 +148,8 @@
 
 - **Documentado (✅, testimonio de 1885):** el **dos de enero**, la campana de la Vela y el pendón que el regidor decano tremolaba desde el balcón del ayuntamiento; las parejas tiraban juntas de la cuerda de la campana. El **día de la Cruz**, las mozas pedían permiso para poner una cruz en el patio de su corral de vecinos. En el **Corpus**, las Carocas en la plaza, la Tarasca y la procesión por Bib-Rambla y el Zacatín.
 - **Tema sensible:** la fiesta del dos de enero celebra una conquista y hoy se discute. Una ruta debe contar las dos miradas.
-- **Fuentes consultadas:** Afán de Ribera, *Fiestas populares*, 1885: «El dos de enero», «El día de la cruz» y «El Corpus en Granada».
+- **Leído entero para la ruta Fiestas de invierno (21 de diciembre de 2026):** «El dos de enero» (la campana, la subida a la Alhambra, la cuerda que casa a las parejas, la comedia *La Toma de Granada, ó el triunfo del Ave María*) y «La festividad de los Santos Reyes» (los zapatos en las rejas, los estrechos, los que esperaban a los Reyes en el camino de Jaén). Para las dos miradas, Lafuente Alcántara, *Historia de Granada*, vol. 2: las capitulaciones, la entrega del 2 de enero de 1492 con el grito desde la torre «hoy de la Vela», Talavera, Cisneros y la quema de libros en Bib-Rambla, el levantamiento del Albaicín y la expulsión de 1570; y *El libro del viajero*, 1843: la Madraza, casa de ayuntamiento desde 1500. El acto de hoy, solo en Wikipedia: falta contrastarlo.
+- **Fuentes consultadas:** Afán de Ribera, *Fiestas populares*, 1885: «El dos de enero», «La festividad de los Santos Reyes», «El día de la cruz» y «El Corpus en Granada».
 
 ## 5. Rutas candidatas
 
@@ -173,7 +174,7 @@ Veinte, como en Córdoba, con las mismas seis temáticas. Los puntos son **candi
 | Oficios y sabores | **Sedas, cintas y taracea** | Alcaicería ✅, telares del Albaicín ✅ (literario), taracea 🔶, Fajalauza 🔶 | Idea |
 | Oficios y sabores | **Mercados y tapas** | Alhóndiga 🔶, Corral del Carbón ✅, mercado de San Agustín 🔶 | Idea |
 | De temporada | **Cruces y Corpus** | Patios y cruces ✅, Bib-Rambla en Corpus ✅ | Investigación |
-| De temporada | **Fiestas de invierno** | Torre de la Vela el dos de enero ✅, ayuntamiento ✅ | Investigación |
+| De temporada | **Fiestas de invierno** | Ayuntamiento ✅ (el acto de hoy 🔶), Bib-Rambla ✅, la Madraza ✅, torre de la Vela ✅ (si se ve y si se sube 🔶), Puerta de las Granadas ✅ | Guion en borrador |
 | En familia | **Misión: la mano y la llave** | Puerta de la Justicia ✅ (paso libre y llave visible 🔶) | Guion en borrador |
 | En familia | **Guardianes del agua** | Aljibes del Albaicín 🔶 | Idea |
 
@@ -181,9 +182,9 @@ Veinte, como en Córdoba, con las mismas seis temáticas. Los puntos son **candi
 
 Empezar por **La mano y la llave** (Misterio, unos 45 minutos): sube por donde subió Irving, cuenta tres leyendas de un libro de dominio público y termina en una puerta que se ve sin entrada. Ya está escrita en borrador ([guiones](../../content/cities/granada/mano-y-llave/README.md)), sin probar sobre el terreno. La segunda, **Tres favores en el Realejo**, también está escrita en borrador ([guiones](../../content/cities/granada/tres-favores/README.md)): una leyenda desmontada por un cronista del XIX, con fuentes de 1814, 1843 y 1885. Hay otras dos en borrador: **Orejas, cuchillos y fuego** ([guiones](../../content/cities/granada/orejas-y-fuego/README.md)), corta y en el centro, y **Los libros de plomo** ([guiones](../../content/cities/granada/libros-de-plomo/README.md)), la más larga (casi 3 km, con cuesta), que sigue el estudio de Godoy Alcántara de 1868. Y la versión para familias de la primera, **Misión: la mano y la llave** ([guiones](../../content/cities/granada/mision-mano-y-llave/README.md)): tres pistas en la Puerta de la Justicia para niños y niñas de 7 a 12 años.
 
-Hay una sexta en borrador, **Noches del Albaicín** ([guiones](../../content/cities/granada/noches-del-albaicin/README.md)): cuatro tradiciones de Afán de Ribera por el Albaicín alto, algo más de 1 km. Le falta la foto de portada.
+Hay una sexta en borrador, **Noches del Albaicín** ([guiones](../../content/cities/granada/noches-del-albaicin/README.md)): cuatro tradiciones de Afán de Ribera por el Albaicín alto, algo más de 1 km. Le falta la foto de portada. Y una séptima, de temporada, **Fiestas de invierno** ([guiones](../../content/cities/granada/fiestas-de-invierno/README.md)): el 2 de enero y el día de Reyes según Afán, del balcón del Ayuntamiento a la Puerta de las Granadas, con las dos miradas sobre la fiesta. También le falta la portada.
 
-Las seis están grabadas con ElevenLabs desde el 20 de diciembre de 2026, con voz, ambientes y efectos (cada una tiene su `audio/manifest.json`), y las cinco primeras tienen foto de portada de Wikimedia Commons, con su licencia en `content/photos/photos.json`. Los prompts de Flow de su álbum están escritos ([album-prompts-granada.md](album-prompts-granada.md)); faltan las imágenes. Se grabaron con los guiones en borrador: si una comprobación pendiente cambia algo, se vuelve a grabar ese bloque.
+Las seis están grabadas con ElevenLabs desde el 20 de diciembre de 2026, con voz, ambientes y efectos (cada una tiene su `audio/manifest.json`), y las cinco primeras tienen foto de portada de Wikimedia Commons, con su licencia en `content/photos/photos.json`. Los prompts de Flow de su álbum están escritos ([album-prompts-granada.md](album-prompts-granada.md)) y sus imágenes entraron el 21 de diciembre, con un estilo propio. Se grabaron con los guiones en borrador: si una comprobación pendiente cambia algo, se vuelve a grabar ese bloque.
 
 Granada sigue como `propuesta` en `catalog.json`, así que la app no la enseña todavía. Ya hay rutas grabadas y con sus puntos en el mapa; para activarla falta revisar los guiones, pasar al menos una ruta a `disponible` y decidirlo.
 
@@ -193,5 +194,5 @@ Granada sigue como `propuesta` en `catalog.json`, así que la app no la enseña 
 2. Cotejar en la imagen escaneada las fechas que el OCR deja en duda (incendio de la Alcaicería, Puerta de las Orejas).
 3. Leer en estudios actuales los libros plúmbeos (sobre todo la autoría y dónde están hoy), Mariana Pineda y las Torres Bermejas.
 4. Situar en el plano las demás tradiciones de *Las noches del Albaicín* (las cuatro de la ruta ya lo están).
-5. Puntos de cada parada (`places.json`) y mapa de calles (`map.json`): hechos para las seis rutas escritas, con las mismas herramientas que Córdoba; el mapa ya llega al Sacromonte y al Albaicín alto. Hay que ampliarlos con cada ruta nueva.
+5. Puntos de cada parada (`places.json`) y mapa de calles (`map.json`): hechos para las siete rutas escritas, con las mismas herramientas que Córdoba; el mapa ya llega al Sacromonte y al Albaicín alto. Hay que ampliarlos con cada ruta nueva.
 6. Fotos de portada de Wikimedia Commons con licencia libre: hechas para las cinco primeras rutas. Falta la de «Noches del Albaicín» (Commons respondía «demasiadas peticiones» el 20 de diciembre).

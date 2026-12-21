@@ -6,7 +6,7 @@ Cada bloque es un prompt entero: se copia y se pega en Flow tal cual. Granada ti
 
 Al descargar cada imagen, se le pone el nombre del archivo que va delante de su prompt (`ml-01.png`). El acabado lo pinta la app encima: la imagen de Flow va sin brillos, sin oro y sin marco.
 
-En total: 20 cromos, 1 pegatina y 1 fondo. Ya están en la app: 20 cromos, 1 pegatina y 1 fondo. Van marcados, y su prompt se queda por si hay que repetirlos.
+En total: 25 cromos, 2 pegatinas y 1 fondo. Ya están en la app: 20 cromos, 1 pegatina y 1 fondo. Van marcados, y su prompt se queda por si hay que repetirlos.
 
 ## Cromos
 
@@ -224,6 +224,68 @@ Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin n�
 Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
 ```
 
+### Fiestas de invierno
+
+**`fi-01` · El balcón** · objeto · cromo con brillo
+
+Ojo: Sin personas reconocibles: ni reyes, ni concejales, ni Boabdil. El estandarte, sin escudos ni letras que se lean. La torre de 1492, con línea clara, porque es el recuerdo del grito.
+
+```
+El balcón de hierro de un edificio grande de una plaza; de su baranda cuelga un estandarte antiguo, bordado y con flecos, que ondea. Abajo, la plaza llena, sugerida con muchas cabecitas pequeñas que miran hacia arriba. Detrás, en lo alto, dibujada solo con una línea clara y transparente, como un recuerdo, una torre de fortaleza con unas cruces de plata que brillan y unos estandartes al viento.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
+```
+
+**`fi-02` · La hoguera** · objeto · cromo con brillo
+
+Ojo: Sin personas: ni Cisneros, ni Talavera, ni las familias. El fuego, de lado y sin dramatismo: lo que se ve es lo que se perdió y lo poco que se apartó. Las letras de los libros, con trazos que no se leen.
+
+```
+En una plaza, al anochecer, un montón de libros antiguos con tapas adornadas de oro, de plata y de perlas; por un lado les llega el resplandor naranja de un fuego que no se ve entero, con pavesas que suben. Apartados, a salvo, dos libros abiertos con dibujos de plantas y de hierbas medicinales.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
+```
+
+**`fi-03` · La Madraza** · objeto · cromo con brillo
+
+Ojo: Sin personas. Las letras del pergamino y de los libros, con trazos que no se leen. El aula, con línea clara, porque es lo que supone Lafuente, no lo que se ve hoy.
+
+```
+La portada de un edificio antiguo en una calle estrecha; colgado junto a la puerta, un pergamino con un sello de cera roja, como una cédula real. Por una ventana con arco se ve, dibujada solo con una línea clara y transparente, como un recuerdo, un aula con un techo de madera labrada, una tabla con figuras de geometría, un libro de medicina con plantas y un rollo de poesía.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
+```
+
+**`fi-04` · La campana** · escena · cromo con brillo
+
+Ojo: Solo las manos de la pareja, cogidas sobre la cuerda; sin caras. El guardián no sale. Divertido y alegre: es una costumbre de bodas.
+
+```
+En lo alto de una torre de fortaleza, contra el cielo de invierno, una campana grande de bronce colgada de su armazón de madera, con su cuerda larga. Dos manos, una de chico y otra de chica, cogidas, agarran juntas la cuerda y tiran con fuerza; de la campana salen ondas suaves que se abren en el aire. Abajo, muy lejos, una vega verde con pueblos pequeños.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
+```
+
+**`fi-05` · La comedia y los Reyes** · objeto · cromo con brillo
+
+Ojo: Sin los Reyes Magos, sin los Reyes Católicos y sin imágenes de devoción. Del teatro, solo el caballo en el escenario, con línea clara, como un recuerdo.
+
+```
+De noche, en la reja de una ventana, un zapatito de niño colgado y, a su lado, una cestita, a la espera. Por la ventana se ve una almohada de la que asoman unos dulces: peladillas y anises. Detrás, dibujado solo con una línea clara y transparente, como un recuerdo, un escenario de teatro con su telón abierto y un caballo de verdad sobre las tablas.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
+```
+
 ### Misión: la mano y la llave
 
 **`mi-01` · Pista 1: la mano del arco** · objeto · cromo con brillo · **ya está en la app**
@@ -268,6 +330,16 @@ Imagen **cuadrada**, sobre un fondo de un color liso que luego se quita: así la
 
 ```
 Una torre cuadrada de piedra rojiza con su gran arco de herradura y, pegados a su pie, una mano de piedra abierta, una llave antigua y una lira pequeña de plata.
+
+Ilustración cuadrada de un solo dibujo para recortarlo como pegatina troquelada: todo junto y compacto, con un contorno limpio y cerrado, sin piezas sueltas ni partes muy finas, centrado y con margen alrededor. Fondo de un solo color plano y liso, verde croma (#00B140), sin degradado, sin sombra ni suelo. Sin texto, sin letras, sin números. Sin borde ni marco blanco.
+
+Estilo loza de Fajalauza, la cerámica tradicional de Granada: pinceladas sueltas y gruesas de azul cobalto y verde cobre, con algún toque de morado de manganeso, sobre un esmalte blanco lechoso con un craquelado finísimo; mate, sin brillos ni reflejos; no es un plato ni un azulejo: no se ve el borde de ninguna pieza.
+```
+
+**`sitio-granadas` · Puerta de las Granadas** · pegatina holográfica
+
+```
+Una puerta de piedra de estilo clásico, con tres granadas de piedra abiertas en lo alto y, a su pie, una capa parda raída y remendada, doblada, y un zapatito de niño con una peladilla dentro.
 
 Ilustración cuadrada de un solo dibujo para recortarlo como pegatina troquelada: todo junto y compacto, con un contorno limpio y cerrado, sin piezas sueltas ni partes muy finas, centrado y con margen alrededor. Fondo de un solo color plano y liso, verde croma (#00B140), sin degradado, sin sombra ni suelo. Sin texto, sin letras, sin números. Sin borde ni marco blanco.
 

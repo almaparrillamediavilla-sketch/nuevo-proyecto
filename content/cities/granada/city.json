@@ -237,12 +237,17 @@
       "id": "gra.exp.fiestas-de-invierno",
       "title": "Fiestas de invierno",
       "theme": "temporada",
-      "status": "investigacion",
+      "status": "en-preparacion",
+      "scripts": "fiestas-de-invierno",
+      "minutes": "45 min (estimado, con la cuesta de Gomérez al final)",
       "pitch": "Una campana que se toca en pareja, un pendón en un balcón y una fiesta que unos celebran y otros discuten. El dos de enero, contado con las dos miradas.",
-      "sensitive": "La fiesta conmemora una conquista y hoy se discute.",
+      "sensitive": "La fiesta conmemora una conquista y hoy se discute. Habla del bautismo forzado de los musulmanes de Granada, de una quema de libros y de la expulsión de los moriscos de la ciudad.",
       "places": [
-        { "name": "Torre de la Vela: la campana", "check": "contrastado", "note": "Falta comprobar el acceso ese día" },
-        { "name": "Ayuntamiento: el pendón", "check": "contrastado" }
+        { "name": "Plaza del Carmen: el balcón del pendón", "check": "contrastado", "note": "El acto de hoy sale de Wikipedia: falta contrastarlo con prensa o una fuente oficial" },
+        { "name": "Bib-Rambla: la hoguera de Cisneros", "check": "contrastado" },
+        { "name": "Calle Oficios: la Madraza que pasó a ser ayuntamiento", "check": "contrastado", "note": "Falta una fuente actual sobre el edificio" },
+        { "name": "Plaza Nueva: la campana de la Vela", "check": "contrastado", "note": "Falta comprobar si la torre se ve desde aquí y si se puede subir el 2 de enero" },
+        { "name": "Puerta de las Granadas: la comedia y los Reyes", "check": "contrastado" }
       ]
     },
     {
