@@ -328,6 +328,30 @@
       "lon": -3.589703,
       "src": "OpenStreetMap (Overture Maps): calle Horno del Oro; la casa no tiene punto propio",
       "near": true
+    },
+    "despues-de-1492/01-el-hospital-del-osario": {
+      "lat": 37.184927,
+      "lon": -3.60104,
+      "src": "OpenStreetMap (Overture Maps): Hospital Real",
+      "near": true
+    },
+    "despues-de-1492/02-la-catedral-a-medio-hacer": {
+      "lat": 37.176508,
+      "lon": -3.599145,
+      "src": "OpenStreetMap (Overture Maps): Catedral de Granada; la fachada da a la plaza de las Pasiegas",
+      "near": true
+    },
+    "despues-de-1492/03-cinco-cajas-de-plomo": {
+      "lat": 37.17606,
+      "lon": -3.598817,
+      "src": "OpenStreetMap (Overture Maps): Lonja de la Capilla Real, en la calle Oficios",
+      "near": true
+    },
+    "despues-de-1492/04-el-leon-del-tribunal": {
+      "lat": 37.176672,
+      "lon": -3.596079,
+      "src": "OpenStreetMap (Overture Maps): plaza Nueva; la Chancillería no tiene punto propio",
+      "near": true
     }
   }
 }

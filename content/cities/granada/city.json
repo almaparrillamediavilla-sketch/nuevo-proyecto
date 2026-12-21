@@ -137,13 +137,15 @@
       "id": "gra.exp.despues-de-1492",
       "title": "Después de 1492",
       "theme": "capas",
-      "status": "idea",
-      "pitch": "Cinco cajas de plomo bajo unos sepulcros de alabastro, una catedral sin terminar y un tribunal para medio reino. La ciudad que levantaron los vencedores.",
+      "status": "en-preparacion",
+      "scripts": "despues-de-1492",
+      "minutes": "50 min (estimado, 1,6 km por el centro)",
+      "pitch": "Un hospital sobre un cementerio, una catedral que se estrenó a medio hacer, cinco cajas de plomo bajo unos sepulcros de alabastro y un tribunal con un león en la puerta. La ciudad que levantaron los vencedores.",
       "places": [
-        { "name": "Capilla Real", "check": "contrastado" },
+        { "name": "Hospital Real", "check": "contrastado" },
         { "name": "Catedral", "check": "contrastado" },
-        { "name": "Real Chancillería", "check": "pendiente" },
-        { "name": "Hospital Real", "check": "pendiente" }
+        { "name": "Capilla Real", "check": "contrastado" },
+        { "name": "Real Chancillería", "check": "contrastado" }
       ]
     },
     {

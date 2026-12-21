@@ -379,6 +379,24 @@ void main() {
     expect(speakers, isEmpty);
   });
 
+  test('Después de 1492: del Hospital Real a la Chancillería, sin personajes', () {
+    final r = loadRealRoute('despues-de-1492', 'granada');
+    expect(r.title, 'Después de 1492');
+    expect(r.stops.map((s) => s.title), [
+      'El hospital del osario',
+      'La catedral a medio hacer',
+      'Cinco cajas de plomo',
+      'El león del tribunal',
+    ]);
+    expect(r.sources.map((s) => s.id), ['F1', 'F2', 'F3']);
+    final speakers = {
+      for (final s in r.stops)
+        for (final seg in s.segments)
+          for (var i = 0; i < seg.paragraphs.length; i++) seg.speakerOf(i),
+    }..remove(null);
+    expect(speakers, isEmpty);
+  });
+
   test('misión en la Puerta de la Justicia: tres pistas en el mismo sitio', () {
     final r = loadRealRoute('mision-mano-y-llave', 'granada');
     expect(r.title, 'Misión: la mano y la llave');

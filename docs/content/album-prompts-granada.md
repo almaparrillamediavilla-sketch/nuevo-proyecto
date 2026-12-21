@@ -6,7 +6,7 @@ Cada bloque es un prompt entero: se copia y se pega en Flow tal cual. Granada ti
 
 Al descargar cada imagen, se le pone el nombre del archivo que va delante de su prompt (`ml-01.png`). El acabado lo pinta la app encima: la imagen de Flow va sin brillos, sin oro y sin marco.
 
-En total: 57 cromos, 2 pegatinas y 1 fondo. Ya están en la app: 25 cromos, 1 pegatina y 1 fondo. Van marcados, y su prompt se queda por si hay que repetirlos.
+En total: 61 cromos, 2 pegatinas y 1 fondo. Ya están en la app: 25 cromos, 1 pegatina y 1 fondo. Van marcados, y su prompt se queda por si hay que repetirlos.
 
 ## Cromos
 
@@ -380,6 +380,56 @@ Ojo: Sin personas y sin letras. Íntimo y tranquilo.
 
 ```
 El patio alargado de una casa nazarí pequeña con una alberca rectangular en el centro y dos pórticos de columnas finas; encima, un segundo piso con una galería de madera y barandillas; macetas y una puerta de madera cerrada al fondo.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
+```
+
+### Después de 1492
+
+**`dp-01` · El hospital del osario** · escena · cromo con brillo
+
+Ojo: Sin personas y sin letras. Sereno, nada macabro.
+
+```
+Un gran edificio renacentista de piedra con patios y cúpula, levantado sobre un campo donde asoman entre la hierba estelas funerarias musulmanas sencillas, alargadas y con remate redondeado; cielo de tarde.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
+```
+
+**`dp-02` · La catedral a medio hacer** · escena · cromo con brillo
+
+Ojo: Sin personas y sin letras. Monumental y luminoso.
+
+```
+La fachada de una gran catedral renacentista a medio construir, con andamios de madera, grúas de rueda de la época y bloques de piedra en el suelo; un lado ya terminado, con arcos altos, y el otro todavía abierto al cielo.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
+```
+
+**`dp-03` · Cinco cajas de plomo** · objeto · cromo con brillo
+
+Ojo: Sin personas y sin letras. Silencioso, con luz de vela.
+
+```
+Una cripta pequeña y abovedada de piedra con cinco ataúdes de plomo gris sujetos con barras de hierro sobre banquetas de piedra: cuatro grandes y uno pequeñito en un extremo; una reja de hierro abierta en primer plano.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
+```
+
+**`dp-04` · El león del tribunal** · objeto · cromo con brillo
+
+Ojo: Sin personas y sin letras: la tarjeta, lisa.
+
+```
+Un león de piedra tallada sentado sobre la cornisa de una portada clásica entre columnas de jaspe, sujetando entre las garras una tarjeta lisa; encima, un balcón de hierro con dos estatuas alegóricas de mujer.
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
