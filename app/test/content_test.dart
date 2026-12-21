@@ -298,6 +298,24 @@ void main() {
     expect(speakers, {'Un escribano', 'Luis del Mármol'});
   });
 
+  test('Guardianes del agua: tres pistas del Salvador al aljibe del Rey', () {
+    final r = loadRealRoute('guardianes-del-agua', 'granada');
+    expect(r.title, 'Guardianes del agua');
+    expect(r.stops.map((s) => s.title), [
+      'Pista 1: el aljibe de la plaza',
+      'Pista 2: calles con nombre de aljibe',
+      'Pista 3: el aljibe gigante',
+    ]);
+    expect(r.stops.any((s) => s.optional), isFalse);
+    expect(r.sources.map((s) => s.id), ['F2', 'F3', 'F4']);
+    final speakers = {
+      for (final s in r.stops)
+        for (final seg in s.segments)
+          for (var i = 0; i < seg.paragraphs.length; i++) seg.speakerOf(i),
+    }..remove(null);
+    expect(speakers, isEmpty);
+  });
+
   test('misión en la Puerta de la Justicia: tres pistas en el mismo sitio', () {
     final r = loadRealRoute('mision-mano-y-llave', 'granada');
     expect(r.title, 'Misión: la mano y la llave');

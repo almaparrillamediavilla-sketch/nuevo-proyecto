@@ -285,10 +285,14 @@
       "id": "gra.exp.guardianes-del-agua",
       "title": "Guardianes del agua",
       "theme": "en-familia",
-      "status": "idea",
-      "pitch": "Aljibes escondidos en las placetas del Albaicín: un juego de pistas para encontrarlos y saber de dónde venía el agua.",
+      "status": "en-preparacion",
+      "scripts": "guardianes-del-agua",
+      "minutes": "25 min (estimado, 500 m cuesta abajo)",
+      "pitch": "Tres reglas para cuidar el agua de un barrio en lo alto de una colina, un juego de cazar calles con nombre de aljibe y un aljibe gigante donde rompían los cántaros a quien se saltaba la norma.",
       "places": [
-        { "name": "Aljibes del Albaicín", "check": "pendiente" }
+        { "name": "Pista 1: el aljibe de la plaza del Salvador", "check": "contrastado", "note": "Falta ver cómo es por fuera" },
+        { "name": "Pista 2: calles con nombre de aljibe", "check": "contrastado" },
+        { "name": "Pista 3: el aljibe del Rey", "check": "contrastado" }
       ]
     }
   ]

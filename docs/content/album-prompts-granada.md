@@ -6,7 +6,7 @@ Cada bloque es un prompt entero: se copia y se pega en Flow tal cual. Granada ti
 
 Al descargar cada imagen, se le pone el nombre del archivo que va delante de su prompt (`ml-01.png`). El acabado lo pinta la app encima: la imagen de Flow va sin brillos, sin oro y sin marco.
 
-En total: 42 cromos, 2 pegatinas y 1 fondo. Ya están en la app: 25 cromos, 1 pegatina y 1 fondo. Van marcados, y su prompt se queda por si hay que repetirlos.
+En total: 45 cromos, 2 pegatinas y 1 fondo. Ya están en la app: 25 cromos, 1 pegatina y 1 fondo. Van marcados, y su prompt se queda por si hay que repetirlos.
 
 ## Cromos
 
@@ -526,6 +526,44 @@ Ojo: El astrólogo duerme bajo tierra y no se dibuja. Nada que dé miedo: es una
 
 ```
 Un soldado viejo de cuento, con un uniforme sencillo, dormido sentado en un banco de piedra junto a un arco, con la cabeza caída y el gorro ladeado. Del suelo sube, dibujada solo con una línea clara y transparente, como un sueño, una lira pequeña de plata que toca sola, con unas notas de música que flotan. Divertido y tranquilo.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
+```
+
+### Guardianes del agua
+
+**`gu-01` · Pista 1: el aljibe de la plaza** · escena · cromo con brillo
+
+Ojo: Sin personas. Para niños: un secreto bonito bajo la plaza, nada oscuro ni de miedo.
+
+```
+Corte de una placeta como en un libro de ciencias: arriba, el empedrado, una casa blanca y la boca de un aljibe; abajo, bajo tierra, una sala abovedada llena de agua azul que brilla, y un hilito de agua que entra por un caño mientras en el cielo de arriba sale la luna.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
+```
+
+**`gu-02` · Pista 2: calles con nombre de aljibe** · objeto · cromo con brillo
+
+Ojo: Sin letras que se lean: el letrero, con rayas en lugar de palabras. Alegre, de juego.
+
+```
+Un letrero de calle de azulejos blancos y azules con un marco de cerámica, en una pared encalada con una maceta de geranios rojos, y debajo una lupa de explorador apoyada en el alféizar de una ventana.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
+```
+
+**`gu-03` · Pista 3: el aljibe gigante** · personaje · cromo con brillo
+
+Ojo: Un burrito simpático, de cuento, sin personas. Con humor: un cántaro se ha roto, pero nadie se ha hecho daño.
+
+```
+Un burrito gris con una albarda de esparto y cuatro cántaros de barro, parado junto a la boca de piedra de un aljibe grande; a sus pies, un cántaro roto en trozos y un charquito de agua donde se refleja el cielo.
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 

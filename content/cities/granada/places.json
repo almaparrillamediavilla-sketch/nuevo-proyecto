@@ -240,6 +240,24 @@
       "lon": -3.595797,
       "src": "OpenStreetMap (Overture Maps): placeta de San José",
       "near": true
+    },
+    "guardianes-del-agua/01-pista-el-aljibe-de-la-plaza": {
+      "lat": 37.182335,
+      "lon": -3.590891,
+      "src": "OpenStreetMap (Overture Maps): plaza del Salvador",
+      "near": true
+    },
+    "guardianes-del-agua/02-pista-calles-con-aljibe": {
+      "lat": 37.18265,
+      "lon": -3.593315,
+      "src": "OpenStreetMap (Overture Maps): plaza Larga",
+      "near": true
+    },
+    "guardianes-del-agua/03-pista-el-aljibe-gigante": {
+      "lat": 37.18159,
+      "lon": -3.595255,
+      "src": "OpenStreetMap (Overture Maps): placeta del Cristo de las Azucenas, junto al aljibe del Rey según F2 de la ruta",
+      "near": true
     }
   }
 }
