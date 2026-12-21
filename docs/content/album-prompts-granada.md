@@ -6,7 +6,7 @@ Cada bloque es un prompt entero: se copia y se pega en Flow tal cual. Granada ti
 
 Al descargar cada imagen, se le pone el nombre del archivo que va delante de su prompt (`ml-01.png`). El acabado lo pinta la app encima: la imagen de Flow va sin brillos, sin oro y sin marco.
 
-En total: 45 cromos, 2 pegatinas y 1 fondo. Ya están en la app: 25 cromos, 1 pegatina y 1 fondo. Van marcados, y su prompt se queda por si hay que repetirlos.
+En total: 49 cromos, 2 pegatinas y 1 fondo. Ya están en la app: 25 cromos, 1 pegatina y 1 fondo. Van marcados, y su prompt se queda por si hay que repetirlos.
 
 ## Cromos
 
@@ -380,6 +380,56 @@ Ojo: Sin personas y sin inscripción que se lea. Fresco, de sombra y agua.
 
 ```
 Un cántaro de barro de forma antigua, con el cuello estrecho y dos asas, junto a una cesta de esparto con vasos de cristal y un frasco de anís, al lado del caño de una fuente de piedra que echa agua; alrededor, ramas de avellano con sus avellanas y, enfrente, al otro lado de un valle, una abadía blanca en una ladera.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
+```
+
+### Seda, cintas y barro
+
+**`sc-01` · El mercado de la seda** · objeto · cromo con brillo
+
+Ojo: Sin personas y sin letras. Lujo tranquilo: la seda es la protagonista y debe brillar.
+
+```
+Unas madejas de seda cruda de color crema y unas piezas de seda teñida en carmesí, verde y azul, apiladas sobre el mostrador de madera de una tienda diminuta con arco; de la entrada cuelga una cadena gruesa de hierro, y arriba se ve un alero pintado con una greca de colores.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
+```
+
+**`sc-02` · La casa del contraste** · objeto · cromo con brillo
+
+Ojo: Sin personas. Antiguo y preciso, como un instrumento de oficio.
+
+```
+Una balanza de platillos de latón sobre una mesa de madera, con una madeja de seda dorada en un platillo y unas pesas pequeñas en el otro, junto a una hoja de morera y un capullo blanco de gusano de seda; detrás, un arco de yeso de una casa morisca y un patio con un árbol.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
+```
+
+**`sc-03` · Los telares del diablo** · escena · cromo con brillo
+
+Ojo: Sin personas y sin miedo: misterio con humor, como un cuento. Nada de demonios ni figuras oscuras.
+
+```
+Un telar de madera para cintas y una rueca que giran solos, de noche, en una sala vacía con una reja de hierro por la que entra la luz de la luna; de la rueca salen volando unas cintas de seda de colores que se enroscan en el aire, y en el suelo hay un candado abierto.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
+```
+
+**`sc-04` · El barro de Fajalauza** · objeto · cromo con brillo
+
+Ojo: Sin personas y sin letras. Alegre y luminoso, con el blanco del esmalte muy limpio.
+
+```
+Un plato de cerámica de esmalte blanco pintado a mano en azul y verde con un pájaro, flores y una granada, apoyado junto a un torno de alfarero hundido en el suelo con un trozo de barro húmedo encima; al fondo, el arco de piedra de una puerta de muralla.
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 

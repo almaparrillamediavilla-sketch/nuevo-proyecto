@@ -210,15 +210,17 @@
     },
     {
       "id": "gra.exp.sedas-y-cintas",
-      "title": "Sedas, cintas y taracea",
+      "title": "Seda, cintas y barro",
       "theme": "oficios-y-sabores",
-      "status": "idea",
-      "pitch": "Mercaderes de seda en un laberinto de tiendas, los telares de cintas de una leyenda del Albaicín y las maderas con incrustaciones.",
+      "status": "en-preparacion",
+      "scripts": "sedas-y-cintas",
+      "minutes": "60 min (estimado, 2,2 km: junto al río y luego cuesta arriba)",
+      "pitch": "Un mercado cerrado con cadenas donde solo entraba quien vendía seda, una casa llena de telares que sonaban solos y el barro que todavía se tornea junto a una puerta de la muralla.",
       "places": [
-        { "name": "Alcaicería: las sedas", "check": "contrastado" },
-        { "name": "Telares del Albaicín", "check": "contrastado", "note": "Según una leyenda literaria de 1885" },
-        { "name": "Taracea", "check": "pendiente" },
-        { "name": "Cerámica de Fajalauza", "check": "pendiente" }
+        { "name": "Alcaicería: el mercado de la seda", "check": "contrastado", "note": "Falta ver qué aleros conservan la greca" },
+        { "name": "Casa del Chapiz", "check": "contrastado", "note": "El nombre, según Echeverría (1764)" },
+        { "name": "San Gregorio el Alto: la casa de los Telarones", "check": "contrastado", "note": "Según una leyenda literaria de 1885" },
+        { "name": "Puerta de Fajalauza: los alfares", "check": "contrastado" }
       ]
     },
     {

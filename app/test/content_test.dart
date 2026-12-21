@@ -316,6 +316,31 @@ void main() {
     expect(speakers, isEmpty);
   });
 
+  test('Seda, cintas y barro: de la Alcaicería a Fajalauza, con siete fuentes', () {
+    final r = loadRealRoute('sedas-y-cintas', 'granada');
+    expect(r.title, 'Seda, cintas y barro');
+    expect(r.stops.map((s) => s.title), [
+      'El mercado de la seda',
+      'La casa del contraste',
+      'Los telares del diablo',
+      'El barro de Fajalauza',
+    ]);
+    expect(r.stops.any((s) => s.optional), isFalse);
+    expect(r.sources.map((s) => s.id), ['F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7']);
+    final speakers = {
+      for (final s in r.stops)
+        for (final seg in s.segments)
+          for (var i = 0; i < seg.paragraphs.length; i++) seg.speakerOf(i),
+    }..remove(null);
+    expect(speakers, {
+      'El Granadino',
+      'Un escribano',
+      'Washington Irving',
+      'Una vecina',
+      'Un vecino',
+    });
+  });
+
   test('misión en la Puerta de la Justicia: tres pistas en el mismo sitio', () {
     final r = loadRealRoute('mision-mano-y-llave', 'granada');
     expect(r.title, 'Misión: la mano y la llave');

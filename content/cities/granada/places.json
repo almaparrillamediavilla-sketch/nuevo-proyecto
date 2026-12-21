@@ -258,6 +258,29 @@
       "lon": -3.595255,
       "src": "OpenStreetMap (Overture Maps): placeta del Cristo de las Azucenas, junto al aljibe del Rey según F2 de la ruta",
       "near": true
+    },
+    "sedas-y-cintas/01-el-mercado-de-la-seda": {
+      "lat": 37.175453,
+      "lon": -3.598817,
+      "src": "OpenStreetMap (Overture Maps): calle Alcaicería",
+      "near": true
+    },
+    "sedas-y-cintas/02-la-casa-del-contraste": {
+      "lat": 37.180994,
+      "lon": -3.588383,
+      "src": "OpenStreetMap (Overture Maps): casa del Chapiz",
+      "near": true
+    },
+    "sedas-y-cintas/03-los-telares-del-diablo": {
+      "lat": 37.184855,
+      "lon": -3.592735,
+      "src": "OpenStreetMap (Overture Maps): iglesia de San Gregorio, calle San Gregorio Alto",
+      "near": true
+    },
+    "sedas-y-cintas/04-el-barro-de-fajalauza": {
+      "lat": 37.186227,
+      "lon": -3.591521,
+      "src": "OpenStreetMap (Overture Maps): puerta de Fajalauza"
     }
   }
 }
