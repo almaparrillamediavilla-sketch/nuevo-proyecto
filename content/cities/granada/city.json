@@ -158,11 +158,15 @@
       "id": "gra.exp.agua-del-albaicin",
       "title": "El agua del Albaicín",
       "theme": "capas",
-      "status": "idea",
-      "pitch": "Aljibes en cada placeta y cisternas cavadas en la roca: cómo bebía una ciudad en lo alto de una colina.",
+      "status": "en-preparacion",
+      "scripts": "agua-del-albaicin",
+      "minutes": "50 min (estimado, 1,5 km cuesta abajo)",
+      "pitch": "El agua de la noche era para los aljibes. Una puerta donde se repartía, un aljibe donde solo podían llenar los aguadores y una piedra con letras que alguien mandó quitar.",
       "places": [
-        { "name": "Aljibes del Albaicín", "check": "pendiente" },
-        { "name": "Plaza de los Aljibes de la Alhambra", "check": "contrastado", "note": "Falta comprobar el acceso sin entrada" }
+        { "name": "Puerta de Fajalauza: el reparto del agua", "check": "contrastado" },
+        { "name": "El Salvador: la antigua mezquita mayor", "check": "contrastado", "note": "Falta comprobar si se puede entrar al patio" },
+        { "name": "Aljibe del Rey", "check": "contrastado", "note": "Falta comprobar si se puede visitar" },
+        { "name": "San José: el aljibe de los morabitos", "check": "contrastado", "note": "Falta comprobar si se ve la boca del aljibe" }
       ]
     },
     {

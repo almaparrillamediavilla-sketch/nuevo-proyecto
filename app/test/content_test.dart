@@ -279,6 +279,25 @@ void main() {
     });
   });
 
+  test('El agua del Albaicín: de Fajalauza a San José, cuesta abajo, con cuatro fuentes', () {
+    final r = loadRealRoute('agua-del-albaicin', 'granada');
+    expect(r.title, 'El agua del Albaicín');
+    expect(r.stops.map((s) => s.title), [
+      'La puerta del agua',
+      'El agua de la noche',
+      'El aljibe viejo',
+      'El aljibe de los morabitos',
+    ]);
+    expect(r.stops.any((s) => s.optional), isFalse);
+    expect(r.sources.map((s) => s.id), ['F1', 'F2', 'F3', 'F4']);
+    final speakers = {
+      for (final s in r.stops)
+        for (final seg in s.segments)
+          for (var i = 0; i < seg.paragraphs.length; i++) seg.speakerOf(i),
+    }..remove(null);
+    expect(speakers, {'Un escribano', 'Luis del Mármol'});
+  });
+
   test('misión en la Puerta de la Justicia: tres pistas en el mismo sitio', () {
     final r = loadRealRoute('mision-mano-y-llave', 'granada');
     expect(r.title, 'Misión: la mano y la llave');

@@ -6,7 +6,7 @@ Cada bloque es un prompt entero: se copia y se pega en Flow tal cual. Granada ti
 
 Al descargar cada imagen, se le pone el nombre del archivo que va delante de su prompt (`ml-01.png`). El acabado lo pinta la app encima: la imagen de Flow va sin brillos, sin oro y sin marco.
 
-En total: 38 cromos, 2 pegatinas y 1 fondo. Ya están en la app: 25 cromos, 1 pegatina y 1 fondo. Van marcados, y su prompt se queda por si hay que repetirlos.
+En total: 42 cromos, 2 pegatinas y 1 fondo. Ya están en la app: 25 cromos, 1 pegatina y 1 fondo. Van marcados, y su prompt se queda por si hay que repetirlos.
 
 ## Cromos
 
@@ -280,6 +280,56 @@ Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate e
 
 ```
 Al ponerse el sol, la portada de un edificio de piedra sin ventanas, con un gran arco de herradura y sus dos hojas de madera cerradas. Justo encima de la puerta, una ventanita con la luz de un candil: la del encargado que vigila quién entra y quién sale. Al pie de la puerta, un saco de trigo atado y unos trozos de carbón.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
+```
+
+### El agua del Albaicín
+
+**`ag-01` · La puerta del agua** · objeto · cromo con brillo
+
+Ojo: Sin personas. El agua escondida es la protagonista: que se vea poco y brille.
+
+```
+Una arqueta de piedra abierta en el suelo empedrado, junto al arranque de una muralla de tapial con una puerta de arco, y dentro de la arqueta el agua clara que se divide en dos canalillos de barro; al fondo, la ladera con olivos y la sierra azulada.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
+```
+
+**`ag-02` · El agua de la noche** · escena · cromo con brillo
+
+Ojo: Sin personas. De noche, tranquilo: el barrio duerme y el agua trabaja.
+
+```
+Una placeta de noche con casas blancas y una iglesia de piedra con campanario, y en el centro un pequeño aljibe de muros encalados con su boca de arco; un hilo de agua brilla a la luz de la luna al entrar por un caño, y en el cielo hay una luna creciente.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
+```
+
+**`ag-03` · El aljibe viejo** · objeto · cromo con brillo
+
+Ojo: Sin personas y sin violencia: el cántaro roto es un aviso con humor, no un castigo.
+
+```
+Un cántaro de barro roto en tres trozos sobre el empedrado, con un charco de agua clara, junto a la boca de piedra de un aljibe grande con su brocal; detrás, una albarda de esparto con otros dos cántaros enteros.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
+```
+
+**`ag-04` · El aljibe de los morabitos** · objeto · cromo con brillo
+
+Ojo: Sin personas. Las letras de la piedra, como adorno que no se pueda leer. Recogido, antiguo.
+
+```
+Una losa de piedra antigua y gastada con unas líneas de grabado ornamental, apoyada sobre la boca de un aljibe de ladrillo junto al pie de una torre de piedra; al lado, una granada abierta sobre la losa.
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
