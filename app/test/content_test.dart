@@ -341,6 +341,26 @@ void main() {
     });
   });
 
+  test('De Iliberri a Garnata: cinco paradas cuesta abajo y sin personajes', () {
+    final r = loadRealRoute('iliberri-garnata', 'granada');
+    expect(r.title, 'De Iliberri a Garnata');
+    expect(r.stops.map((s) => s.title), [
+      'La puerta Nueva',
+      'El foro enterrado',
+      'El gallo de viento',
+      'La puerta de la bandera',
+      'La puerta de Elvira',
+    ]);
+    expect(r.stops.any((s) => s.optional), isFalse);
+    expect(r.sources.map((s) => s.id), ['F1', 'F2', 'F3', 'F4']);
+    final speakers = {
+      for (final s in r.stops)
+        for (final seg in s.segments)
+          for (var i = 0; i < seg.paragraphs.length; i++) seg.speakerOf(i),
+    }..remove(null);
+    expect(speakers, isEmpty);
+  });
+
   test('misión en la Puerta de la Justicia: tres pistas en el mismo sitio', () {
     final r = loadRealRoute('mision-mano-y-llave', 'granada');
     expect(r.title, 'Misión: la mano y la llave');

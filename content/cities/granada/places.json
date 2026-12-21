@@ -281,6 +281,36 @@
       "lat": 37.186227,
       "lon": -3.591521,
       "src": "OpenStreetMap (Overture Maps): puerta de Fajalauza"
+    },
+    "iliberri-garnata/01-la-puerta-nueva": {
+      "lat": 37.18265,
+      "lon": -3.593315,
+      "src": "OpenStreetMap (Overture Maps): plaza Larga, junto al arco de las Pesas",
+      "near": true
+    },
+    "iliberri-garnata/02-el-foro-enterrado": {
+      "lat": 37.181845,
+      "lon": -3.594023,
+      "src": "OpenStreetMap (Overture Maps): placeta de las Minas",
+      "near": true
+    },
+    "iliberri-garnata/03-el-gallo-de-viento": {
+      "lat": 37.18057,
+      "lon": -3.59723,
+      "src": "OpenStreetMap (Overture Maps): placeta de San Miguel Bajo",
+      "near": true
+    },
+    "iliberri-garnata/04-la-puerta-de-la-bandera": {
+      "lat": 37.182471,
+      "lon": -3.597831,
+      "src": "OpenStreetMap (Overture Maps): cuesta de la Alhacaba; punto aproximado de la puerta Monaita",
+      "near": true
+    },
+    "iliberri-garnata/05-la-puerta-de-elvira": {
+      "lat": 37.1819488,
+      "lon": -3.5993467,
+      "src": "OpenStreetMap (Overture Maps): final de la calle Elvira, junto a la puerta",
+      "near": true
     }
   }
 }

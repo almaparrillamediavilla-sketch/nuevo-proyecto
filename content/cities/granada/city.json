@@ -107,13 +107,16 @@
       "id": "gra.exp.iliberri-garnata",
       "title": "De Iliberri a Garnata",
       "theme": "capas",
-      "status": "idea",
-      "pitch": "Una columna romana aparecida al cavar unos cimientos, puertas de murallas que tenían nombre de bandera y de león. La ciudad antes de la Alhambra.",
+      "status": "en-preparacion",
+      "scripts": "iliberri-garnata",
+      "minutes": "45 min (estimado, 1 km cuesta abajo)",
+      "pitch": "Un foro romano que desenterró un falsificador y que la justicia mandó enterrar, la columna de una emperatriz, un jinete de bronce que giraba con el viento y una puerta que llamaba a los soldados con una bandera. La ciudad antes de la Alhambra.",
       "places": [
-        { "name": "Columna de Furia Sabina Tranquilina", "check": "contrastado", "note": "Falta saber dónde está hoy" },
-        { "name": "Puerta Monaita", "check": "contrastado" },
-        { "name": "Puerta de Elvira", "check": "pendiente" },
-        { "name": "El Bañuelo", "check": "pendiente" }
+        { "name": "Arco de las Pesas: la Alcazaba vieja", "check": "contrastado", "note": "Falta ver si sigue la lápida de 1576" },
+        { "name": "Placeta de las Minas: el foro enterrado", "check": "contrastado" },
+        { "name": "San Miguel Bajo: la columna y la casa del Gallo", "check": "contrastado", "note": "Falta saber dónde está hoy la columna" },
+        { "name": "Puerta Monaita", "check": "contrastado", "note": "Punto aproximado en la cuesta de la Alhacaba" },
+        { "name": "Puerta de Elvira", "check": "contrastado" }
       ]
     },
     {
