@@ -153,6 +153,14 @@ def main(argv: list[str]) -> int:
     chosen = shared.get("estilo_elegido")
     style_key = args.estilo or chosen or "a"
     style = shared["estilos"][style_key]
+    style_name = STYLE_NAMES[style_key]
+    sticker_style = style
+    # Una ciudad con estilo propio (su "estilo" en ciudades/<ciudad>.json) no
+    # usa el común, salvo que se pida otro con --estilo.
+    own = data.get("estilo") if not args.estilo else None
+    if own:
+        style, style_name = own["texto"], own["nombre"]
+        sticker_style = own.get("pegatinas", own)["texto"]
     done = {Path(i["file"]).stem for k in ("cromos", "stickers", "pages") for i in album.get(k, []) if i.get("file")}
     items = {"cromos": data["cromos"], "pegatinas": stickers, "fondos": data["fondos"]}
     made = {k: sum(i["file"] in done for i in items[k]) for k in items}
@@ -177,10 +185,15 @@ def main(argv: list[str]) -> int:
         "y `tools/album/prompts.json`: no se edita a mano. Las reglas y el paso a paso están en la "
         "[guía del álbum](album-guide.md).",
         "",
-        f"Cada bloque es un prompt entero: se copia y se pega en Flow tal cual. Llevan el estilo **{STYLE_NAMES[style_key]}**"
-        + (", el elegido en la prueba de estilos (guía, §3)." if style_key == chosen else
-           ". Si en la prueba de estilos (guía, §3) se elige otro, se apunta en `prompts.json` y se vuelve a escribir "
-           "este archivo."),
+        (f"Cada bloque es un prompt entero: se copia y se pega en Flow tal cual. {city['name']} tiene estilo propio: "
+         f"los cromos y los fondos llevan el **{own['nombre']}**"
+         + (f" y las pegatinas, el **{own['pegatinas']['nombre']}**" if own.get("pegatinas") else "")
+         + f". {own['nota']} Está apuntado en `tools/album/ciudades/{args.ciudad}.json` (`estilo`)."
+         if own else
+         f"Cada bloque es un prompt entero: se copia y se pega en Flow tal cual. Llevan el estilo **{style_name}**"
+         + (", el elegido en la prueba de estilos (guía, §3)." if style_key == chosen else
+            ". Si en la prueba de estilos (guía, §3) se elige otro, se apunta en `prompts.json` y se vuelve a escribir "
+            "este archivo.")),
         "",
         f"Al descargar cada imagen, se le pone el nombre del archivo que va delante de su prompt "
         f"(`{data['cromos'][0]['file']}.png`). "
@@ -190,7 +203,7 @@ def main(argv: list[str]) -> int:
         f"Ya están en la app: {count_of(made)}. Van marcados, y su prompt se queda por si hay que repetirlos.",
         "",
     ]
-    if not chosen:
+    if not chosen and not own:
         first = data["cromos"][0]
         out += [
             "## Prueba de estilos",
@@ -249,7 +262,7 @@ def main(argv: list[str]) -> int:
             if p.get("ojo"):
                 out += [f"Ojo: {p['ojo']}", ""]
             rule = rules["pegatina"].replace("{fondo}", shared["fondos_de_pegatina"][p["fondo"]])
-            prompt = f"{p['motivo']}\n\n{rule}\n\n{style}"
+            prompt = f"{p['motivo']}\n\n{rule}\n\n{sticker_style}"
             out += [block(prompt), ""]
             todo(p["file"], "CUADRADA (1:1)", f"pegatina · {name}", prompt, p.get("ojo"))
     if args.ciudad != home:
@@ -268,7 +281,7 @@ def main(argv: list[str]) -> int:
     if args.pendientes:
         text = [
             f"PROMPTS QUE FALTAN DEL ÁLBUM: {city['name'].upper()}",
-            f"{len(pending)} imágenes, en este orden. Estilo {STYLE_NAMES[style_key]}.",
+            f"{len(pending)} imágenes, en este orden. Estilo {style_name}.",
             "Cada prompt va entre dos líneas de ====. Se copia entero en Google Flow, con el formato que dice su "
             "cabecera, y la imagen se guarda con el nombre de archivo de la cabecera.",
             "Lo que va entre corchetes al final [Al revisarla: …] no se pega: es lo que hay que comprobar en la imagen.",
@@ -279,7 +292,7 @@ def main(argv: list[str]) -> int:
         args.pendientes.write_text("\n".join(text), encoding="utf-8")
         print(f"{args.pendientes}: {len(pending)} prompts que faltan.")
     print(f"{out_file.relative_to(ROOT)}: {count_of({k: len(v) for k, v in items.items()})} "
-          f"(estilo {style_key}); ya en la app: {count_of(made)}.")
+          f"(estilo {style_name}); ya en la app: {count_of(made)}.")
     return 0
 
 

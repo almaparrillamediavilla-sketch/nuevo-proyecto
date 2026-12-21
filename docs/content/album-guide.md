@@ -52,6 +52,8 @@ Se probaron tres estilos con el cromo 1 de «Misión Malmuerta» y el 18 de dici
 
 A lápiz pierde algo, porque la acuarela es suave, pero la línea de tinta lo sostiene: el cromo `mm-02`, a lápiz en la app, se sigue leyendo. Está apuntado en `prompts.json` (`estilo_elegido`), y `prompts.py` lo usa sin decirle nada. Los otros dos se quedan allí: **A · Serigrafía pop** (tintas planas y trama de puntos, como la app) y **C · Papel recortado** (parece hecho a mano, pero es el más difícil de mantener igual en todos los cromos); `--estilo a` o `--estilo c` escribe los prompts con ellos.
 
+Granada no lo sigue: tiene estilo propio, para que su colección no se parezca a la de Córdoba. Sus cromos y su fondo son **E · Gouache de cuento** (gouache mate en manchas planas, como un libro ilustrado de los años cincuenta, en azul noche, rosa terracota, ocre, verde salvia y crema) y su pegatina, **F · Loza de Fajalauza** (pinceladas azules y verdes sobre esmalte blanco). Entraron el 21 de diciembre de 2026. Está en el `estilo` de `tools/album/ciudades/granada.json`, y `prompts.py` lo usa para esa ciudad.
+
 ## 4. Los cromos de cada ruta
 
 Cada parada tiene su cromo en los prompts de su ciudad, ruta por ruta y en el orden del álbum, con su archivo, su título, si es un objeto, un personaje o una escena, su acabado y, cuando hace falta, un «Ojo» con lo que no se dibuja. El motivo sale solo de su guion; para cambiarlo, se cambia en `tools/album/ciudades/<ciudad>.json` y se vuelve a escribir el archivo.

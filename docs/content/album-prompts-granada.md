@@ -2,11 +2,11 @@
 
 > Este archivo lo escribe `tools/album/prompts.py` a partir de `tools/album/ciudades/granada.json` y `tools/album/prompts.json`: no se edita a mano. Las reglas y el paso a paso están en la [guía del álbum](album-guide.md).
 
-Cada bloque es un prompt entero: se copia y se pega en Flow tal cual. Llevan el estilo **B · Linograbado y acuarela**, el elegido en la prueba de estilos (guía, §3).
+Cada bloque es un prompt entero: se copia y se pega en Flow tal cual. Granada tiene estilo propio: los cromos y los fondos llevan el **E · Gouache de cuento** y las pegatinas, el **F · Loza de Fajalauza**. Es para que su colección no se parezca a la de Córdoba. Se probaron tres (D · Vidriera de colores, E · Gouache de cuento y F · Loza de Fajalauza) con el cromo ab-03 y la pegatina sitio-justicia; las imágenes entraron el 21 de diciembre de 2026: los cromos y el fondo en E y la pegatina en F. Está apuntado en `tools/album/ciudades/granada.json` (`estilo`).
 
 Al descargar cada imagen, se le pone el nombre del archivo que va delante de su prompt (`ml-01.png`). El acabado lo pinta la app encima: la imagen de Flow va sin brillos, sin oro y sin marco.
 
-En total: 20 cromos, 1 pegatina y 1 fondo. Ya están en la app: ninguno. Van marcados, y su prompt se queda por si hay que repetirlos.
+En total: 20 cromos, 1 pegatina y 1 fondo. Ya están en la app: 20 cromos, 1 pegatina y 1 fondo. Van marcados, y su prompt se queda por si hay que repetirlos.
 
 ## Cromos
 
@@ -14,7 +14,7 @@ Imagen **vertical**. Uno por parada; el tipo dice si es un objeto, un personaje 
 
 ### La mano y la llave
 
-**`ml-01` · Cuesta de Gomérez** · escena · cromo con brillo
+**`ml-01` · Cuesta de Gomérez** · escena · cromo con brillo · **ya está en la app**
 
 Ojo: El viajero es Washington Irving, una persona real: pequeño, de espaldas y sin cara. El caballero, con línea clara: es lo que el nombre de la calle le recordaba, no algo que pasara. Sin armas.
 
@@ -23,10 +23,10 @@ Una calle estrecha y retorcida que sube empinada entre casas viejas, vista desde
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
 ```
 
-**`ml-02` · Puerta de las Granadas** · personaje · cromo con brillo
+**`ml-02` · Puerta de las Granadas** · personaje · cromo con brillo · **ya está en la app**
 
 Ojo: Mateo Ximénez es una persona real: de espaldas y sin cara; lo cuenta su capa raída. Los soldados que dormitan no salen: el soldado dormido es un cromo de «Misión: la mano y la llave».
 
@@ -35,10 +35,10 @@ Una puerta maciza de piedra, de arquitectura clásica, con unas granadas de pied
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
 ```
 
-**`ml-03` · Puerta de la Justicia** · escena · cromo holográfico
+**`ml-03` · Puerta de la Justicia** · escena · cromo holográfico · **ya está en la app**
 
 Ojo: Es la leyenda del hechizo que contaba Mateo: la mano que baja y los tesoros, con línea clara. No se dibuja la imagen de la Virgen de encima de la puerta. Se distingue de los cromos de «Misión: la mano y la llave», que son la mano, la llave y el soldado dormido.
 
@@ -47,10 +47,10 @@ Una torre cuadrada de piedra rojiza con un gran arco de herradura. De la clave d
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
 ```
 
-**`ml-04` · Puerta de los Siete Suelos** · escena · cromo holográfico
+**`ml-04` · Puerta de los Siete Suelos** · escena · cromo holográfico · **ya está en la app**
 
 Ojo: Es leyenda: el caballo y los perros, con línea clara y de cuento; el cuello del caballo acaba en un remolino de humo, sin herida. No se dibuja al rey ni a sus hijos.
 
@@ -59,12 +59,12 @@ Al ponerse el sol, una torre de muralla en ruinas; en sus cimientos, un arco baj
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
 ```
 
 ### Los libros de plomo
 
-**`lp-01` · Catedral: donde estuvo la Torre Turpiana** · objeto · cromo con brillo
+**`lp-01` · Catedral: donde estuvo la Torre Turpiana** · objeto · cromo con brillo · **ya está en la app**
 
 Ojo: Sin reliquias ni imágenes de santos. El pergamino, con trazos que no se leen.
 
@@ -73,10 +73,10 @@ Entre los escombros de un torreón derribado, ladrillos rotos y piedras, una caj
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
 ```
 
-**`lp-02` · Camino del Sacromonte** · objeto · cromo con brillo
+**`lp-02` · Camino del Sacromonte** · objeto · cromo con brillo · **ya está en la app**
 
 Ojo: Las cruces de la ladera, de madera y sencillas, sin imágenes. Las marcas del plomo no se pueden leer.
 
@@ -85,10 +85,10 @@ Cinco hojas de plomo finísimas, pequeñas y redondas, ensartadas en un hilo de 
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
 ```
 
-**`lp-03` · Abadía del Sacromonte** · objeto · cromo holográfico
+**`lp-03` · Abadía del Sacromonte** · objeto · cromo holográfico · **ya está en la app**
 
 Ojo: Las luces, con línea clara: es lo que la gente dijo ver. En los libros, círculos y estrellas, sin letras. Sin personas.
 
@@ -97,12 +97,12 @@ Un arca de madera antigua con tres cerraduras, abierta, y un candado limado que 
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
 ```
 
 ### Noches del Albaicín
 
-**`ab-01` · El Arco de las Monjas** · escena · cromo con brillo
+**`ab-01` · El Arco de las Monjas** · escena · cromo con brillo · **ya está en la app**
 
 Ojo: Sin ahorcados, sin cartel y sin personas: la conjura es una leyenda de Afán. Sale solo el búho de lo que se contaba después.
 
@@ -111,10 +111,10 @@ De noche, un callejón estrecho y empedrado entre tapias altas y viejas. Por enc
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
 ```
 
-**`ab-02` · El Palacio de la Sultana** · objeto · cromo con brillo
+**`ab-02` · El Palacio de la Sultana** · objeto · cromo con brillo · **ya está en la app**
 
 Ojo: Sin el rey, la sultana ni nadie: Yusuf I es una persona real y la historia es una leyenda de Afán. Sin letras árabes en los muros: la imagen las inventaría.
 
@@ -123,10 +123,10 @@ De noche, una ventana de palacio nazarí de dos arcos, con una columnita de már
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
 ```
 
-**`ab-03` · El Aljibe de la Vieja** · escena · cromo dorado
+**`ab-03` · El Aljibe de la Vieja** · escena · cromo dorado · **ya está en la app**
 
 Ojo: Sin la vieja, sin fantasmas con cara y sin la paliza: los higos de oro y la lechuza cuentan la leyenda. Las sombras, con línea clara.
 
@@ -135,10 +135,10 @@ De noche, en una placeta pequeña entre tapias de huertos, la boca de un aljibe 
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
 ```
 
-**`ab-04` · La Cruz de la Rauda** · objeto · cromo holográfico
+**`ab-04` · La Cruz de la Rauda** · objeto · cromo holográfico · **ya está en la app**
 
 Ojo: Sin el crimen, sin puñales y sin cuerpos. La sombra que crece, con línea clara y sin cara. Del cementerio solo quedan unas tapias caídas.
 
@@ -147,12 +147,12 @@ De noche y con niebla, en la falda de un cerro, una cruz tosca de piedra, sola, 
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
 ```
 
 ### Tres favores en el Realejo
 
-**`tf-01` · Casa de los Tiros** · escena · cromo holográfico
+**`tf-01` · Casa de los Tiros** · escena · cromo holográfico · **ya está en la app**
 
 Ojo: Los túneles, con línea clara: el libro dice que existen, no que nadie los recorriera. Sin fantasmas: el granadino no quiso contar la historia de encantados. Las figuras de la fachada no salen: el guion no las nombra.
 
@@ -161,10 +161,10 @@ Una casa de muros de piedra con aire de fortaleza, vista como en corte. Arriba, 
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
 ```
 
-**`tf-02` · Iglesia de San Cecilio** · escena · cromo con brillo
+**`tf-02` · Iglesia de San Cecilio** · escena · cromo con brillo · **ya está en la app**
 
 Ojo: Sin imágenes de devoción ni procesiones: la campana que suena cuando las demás callan, y la gente pequeña, de lejos.
 
@@ -173,10 +173,10 @@ Sobre los tejados de un barrio, al anochecer, varios campanarios con las campana
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
 ```
 
-**`tf-03` · Campo del Príncipe: el Cristo de los Favores** · objeto · cromo dorado
+**`tf-03` · Campo del Príncipe: el Cristo de los Favores** · objeto · cromo dorado · **ya está en la app**
 
 Ojo: No se dibuja el Cristo ni la cruz: es una imagen de devoción. Ni el príncipe ni su caballo, ni el niño enfermo: solo la luz humilde de los faroles y el amanecer.
 
@@ -185,12 +185,12 @@ De noche, bajo árboles viejos, una baranda de hierro sobre unas losas fuertes; 
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
 ```
 
 ### Orejas, cuchillos y fuego
 
-**`of-01` · Donde estuvo el Arco de las Orejas** · objeto · cromo con brillo
+**`of-01` · Donde estuvo el Arco de las Orejas** · objeto · cromo con brillo · **ya está en la app**
 
 Ojo: De las tres explicaciones del nombre se dibuja solo la de la harina: ni orejas, ni puñales, ni castigos, ni el tablado hundido. La puerta, con línea clara, porque la derribaron.
 
@@ -199,10 +199,10 @@ En primer plano, una balanza antigua de mercado, de dos platillos: en uno, un sa
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
 ```
 
-**`of-02` · Alcaicería** · escena · cromo con brillo
+**`of-02` · Alcaicería** · escena · cromo con brillo · **ya está en la app**
 
 Ojo: Sin personas, sin heridos y sin los perros: el fuego se ve de lejos, desde donde lo vieron los que tocaban la guitarra.
 
@@ -211,42 +211,42 @@ Una plaza de noche. En primer plano, una guitarra apoyada en un banco de piedra,
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
 ```
 
-**`of-03` · Corral del Carbón** · objeto · cromo con brillo
+**`of-03` · Corral del Carbón** · objeto · cromo con brillo · **ya está en la app**
 
 ```
 Al ponerse el sol, la portada de un edificio de piedra sin ventanas, con un gran arco de herradura y sus dos hojas de madera cerradas. Justo encima de la puerta, una ventanita con la luz de un candil: la del encargado que vigila quién entra y quién sale. Al pie de la puerta, un saco de trigo atado y unos trozos de carbón.
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
 ```
 
 ### Misión: la mano y la llave
 
-**`mi-01` · Pista 1: la mano del arco** · objeto · cromo con brillo
+**`mi-01` · Pista 1: la mano del arco** · objeto · cromo con brillo · **ya está en la app**
 
 ```
 Un gran arco de herradura de piedra visto desde abajo, como cuando se levanta mucho la cabeza para mirar. En la piedra del centro, arriba del todo, una mano abierta grabada, con sus cinco dedos bien separados. Ambiente alegre de juego de pistas.
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
 ```
 
-**`mi-02` · Pista 2: la llave escondida** · objeto · cromo con brillo
+**`mi-02` · Pista 2: la llave escondida** · objeto · cromo con brillo · **ya está en la app**
 
 ```
 A través de un gran arco de herradura se ve, más adentro, una segunda portada con una llave de piedra grabada en lo alto. Desde fuera, la sombra de una mano se estira hacia la llave y no llega ni de lejos. Ambiente alegre de juego de pistas, con algo de broma.
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
 ```
 
-**`mi-03` · Pista 3: el guardián dormido** · personaje · cromo holográfico
+**`mi-03` · Pista 3: el guardián dormido** · personaje · cromo holográfico · **ya está en la app**
 
 Ojo: El astrólogo duerme bajo tierra y no se dibuja. Nada que dé miedo: es una ruta para familias.
 
@@ -255,7 +255,7 @@ Un soldado viejo de cuento, con un uniforme sencillo, dormido sentado en un banc
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
-Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
 ```
 
 ## Pegatinas
@@ -264,14 +264,14 @@ Imagen **cuadrada**, sobre un fondo de un color liso que luego se quita: así la
 
 ### Pegatinas de sitio
 
-**`sitio-justicia` · Puerta de la Justicia** · pegatina holográfica
+**`sitio-justicia` · Puerta de la Justicia** · pegatina holográfica · **ya está en la app**
 
 ```
 Una torre cuadrada de piedra rojiza con su gran arco de herradura y, pegados a su pie, una mano de piedra abierta, una llave antigua y una lira pequeña de plata.
 
 Ilustración cuadrada de un solo dibujo para recortarlo como pegatina troquelada: todo junto y compacto, con un contorno limpio y cerrado, sin piezas sueltas ni partes muy finas, centrado y con margen alrededor. Fondo de un solo color plano y liso, verde croma (#00B140), sin degradado, sin sombra ni suelo. Sin texto, sin letras, sin números. Sin borde ni marco blanco.
 
-Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
+Estilo loza de Fajalauza, la cerámica tradicional de Granada: pinceladas sueltas y gruesas de azul cobalto y verde cobre, con algún toque de morado de manganeso, sobre un esmalte blanco lechoso con un craquelado finísimo; mate, sin brillos ni reflejos; no es un plato ni un azulejo: no se ve el borde de ninguna pieza.
 ```
 
 Las pegatinas de temática y de nivel son las mismas en todas las ciudades. Sus prompts están en [album-prompts-cordoba.md](album-prompts-cordoba.md).
@@ -280,12 +280,12 @@ Las pegatinas de temática y de nivel son las mismas en todas las ciudades. Sus 
 
 Imagen **vertical** (9:16).
 
-**`fondo-mision-mano-y-llave`** · ruta `mision-mano-y-llave`
+**`fondo-mision-mano-y-llave`** · ruta `mision-mano-y-llave` · **ya está en la app**
 
 ```
 Un plano de pistas dibujado a mano sobre papel crema. Arriba, un trozo de cielo de noche de verano con estrellas pequeñas y, en un rincón, la silueta pequeña de una torre cuadrada con un gran arco de herradura. Abajo, en una esquina, una mano de piedra abierta, y en la otra, una llave antigua. Un camino de puntos une las tres pistas, y junto a la torre flotan unas notas de música de una lira pequeña. Ambiente alegre de juego de pistas.
 
 Fondo vertical para una página de un álbum de cromos. Sin texto, sin letras, sin números, sin personas. Los detalles, en los bordes y abajo; el centro, claro, liso y tranquilo, porque encima van los cromos. Colores suaves que no compitan con los cromos.
 
-Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
 ```
