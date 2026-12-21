@@ -226,12 +226,16 @@
       "id": "gra.exp.cruces-y-corpus",
       "title": "Cruces y Corpus",
       "theme": "temporada",
-      "status": "investigacion",
-      "pitch": "Mayo: cruces de flores en los patios de vecinos. Junio: la Tarasca y las Carocas en Bib-Rambla. Dos fiestas contadas por quien las vivió.",
+      "status": "en-preparacion",
+      "scripts": "cruces-y-corpus",
+      "minutes": "45 min (estimado, todo llano)",
+      "cover": "cruces-y-corpus",
+      "pitch": "Una cruz de patio con un pero y unas tijeras, un baile hasta el amanecer, cuadros con chistes en Bib-Rambla y una tarasca con una moza encima. Mayo y junio, contados por quien los vivió.",
       "places": [
-        { "name": "Patios y cruces de mayo", "check": "contrastado" },
-        { "name": "Bib-Rambla en Corpus", "check": "contrastado" },
-        { "name": "Recorrido de la procesión", "check": "pendiente" }
+        { "name": "Calle Nueva de la Virgen: la cruz del patio", "check": "contrastado", "note": "Falta saber si es la «Calle Nueva» del cuento de Afán" },
+        { "name": "Basílica de las Angustias: el baile de la cruz", "check": "contrastado" },
+        { "name": "Bib-Rambla: las Carocas", "check": "contrastado" },
+        { "name": "Zacatín: la tarasca y la procesión", "check": "contrastado", "note": "El Corpus de hoy sale de Wikipedia: falta contrastarlo con prensa o una fuente oficial" }
       ]
     },
     {

@@ -227,6 +227,19 @@ void main() {
     expect(r.sources.map((s) => s.id), ['F1', 'F2', 'F3']);
   });
 
+  test('Cruces y Corpus: del barrio de la Virgen al Zacatín, con seis fuentes', () {
+    final r = loadRealRoute('cruces-y-corpus', 'granada');
+    expect(r.title, 'Cruces y Corpus');
+    expect(r.stops.map((s) => s.title), [
+      'La cruz del patio',
+      'El baile',
+      'Las Carocas',
+      'La tarasca',
+    ]);
+    expect(r.stops.any((s) => s.optional), isFalse);
+    expect(r.sources.map((s) => s.id), ['F1', 'F2', 'F3', 'F4', 'F5', 'F6']);
+  });
+
   test('misión en la Puerta de la Justicia: tres pistas en el mismo sitio', () {
     final r = loadRealRoute('mision-mano-y-llave', 'granada');
     expect(r.title, 'Misión: la mano y la llave');

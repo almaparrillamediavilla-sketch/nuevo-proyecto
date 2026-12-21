@@ -6,7 +6,7 @@ Cada bloque es un prompt entero: se copia y se pega en Flow tal cual. Granada ti
 
 Al descargar cada imagen, se le pone el nombre del archivo que va delante de su prompt (`ml-01.png`). El acabado lo pinta la app encima: la imagen de Flow va sin brillos, sin oro y sin marco.
 
-En total: 25 cromos, 2 pegatinas y 1 fondo. Ya están en la app: 20 cromos, 1 pegatina y 1 fondo. Van marcados, y su prompt se queda por si hay que repetirlos.
+En total: 29 cromos, 2 pegatinas y 1 fondo. Ya están en la app: 20 cromos, 1 pegatina y 1 fondo. Van marcados, y su prompt se queda por si hay que repetirlos.
 
 ## Cromos
 
@@ -218,6 +218,56 @@ Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate e
 
 ```
 Al ponerse el sol, la portada de un edificio de piedra sin ventanas, con un gran arco de herradura y sus dos hojas de madera cerradas. Justo encima de la puerta, una ventanita con la luz de un candil: la del encargado que vigila quién entra y quién sale. Al pie de la puerta, un saco de trigo atado y unos trozos de carbón.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
+```
+
+### Cruces y Corpus
+
+**`cy-01` · La cruz del patio** · objeto · cromo con brillo
+
+Ojo: Sin personas y sin imágenes de santos que se reconozcan. La manzana y las tijeras, bien visibles y juntas: son la gracia de la cruz.
+
+```
+En el patio de una casa de vecinos, un altar de cruz de mayo: una cruz cubierta de claveles y rosas bajo un dosel de colchas rojas con franjas de oro, macetas de boj en el suelo, una pecera redonda con peces de colores y, colgadas en lo más vistoso, una manzana roja y unas tijeras abiertas.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
+```
+
+**`cy-02` · El baile** · objeto · cromo con brillo
+
+Ojo: Sin personas: el baile se adivina por lo que han dejado en el banco. Cálido y alegre, de fiesta de noche.
+
+```
+De noche, en un patio de vecinos, un velón de cobre de cuatro mecheros encendido; a su luz, una guitarra y una bandurria apoyadas en un banco de madera, unas castañuelas con su cordón sobre el asiento y, en el suelo, juncia y pétalos de rosa.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
+```
+
+**`cy-03` · Las Carocas** · objeto · cromo con brillo
+
+Ojo: Caricaturas de tipos, no retratos de nadie. Los carteles, en blanco, sin letras. Divertido.
+
+```
+En una plaza con una fuente en el centro, un gran cartelón pintado sobre un bastidor de madera, como una caricatura de feria: un calvo abrazado a un bote enorme de aceite. A su lado, otro cartelón más pequeño con un diablillo risueño que sostiene un cartel. Debajo de cada cuadro, una franja clara, como un cartel en blanco.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
+```
+
+**`cy-04` · La tarasca** · objeto · cromo con brillo
+
+Ojo: La figura de mujer es un maniquí de fiesta, sin la cara de nadie. Los carteles, en blanco, sin letras. Alegre, de procesión.
+
+```
+Un dragón verde de procesión, con escamas, alas pequeñas y cuello largo, que lleva sobre el lomo una figura de mujer muy arreglada, con un vestido de colores vivos y un tocado; del cuello del dragón y del pecho de la figura cuelgan dos carteles en blanco. Al fondo, una calle estrecha con ventanas de las que caen pétalos de rosa.
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 

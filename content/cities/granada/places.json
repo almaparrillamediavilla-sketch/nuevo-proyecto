@@ -143,6 +143,28 @@
       "lat": 37.17583333,
       "lon": -3.59305556,
       "ref": "Puerta de las Granadas"
+    },
+    "cruces-y-corpus/01-la-cruz-del-patio": {
+      "lat": 37.1690725,
+      "lon": -3.598302,
+      "src": "OpenStreetMap (Overture Maps): centro de la calle Nueva de la Virgen",
+      "near": true
+    },
+    "cruces-y-corpus/02-el-baile": {
+      "lat": 37.1702313,
+      "lon": -3.5968402,
+      "src": "OpenStreetMap (Overture Maps): carrera de la Virgen, delante de la basílica de las Angustias (37.169955, -3.597111). El artículo de Wikipedia no tiene coordenadas"
+    },
+    "cruces-y-corpus/03-las-carocas": {
+      "lat": 37.1751776,
+      "lon": -3.5998024,
+      "src": "OpenStreetMap (Overture Maps): plaza de Bib-Rambla"
+    },
+    "cruces-y-corpus/04-la-tarasca": {
+      "lat": 37.1755037,
+      "lon": -3.5985629,
+      "src": "OpenStreetMap (Overture Maps): centro de la calle Zacatín",
+      "near": true
     }
   }
 }
