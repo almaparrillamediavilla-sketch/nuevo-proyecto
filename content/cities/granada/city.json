@@ -57,6 +57,7 @@
       "status": "en-preparacion",
       "scripts": "noches-del-albaicin",
       "minutes": "40 min (estimado)",
+      "cover": "noches-del-albaicin",
       "pitch": "Un arco donde se posaba un búho, un palacio con nombre de sultana honesta, un aljibe donde una sombra reparte higos de oro y una cruz en un cementerio que ya no existe: cuatro noches del libro de Afán de Ribera.",
       "sensitive": "Una ejecución y dos muertes a puñal, de leyenda y contadas sin detalle. Recomendada a partir de 12 años.",
       "places": [
@@ -240,6 +241,7 @@
       "status": "en-preparacion",
       "scripts": "fiestas-de-invierno",
       "minutes": "45 min (estimado, con la cuesta de Gomérez al final)",
+      "cover": "fiestas-de-invierno",
       "pitch": "Una campana que se toca en pareja, un pendón en un balcón y una fiesta que unos celebran y otros discuten. El dos de enero, contado con las dos miradas.",
       "sensitive": "La fiesta conmemora una conquista y hoy se discute. Habla del bautismo forzado de los musulmanes de Granada, de una quema de libros y de la expulsión de los moriscos de la ciudad.",
       "places": [
