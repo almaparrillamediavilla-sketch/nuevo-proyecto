@@ -6,7 +6,7 @@ Cada bloque es un prompt entero: se copia y se pega en Flow tal cual. Llevan el 
 
 Al descargar cada imagen, se le pone el nombre del archivo que va delante de su prompt (`r1-01.png`). El acabado lo pinta la app encima: la imagen de Flow va sin brillos, sin oro y sin marco.
 
-En total: 68 cromos, 24 pegatinas y 1 fondo. Ya están en la app: 66 cromos, 24 pegatinas y 1 fondo. Van marcados, y su prompt se queda por si hay que repetirlos.
+En total: 68 cromos, 24 pegatinas y 1 fondo. Ya están en la app: 67 cromos, 24 pegatinas y 1 fondo. Van marcados, y su prompt se queda por si hay que repetirlos.
 
 ## Cromos
 
@@ -194,7 +194,7 @@ Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin n�
 Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.
 ```
 
-**`te-02` · Torre de San Nicolás de la Villa** · objeto · cromo con brillo
+**`te-02` · Torre de San Nicolás de la Villa** · objeto · cromo con brillo · **ya está en la app**
 
 Ojo: Los letreros de los bustos no se dibujan: son letras.
 

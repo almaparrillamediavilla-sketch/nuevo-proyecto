@@ -288,6 +288,10 @@
       "file": "te-01.webp"
     },
     {
+      "stop": "tesoros-y-enigmas/02-san-nicolas-de-la-villa",
+      "file": "te-02.webp"
+    },
+    {
       "stop": "tesoros-y-enigmas/03-calle-del-tesoro",
       "finish": "oro",
       "file": "te-03.webp"

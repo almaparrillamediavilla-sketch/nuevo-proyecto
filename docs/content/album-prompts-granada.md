@@ -6,7 +6,7 @@ Cada bloque es un prompt entero: se copia y se pega en Flow tal cual. Granada ti
 
 Al descargar cada imagen, se le pone el nombre del archivo que va delante de su prompt (`ml-01.png`). El acabado lo pinta la app encima: la imagen de Flow va sin brillos, sin oro y sin marco.
 
-En total: 29 cromos, 2 pegatinas y 1 fondo. Ya están en la app: 20 cromos, 1 pegatina y 1 fondo. Van marcados, y su prompt se queda por si hay que repetirlos.
+En total: 29 cromos, 2 pegatinas y 1 fondo. Ya están en la app: 25 cromos, 1 pegatina y 1 fondo. Van marcados, y su prompt se queda por si hay que repetirlos.
 
 ## Cromos
 
@@ -276,7 +276,7 @@ Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate e
 
 ### Fiestas de invierno
 
-**`fi-01` · El balcón** · objeto · cromo con brillo
+**`fi-01` · El balcón** · objeto · cromo con brillo · **ya está en la app**
 
 Ojo: Sin personas reconocibles: ni reyes, ni concejales, ni Boabdil. El estandarte, sin escudos ni letras que se lean. La torre de 1492, con línea clara, porque es el recuerdo del grito.
 
@@ -288,7 +288,7 @@ Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin n�
 Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
 ```
 
-**`fi-02` · La hoguera** · objeto · cromo con brillo
+**`fi-02` · La hoguera** · objeto · cromo con brillo · **ya está en la app**
 
 Ojo: Sin personas: ni Cisneros, ni Talavera, ni las familias. El fuego, de lado y sin dramatismo: lo que se ve es lo que se perdió y lo poco que se apartó. Las letras de los libros, con trazos que no se leen.
 
@@ -300,7 +300,7 @@ Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin n�
 Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
 ```
 
-**`fi-03` · La Madraza** · objeto · cromo con brillo
+**`fi-03` · La Madraza** · objeto · cromo con brillo · **ya está en la app**
 
 Ojo: Sin personas. Las letras del pergamino y de los libros, con trazos que no se leen. El aula, con línea clara, porque es lo que supone Lafuente, no lo que se ve hoy.
 
@@ -312,7 +312,7 @@ Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin n�
 Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
 ```
 
-**`fi-04` · La campana** · escena · cromo con brillo
+**`fi-04` · La campana** · escena · cromo con brillo · **ya está en la app**
 
 Ojo: Solo las manos de la pareja, cogidas sobre la cuerda; sin caras. El guardián no sale. Divertido y alegre: es una costumbre de bodas.
 
@@ -324,7 +324,7 @@ Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin n�
 Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
 ```
 
-**`fi-05` · La comedia y los Reyes** · objeto · cromo con brillo
+**`fi-05` · La comedia y los Reyes** · objeto · cromo con brillo · **ya está en la app**
 
 Ojo: Sin los Reyes Magos, sin los Reyes Católicos y sin imágenes de devoción. Del teatro, solo el caballo en el escenario, con línea clara, como un recuerdo.
 

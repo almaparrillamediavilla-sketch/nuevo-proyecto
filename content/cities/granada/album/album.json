@@ -3,6 +3,26 @@
   "made": "Google Flow",
   "cromos": [
     {
+      "stop": "fiestas-de-invierno/01-el-balcon",
+      "file": "fi-01.webp"
+    },
+    {
+      "stop": "fiestas-de-invierno/02-la-hoguera",
+      "file": "fi-02.webp"
+    },
+    {
+      "stop": "fiestas-de-invierno/03-la-madraza",
+      "file": "fi-03.webp"
+    },
+    {
+      "stop": "fiestas-de-invierno/04-la-campana",
+      "file": "fi-04.webp"
+    },
+    {
+      "stop": "fiestas-de-invierno/05-la-comedia-y-los-reyes",
+      "file": "fi-05.webp"
+    },
+    {
       "stop": "libros-de-plomo/01-catedral",
       "file": "lp-01.webp"
     },
