@@ -1,0 +1,98 @@
+{
+ "flow": "FrwvZgad6yupE4K8aaBC",
+ "generated": "2026-12-21",
+ "plan": "Creator (de pago)",
+ "credit": "Efectos generados con ElevenLabs (elevenlabs.io)",
+ "note": "Los sonidos nuevos de «Fiestas de invierno» se generaron al grabar la ruta. El resto (la plaza llena de gente y la fanfarria de «Córdoba en Navidad», los libros que arden de «Poetas en la calle» y el ambiente de día de las rutas de Córdoba) son reutilizados: sus fichas están en sus manifiestos.",
+ "sound": [
+  {
+   "file": "campana_tres.mp3",
+   "piece": "Efecto · campana grande de bronce, tres toques lentos que se apagan",
+   "id": "sF75pOzw0jcfdM53eLLn",
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "A single huge old bronze tower bell rung by hand with a rope, three slow heavy strokes with long ringing decay, on top of a windy fortress tower, no voices, no music",
+   "duration": 13.04,
+   "loop": false,
+   "prompt_influence": 0.3,
+   "credits": 8.0,
+   "blocks": [
+    "00-presentacion",
+    "04-la-campana"
+   ],
+   "derived": "la toma (un solo toque) repetida tres veces, a 0, 2,6 y 5,2 s, y apagada entre los 9,5 y los 13 s, con ffmpeg"
+  },
+  {
+   "file": "campana_lejos.mp3",
+   "piece": "Efecto · la misma campana, un solo toque lejano",
+   "id": "sF75pOzw0jcfdM53eLLn",
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "A single huge old bronze tower bell rung by hand with a rope, three slow heavy strokes with long ringing decay, on top of a windy fortress tower, no voices, no music",
+   "duration": 9.04,
+   "loop": false,
+   "prompt_influence": 0.3,
+   "credits": 0,
+   "blocks": [
+    "06-cierre"
+   ],
+   "derived": "la misma toma que campana_tres.mp3 (sus créditos se cuentan allí): un solo toque, sin agudos por encima de 2,5 kHz para que suene lejano, apagado entre los 6 y los 9 s, con ffmpeg"
+  },
+  {
+   "file": "salvas_lejos.mp3",
+   "piece": "Efecto · salvas de artillería lejanas, sin campanas",
+   "id": "cudLjUYbkwlD0MxR1Dtz",
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Distant celebratory artillery salvos fired by an army in an open valley, several booming cannon shots far away echoing over the hills one after another, slowly fading, no bells, no voices, no music",
+   "duration": 8,
+   "loop": false,
+   "prompt_influence": 0.3,
+   "credits": 13.0,
+   "blocks": [
+    "01-el-balcon"
+   ]
+  },
+  {
+   "file": "viento.mp3",
+   "piece": "Ambiente · viento de invierno en lo alto de una torre (12 s, en bucle)",
+   "id": "f2PAgEYZSpZUDNKbPYbi",
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Steady cold winter wind blowing across the open top of a high stone fortress tower, continuous and gusty, whistling softly around the battlements, wide open sky, no rain, no voices, no music",
+   "duration": 12,
+   "loop": true,
+   "prompt_influence": 0.3,
+   "credits": 20.0,
+   "blocks": [
+    "01-el-balcon",
+    "04-la-campana"
+   ]
+  },
+  {
+   "file": "teatro_rumor.mp3",
+   "piece": "Ambiente · teatro lleno que murmura (12 s, en bucle)",
+   "id": "7qC9Xey3IWl0lHkWJUGH",
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Inside a packed old 19th-century theatre before the show, a large audience murmuring quietly, indistinct chatter, wooden seats creaking, rustling, no clear words, no laughter, no applause, no music",
+   "duration": 12,
+   "loop": true,
+   "prompt_influence": 0.3,
+   "credits": 20.0,
+   "blocks": [
+    "05-la-comedia-y-los-reyes"
+   ]
+  },
+  {
+   "file": "teatro_risas.mp3",
+   "piece": "Efecto · risas, aplausos y vítores de un teatro entero",
+   "id": "OoGQlzyfutvHT0WtyoWX",
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "A packed 19th-century theatre audience murmuring, then laughter and enthusiastic applause and cheering, wooden seats creaking, no clear words, no music",
+   "duration": 12.54,
+   "loop": false,
+   "prompt_influence": 0.3,
+   "credits": 8.0,
+   "blocks": [
+    "05-la-comedia-y-los-reyes"
+   ],
+   "derived": "la toma apagada entre los 10 y los 12,5 s, con ffmpeg"
+  }
+ ]
+}

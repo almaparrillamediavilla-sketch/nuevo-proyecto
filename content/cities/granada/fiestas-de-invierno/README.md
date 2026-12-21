@@ -4,7 +4,7 @@ Por el centro de Granada y la cuesta de Gomérez, con las fiestas del 2 al 6 de 
 
 El 2 de enero recuerda la entrega de Granada en 1492. Afán escribe que lo respetaban todos los partidos; hoy hay cada año quien lo celebra y quien pide que se quite. La ruta cuenta las dos miradas sin tomar partido ([normas, §7](../../../../docs/content/editorial-guidelines.md#7-crónica-negra-y-temas-sensibles)): el grito de la torre en 1492, y en las paradas 02 y 03 lo que se pactó en la rendición y lo que pasó después (el bautismo con hisopo, la hoguera de libros de Bib-Rambla, la escuela que pasó a ser ayuntamiento y la expulsión de los moriscos de la ciudad en 1570), con las palabras de Lafuente Alcántara, un historiador del siglo XIX. Afán habla de uno de los Reyes Magos con una expresión de su época que el guion no repite (§7.6).
 
-**Estado:** guiones en `borrador`, sin revisar ni probar sobre el terreno. La ruta está `en-preparacion` y Granada sigue como ciudad `propuesta`, así que la app todavía no la enseña ([investigación](../../../../docs/content/granada-research.md)).
+**Estado:** guiones en `borrador`, sin revisar ni probar sobre el terreno. Grabada con ElevenLabs el 21 de diciembre de 2026 ([manifiesto de audio](audio/manifest.json)) con estos guiones en borrador: si una comprobación pendiente cambia algo, se vuelve a grabar ese bloque. La ruta está `en-preparacion` y Granada sigue como ciudad `propuesta`, así que la app todavía no la enseña ([investigación](../../../../docs/content/granada-research.md)).
 
 ## Recorrido
 

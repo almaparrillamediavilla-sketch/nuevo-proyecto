@@ -32,7 +32,7 @@
 >
 > La reina Isabel espera abajo, en el campo de Armilla, con los ojos clavados en las torres. Tardan. Se impacienta. Hasta que en una torre, la que hoy llamamos de la Vela, hay movimiento de gente. Brillan unas cruces de plata. Ondean los estandartes.
 
-🎵 **Música:** entra la fanfarria de trompetas con «Ondean los estandartes» y baja antes del grito.
+🎵 **Música:** tras «Ondean los estandartes», la fanfarria de trompetas, que se apaga bajo el grito.
 
 > **Rey de armas:** [excited] ¡Granada, Granada, por los ínclitos reyes don Fernando y doña Isabel!
 

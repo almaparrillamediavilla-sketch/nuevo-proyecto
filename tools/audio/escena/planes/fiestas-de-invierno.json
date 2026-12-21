@@ -1,0 +1,62 @@
+{
+ "route": "fiestas-de-invierno",
+ "sources": {
+  "dia": {"file": "amb_dia.mp3", "level": -36, "loop": true},
+  "plaza": {"file": "plaza.mp3", "level": -38, "loop": true},
+  "viento": {"file": "viento.mp3", "level": -36, "loop": true},
+  "teatro": {"file": "teatro_rumor.mp3", "level": -35, "loop": true},
+  "campana_tres": {"file": "campana_tres.mp3", "level": -27},
+  "campana_lejos": {"file": "campana_lejos.mp3", "level": -33},
+  "fanfarria": {"file": "fanfarria.mp3", "level": -26},
+  "salvas": {"file": "salvas_lejos.mp3", "level": -29},
+  "hoguera": {"file": "hoguera.mp3", "level": -27},
+  "risas": {"file": "teatro_risas.mp3", "level": -27}
+ },
+ "blocks": {
+  "00-presentacion": {
+   "lead": 6.5,
+   "breath": true,
+   "beds": [{"src": "plaza", "from": "start", "to": "end"}],
+   "fx": [{"at": 0.4, "src": "campana_tres"}]
+  },
+  "01-el-balcon": {
+   "beds": [
+    {"src": "plaza", "from": "start", "to": {"before": ["Pero", 1]}, "fade_out": 2.5},
+    {"src": "viento", "from": {"before": ["Pero", 1]}, "to": {"after": ["escena", 2]}, "fade_in": 2.5, "fade_out": 3.0},
+    {"src": "plaza", "from": {"after": ["escena", 2]}, "to": "end", "fade_in": 2.5}
+   ],
+   "fx": [
+    {"after": ["estandartes", 1], "src": "fanfarria", "gap": 4.0},
+    {"after": ["Isabel", 4], "src": "salvas", "gap": 3.5}
+   ]
+  },
+  "02-la-hoguera": {
+   "beds": [{"src": "dia", "from": "start", "to": "end"}],
+   "fx": [{"after": ["plaza", 3], "src": "hoguera", "gap": 3.0}]
+  },
+  "03-la-madraza": {
+   "beds": [{"src": "dia", "from": "start", "to": "end"}]
+  },
+  "04-la-campana": {
+   "beds": [
+    {"src": "dia", "from": "start", "to": {"before": ["Imaginemos", 1]}, "fade_out": 2.5},
+    {"src": "viento", "from": {"before": ["Imaginemos", 1]}, "to": {"after": ["escena", 2]}, "fade_in": 2.5, "fade_out": 3.0},
+    {"src": "dia", "from": {"after": ["escena", 2]}, "to": "end", "fade_in": 2.5}
+   ],
+   "fx": [{"after": ["lejos", 1], "src": "campana_tres", "gap": 6.5}]
+  },
+  "05-la-comedia-y-los-reyes": {
+   "beds": [
+    {"src": "dia", "from": "start", "to": {"before": ["Imaginemos", 1]}, "fade_out": 2.5},
+    {"src": "teatro", "from": {"before": ["Imaginemos", 1]}, "to": {"after": ["escena", 2]}, "fade_in": 2.0, "fade_out": 3.0},
+    {"src": "dia", "from": {"after": ["escena", 2]}, "to": "end", "fade_in": 2.5}
+   ],
+   "fx": [{"after": ["también", 1], "src": "risas", "gap": 4.5}]
+  },
+  "06-cierre": {
+   "beds": [{"src": "plaza", "from": "start", "to": "end"}],
+   "fx": [{"after": ["cuerda", 2], "src": "campana_lejos", "gap": 3.5}],
+   "tail": 3.0
+  }
+ }
+}
