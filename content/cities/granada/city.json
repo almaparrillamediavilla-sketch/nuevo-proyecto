@@ -169,12 +169,15 @@
       "id": "gra.exp.irving",
       "title": "Irving y los viajeros",
       "theme": "amor-y-palabra",
-      "status": "idea",
-      "pitch": "Un escritor neoyorquino que se instaló en un palacio medio en ruinas y escuchó a sus vecinos. La Alhambra que inventaron los viajeros románticos.",
+      "status": "en-preparacion",
+      "scripts": "irving",
+      "minutes": "45 min (estimado, unos 700 m; 2,5 km con la fuente, ida y vuelta)",
+      "pitch": "Un escritor que espiaba el paseo del río con un catalejo y se inventaba amores, un poeta que apuntó la boda del Darro con el Genil y un granadino que, desde Helsinki, pedía que no taparan el río.",
       "places": [
-        { "name": "Puerta de las Granadas: Mateo Ximénez", "check": "contrastado" },
-        { "name": "Torres Bermejas", "check": "contrastado" },
-        { "name": "La Alhambra de 1829", "check": "contrastado" }
+        { "name": "Plaza de Santa Ana: donde el Darro sale de la bóveda", "check": "contrastado" },
+        { "name": "Puente de Cabrera: el río que arrastra oro", "check": "contrastado" },
+        { "name": "Paseo de los Tristes: el balcón de Irving", "check": "contrastado", "note": "Falta comprobar desde qué punto se ve la torre de Comares" },
+        { "name": "Fuente del Avellano", "check": "pendiente", "note": "Opcional: falta comprobar el camino y si sigue la inscripción de 1830" }
       ]
     },
     {

@@ -254,6 +254,31 @@ void main() {
     expect(r.sources.map((s) => s.id), ['F1', 'F2', 'F3', 'F4', 'F5']);
   });
 
+  test('Irving y los viajeros: Darro arriba hasta la fuente, que es opcional', () {
+    final r = loadRealRoute('irving', 'granada');
+    expect(r.title, 'Irving y los viajeros');
+    expect(r.stops.map((s) => s.title), [
+      'Donde el Darro se esconde',
+      'El río que arrastra oro',
+      'El balcón de Irving',
+      'La fuente de las lágrimas',
+    ]);
+    expect([for (final s in r.stops) s.optional], [false, false, false, true]);
+    expect(r.sources.map((s) => s.id), ['F1', 'F2', 'F3', 'F4', 'F5']);
+    final speakers = {
+      for (final s in r.stops)
+        for (final seg in s.segments)
+          for (var i = 0; i < seg.paragraphs.length; i++) seg.speakerOf(i),
+    }..remove(null);
+    expect(speakers, {
+      'Ángel Ganivet',
+      'Théophile Gautier',
+      'Voz de copla',
+      'Washington Irving',
+      'Un aguador',
+    });
+  });
+
   test('misión en la Puerta de la Justicia: tres pistas en el mismo sitio', () {
     final r = loadRealRoute('mision-mano-y-llave', 'granada');
     expect(r.title, 'Misión: la mano y la llave');

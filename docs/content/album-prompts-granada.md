@@ -6,7 +6,7 @@ Cada bloque es un prompt entero: se copia y se pega en Flow tal cual. Granada ti
 
 Al descargar cada imagen, se le pone el nombre del archivo que va delante de su prompt (`ml-01.png`). El acabado lo pinta la app encima: la imagen de Flow va sin brillos, sin oro y sin marco.
 
-En total: 34 cromos, 2 pegatinas y 1 fondo. Ya están en la app: 25 cromos, 1 pegatina y 1 fondo. Van marcados, y su prompt se queda por si hay que repetirlos.
+En total: 38 cromos, 2 pegatinas y 1 fondo. Ya están en la app: 25 cromos, 1 pegatina y 1 fondo. Van marcados, y su prompt se queda por si hay que repetirlos.
 
 ## Cromos
 
@@ -280,6 +280,56 @@ Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate e
 
 ```
 Al ponerse el sol, la portada de un edificio de piedra sin ventanas, con un gran arco de herradura y sus dos hojas de madera cerradas. Justo encima de la puerta, una ventanita con la luz de un candil: la del encargado que vigila quién entra y quién sale. Al pie de la puerta, un saco de trigo atado y unos trozos de carbón.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
+```
+
+### Irving y los viajeros
+
+**`ir-01` · Donde el Darro se esconde** · escena · cromo con brillo
+
+Ojo: Sin personas. El río que se mete bajo la plaza, como un secreto. Luz de mañana.
+
+```
+Un río pequeño y claro que corre entre muros de piedra dorada y se mete por la boca de un arco de bóveda bajo una plaza; al lado, la torre de ladrillo de una iglesia con un tejadillo de azulejos verdes y blancos, y al fondo una ladera con casas blancas.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
+```
+
+**`ir-02` · El río que arrastra oro** · objeto · cromo con brillo
+
+Ojo: Sin personas. Que el oro sea poquito: unas chispas entre la arena, no un tesoro.
+
+```
+Una criba de madera con arena mojada del río, apoyada en una piedra a la orilla del agua, y entre la arena unas pocas pepitas diminutas de oro que brillan al sol; detrás, un puente de piedra de un solo arco sobre el río.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
+```
+
+**`ir-03` · El balcón de Irving** · objeto · cromo con brillo
+
+Ojo: Sin personas y sin cartas ni papeles con letra. Con humor: el catalejo es del que mira, no del que es mirado.
+
+```
+Un catalejo de latón de bolsillo, desplegado y apoyado en el antepecho de una ventana con arco de yeserías caladas; por la ventana se ve, muy abajo, un paseo con árboles y bancos junto a un río, y al otro lado del valle una colina cubierta de casas blancas.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
+```
+
+**`ir-04` · La fuente de las lágrimas** · objeto · cromo con brillo
+
+Ojo: Sin personas y sin inscripción que se lea. Fresco, de sombra y agua.
+
+```
+Un cántaro de barro de forma antigua, con el cuello estrecho y dos asas, junto a una cesta de esparto con vasos de cristal y un frasco de anís, al lado del caño de una fuente de piedra que echa agua; alrededor, ramas de avellano con sus avellanas y, enfrente, al otro lado de un valle, una abadía blanca en una ladera.
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 

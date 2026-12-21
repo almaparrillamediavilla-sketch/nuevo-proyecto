@@ -194,6 +194,29 @@
       "lon": -3.600712,
       "src": "OpenStreetMap (Overture Maps): plaza de la Libertad. La cruz está contra la tapia del colegio, sin punto propio en el mapa",
       "near": true
+    },
+    "irving/01-donde-el-darro-se-esconde": {
+      "lat": 37.1772741,
+      "lon": -3.5951903,
+      "src": "OpenStreetMap (Overture Maps): plaza de Santa Ana",
+      "near": true
+    },
+    "irving/02-el-rio-que-arrastra-oro": {
+      "lat": 37.177962,
+      "lon": -3.593708,
+      "src": "OpenStreetMap (Overture Maps): puente de Cabrera, sobre el Darro"
+    },
+    "irving/03-el-balcon-de-irving": {
+      "lat": 37.178889,
+      "lon": -3.589444,
+      "src": "OpenStreetMap (Overture Maps): paseo de los Tristes",
+      "near": true
+    },
+    "irving/04-la-fuente-de-las-lagrimas": {
+      "lat": 37.1804,
+      "lon": -3.58076,
+      "src": "OpenStreetMap (Overture Maps): final del camino del Avellano; la fuente se sitúa sobre el terreno",
+      "near": true
     }
   }
 }
