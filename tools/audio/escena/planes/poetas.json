@@ -1,0 +1,196 @@
+{
+ "route": "poetas",
+ "sources": {
+  "dia": {
+   "file": "amb_dia.mp3",
+   "level": -36,
+   "loop": true
+  },
+  "noche": {
+   "file": "noche.mp3",
+   "level": -34,
+   "loop": true
+  },
+  "laud": {
+   "file": "laud.mp3",
+   "level": -26
+  },
+  "serenata": {
+   "file": "serenata.mp3",
+   "level": -28
+  },
+  "hoguera": {
+   "file": "hoguera.mp3",
+   "level": -27
+  },
+  "guitarra": {
+   "file": "guitarra.mp3",
+   "level": -26
+  }
+ },
+ "blocks": {
+  "00-presentacion": {
+   "lead": 2.5,
+   "beds": [
+    {
+     "src": "dia",
+     "from": "start",
+     "to": "end"
+    }
+   ]
+  },
+  "01-calle-lucano": {
+   "lead": 2.5,
+   "beds": [
+    {
+     "src": "dia",
+     "from": "start",
+     "to": "end"
+    }
+   ]
+  },
+  "02-calle-juan-de-mena": {
+   "lead": 2.5,
+   "beds": [
+    {
+     "src": "dia",
+     "from": "start",
+     "to": "end"
+    }
+   ]
+  },
+  "03-plaza-de-la-trinidad": {
+   "lead": 2.5,
+   "beds": [
+    {
+     "src": "dia",
+     "from": "start",
+     "to": {
+      "before": [
+       "Ramírez",
+       1
+      ]
+     },
+     "fade_out": 3.0
+    },
+    {
+     "src": "noche",
+     "from": {
+      "before": [
+       "Ramírez",
+       1
+      ]
+     },
+     "to": {
+      "after": [
+       "cabeza",
+       1
+      ]
+     },
+     "fade_in": 3.0,
+     "fade_out": 3.0
+    },
+    {
+     "src": "dia",
+     "from": {
+      "after": [
+       "cabeza",
+       1
+      ]
+     },
+     "to": "end",
+     "fade_in": 3.0
+    }
+   ],
+   "fx": [
+    {
+     "after": [
+      "sigue",
+      1
+     ],
+     "src": "guitarra",
+     "gap": 3.2
+    },
+    {
+     "after": [
+      "reja",
+      1
+     ],
+     "src": "serenata",
+     "gap": 3.0
+    }
+   ]
+  },
+  "04-ibn-hazm": {
+   "lead": 2.5,
+   "beds": [
+    {
+     "src": "dia",
+     "from": "start",
+     "to": "end"
+    }
+   ],
+   "fx": [
+    {
+     "after": [
+      "libros",
+      1
+     ],
+     "src": "hoguera",
+     "gap": 2.6
+    },
+    {
+     "after": [
+      "sobrevivió",
+      1
+     ],
+     "src": "laud",
+     "gap": 0
+    }
+   ],
+   "tail": 6
+  },
+  "05-cierre-largo": {
+   "lead": 2.5,
+   "beds": [
+    {
+     "src": "dia",
+     "from": "start",
+     "to": "end"
+    }
+   ],
+   "fx": [
+    {
+     "after": [
+      "ponerlo",
+      1
+     ],
+     "src": "laud",
+     "gap": 0
+    }
+   ],
+   "tail": 7.5
+  },
+  "05-cierre-corto": {
+   "lead": 2.5,
+   "beds": [
+    {
+     "src": "dia",
+     "from": "start",
+     "to": "end"
+    }
+   ],
+   "fx": [
+    {
+     "after": [
+      "ponerlo",
+      1
+     ],
+     "src": "laud",
+     "gap": 0
+    }
+   ],
+   "tail": 7.5
+  }
+ }
+}

@@ -1,0 +1,248 @@
+{
+ "voices": [
+  {
+   "provider": "ElevenLabs",
+   "model": "eleven_v4",
+   "role": "Narrador",
+   "name": "Mario - Warm and Deep Storyteller",
+   "voice_id": "8lbMAldPdNgaVy6tKwSs"
+  }
+ ],
+ "flow": "FrwvZgad6yupE4K8aaBC",
+ "generated": "2026-12-06",
+ "plan": "Creator (de pago)",
+ "credit": "Voz, música y efectos generados con ElevenLabs (elevenlabs.io)",
+ "mixer": "tools/audio/escena/ruta.py (plan: tools/audio/escena/planes/qurtuba.json)",
+ "sound": [
+  {
+   "piece": "Ambiente · ladera de olivos (20 s, en bucle)",
+   "id": "CrvBTaNgIhQjsEKadX3d",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 67.0,
+   "note": "generado al grabar la voz, con el plan Creator",
+   "blocks": [
+    "00-presentacion",
+    "01-la-ciudad-brillante",
+    "02-casa-de-yafar",
+    "03-salon-rico",
+    "04-la-caida",
+    "05-cierre"
+   ]
+  },
+  {
+   "piece": "Efecto · cincel sobre piedra",
+   "id": "bJYvYAVR4dD5JBmV1EO6",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 10.0,
+   "note": "generado al grabar la voz, con el plan Creator",
+   "blocks": [
+    "02-casa-de-yafar"
+   ]
+  },
+  {
+   "piece": "Ambiente · fuente de jardín (10 s, en bucle)",
+   "id": "HNSTyAVMcIhWUQ3Fwfcs",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 33.0,
+   "note": "generado al grabar la voz, con el plan Creator",
+   "blocks": [
+    "03-salon-rico"
+   ]
+  },
+  {
+   "piece": "Música · toque de capa",
+   "id": "yJ7bJDf4VyRrbDGESB85",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "el de «De Corduba a Qurtuba», reutilizado",
+   "blocks": [
+    "00-presentacion"
+   ]
+  },
+  {
+   "piece": "Efecto · excavación",
+   "id": "DAd76PAhK2fyHSA9UAHB",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "la de «De Corduba a Qurtuba», reutilizada",
+   "blocks": [
+    "01-la-ciudad-brillante",
+    "04-la-caida"
+   ]
+  },
+  {
+   "piece": "Música · asombro luminoso (60 s)",
+   "id": "wz2K4XyOKfFDoF8vBGoJ",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "la de «Tras el ángel custodio», reutilizada",
+   "blocks": [
+    "01-la-ciudad-brillante",
+    "03-salon-rico",
+    "05-cierre"
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "id": "00-presentacion",
+   "file": "00-presentacion.mp3",
+   "paragraphs": 3,
+   "fingerprint": "8be2536c",
+   "duration": 47.464,
+   "starts": [
+    2.5,
+    16.02,
+    31.94
+   ],
+   "ends": [
+    15.436,
+    27.749,
+    45.7
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "ladera de olivos de principio a fin; el toque de capa tras «sin saber muy bien qué era», en un silencio abierto. Voz a -19 LUFS, ambiente y música atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "1mLfWN0flD6jtmklnfDw",
+    "generation": "iyHLnWmHba6GEQPutPpa",
+    "credits": 565
+   }
+  },
+  {
+   "id": "01-la-ciudad-brillante",
+   "file": "01-la-ciudad-brillante.mp3",
+   "paragraphs": 5,
+   "fingerprint": "7477d6ed",
+   "duration": 73.482,
+   "starts": [
+    2.5,
+    18.825,
+    29.86,
+    43.568,
+    57.5
+   ],
+   "ends": [
+    17.889,
+    28.939,
+    40.241,
+    56.749,
+    69.02
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "ladera de olivos de principio a fin; la excavación tras «Casi todo sigue enterrado, ahí delante», en un silencio abierto, y la música de asombro desde «Madinat al-Zahra» hasta el final. Voz a -19 LUFS, ambiente, música y efectos atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "i6HJLBETUDUo8Q1f0tjW",
+    "generation": "mHWMtVUViXA8IvxTUSMI",
+    "credits": 824
+   }
+  },
+  {
+   "id": "02-casa-de-yafar",
+   "file": "02-casa-de-yafar.mp3",
+   "paragraphs": 3,
+   "fingerprint": "c28b5904",
+   "duration": 41.9,
+   "starts": [
+    2.5,
+    15.726,
+    33.548
+   ],
+   "ends": [
+    15.008,
+    31.871,
+    40.14
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "ladera de olivos de principio a fin; el cincel tras «con su decoración», en un silencio abierto. Voz a -19 LUFS, ambiente y efectos atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "n5AvymZCzhxmFb0SBMXq",
+    "generation": "CGbJw2PLmr73FrLxHr7F",
+    "credits": 457
+   }
+  },
+  {
+   "id": "03-salon-rico",
+   "file": "03-salon-rico.mp3",
+   "paragraphs": 5,
+   "fingerprint": "406329d8",
+   "duration": 64.183,
+   "starts": [
+    2.5,
+    17.572,
+    38.5,
+    49.78,
+    54.26
+   ],
+   "ends": [
+    16.527,
+    37.527,
+    48.735,
+    53.462,
+    62.42
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "ladera de olivos de principio a fin; la fuente desde «Los embajadores llegaban» hasta «se sintieran pequeños», y la música de asombro desde ahí hasta «Solo existe en el texto». Voz a -19 LUFS, ambientes y música atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "idvX3LWbKFdBDi2oEAiI",
+    "generation": "dzJrQD8heu3UzFHDom7M",
+    "credits": 821
+   }
+  },
+  {
+   "id": "04-la-caida",
+   "file": "04-la-caida.mp3",
+   "paragraphs": 5,
+   "fingerprint": "4bf96642",
+   "duration": 84.532,
+   "starts": [
+    2.5,
+    15.249,
+    34.58,
+    56.221,
+    63.327
+   ],
+   "ends": [
+    14.364,
+    33.64,
+    55.513,
+    60.061,
+    82.78
+   ],
+   "timing": "palabras de ElevenLabs Scribe, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "ladera de olivos de principio a fin; la excavación tras «no empezaron hasta 1911», en un silencio abierto. Voz a -19 LUFS, ambiente y efectos atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "XczMGSLSiMwUdIpUV1kz",
+    "generation": "LU6mJNwlzw1IzS034WgO",
+    "credits": 1074
+   }
+  },
+  {
+   "id": "05-cierre",
+   "file": "05-cierre.mp3",
+   "paragraphs": 2,
+   "fingerprint": "8ffaf004",
+   "duration": 21.864,
+   "starts": [
+    2.5,
+    11.129
+   ],
+   "ends": [
+    10.416,
+    16.9
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "ladera de olivos de principio a fin y la música de asombro desde «Lo que has visto» hasta el final. Voz a -19 LUFS, ambiente y música atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "XGlorIzsyd5CuYFVvgIG",
+    "generation": "YpAkJ15miL7nIiSvoF5R",
+    "credits": 211
+   }
+  }
+ ]
+}

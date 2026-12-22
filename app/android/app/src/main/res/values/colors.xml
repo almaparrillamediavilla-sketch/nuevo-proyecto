@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_background">#F6C6E7</color>
+    <color name="rosa">#FBE1EE</color>
+    <!-- Fondo de arranque: rosa en claro; en oscuro, values-night/colors.xml. -->
+    <color name="arranque">#FBE1EE</color>
+</resources>

@@ -1,0 +1,383 @@
+{
+ "voices": [
+  {
+   "provider": "ElevenLabs",
+   "model": "eleven_v4",
+   "role": "Narrador",
+   "name": "Carmelo - Mysterious & Deep",
+   "voice_id": "5egO01tkUjEzu7xSSE8M"
+  },
+  {
+   "provider": "ElevenLabs",
+   "model": "eleven_v4",
+   "role": "Astrólogo",
+   "name": "Alejandro - Old, Deep & Wise Storyteller",
+   "voice_id": "BsKnJiNFINLoFHTDzR0f"
+  }
+ ],
+ "flow": "FrwvZgad6yupE4K8aaBC",
+ "generated": "2026-12-20",
+ "plan": "Creator (de pago)",
+ "credit": "Voz, música y efectos generados con ElevenLabs (elevenlabs.io)",
+ "mixer": "tools/audio/escena/ruta.py (plan: tools/audio/escena/planes/mano-y-llave.json)",
+ "sound": [
+  {
+   "piece": "Ambiente · bosque con pájaros (15 s, en bucle)",
+   "id": "AmLQvTWVOddN1le29FKl",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 25,
+   "note": "generado al grabar la ruta, con el plan Creator",
+   "blocks": [
+    "02-puerta-de-las-granadas",
+    "03-puerta-de-la-justicia",
+    "04-puerta-de-los-siete-suelos",
+    "05-cierre"
+   ]
+  },
+  {
+   "piece": "Música · lira lejana (20 s, en bucle)",
+   "id": "pLIo5ifdY28Bng2SVEXA",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 33,
+   "note": "generado al grabar la ruta, con el plan Creator",
+   "blocks": [
+    "03-puerta-de-la-justicia"
+   ]
+  },
+  {
+   "piece": "Efecto · portón enorme que se abre",
+   "id": "O62qsuAyUyVSKmmEIr54",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 10,
+   "note": "generado al grabar la ruta, con el plan Creator",
+   "blocks": [
+    "03-puerta-de-la-justicia"
+   ]
+  },
+  {
+   "piece": "Efecto · bastonazo y tierra que se cierra",
+   "id": "W4uO31mMicqNnq7MBZNz",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 8,
+   "note": "generado al grabar la ruta, con el plan Creator",
+   "blocks": [
+    "03-puerta-de-la-justicia"
+   ]
+  },
+  {
+   "piece": "Efecto · aullidos lejanos",
+   "id": "HU3EKtQAVcqX07LWcBOZ",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 7,
+   "note": "generado al grabar la ruta, con el plan Creator",
+   "blocks": [
+    "04-puerta-de-los-siete-suelos"
+   ]
+  },
+  {
+   "piece": "Ambiente · día en el casco antiguo (20 s, en bucle)",
+   "id": "ulgur9l30iE38Atms6kw",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "el de las rutas de misterio de Córdoba, reutilizado",
+   "blocks": [
+    "00-presentacion",
+    "01-cuesta-de-gomerez"
+   ]
+  },
+  {
+   "piece": "Música · asombro luminoso (60 s)",
+   "id": "wz2K4XyOKfFDoF8vBGoJ",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "la de las rutas de misterio de Córdoba, reutilizada",
+   "blocks": [
+    "02-puerta-de-las-granadas"
+   ]
+  },
+  {
+   "piece": "Música · cuerda grave de la leyenda del Potro",
+   "id": "hgYKSggYESMLxdRIiSvR",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "la de las leyendas de misterio de Córdoba, reutilizada. Se generó con el plan gratuito (uso no comercial y con atribución): hay que volver a generarlo antes de publicar (D-08).",
+   "blocks": [
+    "03-puerta-de-la-justicia",
+    "04-puerta-de-los-siete-suelos"
+   ]
+  },
+  {
+   "piece": "Efecto · libro viejo que se abre y pasa páginas",
+   "id": "K73Zlz0duDrn41Tdtlco",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "el de «Tesoros y enigmas», reutilizado",
+   "blocks": [
+    "00-presentacion"
+   ]
+  },
+  {
+   "piece": "Efecto · libro viejo que se cierra",
+   "id": "oJcmgXGjDjL9ZI9bJhxs",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "el de «Tesoros y enigmas», reutilizado",
+   "blocks": [
+    "05-cierre"
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "id": "00-presentacion",
+   "file": "00-presentacion.mp3",
+   "paragraphs": 5,
+   "fingerprint": "afc8786e",
+   "duration": 55.275,
+   "starts": [
+    4.88,
+    12.88,
+    28.738,
+    39.816,
+    45.888
+   ],
+   "ends": [
+    12.177,
+    27.967,
+    38.797,
+    44.8,
+    53.52
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "el ambiente de día de principio a fin; un libro viejo que se abre antes de la primera palabra. Voz a -19 LUFS, ambiente atenuado bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "vLmTkOrPnlXAzbMSVg0O",
+    "generation": "rq28iF0JhPFV1mbDGz7e",
+    "credits": 342
+   }
+  },
+  {
+   "id": "01-cuesta-de-gomerez",
+   "file": "01-cuesta-de-gomerez.mp3",
+   "paragraphs": 6,
+   "fingerprint": "8d36e732",
+   "duration": 59.82,
+   "starts": [
+    1.5,
+    4.82,
+    25.741,
+    34.46,
+    46.882,
+    49.98
+   ],
+   "ends": [
+    4.135,
+    25.15,
+    33.977,
+    46.324,
+    49.201,
+    57.98
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "el ambiente de día, que se va apagando mientras se sube y se ha ido antes de «la siguiente historia». Voz a -19 LUFS, ambiente atenuado bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "OHA5ONxq7I2ypmYNK5q7",
+    "generation": "Re9hbgXBWwsePaL2IP4m",
+    "credits": 398
+   }
+  },
+  {
+   "id": "02-puerta-de-las-granadas",
+   "file": "02-puerta-de-las-granadas.mp3",
+   "paragraphs": 11,
+   "fingerprint": "15ee2656",
+   "duration": 125.1,
+   "starts": [
+    1.5,
+    17.5,
+    21.66,
+    27.753,
+    46.42,
+    54.097,
+    63.74,
+    73.66,
+    86.024,
+    97.021,
+    113.98
+   ],
+   "ends": [
+    16.812,
+    19.861,
+    26.66,
+    45.441,
+    52.009,
+    62.973,
+    72.071,
+    84.552,
+    96.075,
+    112.444,
+    123.34
+   ],
+   "timing": "palabras de ElevenLabs Scribe, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "el ambiente de bosque de principio a fin; la música de asombro debajo de la escena, desde «Ahora imagina» hasta «enseñarles la fortaleza». Voz a -19 LUFS, ambiente y música atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "3TfzacHr9KmhXF4BA70J",
+    "generation": "7Cc3kU24GP9iMKIjTaf9",
+    "credits": 765
+   }
+  },
+  {
+   "id": "03-puerta-de-la-justicia",
+   "file": "03-puerta-de-la-justicia.mp3",
+   "paragraphs": 17,
+   "fingerprint": "ef431bc6",
+   "duration": 206.994,
+   "speakers": [
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Astrólogo",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador"
+   ],
+   "starts": [
+    1.5,
+    14.7,
+    25.58,
+    38.14,
+    49.66,
+    57.765,
+    76.913,
+    91.66,
+    99.526,
+    111.609,
+    131.06,
+    137.88,
+    146.576,
+    157.347,
+    177.12,
+    188.738,
+    198.668
+   ],
+   "ends": [
+    14.121,
+    24.509,
+    36.888,
+    48.699,
+    56.774,
+    75.805,
+    90.416,
+    98.571,
+    108.076,
+    130.053,
+    137.029,
+    145.624,
+    156.665,
+    176.56,
+    188.209,
+    197.55,
+    204.54
+   ],
+   "timing": "palabras de ElevenLabs de cada toma, desplazadas en la mezcla",
+   "mix": "el ambiente de bosque de principio a fin y la cuerda grave desde «Mateo Ximénez» hasta el final; un portón enorme que se abre tras «una puerta encantada» y el bastonazo con la tierra que se cierra tras «golpeó la tierra con su bastón», en silencios abiertos; una lira lejana desde «dormido en un diván» hasta el final. Dos voces: el narrador y el astrólogo. Voz a -19 LUFS, ambiente, música y efectos atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "credits": 1319,
+    "generations": [
+     {
+      "piece": "Narrador 1",
+      "session": "Ua0pDtSjeRZ04tXfDVdI",
+      "id": "eXLO06P1BtxSY4D4UBTj",
+      "model": "eleven_v4",
+      "credits": 886
+     },
+     {
+      "piece": "Astrólogo",
+      "session": "byVcVSyDvr0m5zgfDOjs",
+      "id": "X9At15NMLIP2LO5V5ZHD",
+      "model": "eleven_v4",
+      "credits": 66
+     },
+     {
+      "piece": "Narrador 2",
+      "session": "Opk2QvRlNHXLtJx17zwf",
+      "id": "H8BFi9XXrCnsHMhBZYuF",
+      "model": "eleven_v4",
+      "credits": 367
+     }
+    ]
+   }
+  },
+  {
+   "id": "04-puerta-de-los-siete-suelos",
+   "file": "04-puerta-de-los-siete-suelos.mp3",
+   "paragraphs": 7,
+   "fingerprint": "5f00c334",
+   "duration": 111.909,
+   "starts": [
+    1.5,
+    17.42,
+    30.149,
+    52.102,
+    61.9,
+    81.58,
+    100.66
+   ],
+   "ends": [
+    16.492,
+    29.161,
+    51.041,
+    61.198,
+    78.828,
+    99.663,
+    110.14
+   ],
+   "timing": "palabras de ElevenLabs Scribe, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "el ambiente de bosque de principio a fin y la cuerda grave desde «Una tarde» hasta el final; unos aullidos lejanos tras «seis perros que aúllan», en un silencio abierto. Voz a -19 LUFS, ambiente y música atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "gqooamycylfM67fbNknn",
+    "generation": "9BAFmNhSL9SgXa92ZROb",
+    "credits": 694
+   }
+  },
+  {
+   "id": "05-cierre",
+   "file": "05-cierre.mp3",
+   "paragraphs": 3,
+   "fingerprint": "b02aea98",
+   "duration": 36.415,
+   "starts": [
+    1.5,
+    17.902,
+    29.561
+   ],
+   "ends": [
+    17.146,
+    28.868,
+    33.88
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "el ambiente de bosque de principio a fin; el libro que se cierra tras «Aquí se cierra el libro de Irving». Voz a -19 LUFS, ambiente atenuado bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "xhMoFgRmcb0jtUua5QF4",
+    "generation": "H2UOx4B2Zrsc9iplFuK5",
+    "credits": 197
+   }
+  }
+ ]
+}

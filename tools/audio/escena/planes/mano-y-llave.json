@@ -1,0 +1,232 @@
+{
+ "route": "mano-y-llave",
+ "sources": {
+  "dia": {
+   "file": "amb_dia.mp3",
+   "level": -36,
+   "loop": true
+  },
+  "bosque": {
+   "file": "bosque.mp3",
+   "level": -36,
+   "loop": true
+  },
+  "asombro": {
+   "file": "musica_asombro.mp3",
+   "level": -34
+  },
+  "musica": {
+   "file": "musica_larga.wav",
+   "level": -33
+  },
+  "libro_abre": {
+   "file": "fx_libro_abre.mp3",
+   "level": -29
+  },
+  "libro_cierra": {
+   "file": "fx_libro_cierra.mp3",
+   "level": -28
+  },
+  "puerta_abre": {
+   "file": "puerta_abre.mp3",
+   "level": -28
+  },
+  "baston": {
+   "file": "baston.mp3",
+   "level": -27
+  },
+  "lira": {
+   "file": "lira.mp3",
+   "level": -36,
+   "loop": true
+  },
+  "aullidos": {
+   "file": "aullidos.mp3",
+   "level": -32
+  }
+ },
+ "blocks": {
+  "00-presentacion": {
+   "lead": 4.8,
+   "beds": [
+    {
+     "src": "dia",
+     "from": "start",
+     "to": "end"
+    }
+   ],
+   "fx": [
+    {
+     "at": 0.4,
+     "src": "libro_abre"
+    }
+   ]
+  },
+  "01-cuesta-de-gomerez": {
+   "beds": [
+    {
+     "src": "dia",
+     "from": "start",
+     "to": {
+      "before": [
+       "siguiente",
+       1
+      ]
+     },
+     "fade_out": 8.0
+    }
+   ]
+  },
+  "02-puerta-de-las-granadas": {
+   "beds": [
+    {
+     "src": "bosque",
+     "from": "start",
+     "to": "end"
+    },
+    {
+     "src": "asombro",
+     "from": {
+      "before": [
+       "Ahora",
+       1
+      ]
+     },
+     "to": {
+      "after": [
+       "fortaleza",
+       1
+      ]
+     },
+     "fade_in": 3.0,
+     "fade_out": 3.0
+    }
+   ],
+   "gaps": [
+    {
+     "after": [
+      "nombre",
+      1
+     ],
+     "gap": 1.0
+    },
+    {
+     "after": [
+      "fortaleza",
+      1
+     ],
+     "gap": 1.0
+    }
+   ]
+  },
+  "03-puerta-de-la-justicia": {
+   "beds": [
+    {
+     "src": "bosque",
+     "from": "start",
+     "to": "end"
+    },
+    {
+     "src": "musica",
+     "from": {
+      "before": [
+       "Mateo",
+       1
+      ]
+     },
+     "to": "end",
+     "fade_in": 2.5
+    },
+    {
+     "src": "lira",
+     "from": {
+      "after": [
+       "diván",
+       1
+      ]
+     },
+     "to": "end",
+     "fade_in": 2.5
+    }
+   ],
+   "fx": [
+    {
+     "after": [
+      "encantada",
+      1
+     ],
+     "src": "puerta_abre",
+     "gap": 2.5
+    },
+    {
+     "after": [
+      "bastón",
+      1
+     ],
+     "src": "baston",
+     "gap": 3.0
+    }
+   ],
+   "gaps": [
+    {
+     "after": [
+      "diván",
+      1
+     ],
+     "gap": 1.5
+    }
+   ],
+   "tail": 2.5
+  },
+  "04-puerta-de-los-siete-suelos": {
+   "beds": [
+    {
+     "src": "bosque",
+     "from": "start",
+     "to": "end"
+    },
+    {
+     "src": "musica",
+     "from": {
+      "before": [
+       "Una",
+       1
+      ]
+     },
+     "to": "end",
+     "fade_in": 2.5
+    }
+   ],
+   "fx": [
+    {
+     "after": [
+      "aúllan",
+      1
+     ],
+     "src": "aullidos",
+     "gap": 2.0
+    }
+   ]
+  },
+  "05-cierre": {
+   "beds": [
+    {
+     "src": "bosque",
+     "from": "start",
+     "to": "end"
+    }
+   ],
+   "fx": [
+    {
+     "after": [
+      "Irving",
+      1
+     ],
+     "src": "libro_cierra",
+     "gap": 1.5
+    }
+   ],
+   "tail": 2.5
+  }
+ }
+}

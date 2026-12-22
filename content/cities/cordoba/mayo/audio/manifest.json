@@ -1,0 +1,238 @@
+{
+ "voices": [
+  {
+   "provider": "ElevenLabs",
+   "model": "eleven_v4",
+   "role": "Narrador",
+   "name": "Alexis - Friendly, Clear and Confident",
+   "voice_id": "8UbiFq3k6A8UHMAoH2qK"
+  }
+ ],
+ "flow": "FrwvZgad6yupE4K8aaBC",
+ "generated": "2026-12-06",
+ "plan": "Creator (de pago)",
+ "credit": "Voz, música y efectos generados con ElevenLabs (elevenlabs.io)",
+ "mixer": "tools/audio/escena/ruta.py (plan: tools/audio/escena/planes/mayo.json)",
+ "sound": [
+  {
+   "piece": "Ambiente · mayo en un barrio de patios (20 s, en bucle)",
+   "id": "O3e06pUj52LbbH5Zqg3y",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 66.67,
+   "note": "generado antes, con el plan gratuito (uso no comercial y con atribución); niveles ajustados en la mezcla",
+   "blocks": [
+    "00-presentacion",
+    "01-calle-empedrada",
+    "02-la-regaora",
+    "04-cierre"
+   ]
+  },
+  {
+   "piece": "Efecto · riego con la lata",
+   "id": "k7H7Z7YLGUdDFM51vDx6",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 10,
+   "note": "generado antes, con el plan gratuito (uso no comercial y con atribución); niveles ajustados en la mezcla",
+   "blocks": [
+    "02-la-regaora"
+   ]
+  },
+  {
+   "piece": "Efecto · feria de ganado a lo lejos",
+   "id": "fFlJkQYPeebL0FaEjCkC",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 16.67,
+   "note": "generado antes, con el plan gratuito (uso no comercial y con atribución); niveles ajustados en la mezcla",
+   "blocks": [
+    "03-paseo-de-la-victoria"
+   ]
+  },
+  {
+   "piece": "Efecto · cubo que sube del pozo",
+   "id": "YNid9b3yv02WOfzjG545",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 13.33,
+   "note": "generado antes, con el plan gratuito (uso no comercial y con atribución); niveles ajustados en la mezcla",
+   "blocks": [
+    "03-paseo-de-la-victoria"
+   ]
+  },
+  {
+   "piece": "Ambiente · feria de hoy (15 s, en bucle)",
+   "id": "sfB69bckRbgHRNLYxrR2",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 50,
+   "note": "generado antes, con el plan gratuito (uso no comercial y con atribución); niveles ajustados en la mezcla",
+   "blocks": [
+    "03-paseo-de-la-victoria",
+    "04-cierre"
+   ]
+  },
+  {
+   "piece": "Efecto · remate de palmas",
+   "id": "cbMV3Vs2QyUBNgS3Va1L",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 10,
+   "note": "generado antes, con el plan gratuito (uso no comercial y con atribución); niveles ajustados en la mezcla",
+   "blocks": [
+    "04-cierre"
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "id": "00-presentacion",
+   "file": "00-presentacion.mp3",
+   "paragraphs": 2,
+   "fingerprint": "67ce7b0d",
+   "duration": 20.95,
+   "starts": [
+    1.58,
+    10.78
+   ],
+   "ends": [
+    10.287,
+    19.1
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "ambiente de mayo en un barrio de patios, muy bajo, debajo de toda la presentación. Voz a -19 LUFS, ambiente atenuado bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "UjGBCGS39tZXoKtgynu6",
+    "generation": "op4qYHwypZUcxb5Djdza",
+    "credits": 269
+   }
+  },
+  {
+   "id": "01-calle-empedrada",
+   "file": "01-calle-empedrada.mp3",
+   "paragraphs": 5,
+   "fingerprint": "0b69709b",
+   "duration": 57.417,
+   "starts": [
+    1.5,
+    11.322,
+    20.7,
+    36.46,
+    52.14
+   ],
+   "ends": [
+    10.751,
+    20.088,
+    35.814,
+    51.776,
+    55.66
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "ambiente de mayo en un barrio de patios, muy bajo, debajo de toda la parada. Voz a -19 LUFS, ambiente atenuado bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "UvXD7vOLFYaEYDeDeI4t",
+    "generation": "rVHRGm42LVVuFmagdR9D",
+    "credits": 766
+   }
+  },
+  {
+   "id": "02-la-regaora",
+   "file": "02-la-regaora.mp3",
+   "paragraphs": 4,
+   "fingerprint": "0f16b7aa",
+   "duration": 56.503,
+   "starts": [
+    1.5,
+    10.58,
+    24.02,
+    37.738
+   ],
+   "ends": [
+    10.013,
+    23.428,
+    36.742,
+    54.74
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "ambiente de mayo en un barrio de patios, muy bajo; riego con la lata tras «cuelgan altas en las paredes». Voz a -19 LUFS, ambiente atenuado bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "eOs8rZVu6wLmiGokbAO4",
+    "generation": "qX4wCPj54o7Rqi7424Og",
+    "credits": 781
+   }
+  },
+  {
+   "id": "03-paseo-de-la-victoria",
+   "file": "03-paseo-de-la-victoria.mp3",
+   "paragraphs": 5,
+   "fingerprint": "85f75c49",
+   "duration": 74.998,
+   "starts": [
+    1.5,
+    15.34,
+    38.94,
+    48.54,
+    67.02
+   ],
+   "ends": [
+    14.736,
+    38.672,
+    47.81,
+    64.562,
+    72.54
+   ],
+   "timing": "palabras de ElevenLabs Scribe, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "sin ambiente al principio; feria de ganado a lo lejos tras «nació como feria de ganado», cubo que sube del pozo tras «una pequeña imagen de la Virgen» y, tras «al recinto del Arenal», entra una feria de hoy que se queda por debajo hasta el final. Voz a -19 LUFS, ambiente atenuado bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "0O7iGi5Rr0xwb16dKn9a",
+    "generation": "6N3K5WAbpXuWeiXVT4vC",
+    "credits": 915
+   }
+  },
+  {
+   "id": "04-cierre-largo",
+   "file": "04-cierre-largo.mp3",
+   "paragraphs": 2,
+   "fingerprint": "7bfef4c0",
+   "duration": 22.622,
+   "starts": [
+    1.5,
+    14.7
+   ],
+   "ends": [
+    14.325,
+    19.46
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "la feria de la parada anterior, muy baja, y un remate de palmas al final. Voz a -19 LUFS, ambiente atenuado bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "voIM6GeEJVpCRp67oCfM",
+    "generation": "bSnOAyrKN8YuaNgCYe2k",
+    "credits": 256
+   }
+  },
+  {
+   "id": "04-cierre-corto",
+   "file": "04-cierre-corto.mp3",
+   "paragraphs": 2,
+   "fingerprint": "780b977f",
+   "duration": 19.331,
+   "starts": [
+    1.5,
+    11.58
+   ],
+   "ends": [
+    11.153,
+    16.18
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "ambiente de mayo en un barrio de patios, muy bajo, y un remate de palmas al final. Voz a -19 LUFS, ambiente atenuado bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "pbNhkqNXZMe2aJUK7Qnj",
+    "generation": "LWvo0lrYXGnv8T6nxQG0",
+    "credits": 217
+   }
+  }
+ ]
+}

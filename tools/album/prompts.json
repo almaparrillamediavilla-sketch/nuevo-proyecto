@@ -1,0 +1,32 @@
+{
+  "about": "Lo común a los álbumes de todas las ciudades: el estilo elegido, las reglas que se añaden a cada prompt y las pegatinas de temática y de nivel, que son las mismas en todas. Sus ilustraciones van con el álbum de la ciudad que dice compartidas_en. Lo de cada ciudad (cromos, pegatinas de sitio y fondos) está en tools/album/ciudades/<ciudad>.json. De aquí salen los prompts de Google Flow (docs/content/album-prompts-<ciudad>.md, con tools/album/prompts.py) y el nombre de cada archivo (tools/album/preparar.py). Las reglas, en docs/content/album-guide.md.",
+  "estilo_elegido": "b",
+  "estilos": {
+    "a": "Estilo serigrafía pop de cartel: tintas planas superpuestas en verde menta, lila, coral y una tinta casi negra, sobre papel crema; trama de puntos de semitono en las sombras; el registro de las tintas un poco desplazado; formas simples y redondeadas; textura de papel.",
+    "b": "Estilo cuaderno de viaje: línea de linograbado en tinta oscura, trazos gruesos y tallados, con aguadas de acuarela transparente en verde menta, lila y coral que se salen un poco de la línea; papel de acuarela crema con grano.",
+    "c": "Estilo collage de papel recortado: capas de cartulina mate en verde menta, lila, coral y amarillo, con bordes irregulares cortados a tijera y sombras suaves entre capas, como un diorama plano visto de frente; luz suave."
+  },
+  "reglas": {
+    "cromo": "Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.",
+    "pegatina": "Ilustración cuadrada de un solo dibujo para recortarlo como pegatina troquelada: todo junto y compacto, con un contorno limpio y cerrado, sin piezas sueltas ni partes muy finas, centrado y con margen alrededor. Fondo de un solo color plano y liso, {fondo}, sin degradado, sin sombra ni suelo. Sin texto, sin letras, sin números. Sin borde ni marco blanco.",
+    "fondo": "Fondo vertical para una página de un álbum de cromos. Sin texto, sin letras, sin números, sin personas. Los detalles, en los bordes y abajo; el centro, claro, liso y tranquilo, porque encima van los cromos. Colores suaves que no compitan con los cromos."
+  },
+  "fondos_de_pegatina": {
+    "verde": "verde croma (#00B140)",
+    "azul": "azul croma (#1F3FFF)"
+  },
+  "compartidas_en": "cordoba",
+  "pegatinas": [
+    {"file": "tema-misterio", "id": "topic:misterio", "tipo": "objeto", "fondo": "verde", "motivo": "Un farol antiguo encendido con una llave vieja colgando del asa y una luna creciente pequeña detrás."},
+    {"file": "tema-capas", "id": "topic:capas", "tipo": "objeto", "fondo": "verde", "motivo": "Un corte de tierra como una tarta de capas: abajo una columna romana tumbada, encima un arco de herradura, encima una teja y arriba del todo una casita blanca."},
+    {"file": "tema-amor-y-palabra", "id": "topic:amor-y-palabra", "tipo": "objeto", "fondo": "verde", "motivo": "Una pluma de escribir y una rosa atadas con una cinta, sobre un pliego de papel doblado sin letras."},
+    {"file": "tema-oficios-y-sabores", "id": "topic:oficios-y-sabores", "tipo": "objeto", "fondo": "verde", "motivo": "Un cuenco de barro humeante, un martillito de platero y una cesta pequeña de esparto con fruta, juntos."},
+    {"file": "tema-temporada", "id": "topic:temporada", "tipo": "objeto", "fondo": "azul", "motivo": "Una maceta de geranios con un farolillo de feria colgado y una zambomba al lado."},
+    {"file": "tema-en-familia", "id": "topic:en-familia", "tipo": "objeto", "fondo": "verde", "motivo": "Una lupa grande sobre un mapa del tesoro enrollado a medias, con una brújula pequeña."},
+    {"file": "nivel-1", "id": "level:1", "nombre": "Paseante", "tipo": "objeto", "fondo": "verde", "motivo": "Unas zapatillas de andar, con los cordones al aire, dando el primer paso."},
+    {"file": "nivel-2", "id": "level:2", "nombre": "Caminante", "tipo": "objeto", "fondo": "verde", "motivo": "Una mochila pequeña con una cantimplora colgada y un mapa asomando por arriba."},
+    {"file": "nivel-3", "id": "level:3", "nombre": "Cronista", "tipo": "objeto", "fondo": "verde", "motivo": "Un cuaderno de notas abierto, con dibujos pequeños y sin letras, un lápiz y una cinta de marcapáginas."},
+    {"file": "nivel-4", "id": "level:4", "nombre": "Guía", "tipo": "objeto", "fondo": "verde", "motivo": "Una brújula de latón con la tapa abierta y una cadenita."},
+    {"file": "nivel-5", "id": "level:5", "nombre": "Leyenda", "tipo": "objeto", "fondo": "verde", "motivo": "Un libro antiguo abierto del que salen estrellas, un farolito y una pluma de escribir."}
+  ]
+}

@@ -1,0 +1,573 @@
+{
+ "voices": [
+  {
+   "provider": "ElevenLabs",
+   "model": "eleven_v4",
+   "role": "Narrador",
+   "name": "Alexis - Friendly, Clear and Confident",
+   "voice_id": "8UbiFq3k6A8UHMAoH2qK"
+  },
+  {
+   "provider": "ElevenLabs",
+   "model": "eleven_v4",
+   "role": "Rey de armas",
+   "name": "David Martin - Confident and Friendly",
+   "voice_id": "jtfxplhZxnBzQICVwoQn"
+  },
+  {
+   "provider": "ElevenLabs",
+   "model": "eleven_v4",
+   "role": "Novia",
+   "name": "Aitana - Warm, Friendly and Expressive",
+   "voice_id": "AxFLn9byyiDbMn5fmyqu"
+  },
+  {
+   "provider": "ElevenLabs",
+   "model": "eleven_v4",
+   "role": "Mozo",
+   "name": "David - Andalus Accent",
+   "voice_id": "LG5CpCuzWTE7pUsAnHo2"
+  },
+  {
+   "provider": "ElevenLabs",
+   "model": "eleven_v4",
+   "role": "Velero",
+   "name": "Juanjo Relatos",
+   "voice_id": "DdKbXdRlBmj7Ty7N0FVr"
+  },
+  {
+   "provider": "ElevenLabs",
+   "model": "eleven_v4",
+   "role": "Tarfe",
+   "name": "Fernando - Bold, Mature",
+   "voice_id": "qCpeKeRp8nkdJgckZbTo"
+  },
+  {
+   "provider": "ElevenLabs",
+   "model": "eleven_v4",
+   "role": "Público",
+   "name": "Antonio - Young and Expressive",
+   "voice_id": "9iaRiYAiGlZImkI1Ruyh"
+  }
+ ],
+ "flow": "FrwvZgad6yupE4K8aaBC",
+ "generated": "2026-12-21",
+ "plan": "Creator (de pago)",
+ "credit": "Voz, música y efectos generados con ElevenLabs (elevenlabs.io)",
+ "mixer": "tools/audio/escena/ruta.py (plan: tools/audio/escena/planes/fiestas-de-invierno.json)",
+ "sound": [
+  {
+   "piece": "Efecto · campana grande de bronce, tres toques lentos que se apagan",
+   "id": "sF75pOzw0jcfdM53eLLn",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 8.0,
+   "note": "generado al grabar la ruta, con el plan Creator",
+   "blocks": [
+    "00-presentacion",
+    "04-la-campana"
+   ]
+  },
+  {
+   "piece": "Efecto · la misma campana, un solo toque lejano",
+   "id": "sF75pOzw0jcfdM53eLLn",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "generado al grabar la ruta, con el plan Creator",
+   "blocks": [
+    "06-cierre"
+   ]
+  },
+  {
+   "piece": "Efecto · salvas de artillería lejanas, sin campanas",
+   "id": "cudLjUYbkwlD0MxR1Dtz",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 13.0,
+   "note": "generado al grabar la ruta, con el plan Creator",
+   "blocks": [
+    "01-el-balcon"
+   ]
+  },
+  {
+   "piece": "Ambiente · viento de invierno en lo alto de una torre (12 s, en bucle)",
+   "id": "f2PAgEYZSpZUDNKbPYbi",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 20.0,
+   "note": "generado al grabar la ruta, con el plan Creator",
+   "blocks": [
+    "01-el-balcon",
+    "04-la-campana"
+   ]
+  },
+  {
+   "piece": "Ambiente · teatro lleno que murmura (12 s, en bucle)",
+   "id": "7qC9Xey3IWl0lHkWJUGH",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 20.0,
+   "note": "generado al grabar la ruta, con el plan Creator",
+   "blocks": [
+    "05-la-comedia-y-los-reyes"
+   ]
+  },
+  {
+   "piece": "Efecto · risas, aplausos y vítores de un teatro entero",
+   "id": "OoGQlzyfutvHT0WtyoWX",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 8.0,
+   "note": "generado al grabar la ruta, con el plan Creator",
+   "blocks": [
+    "05-la-comedia-y-los-reyes"
+   ]
+  },
+  {
+   "piece": "Ambiente · plaza llena de gente (12 s, en bucle)",
+   "id": "gFmDBec22G5HXh5jSY4o",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "el de «Córdoba en Navidad», reutilizado y más bajo. Se generó con el plan gratuito (uso no comercial y con atribución): hay que volver a generarlo antes de publicar (D-08).",
+   "blocks": [
+    "00-presentacion",
+    "01-el-balcon",
+    "06-cierre"
+   ]
+  },
+  {
+   "piece": "Música · fanfarria de trompetas y tambores (8 s)",
+   "id": "oEQRaJE2gB4n24IC6RLS",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "la de «Córdoba en Navidad», reutilizada. Se generó con el plan gratuito (uso no comercial y con atribución): hay que volver a generarlo antes de publicar (D-08).",
+   "blocks": [
+    "01-el-balcon"
+   ]
+  },
+  {
+   "piece": "Efecto · libros que arden",
+   "id": "a7PnJs66ncwT5fadsz9d",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "el de «Poetas en la calle», reutilizado",
+   "blocks": [
+    "02-la-hoguera"
+   ]
+  },
+  {
+   "piece": "Ambiente · día en el casco antiguo (20 s, en bucle)",
+   "id": "ulgur9l30iE38Atms6kw",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "el de las rutas de misterio de Córdoba, reutilizado",
+   "blocks": [
+    "02-la-hoguera",
+    "03-la-madraza",
+    "04-la-campana",
+    "05-la-comedia-y-los-reyes"
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "id": "00-presentacion",
+   "file": "00-presentacion.mp3",
+   "paragraphs": 5,
+   "fingerprint": "d8dae730",
+   "duration": 61.388,
+   "starts": [
+    6.58,
+    15.121,
+    29.597,
+    43.326,
+    52.976
+   ],
+   "ends": [
+    14.851,
+    28.402,
+    42.757,
+    52.116,
+    59.62
+   ],
+   "timing": "palabras de ElevenLabs Scribe, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "la plaza llena de gente, muy baja, de principio a fin; antes de la primera palabra, tres toques lentos de una campana grande que se apagan bajo la voz. Voz a -19 LUFS, ambiente, música y efectos atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "cB5nGgVIKTLmPkpurvjD",
+    "generation": "ve1d142bTgxHOsms1Miq",
+    "credits": 442
+   }
+  },
+  {
+   "id": "01-el-balcon",
+   "file": "01-el-balcon.mp3",
+   "paragraphs": 13,
+   "fingerprint": "4f35f61c",
+   "duration": 156.238,
+   "speakers": [
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Rey de armas",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador"
+   ],
+   "starts": [
+    1.5,
+    16.284,
+    19.22,
+    27.1,
+    48.82,
+    60.087,
+    67.5,
+    79.22,
+    100.26,
+    109.525,
+    125.016,
+    126.96,
+    141.32
+   ],
+   "ends": [
+    15.538,
+    18.71,
+    26.524,
+    48.328,
+    59.488,
+    66.99,
+    78.714,
+    95.436,
+    104.847,
+    124.348,
+    126.39,
+    140.385,
+    154.48
+   ],
+   "timing": "palabras de cada toma (de ElevenLabs o, en las que no las traían, de ElevenLabs Scribe), desplazadas en la mezcla",
+   "mix": "la plaza llena de gente, baja, hasta «Pero ¿de dónde sale ese grito?»; desde ahí, el viento de invierno debajo de la escena de 1492, que deja paso a la plaza tras «Hasta aquí, la escena»; la fanfarria tras «Ondean los estandartes», en un silencio abierto, que baja bajo el grito; salvas de artillería lejanas tras el grito, en un silencio abierto. Dos voces: el narrador y el rey de armas. Voz a -19 LUFS, ambiente, música y efectos atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "credits": 1106,
+    "generations": [
+     {
+      "piece": "Narrador 1",
+      "session": "RffwBdwrF24m4IdOoGSq",
+      "id": "xzaAktuf7w9YeMTCF80a",
+      "model": "eleven_v4",
+      "credits": 741
+     },
+     {
+      "piece": "Rey de armas",
+      "session": "dhYlTkRfj16nslLAg9Ys",
+      "id": "dLi88F7G9sYOtPcBlqh3",
+      "model": "eleven_v4",
+      "credits": 39
+     },
+     {
+      "piece": "Narrador 2",
+      "session": "xb6rMz7Ui9bG0EPycIS9",
+      "id": "AVg8uoHx8OYTAWqnExkM",
+      "model": "eleven_v4",
+      "credits": 326
+     }
+    ]
+   }
+  },
+  {
+   "id": "02-la-hoguera",
+   "file": "02-la-hoguera.mp3",
+   "paragraphs": 10,
+   "fingerprint": "d32be767",
+   "duration": 148.584,
+   "starts": [
+    1.5,
+    9.9,
+    36.545,
+    59.122,
+    77.1,
+    92.66,
+    97.3,
+    110.7,
+    124.407,
+    139.94
+   ],
+   "ends": [
+    9.304,
+    35.851,
+    58.465,
+    76.49,
+    89.032,
+    96.642,
+    109.94,
+    123.486,
+    139.293,
+    146.82
+   ],
+   "timing": "palabras de ElevenLabs Scribe, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "el ambiente de día de principio a fin; libros que arden tras «en medio de esta plaza», en un silencio abierto. Voz a -19 LUFS, ambiente, música y efectos atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "AnXZk2RfTJKZKmsAk1AD",
+    "generation": "KrPxqOp7wiyfAqg4ipJ0",
+    "credits": 1138
+   }
+  },
+  {
+   "id": "03-la-madraza",
+   "file": "03-la-madraza.mp3",
+   "paragraphs": 7,
+   "fingerprint": "2a22f221",
+   "duration": 93.649,
+   "starts": [
+    1.5,
+    17.42,
+    38.78,
+    45.58,
+    59.34,
+    65.02,
+    85.9
+   ],
+   "ends": [
+    16.733,
+    38.129,
+    43.908,
+    58.657,
+    64.389,
+    84.329,
+    91.9
+   ],
+   "timing": "palabras de ElevenLabs Scribe, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "el ambiente de día de principio a fin. Voz a -19 LUFS, ambiente, música y efectos atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "A5se1eTYkTrlcjsG4IAx",
+    "generation": "AHq1KNFU08zQES8A9tHO",
+    "credits": 746
+   }
+  },
+  {
+   "id": "04-la-campana",
+   "file": "04-la-campana.mp3",
+   "paragraphs": 13,
+   "fingerprint": "7dcc8634",
+   "duration": 121.861,
+   "speakers": [
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Novia",
+    "Mozo",
+    "Narrador",
+    "Velero",
+    "Velero",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador"
+   ],
+   "starts": [
+    1.5,
+    14.94,
+    35.527,
+    43.9,
+    53.69,
+    56.395,
+    61.758,
+    65.981,
+    84.34,
+    88.775,
+    90.42,
+    102.713,
+    113.1
+   ],
+   "ends": [
+    14.338,
+    33.973,
+    42.915,
+    52.863,
+    55.748,
+    60.596,
+    65.205,
+    77.595,
+    87.792,
+    89.977,
+    102.12,
+    112.374,
+    120.1
+   ],
+   "timing": "palabras de cada toma (de ElevenLabs o, en las que no las traían, de ElevenLabs Scribe), desplazadas en la mezcla",
+   "mix": "el ambiente de día hasta «Imaginemos la escena»; desde ahí, el viento en lo alto de la torre, que deja paso al día tras «Hasta aquí, la escena»; tras «bien lejos», la campana grande de la presentación, tres toques lentos, en un silencio abierto. Cuatro voces: el narrador, la novia, el mozo y el Velero. Voz a -19 LUFS, ambiente, música y efectos atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "credits": 858,
+    "generations": [
+     {
+      "piece": "Narrador 1",
+      "session": "Q2P1nBSRCiiJyL3QPs30",
+      "id": "AVewv1ptR7ewtFrWDsfW",
+      "model": "eleven_v4",
+      "credits": 419
+     },
+     {
+      "piece": "Novia",
+      "session": "4Dd8qK0B2hw4ZU3eLwMY",
+      "id": "Ju1927px2UwYGiUE4LzB",
+      "model": "eleven_v4",
+      "credits": 16
+     },
+     {
+      "piece": "Mozo",
+      "session": "kXJfNI8obBEf0aXRehwg",
+      "id": "JnerGMKdG1oOiqkEZuj8",
+      "model": "eleven_v4",
+      "credits": 34
+     },
+     {
+      "piece": "Narrador 2",
+      "session": "kd2FTBiHYxFeJwpI9t2F",
+      "id": "wH4w1tyCW2KXYR8WNQ20",
+      "model": "eleven_v4",
+      "credits": 30
+     },
+     {
+      "piece": "Velero",
+      "session": "OZsBCE5EciZuI4vIb03j",
+      "id": "xXJzZbzlrVndriqI81TV",
+      "model": "eleven_v4",
+      "credits": 99
+     },
+     {
+      "piece": "Narrador 3",
+      "session": "hiJ6fvm3bfB3JWSYZkdV",
+      "id": "NpyjRCJZMUAPijEqSMzq",
+      "model": "eleven_v4",
+      "credits": 260
+     }
+    ]
+   }
+  },
+  {
+   "id": "05-la-comedia-y-los-reyes",
+   "file": "05-la-comedia-y-los-reyes.mp3",
+   "paragraphs": 14,
+   "fingerprint": "d02d1ea0",
+   "duration": 137.43,
+   "speakers": [
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Tarfe",
+    "Narrador",
+    "Público",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador"
+   ],
+   "starts": [
+    1.5,
+    19.26,
+    31.9,
+    35.78,
+    46.146,
+    48.932,
+    57.329,
+    64.669,
+    71.76,
+    73.68,
+    84.16,
+    105.8,
+    111.6,
+    122.16
+   ],
+   "ends": [
+    18.636,
+    31.436,
+    35.269,
+    45.128,
+    47.917,
+    56.509,
+    59.135,
+    71.188,
+    72.969,
+    83.525,
+    105.442,
+    111.107,
+    121.587,
+    135.68
+   ],
+   "timing": "palabras de cada toma (de ElevenLabs o, en las que no las traían, de ElevenLabs Scribe), desplazadas en la mezcla",
+   "mix": "el ambiente de día hasta «Imaginemos la escena»; desde ahí, un teatro lleno que murmura, que deja paso al día tras «Hasta aquí, la escena»; tras «también», risas, aplausos y vítores del teatro entero, en un silencio abierto. Tres voces: el narrador, Tarfe y el público. Voz a -19 LUFS, ambiente, música y efectos atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "credits": 1031,
+    "generations": [
+     {
+      "piece": "Narrador 1",
+      "session": "vKG0YPMb6h5lhJq6Ey9U",
+      "id": "p3gPBqhHG9em5CygMFji",
+      "model": "eleven_v4",
+      "credits": 348
+     },
+     {
+      "piece": "Tarfe",
+      "session": "bvdqyeNOzUOpOtGtVy3w",
+      "id": "jweGAER0y11yemxPJXLm",
+      "model": "eleven_v4",
+      "credits": 21
+     },
+     {
+      "piece": "Narrador 2",
+      "session": "5zvyEfqcdCLbOMXu1jQi",
+      "id": "JgSSoNh1AQSoIeYYJ2AB",
+      "model": "eleven_v4",
+      "credits": 60
+     },
+     {
+      "piece": "Público",
+      "session": "UfzHK3Ch4gr6JkZs7KIX",
+      "id": "R17DJcQj0I9WgjJuvTKo",
+      "model": "eleven_v4",
+      "credits": 17
+     },
+     {
+      "piece": "Narrador 3",
+      "session": "YBuDutIsCwhJhhqaDNBM",
+      "id": "mROstLGsr1sRc8aBl1nL",
+      "model": "eleven_v4",
+      "credits": 585
+     }
+    ]
+   }
+  },
+  {
+   "id": "06-cierre",
+   "file": "06-cierre.mp3",
+   "paragraphs": 3,
+   "fingerprint": "c5a842b5",
+   "duration": 35.971,
+   "starts": [
+    1.5,
+    17.166,
+    26.664
+   ],
+   "ends": [
+    16.696,
+    21.452,
+    33.0
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "la plaza llena de gente, muy baja, de principio a fin; tras «de su cuerda», un solo toque lejano de la campana de la presentación, en un silencio abierto. Voz a -19 LUFS, ambiente, música y efectos atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "TuxCjphMWBHEqgvQLcHV",
+    "generation": "duLNSMda7WrHlWIOos9X",
+    "credits": 224
+   }
+  }
+ ]
+}

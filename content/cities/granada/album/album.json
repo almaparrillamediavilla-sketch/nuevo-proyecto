@@ -1,0 +1,126 @@
+{
+  "about": "Ilustraciones y acabados de los cromos y pegatinas del álbum de Granada. Las ilustraciones se hacen con Google Flow a partir de docs/content/album-guide.md y solo cuentan lo que dice el guion de cada parada: no son imágenes históricas. Cada cromo: la parada (ruta/parada), el archivo de esta carpeta si ya tiene ilustración y su acabado si no es el brillo de todos (oro, plata, holo o purpurina). Mientras una parada no tiene ilustración, la app dibuja el cromo con el motivo de su sello.",
+  "made": "Google Flow",
+  "cromos": [
+    {
+      "stop": "fiestas-de-invierno/01-el-balcon",
+      "file": "fi-01.webp"
+    },
+    {
+      "stop": "fiestas-de-invierno/02-la-hoguera",
+      "file": "fi-02.webp"
+    },
+    {
+      "stop": "fiestas-de-invierno/03-la-madraza",
+      "file": "fi-03.webp"
+    },
+    {
+      "stop": "fiestas-de-invierno/04-la-campana",
+      "file": "fi-04.webp"
+    },
+    {
+      "stop": "fiestas-de-invierno/05-la-comedia-y-los-reyes",
+      "file": "fi-05.webp"
+    },
+    {
+      "stop": "libros-de-plomo/01-catedral",
+      "file": "lp-01.webp"
+    },
+    {
+      "stop": "libros-de-plomo/02-camino-del-sacromonte",
+      "file": "lp-02.webp"
+    },
+    {
+      "stop": "libros-de-plomo/03-abadia-del-sacromonte",
+      "finish": "holo",
+      "file": "lp-03.webp"
+    },
+    {
+      "stop": "mano-y-llave/01-cuesta-de-gomerez",
+      "file": "ml-01.webp"
+    },
+    {
+      "stop": "mano-y-llave/02-puerta-de-las-granadas",
+      "file": "ml-02.webp"
+    },
+    {
+      "stop": "mano-y-llave/03-puerta-de-la-justicia",
+      "finish": "holo",
+      "file": "ml-03.webp"
+    },
+    {
+      "stop": "mano-y-llave/04-puerta-de-los-siete-suelos",
+      "finish": "holo",
+      "file": "ml-04.webp"
+    },
+    {
+      "stop": "mision-mano-y-llave/01-pista-la-mano",
+      "file": "mi-01.webp"
+    },
+    {
+      "stop": "mision-mano-y-llave/02-pista-la-llave",
+      "file": "mi-02.webp"
+    },
+    {
+      "stop": "mision-mano-y-llave/03-pista-el-guardian-dormido",
+      "finish": "holo",
+      "file": "mi-03.webp"
+    },
+    {
+      "stop": "noches-del-albaicin/01-arco-de-las-monjas",
+      "file": "ab-01.webp"
+    },
+    {
+      "stop": "noches-del-albaicin/02-palacio-de-la-sultana",
+      "file": "ab-02.webp"
+    },
+    {
+      "stop": "noches-del-albaicin/03-aljibe-de-la-vieja",
+      "finish": "oro",
+      "file": "ab-03.webp"
+    },
+    {
+      "stop": "noches-del-albaicin/04-cruz-de-la-rauda",
+      "finish": "holo",
+      "file": "ab-04.webp"
+    },
+    {
+      "stop": "orejas-y-fuego/01-arco-de-las-orejas",
+      "file": "of-01.webp"
+    },
+    {
+      "stop": "orejas-y-fuego/02-alcaiceria",
+      "file": "of-02.webp"
+    },
+    {
+      "stop": "orejas-y-fuego/03-corral-del-carbon",
+      "file": "of-03.webp"
+    },
+    {
+      "stop": "tres-favores/01-casa-de-los-tiros",
+      "finish": "holo",
+      "file": "tf-01.webp"
+    },
+    {
+      "stop": "tres-favores/02-san-cecilio",
+      "file": "tf-02.webp"
+    },
+    {
+      "stop": "tres-favores/03-cristo-de-los-favores",
+      "finish": "oro",
+      "file": "tf-03.webp"
+    }
+  ],
+  "stickers": [
+    {
+      "id": "place:Puerta de la Justicia (Granada)",
+      "file": "sitio-justicia.webp"
+    }
+  ],
+  "pages": [
+    {
+      "route": "mision-mano-y-llave",
+      "file": "fondo-mision-mano-y-llave.webp"
+    }
+  ]
+}

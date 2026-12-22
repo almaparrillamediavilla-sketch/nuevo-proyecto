@@ -1,0 +1,61 @@
+{
+ "pieces": [
+  {
+   "name": "02-00-narrador",
+   "speaker": "Narrador"
+  },
+  {
+   "name": "02-01-nieto",
+   "speaker": "Nieto"
+  },
+  {
+   "name": "02-02-abuela",
+   "speaker": "Abuela"
+  },
+  {
+   "name": "02-03-nieto",
+   "speaker": "Nieto"
+  },
+  {
+   "name": "02-04-abuela",
+   "speaker": "Abuela"
+  },
+  {
+   "name": "02-05-nieto",
+   "speaker": "Nieto"
+  },
+  {
+   "name": "02-06-abuela",
+   "speaker": "Abuela"
+  },
+  {
+   "name": "02-07-narrador",
+   "speaker": "Narrador"
+  },
+  {
+   "name": "02-08-nieto",
+   "speaker": "Nieto"
+  },
+  {
+   "name": "02-09-abuela",
+   "speaker": "Abuela"
+  },
+  {
+   "name": "02-10-narrador",
+   "speaker": "Narrador"
+  }
+ ],
+ "gaps": [
+  0.9,
+  0.45,
+  0.45,
+  0.45,
+  0.45,
+  0.45,
+  0.9,
+  0.9,
+  0.45,
+  0.9
+ ],
+ "level": -20
+}

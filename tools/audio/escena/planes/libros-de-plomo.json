@@ -1,0 +1,202 @@
+{
+ "route": "libros-de-plomo",
+ "sources": {
+  "dia": {
+   "file": "amb_dia.mp3",
+   "level": -36,
+   "loop": true
+  },
+  "libro_abre": {
+   "file": "fx_libro_abre.mp3",
+   "level": -29
+  },
+  "libro_cierra": {
+   "file": "fx_libro_cierra.mp3",
+   "level": -28
+  },
+  "piedras": {
+   "file": "piedras.mp3",
+   "level": -27
+  },
+  "goteo": {
+   "file": "goteo.mp3",
+   "level": -37,
+   "loop": true
+  },
+  "pico": {
+   "file": "pico.mp3",
+   "level": -27
+  },
+  "salvas": {
+   "file": "salvas.mp3",
+   "level": -29
+  },
+  "campana": {
+   "file": "fx_campanas.mp3",
+   "level": -30
+  }
+ },
+ "blocks": {
+  "00-presentacion": {
+   "lead": 4.8,
+   "beds": [
+    {
+     "src": "dia",
+     "from": "start",
+     "to": "end"
+    }
+   ],
+   "fx": [
+    {
+     "at": 0.4,
+     "src": "libro_abre"
+    }
+   ]
+  },
+  "01-catedral": {
+   "beds": [
+    {
+     "src": "dia",
+     "from": "start",
+     "to": "end"
+    }
+   ],
+   "fx": [
+    {
+     "after": [
+      "plomo",
+      1
+     ],
+     "src": "piedras",
+     "gap": 2.5
+    }
+   ]
+  },
+  "02-camino-del-sacromonte": {
+   "beds": [
+    {
+     "src": "dia",
+     "from": "start",
+     "to": {
+      "before": [
+       "Lo",
+       1
+      ]
+     },
+     "fade_out": 2.5
+    },
+    {
+     "src": "goteo",
+     "from": {
+      "before": [
+       "Lo",
+       1
+      ]
+     },
+     "to": {
+      "before": [
+       "Hubo",
+       1
+      ]
+     },
+     "fade_in": 2.5,
+     "fade_out": 2.5
+    },
+    {
+     "src": "dia",
+     "from": {
+      "after": [
+       "escena",
+       2
+      ]
+     },
+     "to": "end",
+     "fade_in": 2.5
+    }
+   ],
+   "fx": [
+    {
+     "after": [
+      "cincel",
+      1
+     ],
+     "src": "pico",
+     "gap": 2.5
+    },
+    {
+     "after": [
+      "caras",
+      1
+     ],
+     "src": "salvas",
+     "gap": 3.5
+    }
+   ],
+   "gaps": [
+    {
+     "after": [
+      "ahora",
+      1
+     ],
+     "gap": 1.5
+    },
+    {
+     "after": [
+      "escena",
+      2
+     ],
+     "gap": 1.5
+    }
+   ]
+  },
+  "03-abadia-del-sacromonte": {
+   "beds": [
+    {
+     "src": "dia",
+     "from": "start",
+     "to": "end"
+    }
+   ],
+   "fx": [
+    {
+     "after": [
+      "balas",
+      1
+     ],
+     "src": "campana",
+     "gap": 4.0
+    }
+   ],
+   "breath": true,
+   "gaps": [
+    {
+     "after": [
+      "Castillo",
+      1
+     ],
+     "gap": 0.7
+    }
+   ]
+  },
+  "04-cierre": {
+   "beds": [
+    {
+     "src": "dia",
+     "from": "start",
+     "to": "end"
+    }
+   ],
+   "fx": [
+    {
+     "after": [
+      "Valparaíso",
+      1
+     ],
+     "src": "libro_cierra",
+     "gap": 1.5
+    }
+   ],
+   "tail": 2.5
+  }
+ }
+}

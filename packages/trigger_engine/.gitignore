@@ -1,0 +1,3 @@
+.dart_tool/
+# Paquete de biblioteca: el lockfile lo fija la app que lo usa.
+pubspec.lock

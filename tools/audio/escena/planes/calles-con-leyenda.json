@@ -1,0 +1,50 @@
+{
+ "route": "calles-con-leyenda",
+ "sources": {
+  "dia": {"file": "amb_dia.mp3", "level": -36, "loop": true},
+  "noche": {"file": "amb_noche.mp3", "level": -34, "loop": true},
+  "musica": {"file": "musica_larga.wav", "level": -33},
+  "pergamino": {"file": "fx_pergamino.mp3", "level": -28},
+  "carro": {"file": "fx_carro.mp3", "level": -30}
+ },
+ "blocks": {
+  "00-presentacion": {
+   "beds": [{"src": "dia", "from": "start", "to": "end"}]
+  },
+  "01-calleja-del-panuelo": {
+   "beds": [{"src": "dia", "from": "start", "to": {"after": ["agua", 1]}, "fade_out": 2.0}],
+   "gaps": [{"after": ["agua", 1], "gap": 2.5}]
+  },
+  "02-calle-cabezas": {
+   "beds": [
+    {"src": "dia", "from": "start", "to": {"before": ["Cuenta", 1]}, "fade_out": 2.5},
+    {"src": "musica", "from": {"before": ["Cuenta", 1]}, "to": {"after": ["miedo", 1]}, "fade_in": 2.0, "cut": true},
+    {"src": "dia", "from": {"before": ["tradición", 2]}, "to": "end", "fade_in": 2.5}
+   ],
+   "gaps": [{"after": ["miedo", 1], "gap": 0.6}],
+   "fx": [{"after": ["leer", 1], "src": "pergamino", "gap": 2.6}]
+  },
+  "03-arco-del-portillo": {
+   "beds": [{"src": "dia", "from": "start", "to": "end"}],
+   "fx": [{"after": ["carruajes", 1], "src": "carro", "gap": 4.0}]
+  },
+  "04-siete-revueltas": {
+   "beds": [
+    {"src": "dia", "from": "start", "to": {"after": ["barrio", 1]}, "fade_out": 2.5},
+    {"src": "musica", "from": {"after": ["así", 1]}, "to": {"after": ["Martos", 1]}, "fade_in": 2.5, "fade_out": 3.0},
+    {"src": "noche", "from": {"after": ["barrio", 1]}, "to": "end", "fade_in": 2.5}
+   ],
+   "gaps": [
+    {"after": ["así", 1], "gap": 1.0},
+    {"after": ["barrio", 1], "gap": 1.5}
+   ],
+   "tail": 2.5
+  },
+  "05-cierre-largo": {
+   "beds": [{"src": "dia", "from": "start", "to": "end"}]
+  },
+  "05-cierre-corto": {
+   "beds": [{"src": "dia", "from": "start", "to": "end"}]
+  }
+ }
+}

@@ -1,0 +1,318 @@
+{
+  "id": "granada",
+  "name": "Granada",
+  "tagline": "Una mano espera una llave desde hace siglos. Mientras, la ciudad se cuenta en leyendas.",
+  "research": "docs/content/granada-research.md",
+  "routes": [
+    {
+      "id": "gra.exp.mano-y-llave",
+      "title": "La mano y la llave",
+      "theme": "misterio",
+      "status": "en-preparacion",
+      "scripts": "mano-y-llave",
+      "minutes": "45 min (estimado, cuesta arriba)",
+      "cover": "mano-y-llave",
+      "pitch": "Sube a la Alhambra por donde subió Washington Irving en 1829 y escucha lo que le contaron: un hechizo que espera a que una mano de piedra agarre una llave.",
+      "places": [
+        { "name": "Cuesta de Gomérez: la subida de Irving", "check": "contrastado" },
+        { "name": "Puerta de las Granadas y las Torres Bermejas", "check": "contrastado" },
+        { "name": "Puerta de la Justicia: la mano, la llave y el astrólogo", "check": "contrastado", "note": "Falta comprobar sobre el terreno si el paso es libre" },
+        { "name": "Puerta de los Siete Suelos: el Belludo", "check": "contrastado", "note": "Parada opcional: se ve desde el paseo exterior de la muralla; falta comprobar si es libre" }
+      ]
+    },
+    {
+      "id": "gra.exp.libros-plumbeos",
+      "title": "Los libros de plomo",
+      "theme": "misterio",
+      "status": "en-preparacion",
+      "scripts": "libros-de-plomo",
+      "minutes": "80 min (estimado)",
+      "cover": "libros-de-plomo",
+      "pitch": "Un pergamino entre los escombros de una torre vieja, unas hojas de plomo en las cuevas de un cerro y una ciudad entera que subió a verlas. Roma tardó noventa y cuatro años en llamarlas «ficciones».",
+      "sensitive": "Habla de los moriscos de Granada después de la guerra de las Alpujarras y de una falsificación religiosa.",
+      "places": [
+        { "name": "Catedral: donde estuvo la Torre Turpiana", "check": "contrastado", "note": "Falta saber si sigue la inscripción que vio la guía de 1843" },
+        { "name": "Camino del Sacromonte: el hallazgo y las cruces", "check": "contrastado", "note": "Falta comprobar si quedan cruces antiguas" },
+        { "name": "Abadía del Sacromonte: la condena de Roma", "check": "contrastado", "note": "Dónde están hoy los libros, pendiente de una fuente actual" }
+      ]
+    },
+    {
+      "id": "gra.exp.cronica-negra",
+      "title": "Crónica negra",
+      "theme": "misterio",
+      "status": "en-preparacion",
+      "scripts": "mariana-pineda",
+      "minutes": "60 min (estimado, unos 2 km)",
+      "cover": "mariana-pineda",
+      "pitch": "Una bandera a medio bordar, un juicio y un cadalso en el campo del Triunfo. Los últimos pasos de Mariana Pineda, de su casa a la cruz, solo con lo que consta.",
+      "sensitive": "Ejecución de una mujer por motivos políticos, sin describirla. Recomendada a partir de 14 años.",
+      "places": [
+        { "name": "Plaza de Mariana Pineda: la estatua de 1873", "check": "contrastado" },
+        { "name": "Calle Águila, 19: su casa y la bandera", "check": "contrastado" },
+        { "name": "Calle Recogidas: el beaterio de Santa María Egipciaca", "check": "contrastado", "note": "El edificio ya no existe: la parada se hace junto a San Antón" },
+        { "name": "Calle Cárcel Baja: la capilla, frente a la puerta del Perdón", "check": "contrastado" },
+        { "name": "Calle Elvira y puerta de Elvira: la comitiva", "check": "contrastado" },
+        { "name": "Plaza de la Libertad: la cruz de 1840", "check": "contrastado", "note": "No se sabe si la cruz sigue en el punto exacto de 1840" }
+      ]
+    },
+    {
+      "id": "gra.exp.noches-del-albaicin",
+      "title": "Noches del Albaicín",
+      "theme": "misterio",
+      "status": "en-preparacion",
+      "scripts": "noches-del-albaicin",
+      "minutes": "40 min (estimado)",
+      "cover": "noches-del-albaicin",
+      "pitch": "Un arco donde se posaba un búho, un palacio con nombre de sultana honesta, un aljibe donde una sombra reparte higos de oro y una cruz en un cementerio que ya no existe: cuatro noches del libro de Afán de Ribera.",
+      "sensitive": "Una ejecución y dos muertes a puñal, de leyenda y contadas sin detalle. Recomendada a partir de 12 años.",
+      "places": [
+        { "name": "Callejón de las Monjas: el arco de la conjura", "check": "contrastado", "note": "Leyenda de Afán; falta ver si el arco sigue en pie" },
+        { "name": "Dar al-Horra: la casa de la Honesta", "check": "contrastado", "note": "Falta una fuente oficial actual sobre el palacio" },
+        { "name": "El Aljibe de la Vieja: los higos de oro", "check": "contrastado", "note": "Falta ver si se conserva la boca del aljibe" },
+        { "name": "La Cruz de la Rauda: el cementerio que ya no existe", "check": "contrastado", "note": "Falta ver si hay hoy una cruz en la calle" }
+      ]
+    },
+    {
+      "id": "gra.exp.tres-favores",
+      "title": "Tres favores en el Realejo",
+      "theme": "misterio",
+      "status": "en-preparacion",
+      "scripts": "tres-favores",
+      "minutes": "35 min (estimado)",
+      "cover": "tres-favores",
+      "pitch": "Una casa con túneles hacia la Alhambra, una campana que sonaba cuando las demás callaban y una cruz a la que se piden favores, con un príncipe que nunca murió allí.",
+      "places": [
+        { "name": "Casa de los Tiros: los túneles de 1814", "check": "contrastado" },
+        { "name": "Iglesia de San Cecilio: la campana", "check": "contrastado", "note": "Falta saber si conserva el privilegio" },
+        { "name": "Campo del Príncipe: el Cristo de los Favores", "check": "contrastado", "note": "La costumbre actual de pedir tres favores no sale en las fuentes leídas" }
+      ]
+    },
+    {
+      "id": "gra.exp.orejas-y-fuego",
+      "title": "Orejas, cuchillos y fuego",
+      "theme": "misterio",
+      "status": "en-preparacion",
+      "scripts": "orejas-y-fuego",
+      "minutes": "30 min (estimado)",
+      "cover": "orejas-y-fuego",
+      "pitch": "Una puerta donde se colgaban puñales confiscados y que acabó con un nombre siniestro, un incendio de madrugada en el mercado de la seda y una posada que encerraba a sus huéspedes cada noche.",
+      "sensitive": "Accidente con muertos, robos violentos y castigos crueles. Recomendada para adultos.",
+      "places": [
+        { "name": "Donde estuvo el Arco de las Orejas", "check": "contrastado", "note": "Cotejar el año de las fiestas en la página escaneada" },
+        { "name": "Alcaicería: el incendio de 1843", "check": "contrastado", "note": "Cotejar el día en la página escaneada" },
+        { "name": "Corral del Carbón: la puerta que se cerraba de noche", "check": "contrastado", "note": "Falta saber si el patio es de entrada libre" }
+      ]
+    },
+    {
+      "id": "gra.exp.iliberri-garnata",
+      "title": "De Iliberri a Garnata",
+      "theme": "capas",
+      "status": "en-preparacion",
+      "scripts": "iliberri-garnata",
+      "minutes": "45 min (estimado, 1 km cuesta abajo)",
+      "pitch": "Un foro romano que desenterró un falsificador y que la justicia mandó enterrar, la columna de una emperatriz, un jinete de bronce que giraba con el viento y una puerta que llamaba a los soldados con una bandera. La ciudad antes de la Alhambra.",
+      "places": [
+        { "name": "Arco de las Pesas: la Alcazaba vieja", "check": "contrastado", "note": "Falta ver si sigue la lápida de 1576" },
+        { "name": "Placeta de las Minas: el foro enterrado", "check": "contrastado" },
+        { "name": "San Miguel Bajo: la columna y la casa del Gallo", "check": "contrastado", "note": "Falta saber dónde está hoy la columna" },
+        { "name": "Puerta Monaita", "check": "contrastado", "note": "Punto aproximado en la cuesta de la Alhacaba" },
+        { "name": "Puerta de Elvira", "check": "contrastado" }
+      ]
+    },
+    {
+      "id": "gra.exp.ciudad-nazari",
+      "title": "Mezquita, baño y casa",
+      "theme": "capas",
+      "status": "en-preparacion",
+      "scripts": "mezquita-bano-y-casa",
+      "minutes": "40 min (estimado, 1 km llano junto al río)",
+      "pitch": "Una mezquita que fue catedral, un baño que se salvó cuando una ley mandó derribarlos todos y una casa que se cerraba a la calle y se abría a su patio. La ciudad musulmana que se quedó debajo.",
+      "places": [
+        { "name": "El Sagrario: la mezquita mayor", "check": "contrastado" },
+        { "name": "El Bañuelo", "check": "contrastado" },
+        { "name": "Casa del Horno de Oro", "check": "contrastado", "note": "Falta ver si se visita por dentro" }
+      ]
+    },
+    {
+      "id": "gra.exp.despues-de-1492",
+      "title": "Después de 1492",
+      "theme": "capas",
+      "status": "en-preparacion",
+      "scripts": "despues-de-1492",
+      "minutes": "50 min (estimado, 1,6 km por el centro)",
+      "pitch": "Un hospital sobre un cementerio, una catedral que se estrenó a medio hacer, cinco cajas de plomo bajo unos sepulcros de alabastro y un tribunal con un león en la puerta. La ciudad que levantaron los vencedores.",
+      "places": [
+        { "name": "Hospital Real", "check": "contrastado" },
+        { "name": "Catedral", "check": "contrastado" },
+        { "name": "Capilla Real", "check": "contrastado" },
+        { "name": "Real Chancillería", "check": "contrastado" }
+      ]
+    },
+    {
+      "id": "gra.exp.lo-que-ya-no-esta",
+      "title": "Lo que ya no está",
+      "theme": "capas",
+      "status": "en-preparacion",
+      "scripts": "lo-que-falta",
+      "minutes": "45 min (estimado, 1,8 km por el centro)",
+      "pitch": "Dos puertas de la muralla de las que solo queda el nombre, dos conventos convertidos en el suelo de una plaza, una fuente que se llevó el río y la tumba del Gran Capitán, vacía. Lo que ya no encontró un viajero en 1843.",
+      "places": [
+        { "name": "El Campillo y la Puerta Real", "check": "contrastado" },
+        { "name": "Plaza de Bib-Rambla", "check": "contrastado", "note": "Falta ver si queda algo de la explanada de 1837" },
+        { "name": "Plaza Nueva", "check": "contrastado" },
+        { "name": "Monasterio de San Jerónimo", "check": "contrastado", "note": "Falta ver si el letrero se ve desde la calle" }
+      ]
+    },
+    {
+      "id": "gra.exp.agua-del-albaicin",
+      "title": "El agua del Albaicín",
+      "theme": "capas",
+      "status": "en-preparacion",
+      "scripts": "agua-del-albaicin",
+      "minutes": "50 min (estimado, 1,5 km cuesta abajo)",
+      "pitch": "El agua de la noche era para los aljibes. Una puerta donde se repartía, un aljibe donde solo podían llenar los aguadores y una piedra con letras que alguien mandó quitar.",
+      "places": [
+        { "name": "Puerta de Fajalauza: el reparto del agua", "check": "contrastado" },
+        { "name": "El Salvador: la antigua mezquita mayor", "check": "contrastado", "note": "Falta comprobar si se puede entrar al patio" },
+        { "name": "Aljibe del Rey", "check": "contrastado", "note": "Falta comprobar si se puede visitar" },
+        { "name": "San José: el aljibe de los morabitos", "check": "contrastado", "note": "Falta comprobar si se ve la boca del aljibe" }
+      ]
+    },
+    {
+      "id": "gra.exp.irving",
+      "title": "Irving y los viajeros",
+      "theme": "amor-y-palabra",
+      "status": "en-preparacion",
+      "scripts": "irving",
+      "minutes": "45 min (estimado, unos 700 m; 2,5 km con la fuente, ida y vuelta)",
+      "pitch": "Un escritor que espiaba el paseo del río con un catalejo y se inventaba amores, un poeta que apuntó la boda del Darro con el Genil y un granadino que, desde Helsinki, pedía que no taparan el río.",
+      "places": [
+        { "name": "Plaza de Santa Ana: donde el Darro sale de la bóveda", "check": "contrastado" },
+        { "name": "Puente de Cabrera: el río que arrastra oro", "check": "contrastado" },
+        { "name": "Paseo de los Tristes: el balcón de Irving", "check": "contrastado", "note": "Falta comprobar desde qué punto se ve la torre de Comares" },
+        { "name": "Fuente del Avellano", "check": "pendiente", "note": "Opcional: falta comprobar el camino y si sigue la inscripción de 1830" }
+      ]
+    },
+    {
+      "id": "gra.exp.lorca",
+      "title": "La Granada de Lorca",
+      "theme": "amor-y-palabra",
+      "status": "en-preparacion",
+      "scripts": "granada-de-lorca",
+      "minutes": "70 min (estimado, 2,7 km: llano hasta el centro y luego cuesta arriba por el Albaicín)",
+      "pitch": "Una casa blanca donde pasó sus últimos veranos, un rincón de café con un poeta que no existía y el barrio que describió con menos de veinte años, con sus dos caras. Una ruta hacia atrás en el tiempo que termina escuchando la ciudad como la escuchaba él.",
+      "places": [
+        { "name": "Huerta de San Vicente", "check": "contrastado", "note": "Falta confirmar horarios del parque y de la casa museo" },
+        { "name": "El Rinconcillo, en la plaza del Campillo", "check": "contrastado", "note": "Las fuentes no coinciden en cuándo empezó la tertulia" },
+        { "name": "Compás de Santa Isabel la Real", "check": "contrastado", "note": "Falta ver si el compás se ve desde la calle" },
+        { "name": "Mirador de San Nicolás", "check": "contrastado", "note": "Falta ver si se puede escuchar con calma" }
+      ]
+    },
+    {
+      "id": "gra.exp.versos-en-las-paredes",
+      "title": "Versos en las paredes",
+      "theme": "amor-y-palabra",
+      "status": "en-preparacion",
+      "scripts": "versos-en-las-paredes",
+      "minutes": "55 min (estimado, 2 km: del centro al Realejo y luego llano junto al Genil)",
+      "pitch": "Una frase que se repite de casa en casa como un estribillo, una torre donde quizá rezaban los reyes y un palacio junto al río al que un colono partió en dos. Lo que dicen las paredes de Granada fuera de la Alhambra.",
+      "places": [
+        { "name": "Puerta del Corral del Carbón", "check": "contrastado", "note": "Falta ver si se leen hoy las tres inscripciones" },
+        { "name": "Casa de los Girones", "check": "contrastado", "note": "Falta ver si el arco y los frescos se ven desde la calle" },
+        { "name": "Cuarto Real de Santo Domingo", "check": "contrastado", "note": "Falta confirmar horarios y entrada" },
+        { "name": "Alcázar Genil", "check": "contrastado", "note": "Falta confirmar si se puede visitar" }
+      ]
+    },
+    {
+      "id": "gra.exp.sedas-y-cintas",
+      "title": "Seda, cintas y barro",
+      "theme": "oficios-y-sabores",
+      "status": "en-preparacion",
+      "scripts": "sedas-y-cintas",
+      "minutes": "60 min (estimado, 2,2 km: junto al río y luego cuesta arriba)",
+      "pitch": "Un mercado cerrado con cadenas donde solo entraba quien vendía seda, una casa llena de telares que sonaban solos y el barro que todavía se tornea junto a una puerta de la muralla.",
+      "places": [
+        { "name": "Alcaicería: el mercado de la seda", "check": "contrastado", "note": "Falta ver qué aleros conservan la greca" },
+        { "name": "Casa del Chapiz", "check": "contrastado", "note": "El nombre, según Echeverría (1764)" },
+        { "name": "San Gregorio el Alto: la casa de los Telarones", "check": "contrastado", "note": "Según una leyenda literaria de 1885" },
+        { "name": "Puerta de Fajalauza: los alfares", "check": "contrastado" }
+      ]
+    },
+    {
+      "id": "gra.exp.mercados-y-tapas",
+      "title": "Pregones del cerro",
+      "theme": "oficios-y-sabores",
+      "status": "en-preparacion",
+      "scripts": "pregones-del-cerro",
+      "minutes": "30 min (estimado, 400 m de cuesta)",
+      "pitch": "Vendedores que velaban toda la noche para guardar el sitio, higos chumbos a media cuesta, un santo de barro para los niños y nueces a dos reales el ciento. La feria de San Miguel en el cerro, como la contó un granadino en 1885.",
+      "places": [
+        { "name": "La placeta de abajo", "check": "contrastado", "note": "Falta confirmar que es la que describe Afán" },
+        { "name": "La cuesta de los chumbos", "check": "contrastado" },
+        { "name": "Ermita de San Miguel Alto", "check": "contrastado" },
+        { "name": "Los pregones", "check": "contrastado" }
+      ]
+    },
+    {
+      "id": "gra.exp.cruces-y-corpus",
+      "title": "Cruces y Corpus",
+      "theme": "temporada",
+      "status": "en-preparacion",
+      "scripts": "cruces-y-corpus",
+      "minutes": "45 min (estimado, todo llano)",
+      "cover": "cruces-y-corpus",
+      "pitch": "Una cruz de patio con un pero y unas tijeras, un baile hasta el amanecer, cuadros con chistes en Bib-Rambla y una tarasca con una moza encima. Mayo y junio, contados por quien los vivió.",
+      "places": [
+        { "name": "Calle Nueva de la Virgen: la cruz del patio", "check": "contrastado", "note": "Falta saber si es la «Calle Nueva» del cuento de Afán" },
+        { "name": "Basílica de las Angustias: el baile de la cruz", "check": "contrastado" },
+        { "name": "Bib-Rambla: las Carocas", "check": "contrastado" },
+        { "name": "Zacatín: la tarasca y la procesión", "check": "contrastado", "note": "El Corpus de hoy sale de Wikipedia: falta contrastarlo con prensa o una fuente oficial" }
+      ]
+    },
+    {
+      "id": "gra.exp.fiestas-de-invierno",
+      "title": "Fiestas de invierno",
+      "theme": "temporada",
+      "status": "en-preparacion",
+      "scripts": "fiestas-de-invierno",
+      "minutes": "45 min (estimado, con la cuesta de Gomérez al final)",
+      "cover": "fiestas-de-invierno",
+      "pitch": "Una campana que se toca en pareja, un pendón en un balcón y una fiesta que unos celebran y otros discuten. El dos de enero, contado con las dos miradas.",
+      "sensitive": "La fiesta conmemora una conquista y hoy se discute. Habla del bautismo forzado de los musulmanes de Granada, de una quema de libros y de la expulsión de los moriscos de la ciudad.",
+      "places": [
+        { "name": "Plaza del Carmen: el balcón del pendón", "check": "contrastado", "note": "El acto de hoy sale de Wikipedia: falta contrastarlo con prensa o una fuente oficial" },
+        { "name": "Bib-Rambla: la hoguera de Cisneros", "check": "contrastado" },
+        { "name": "Calle Oficios: la Madraza que pasó a ser ayuntamiento", "check": "contrastado", "note": "Falta una fuente actual sobre el edificio" },
+        { "name": "Plaza Nueva: la campana de la Vela", "check": "contrastado", "note": "Falta comprobar si la torre se ve desde aquí y si se puede subir el 2 de enero" },
+        { "name": "Puerta de las Granadas: la comedia y los Reyes", "check": "contrastado" }
+      ]
+    },
+    {
+      "id": "gra.exp.mision-mano-llave",
+      "title": "Misión: la mano y la llave",
+      "theme": "en-familia",
+      "status": "en-preparacion",
+      "scripts": "mision-mano-y-llave",
+      "minutes": "20 min (estimado)",
+      "cover": "mision-mano-y-llave",
+      "pitch": "Tres pistas en la Puerta de la Justicia: encontrar una mano de piedra, buscar la llave que, según la leyenda, quiere alcanzar, y decidir qué es verdad y qué es leyenda.",
+      "places": [
+        { "name": "Puerta de la Justicia", "check": "contrastado", "note": "Mismos datos que «La mano y la llave». Falta comprobar si el paso es libre y si la llave se ve sin entrada" }
+      ]
+    },
+    {
+      "id": "gra.exp.guardianes-del-agua",
+      "title": "Guardianes del agua",
+      "theme": "en-familia",
+      "status": "en-preparacion",
+      "scripts": "guardianes-del-agua",
+      "minutes": "25 min (estimado, 500 m cuesta abajo)",
+      "pitch": "Tres reglas para cuidar el agua de un barrio en lo alto de una colina, un juego de cazar calles con nombre de aljibe y un aljibe gigante donde rompían los cántaros a quien se saltaba la norma.",
+      "places": [
+        { "name": "Pista 1: el aljibe de la plaza del Salvador", "check": "contrastado", "note": "Falta ver cómo es por fuera" },
+        { "name": "Pista 2: calles con nombre de aljibe", "check": "contrastado" },
+        { "name": "Pista 3: el aljibe del Rey", "check": "contrastado" }
+      ]
+    }
+  ]
+}

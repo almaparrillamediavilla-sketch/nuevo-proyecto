@@ -1,0 +1,16 @@
+name: trigger_engine
+description: >-
+  Motor de activación por ubicación tolerante al error del GPS. Dart puro,
+  sin dependencias de Flutter ni del sistema operativo.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.8.0
+
+executables:
+  replay: replay
+
+dev_dependencies:
+  lints: ^6.1.0
+  test: ^1.26.0

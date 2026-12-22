@@ -1,0 +1,52 @@
+{
+ "flow": "FrwvZgad6yupE4K8aaBC",
+ "generated": "2026-12-06",
+ "plan": "Creator (de pago)",
+ "credit": "Efectos generados con ElevenLabs (elevenlabs.io)",
+ "note": "Los cuatro sonidos nuevos de «Amor y palabra» se generaron al grabar esta ruta; aquí van los tres que usa. El cuarto, los libros que arden, va en «Poetas en la calle». El ambiente de día y la fuente son los de otras rutas (sus fichas están en sus manifiestos y en sus sonido.json), reutilizados.",
+ "sound": [
+  {
+   "file": "laud.mp3",
+   "piece": "Música · frase de laúd",
+   "id": "QDh6yU3gOtFXaqr9xHWr",
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "A short, warm, intimate melodic phrase on a solo oud, Andalusian and slightly nostalgic, gentle plucked notes that rise and then settle and fade out, soft room reverb, no percussion, no voices",
+   "duration": 7,
+   "loop": false,
+   "prompt_influence": 0.3,
+   "credits": 23.0,
+   "blocks": [
+    "01-monumento-a-los-enamorados",
+    "04-cierre"
+   ]
+  },
+  {
+   "file": "noche.mp3",
+   "piece": "Ambiente · noche en una calleja (12 s, en bucle)",
+   "id": "y8jXlnuITlJNpsGXLHl9",
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Quiet night in a narrow old whitewashed street in southern Spain: a soft breeze, distant crickets, very calm and still, no traffic, no dogs, no voices, no music, seamless loop",
+   "duration": 12,
+   "loop": true,
+   "prompt_influence": 0.3,
+   "credits": 40.0,
+   "blocks": [
+    "03-calle-valdes-leal"
+   ]
+  },
+  {
+   "file": "serenata.mp3",
+   "piece": "Música · serenata lejana de guitarra",
+   "id": "StUfs15CtZng2zyIrw4P",
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "A distant romantic serenade on a Spanish guitar at night under a window, gently strummed and plucked, heard from down a narrow stone street, soft and far away, no singing, no voices",
+   "duration": 6,
+   "loop": false,
+   "prompt_influence": 0.3,
+   "credits": 20.0,
+   "blocks": [
+    "03-calle-valdes-leal"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,219 @@
+{
+ "voices": [
+  {
+   "provider": "ElevenLabs",
+   "model": "eleven_v4",
+   "role": "Narrador",
+   "name": "Elena - Resolute, Engaging and Lively",
+   "voice_id": "tXgbXPnsMpKXkuTgvE3h"
+  }
+ ],
+ "flow": "FrwvZgad6yupE4K8aaBC",
+ "generated": "2026-12-20",
+ "plan": "Creator (de pago)",
+ "credit": "Voz, música y efectos generados con ElevenLabs (elevenlabs.io)",
+ "mixer": "tools/audio/escena/ruta.py (plan: tools/audio/escena/planes/mision-mano-y-llave.json)",
+ "sound": [
+  {
+   "piece": "Música · toque de misión",
+   "id": "8SfP7ppbBowGs9dpWs59",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "el de «Misión Malmuerta», reutilizado. Se generó con el plan gratuito (uso no comercial y con atribución): hay que volver a generarlo antes de publicar (D-08).",
+   "blocks": [
+    "00-presentacion",
+    "01-pista-la-mano",
+    "02-pista-la-llave",
+    "03-pista-el-guardian-dormido"
+   ]
+  },
+  {
+   "piece": "Efecto · acierto",
+   "id": "ifP4jPJYhXcH2vQpnPvo",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "el de «Misión Malmuerta», reutilizado. Se generó con el plan gratuito (uso no comercial y con atribución): hay que volver a generarlo antes de publicar (D-08).",
+   "blocks": [
+    "01-pista-la-mano",
+    "02-pista-la-llave"
+   ]
+  },
+  {
+   "piece": "Música · toque de misterio",
+   "id": "jfVt18yjwKRP4qnZbWJa",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "el de «Misión Malmuerta», reutilizado. Se generó con el plan gratuito (uso no comercial y con atribución): hay que volver a generarlo antes de publicar (D-08).",
+   "blocks": [
+    "03-pista-el-guardian-dormido"
+   ]
+  },
+  {
+   "piece": "Música · fanfarria de misión cumplida",
+   "id": "3TuJePHZUm6YnAvxQYz1",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "el de «Misión Malmuerta», reutilizado. Se generó con el plan gratuito (uso no comercial y con atribución): hay que volver a generarlo antes de publicar (D-08).",
+   "blocks": [
+    "04-cierre"
+   ]
+  },
+  {
+   "piece": "Música · lira lejana (20 s, en bucle)",
+   "id": "pLIo5ifdY28Bng2SVEXA",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "la de «La mano y la llave», reutilizada",
+   "blocks": [
+    "03-pista-el-guardian-dormido"
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "id": "00-presentacion",
+   "file": "00-presentacion.mp3",
+   "paragraphs": 3,
+   "fingerprint": "1f476572",
+   "duration": 40.568,
+   "starts": [
+    3.72,
+    12.84,
+    24.84
+   ],
+   "ends": [
+    12.229,
+    24.134,
+    38.8
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "toque de misión al empezar; sin ambiente. Voz a -19 LUFS, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "GDVEeHVCdW3x23fdFW8T",
+    "generation": "o7tAxcPPcWBbCQRjVMqT",
+    "credits": 272
+   }
+  },
+  {
+   "id": "01-pista-la-mano",
+   "file": "01-pista-la-mano.mp3",
+   "paragraphs": 7,
+   "fingerprint": "4999ae86",
+   "duration": 76.643,
+   "starts": [
+    3.6,
+    12.088,
+    20.836,
+    26.292,
+    48.308,
+    58.662,
+    69.447
+   ],
+   "ends": [
+    11.296,
+    19.052,
+    23.76,
+    47.405,
+    57.617,
+    68.531,
+    74.88
+   ],
+   "timing": "palabras de ElevenLabs Scribe, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "toque de misión al empezar y el acierto tras «de piedra»; sin ambiente. Voz a -19 LUFS, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "Pkwg3fyvwU9uDg9xjun7",
+    "generation": "oySN2oICRqVYeNYpfCyz",
+    "credits": 475
+   }
+  },
+  {
+   "id": "02-pista-la-llave",
+   "file": "02-pista-la-llave.mp3",
+   "paragraphs": 6,
+   "fingerprint": "07632582",
+   "duration": 49.92,
+   "starts": [
+    3.6,
+    15.2,
+    24.194,
+    29.04,
+    35.693,
+    46.32
+   ],
+   "ends": [
+    14.565,
+    23.566,
+    26.532,
+    34.993,
+    45.789,
+    48.16
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "toque de misión al empezar y el acierto tras «una llave de piedra»; sin ambiente. Voz a -19 LUFS, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "9mBUrnrpWCRO8gtMNMZ8",
+    "generation": "CXdEREQy4n5IiYYdMlyt",
+    "credits": 283
+   }
+  },
+  {
+   "id": "03-pista-el-guardian-dormido",
+   "file": "03-pista-el-guardian-dormido.mp3",
+   "paragraphs": 6,
+   "fingerprint": "dd51e94e",
+   "duration": 76.304,
+   "starts": [
+    3.6,
+    18.102,
+    36.72,
+    51.66,
+    60.26,
+    67.5
+   ],
+   "ends": [
+    17.472,
+    35.756,
+    49.434,
+    59.528,
+    66.771,
+    74.54
+   ],
+   "timing": "palabras de ElevenLabs Scribe, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "toque de misterio al empezar y una lira lejana desde «la lira de plata de una princesa» hasta el final; sin ambiente. Voz a -19 LUFS, la lira atenuada bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "BFtBBn3NgbwINkioxPUJ",
+    "generation": "EnlFaMKkxnCxnfEJ5tvR",
+    "credits": 499
+   }
+  },
+  {
+   "id": "04-cierre",
+   "file": "04-cierre.mp3",
+   "paragraphs": 3,
+   "fingerprint": "89579be5",
+   "duration": 39.889,
+   "starts": [
+    4.669,
+    22.76,
+    30.504
+   ],
+   "ends": [
+    22.207,
+    29.281,
+    38.04
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "fanfarria de misión cumplida al empezar; sin ambiente. Voz a -19 LUFS, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "ZKr3YJNtdRzg5QmE4sG6",
+    "generation": "8qF4NFkaq2Qt366ja3eX",
+    "credits": 244
+   }
+  }
+ ]
+}

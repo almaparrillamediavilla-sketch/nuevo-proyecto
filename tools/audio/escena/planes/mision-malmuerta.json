@@ -1,0 +1,50 @@
+{
+ "route": "mision-malmuerta",
+ "sources": {
+  "mision": {"file": "mision.mp3", "level": -25},
+  "acierto": {"file": "acierto.mp3", "level": -26},
+  "galope": {"file": "galope.mp3", "level": -29},
+  "tesoro": {"file": "tesoro.mp3", "level": -27},
+  "monedas": {"file": "monedas.mp3", "level": -27},
+  "misterio": {"file": "misterio.mp3", "level": -26},
+  "cumplida": {"file": "cumplida.mp3", "level": -24}
+ },
+ "blocks": {
+  "00-presentacion": {
+   "lead": 3.6,
+   "fx": [{"at": 0.3, "src": "mision"}]
+  },
+  "01-pista-los-lados": {
+   "lead": 3.6,
+   "fx": [
+    {"at": 0.3, "src": "mision"},
+    {"after": ["Ocho", 1], "src": "acierto", "gap": 2.0}
+   ]
+  },
+  "02-pista-la-lapida": {
+   "lead": 3.6,
+   "fx": [
+    {"at": 0.3, "src": "mision"},
+    {"after": ["lápida", 2], "src": "galope", "gap": 3.4},
+    {"after": ["escondido", 1], "src": "tesoro", "gap": 2.4},
+    {"after": ["Leyenda", 3], "src": "acierto", "gap": 2.0}
+   ],
+   "gaps": [{"after": ["Dos", 1], "gap": 0.5}]
+  },
+  "03-pista-quien-pago": {
+   "lead": 3.6,
+   "fx": [
+    {"at": 0.3, "src": "mision"},
+    {"after": ["poquito", 1], "src": "monedas", "gap": 2.2},
+    {"after": ["resolver", 1], "src": "misterio", "gap": 3.2}
+   ]
+  },
+  "04-cierre": {
+   "lead": 4.6,
+   "fx": [
+    {"at": 0.3, "src": "cumplida"},
+    {"after": ["nombre", 1], "src": "misterio", "gap": 3.2}
+   ]
+  }
+ }
+}

@@ -1,0 +1,82 @@
+{
+ "flow": "FrwvZgad6yupE4K8aaBC",
+ "generated": "2026-12-20",
+ "plan": "Creator (de pago)",
+ "credit": "Efectos generados con ElevenLabs (elevenlabs.io)",
+ "note": "Los sonidos nuevos de «La mano y la llave» se generaron al grabar las rutas de Granada. El resto (ambiente de día o de noche, música y libro) son los de las rutas de Córdoba, reutilizados: sus fichas están en sus manifiestos.",
+ "sound": [
+  {
+   "file": "bosque.mp3",
+   "piece": "Ambiente · bosque con pájaros (15 s, en bucle)",
+   "id": "AmLQvTWVOddN1le29FKl",
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Quiet wooded path on a hillside park below an old fortress in spring: many small birds singing, leaves rustling in a gentle breeze, an occasional soft footstep on dry earth, calm and green, no traffic, no voices, no music, seamless loop",
+   "duration": 15,
+   "loop": true,
+   "prompt_influence": 0.3,
+   "credits": 25,
+   "blocks": [
+    "02-puerta-de-las-granadas",
+    "03-puerta-de-la-justicia",
+    "04-puerta-de-los-siete-suelos",
+    "05-cierre"
+   ]
+  },
+  {
+   "file": "lira.mp3",
+   "piece": "Música · lira lejana (20 s, en bucle)",
+   "id": "pLIo5ifdY28Bng2SVEXA",
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "A distant ancient silver lyre softly plucked, a slow dreamy enchanted melody heard far away as if from deep underground, gentle long reverb, solo lyre, no other instruments, no voices",
+   "duration": 20,
+   "loop": true,
+   "prompt_influence": 0.3,
+   "credits": 33,
+   "blocks": [
+    "03-puerta-de-la-justicia"
+   ]
+  },
+  {
+   "file": "puerta_abre.mp3",
+   "piece": "Efecto · portón enorme que se abre",
+   "id": "O62qsuAyUyVSKmmEIr54",
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "An enormous old wooden fortress gate slowly creaking open on huge iron hinges, deep groaning wood, heavy and echoing under a stone arch, no voices, no music",
+   "duration": 6,
+   "loop": false,
+   "prompt_influence": 0.3,
+   "credits": 10,
+   "blocks": [
+    "03-puerta-de-la-justicia"
+   ]
+  },
+  {
+   "file": "baston.mp3",
+   "piece": "Efecto · bastonazo y tierra que se cierra",
+   "id": "W4uO31mMicqNnq7MBZNz",
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "A single sharp knock of a wooden staff struck on stone ground, then a deep low rumble of earth closing and settling underground, then complete silence, no voices, no music",
+   "duration": 5,
+   "loop": false,
+   "prompt_influence": 0.3,
+   "credits": 8,
+   "blocks": [
+    "03-puerta-de-la-justicia"
+   ]
+  },
+  {
+   "file": "aullidos.mp3",
+   "piece": "Efecto · aullidos lejanos",
+   "id": "HU3EKtQAVcqX07LWcBOZ",
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Very distant dog howls at dusk across a dark wooded valley, brief, faint and eerie, then fading away, no voices, no music",
+   "duration": 4,
+   "loop": false,
+   "prompt_influence": 0.3,
+   "credits": 7,
+   "blocks": [
+    "04-puerta-de-los-siete-suelos"
+   ]
+  }
+ ]
+}

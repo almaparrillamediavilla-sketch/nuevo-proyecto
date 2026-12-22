@@ -1,0 +1,52 @@
+{
+ "flow": "FrwvZgad6yupE4K8aaBC",
+ "generated": "2026-12-20",
+ "plan": "Creator (de pago)",
+ "credit": "Efectos generados con ElevenLabs (elevenlabs.io)",
+ "note": "Los sonidos nuevos de «Tres favores en el Realejo» se generaron al grabar las rutas de Granada. El resto (ambiente de día o de noche, música y libro) son los de las rutas de Córdoba, reutilizados: sus fichas están en sus manifiestos.",
+ "sound": [
+  {
+   "file": "pasos_eco.mp3",
+   "piece": "Efecto · pasos con eco en un pasadizo",
+   "id": "zsOn8NWOyk0CD27Mlw4U",
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Slow footsteps echoing in a narrow underground stone passage, walking away into the distance until they fade out, no voices, no music",
+   "duration": 6,
+   "loop": false,
+   "prompt_influence": 0.3,
+   "credits": 10,
+   "blocks": [
+    "01-casa-de-los-tiros"
+   ]
+  },
+  {
+   "file": "murmullo.mp3",
+   "piece": "Ambiente · gente que habla en voz baja (15 s, en bucle)",
+   "id": "xXOTcFxcMdLvvYsxCxpO",
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "A large crowd of people gathered outdoors at night speaking quietly in low hushed voices, a gentle indistinct murmur with no clear words, calm and reverent, no music, seamless loop",
+   "duration": 15,
+   "loop": true,
+   "prompt_influence": 0.3,
+   "credits": 25,
+   "blocks": [
+    "02-san-cecilio",
+    "03-cristo-de-los-favores"
+   ]
+  },
+  {
+   "file": "farolillo.mp3",
+   "piece": "Efecto · farolillo que cruje (10 s, en bucle)",
+   "id": "0lloHAZQKgkKohIFmw6j",
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "An old metal hanging lantern creaking softly as it sways in a light night breeze, slow irregular squeaks of a metal hook, quiet, no voices, no music, seamless loop",
+   "duration": 10,
+   "loop": true,
+   "prompt_influence": 0.3,
+   "credits": 17,
+   "blocks": [
+    "02-san-cecilio"
+   ]
+  }
+ ]
+}

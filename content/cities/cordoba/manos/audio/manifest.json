@@ -1,0 +1,214 @@
+{
+ "voices": [
+  {
+   "provider": "ElevenLabs",
+   "model": "eleven_v4",
+   "role": "Narrador",
+   "name": "Carmelo - Mature, Mysterious and Clear",
+   "voice_id": "5egO01tkUjEzu7xSSE8M"
+  }
+ ],
+ "flow": "FrwvZgad6yupE4K8aaBC",
+ "generated": "2026-12-06",
+ "plan": "Creator (de pago)",
+ "credit": "Voz, música y efectos generados con ElevenLabs (elevenlabs.io)",
+ "mixer": "tools/audio/escena/ruta.py (plan: tools/audio/escena/planes/manos.json)",
+ "sound": [
+  {
+   "piece": "Efecto · taller de cuero",
+   "id": "Q4S4kdzsZ70ZAb48kHUP",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 11.67,
+   "note": "generado al grabar la voz, con el plan Creator",
+   "blocks": [
+    "01-lineros-y-badanas"
+   ]
+  },
+  {
+   "piece": "Efecto · martillo de platero",
+   "id": "VTJCOeGYTl6wNM7pXpQK",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 10.0,
+   "note": "generado al grabar la voz, con el plan Creator",
+   "blocks": [
+    "02-callejas-de-san-eloy"
+   ]
+  },
+  {
+   "piece": "Efecto · manos trenzando esparto",
+   "id": "WXCOmXVBbZ0t5q7AkC3E",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 10.0,
+   "note": "generado al grabar la voz, con el plan Creator",
+   "blocks": [
+    "03-la-esparteria"
+   ]
+  },
+  {
+   "piece": "Efecto · máquina de tundir",
+   "id": "5sV9fB4P8pumVbwGqpRG",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 10.0,
+   "note": "generado al grabar la voz, con el plan Creator",
+   "blocks": [
+    "03-la-esparteria"
+   ]
+  },
+  {
+   "piece": "Música · frase de guitarra",
+   "id": "9o6Vabsr6JXNp2iv0GBR",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 23.33,
+   "note": "generado al grabar la voz, con el plan Creator",
+   "blocks": [
+    "02-callejas-de-san-eloy",
+    "04-cierre"
+   ]
+  },
+  {
+   "piece": "Ambiente · día en el casco antiguo (20 s, en bucle)",
+   "id": "ulgur9l30iE38Atms6kw",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "el de las rutas de misterio, reutilizado",
+   "blocks": [
+    "00-presentacion",
+    "01-lineros-y-badanas",
+    "02-callejas-de-san-eloy",
+    "03-la-esparteria",
+    "04-cierre"
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "id": "00-presentacion",
+   "file": "00-presentacion.mp3",
+   "paragraphs": 2,
+   "fingerprint": "63427768",
+   "duration": 27.298,
+   "starts": [
+    2.5,
+    13.94
+   ],
+   "ends": [
+    13.14,
+    25.54
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "ambiente de día del casco antiguo de principio a fin. Voz a -19 LUFS, ambiente atenuado bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "zNfPPyLoOliXLFN4kA8R",
+    "generation": "SAQgtFg7wMlZZIB4hP0b",
+    "credits": 299
+   }
+  },
+  {
+   "id": "01-lineros-y-badanas",
+   "file": "01-lineros-y-badanas.mp3",
+   "paragraphs": 4,
+   "fingerprint": "649149e4",
+   "duration": 60.552,
+   "starts": [
+    2.5,
+    19.98,
+    29.34,
+    44.86
+   ],
+   "ends": [
+    16.305,
+    28.684,
+    44.133,
+    58.78
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "ambiente de día de principio a fin; el taller de cuero tras «talleres de guarnicioneros», en un silencio abierto. Voz a -19 LUFS, ambiente y efectos atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "iF6IgJSoaRbpBgwGCpVj",
+    "generation": "2oyYWVz0YEwPW0T4khGk",
+    "credits": 766
+   }
+  },
+  {
+   "id": "02-callejas-de-san-eloy",
+   "file": "02-callejas-de-san-eloy.mp3",
+   "paragraphs": 5,
+   "fingerprint": "58468d6a",
+   "duration": 73.691,
+   "starts": [
+    2.5,
+    19.46,
+    26.42,
+    38.242,
+    49.82
+   ],
+   "ends": [
+    18.373,
+    25.452,
+    34.93,
+    48.628,
+    66.22
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "ambiente de día de principio a fin; el martillo de platero tras el segundo «Doscientos setenta», en un silencio abierto, y una frase de guitarra tras «Muchos otros, no», mientras el ambiente se va. Voz a -19 LUFS, ambiente, música y efectos atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "8zW0ovvaQT80R3tNLmXg",
+    "generation": "LwgQq6ILERjkxbPrVtkv",
+    "credits": 829
+   }
+  },
+  {
+   "id": "03-la-esparteria",
+   "file": "03-la-esparteria.mp3",
+   "paragraphs": 3,
+   "fingerprint": "31dbf22e",
+   "duration": 63.608,
+   "starts": [
+    2.5,
+    24.06,
+    43.74
+   ],
+   "ends": [
+    20.558,
+    42.752,
+    59.66
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "ambiente de día de principio a fin; manos trenzando esparto tras «la llamaron la Espartería», en un silencio abierto, y la máquina de tundir tras «más rápido y más barato», mientras el ambiente se va. Voz a -19 LUFS, ambiente y efectos atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "oxK8nTOWZKQPeRZszf8w",
+    "generation": "erdhOYlWjd2moUn5aT9e",
+    "credits": 700
+   }
+  },
+  {
+   "id": "04-cierre",
+   "file": "04-cierre.mp3",
+   "paragraphs": 3,
+   "fingerprint": "60e8a7b7",
+   "duration": 47.073,
+   "starts": [
+    2.5,
+    22.5,
+    31.97
+   ],
+   "ends": [
+    21.745,
+    31.317,
+    39.62
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "ambiente de día de principio a fin; la frase de guitarra tras «esconde unas manos», mientras el ambiente se va. Voz a -19 LUFS, ambiente y música atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "bWJThXApS0uHqW0B0Em6",
+    "generation": "TXCaSkMVRtLRx3Lq78X6",
+    "credits": 476
+   }
+  }
+ ]
+}

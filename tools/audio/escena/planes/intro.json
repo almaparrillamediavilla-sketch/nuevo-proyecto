@@ -1,0 +1,311 @@
+{
+  "about": "Intro de la app: una toma del narrador partida en escenas, con silencio abierto entre ellas, ambiente de calle desde el principio, música desde la segunda escena y efectos. La app cambia de escena cuando el audio llega a cada «start» y anima cada cosa en su «cue»: el segundo en que el narrador dice la palabra; los que llevan «fx» suenan además con ese efecto.",
+  "lead": 2.4,
+  "tail": 4.2,
+  "sources": {
+    "ambiente": {
+      "file": "dia-casco-antiguo.mp3",
+      "level": -36,
+      "loop": true
+    },
+    "musica": {
+      "file": "asombro-luminoso.mp3",
+      "level": -26
+    },
+    "campana": {
+      "file": "campanada-lejana.mp3",
+      "level": -31
+    },
+    "brillo": {
+      "file": "brillo.mp3",
+      "level": -27
+    },
+    "libro": {
+      "file": "libro-que-se-abre.mp3",
+      "level": -30
+    },
+    "sello": {
+      "file": "sello.mp3",
+      "level": -25
+    }
+  },
+  "scenes": [
+    {
+      "id": "escucha",
+      "from": [
+        "Escucha",
+        1
+      ],
+      "voice_gain": 4
+    },
+    {
+      "id": "camina",
+      "from": [
+        "Ponte",
+        1
+      ],
+      "gap": 1.0
+    },
+    {
+      "id": "historias",
+      "from": [
+        "Nada",
+        1
+      ],
+      "gap": 1.2,
+      "fx": "brillo"
+    },
+    {
+      "id": "rincon",
+      "from": [
+        "Un",
+        1
+      ],
+      "gap": 1.0,
+      "fx": "libro"
+    },
+    {
+      "id": "verdad",
+      "from": [
+        "Y",
+        1
+      ],
+      "gap": 0.9
+    },
+    {
+      "id": "ritmo",
+      "from": [
+        "Sin",
+        1
+      ],
+      "gap": 0.9
+    },
+    {
+      "id": "album",
+      "from": [
+        "Cada",
+        1
+      ],
+      "gap": 1.2,
+      "fx": "brillo",
+      "voice_gain": 1
+    }
+  ],
+  "remove": [
+    {
+      "from": 35.2,
+      "to": 36.24,
+      "why": "«sin conexión»: la app publicada solo funcionará sin conexión con el paquete de la ciudad descargado (17 de diciembre de 2026)"
+    },
+    {
+      "from": 38.6,
+      "to": 42.95,
+      "why": "«Cada parada que vivas, un sello más en tu pasaporte… ¿Empezamos?»: ya no hay un sello por parada, sino un cromo, y pegatinas; en su lugar va la frase nueva de «append» (18 de diciembre de 2026)"
+    }
+  ],
+  "append": [
+    {
+      "take": "voz/album.mp3",
+      "words": "voz/album.json",
+      "why": "«Cada parada que escuches, un cromo para tu álbum: en color, si la escuchas allí. Y por el camino, pegatinas… ¿Empezamos?», grabada aparte con la misma voz y el mismo modelo (18 de diciembre de 2026)"
+    }
+  ],
+  "beds": [
+    {
+      "src": "ambiente",
+      "from": 0,
+      "fade_in": 1.6
+    },
+    {
+      "src": "musica",
+      "from_scene": "camina",
+      "fade_in": 2.4
+    }
+  ],
+  "fx": [
+    {
+      "src": "campana",
+      "at": 0.3
+    }
+  ],
+  "cues": [
+    {
+      "id": "historias",
+      "word": [
+        "historias",
+        1
+      ]
+    },
+    {
+      "id": "auriculares",
+      "word": [
+        "auriculares",
+        1
+      ]
+    },
+    {
+      "id": "camina",
+      "word": [
+        "camina",
+        1
+      ]
+    },
+    {
+      "id": "llegas",
+      "word": [
+        "llegas",
+        1
+      ]
+    },
+    {
+      "id": "empieza",
+      "word": [
+        "empieza",
+        1
+      ]
+    },
+    {
+      "id": "escenas",
+      "word": [
+        "Escenas",
+        1
+      ]
+    },
+    {
+      "id": "voces",
+      "word": [
+        "voces",
+        1
+      ]
+    },
+    {
+      "id": "sonido",
+      "word": [
+        "sonido",
+        1
+      ]
+    },
+    {
+      "id": "leyendas",
+      "word": [
+        "leyendas",
+        1
+      ]
+    },
+    {
+      "id": "amores",
+      "word": [
+        "amores",
+        1
+      ]
+    },
+    {
+      "id": "oficios",
+      "word": [
+        "oficios",
+        1
+      ]
+    },
+    {
+      "id": "misiones",
+      "word": [
+        "misiones",
+        1
+      ]
+    },
+    {
+      "id": "eliges",
+      "word": [
+        "eliges",
+        1
+      ]
+    },
+    {
+      "id": "documentado",
+      "word": [
+        "documentado",
+        1
+      ],
+      "fx": "sello"
+    },
+    {
+      "id": "leyenda",
+      "word": [
+        "leyenda",
+        1
+      ],
+      "fx": "sello"
+    },
+    {
+      "id": "inventado",
+      "word": [
+        "inventado",
+        1
+      ],
+      "fx": "sello"
+    },
+    {
+      "id": "horarios",
+      "word": [
+        "horarios",
+        1
+      ]
+    },
+    {
+      "id": "grupos",
+      "word": [
+        "grupos",
+        1
+      ]
+    },
+    {
+      "id": "ritmo",
+      "word": [
+        "ritmo",
+        1
+      ]
+    },
+    {
+      "id": "tiempo",
+      "word": [
+        "tiempo",
+        1
+      ]
+    },
+    {
+      "id": "escuches",
+      "word": [
+        "escuches",
+        1
+      ]
+    },
+    {
+      "id": "cromo",
+      "word": [
+        "cromo",
+        1
+      ]
+    },
+    {
+      "id": "color",
+      "word": [
+        "color",
+        1
+      ]
+    },
+    {
+      "id": "pegatinas",
+      "word": [
+        "pegatinas",
+        1
+      ]
+    },
+    {
+      "id": "empezamos",
+      "word": [
+        "Empezamos",
+        1
+      ]
+    }
+  ]
+}

@@ -1,0 +1,327 @@
+{
+ "voices": [
+  {
+   "provider": "ElevenLabs",
+   "model": "eleven_v4",
+   "role": "Narrador",
+   "name": "Carmelo - Mature, Mysterious and Clear",
+   "voice_id": "5egO01tkUjEzu7xSSE8M"
+  },
+  {
+   "provider": "ElevenLabs",
+   "model": "eleven_v4",
+   "role": "Gonzalo Gustioz",
+   "name": "Alejandro - Old, Deep & Wise Storyteller",
+   "voice_id": "BsKnJiNFINLoFHTDzR0f"
+  }
+ ],
+ "flow": "FrwvZgad6yupE4K8aaBC",
+ "generated": "2026-12-06",
+ "plan": "Creator (de pago)",
+ "credit": "Voz, música y efectos generados con ElevenLabs (elevenlabs.io)",
+ "mixer": "tools/audio/escena/ruta.py (plan: tools/audio/escena/planes/calles-con-leyenda.json)",
+ "sound": [
+  {
+   "piece": "Ambiente · día en el casco antiguo (20 s, en bucle)",
+   "id": "ulgur9l30iE38Atms6kw",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "el de «Tras el ángel custodio», reutilizado",
+   "blocks": [
+    "00-presentacion",
+    "01-calleja-del-panuelo",
+    "02-calle-cabezas",
+    "03-arco-del-portillo",
+    "04-siete-revueltas",
+    "05-cierre-largo",
+    "05-cierre-corto"
+   ]
+  },
+  {
+   "piece": "Ambiente · noche en una calle estrecha (12 s, en bucle)",
+   "id": "HG4Sex4sGDHpAJS6ocPw",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "la de «A la luz de los faroles», reutilizada",
+   "blocks": [
+    "04-siete-revueltas"
+   ]
+  },
+  {
+   "piece": "Música · cuerda grave de la leyenda del Potro",
+   "id": "hgYKSggYESMLxdRIiSvR",
+   "model": "eleven_music_v2_5",
+   "credits": 0,
+   "note": "la de «Tabernas y mercados», reutilizada",
+   "blocks": [
+    "02-calle-cabezas",
+    "04-siete-revueltas"
+   ]
+  },
+  {
+   "piece": "Efecto · pergamino que se desenrolla",
+   "id": "1YgyAezl2fPeUDpXP9cn",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 10.0,
+   "blocks": [
+    "02-calle-cabezas"
+   ]
+  },
+  {
+   "piece": "Efecto · ruedas de un carro y cascos de mulas bajo un arco",
+   "id": "hluVVp6VRzIOLAycEs9j",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 16.7,
+   "blocks": [
+    "03-arco-del-portillo"
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "id": "00-presentacion",
+   "file": "00-presentacion.mp3",
+   "paragraphs": 4,
+   "fingerprint": "911432b1",
+   "duration": 36.545,
+   "starts": [
+    1.7,
+    7.116,
+    17.1,
+    29.74
+   ],
+   "ends": [
+    6.386,
+    16.454,
+    28.82,
+    34.78
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "ambiente de día en el casco antiguo debajo de toda la presentación. Voz a -19 LUFS, ambiente y música atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "VCr4T3kCdIt1JGqg0E4d",
+    "generation": "v4WN6ZOALMwHPuSjTaEJ",
+    "credits": 455
+   }
+  },
+  {
+   "id": "01-calleja-del-panuelo",
+   "file": "01-calleja-del-panuelo.mp3",
+   "paragraphs": 6,
+   "fingerprint": "fd8087a2",
+   "duration": 82.73,
+   "starts": [
+    1.5,
+    9.42,
+    22.3,
+    29.82,
+    49.74,
+    67.66
+   ],
+   "ends": [
+    8.823,
+    21.464,
+    28.918,
+    48.852,
+    66.733,
+    80.96
+   ],
+   "timing": "palabras de ElevenLabs Scribe, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "ambiente de día que se apaga con «Escucha el agua» y deja 2,5 s de silencio abierto para que se oiga la fuente de verdad; el final va sin fondo. Voz a -19 LUFS, ambiente y música atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "DWQQiYKykogO2wROo9tE",
+    "generation": "TAKuDniUjCTUTzsjZRgI",
+    "credits": 970
+   }
+  },
+  {
+   "id": "02-calle-cabezas",
+   "file": "02-calle-cabezas.mp3",
+   "paragraphs": 12,
+   "fingerprint": "1f9eaee6",
+   "duration": 142.132,
+   "speakers": [
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Gonzalo Gustioz",
+    "Narrador",
+    "Narrador",
+    "Narrador"
+   ],
+   "starts": [
+    1.5,
+    6.54,
+    25.909,
+    50.829,
+    56.821,
+    66.34,
+    70.66,
+    89.14,
+    95.14,
+    105.447,
+    107.692,
+    120.727
+   ],
+   "ends": [
+    5.963,
+    24.971,
+    50.248,
+    56.083,
+    65.79,
+    69.797,
+    88.504,
+    93.478,
+    103.22,
+    107.02,
+    119.932,
+    140.38
+   ],
+   "timing": "palabras de ElevenLabs Scribe (primera toma del narrador) y de ElevenLabs (Gonzalo y segunda toma), desplazadas en la mezcla",
+   "mix": "ambiente de día hasta «Cuenta la leyenda», donde entra la cuerda grave del Potro, que se queda debajo de toda la leyenda; un pergamino que se desenrolla en un silencio abierto tras «que él no sabe leer»; la música se corta en seco tras «a no tener miedo» y «Hasta aquí, la leyenda» va en silencio; vuelve el día con «La tradición dice». El narrador y Gonzalo Gustioz son tres tomas unidas con 1,2 s y 1,6 s de silencio. Voz a -19 LUFS, ambiente y música atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "credits": 1756,
+    "generations": [
+     {
+      "piece": "Narrador 1",
+      "session": "qMhbH42tAqGIrUcZgzxF",
+      "id": "GGkBHDPvnsL7S4W7zvj3",
+      "model": "eleven_v4",
+      "credits": 1150
+     },
+     {
+      "piece": "Gonzalo Gustioz",
+      "session": "4eUdYoYBafSTOU6y7X1x",
+      "id": "r7CvYlPOkR5m0V7SeUmP",
+      "model": "eleven_v4",
+      "credits": 116
+     },
+     {
+      "piece": "Narrador 2",
+      "session": "VksiMWL0AxH2n9fcZN3t",
+      "id": "h5ftkvZf8JGTsuqU4A4a",
+      "model": "eleven_v4",
+      "credits": 490
+     }
+    ]
+   }
+  },
+  {
+   "id": "03-arco-del-portillo",
+   "file": "03-arco-del-portillo.mp3",
+   "paragraphs": 6,
+   "fingerprint": "5d9f3a1c",
+   "duration": 84.219,
+   "starts": [
+    1.5,
+    6.307,
+    20.924,
+    36.4,
+    52.94,
+    62.562
+   ],
+   "ends": [
+    5.316,
+    19.49,
+    35.674,
+    51.867,
+    61.383,
+    82.46
+   ],
+   "timing": "palabras de ElevenLabs Scribe, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "ambiente de día; las ruedas de un carro y los cascos de las mulas en un silencio abierto tras «para que pasaran los carruajes». Voz a -19 LUFS, ambiente y música atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "XGoxEZf1PsyJvdTPwPZS",
+    "generation": "0j2M7cwu7b3ewKUOByZH",
+    "credits": 941
+   }
+  },
+  {
+   "id": "04-siete-revueltas",
+   "file": "04-siete-revueltas.mp3",
+   "paragraphs": 7,
+   "fingerprint": "957cd169",
+   "duration": 83.252,
+   "starts": [
+    1.5,
+    9.34,
+    27.127,
+    29.254,
+    51.86,
+    59.62,
+    72.593
+   ],
+   "ends": [
+    8.46,
+    25.539,
+    28.58,
+    51.132,
+    58.766,
+    70.432,
+    80.8
+   ],
+   "timing": "palabras de ElevenLabs Scribe, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "ambiente de día y, debajo del misterio del olor (de «Y tiene su misterio» a «el molino de Martos»), la cuerda grave del Potro; tras «la única luz de todo el barrio», un silencio abierto y la noche de «A la luz de los faroles» hasta el final. Voz a -19 LUFS, ambiente y música atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "D4aIu8QJxelbH8rC14be",
+    "generation": "G4zjyOYJtuIK38aiufJ2",
+    "credits": 1023
+   }
+  },
+  {
+   "id": "05-cierre-largo",
+   "file": "05-cierre-largo.mp3",
+   "paragraphs": 2,
+   "fingerprint": "f05f645b",
+   "duration": 24.869,
+   "starts": [
+    1.5,
+    15.98
+   ],
+   "ends": [
+    15.217,
+    23.1
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "ambiente de día. Voz a -19 LUFS, ambiente y música atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "1JaWktteG9Rak3RFY6z1",
+    "generation": "EFH1TcqzrfSLbdf8VWil",
+    "credits": 283
+   }
+  },
+  {
+   "id": "05-cierre-corto",
+   "file": "05-cierre-corto.mp3",
+   "paragraphs": 2,
+   "fingerprint": "cc8cca2d",
+   "duration": 21.656,
+   "starts": [
+    1.5,
+    12.629
+   ],
+   "ends": [
+    11.655,
+    19.9
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "ambiente de día. Voz a -19 LUFS, ambiente y música atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "s4mUcWxxqTpTUQuSrMqq",
+    "generation": "Piuju6js4TSTC2pYashU",
+    "credits": 242
+   }
+  }
+ ]
+}

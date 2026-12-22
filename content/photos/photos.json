@@ -1,0 +1,236 @@
+{
+ "photos": [
+  {
+   "id": "se-cuenta-se-sabe",
+   "file": "se-cuenta-se-sabe.jpg",
+   "title": "Cristo de los Faroles, en la plaza de Capuchinos",
+   "author": "UNED Universidad Nacional de Educación a Distancia",
+   "license": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Cristo_de_los_Faroles_-_C%C3%B3rdoba_(Espa%C3%B1a).jpg"
+  },
+  {
+   "id": "cronica-negra",
+   "file": "cronica-negra.jpg",
+   "title": "Torre del Alcázar de los Reyes Cristianos",
+   "author": "Berthold Werner",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Spain_Andalusia_Cordoba_BW_2015-10-27_15-59-44.jpg"
+  },
+  {
+   "id": "calles-con-leyenda",
+   "file": "calles-con-leyenda.jpg",
+   "title": "Calleja del Pañuelo",
+   "author": "Xavier Estruch",
+   "license": "CC BY-SA 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Calleja_del_Pa%C3%B1uelo.jpg"
+  },
+  {
+   "id": "angel-custodio",
+   "file": "angel-custodio.jpg",
+   "title": "Triunfo de San Rafael junto a la Puerta del Puente",
+   "author": "Juan Rios",
+   "license": "CC BY-SA 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Triunfo_de_San_Rafael_de_la_Puerta_del_Puente_-_C%C3%B3rdoba_002.jpg"
+  },
+  {
+   "id": "corduba-qurtuba",
+   "file": "corduba-qurtuba.jpg",
+   "title": "Templo romano de la calle Claudio Marcelo",
+   "author": "cruccone",
+   "license": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Templo_romano_de_C%C3%B3rdoba_(Espa%C3%B1a).jpg"
+  },
+  {
+   "id": "qurtuba",
+   "file": "qurtuba.jpg",
+   "title": "Salón Rico de Medina Azahara",
+   "author": "Roberto Venturini",
+   "license": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Sal%C3%B3n_Rico_-_Medina_Azahara,_C%C3%B3rdoba.jpg"
+  },
+  {
+   "id": "ciudad-1236",
+   "file": "ciudad-1236.jpg",
+   "title": "Rosetón de la iglesia de San Lorenzo",
+   "author": "Benjamin Smith",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:C%C3%B3rdoba_-_Iglesia_de_San_Lorenzo_-_04.jpg"
+  },
+  {
+   "id": "lo-que-ya-no-esta",
+   "file": "lo-que-ya-no-esta.jpg",
+   "title": "Muralla de la calle Cairuán y Puerta de Almodóvar",
+   "author": "Michael Bryan",
+   "license": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Muralla_de_la_calle_Cairu%C3%A1n_y_Puerta_de_Almod%C3%B3var_(C%C3%B3rdoba,_Espa%C3%B1a).jpg"
+  },
+  {
+   "id": "rio-y-molinos",
+   "file": "rio-y-molinos.jpg",
+   "title": "Molino de la Albolafia",
+   "author": "markjhandel",
+   "license": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Molino_de_la_Albolafia_-_C%C3%B3rdoba.jpg"
+  },
+  {
+   "id": "historias-de-amor",
+   "file": "historias-de-amor.jpg",
+   "title": "Calleja de las Flores",
+   "author": "Olivier Bruchez",
+   "license": "CC BY-SA 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Calleja_de_las_Flores_(C%C3%B3rdoba).jpg"
+  },
+  {
+   "id": "sabios",
+   "file": "sabios.jpg",
+   "title": "Estatua de Maimónides",
+   "author": "Lmbuga (Luis Miguel Bugallo Sánchez)",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Ben_Maim%C3%B3nides._C%C3%B3rdoba,_Espa%C3%B1a-eue.jpg"
+  },
+  {
+   "id": "tabernas",
+   "file": "tabernas.jpg",
+   "title": "Plaza de la Corredera",
+   "author": "Benjamin Smith",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:C%C3%B3rdoba_-_Plaza_de_la_Corredera.jpg"
+  },
+  {
+   "id": "mayo",
+   "file": "mayo.jpg",
+   "title": "Patio cordobés durante la Fiesta de los Patios",
+   "author": "Roberto",
+   "license": "CC BY-SA 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Patio_de_C%C3%B3rdoba_-_Festival_de_los_Patios_2006.jpg"
+  },
+  {
+   "id": "navidad",
+   "file": "navidad.jpg",
+   "title": "Columnas del templo romano con luces de Navidad",
+   "author": "Edmundo Sáez",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Christmas_in_Cordoba.jpg"
+  },
+  {
+   "id": "mision-malmuerta",
+   "file": "mision-malmuerta.jpg",
+   "title": "Torre de la Malmuerta",
+   "author": "Américo Toledano",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Torre_de_la_Malmuerta_-_C%C3%B3rdoba_-_20150619_001.jpg"
+  },
+  {
+   "id": "guardianes-del-puente",
+   "file": "guardianes-del-puente.jpg",
+   "title": "San Rafael en el Puente Romano, con la Mezquita-Catedral al fondo",
+   "author": "kallerna",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Puente_Romano_de_C%C3%B3rdoba_8.jpg"
+  },
+  {
+   "id": "tesoros-y-enigmas",
+   "file": "tesoros-y-enigmas.jpg",
+   "title": "Iglesia de San Nicolás de la Villa y su torre",
+   "author": "Xosema",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Cordoba_-_Iglesia_de_San_Nicolas_de_la_Villa_-_01.jpg"
+  },
+  {
+   "id": "faroles",
+   "file": "faroles.jpg",
+   "title": "Cristo de los Faroles de noche",
+   "author": "Marco Chiesa",
+   "license": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Cristo_de_los_Faroles.jpg"
+  },
+  {
+   "id": "poetas",
+   "file": "poetas.jpg",
+   "title": "Estatua de Ibn Hazm junto a la Puerta de Sevilla",
+   "author": "Xosema",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Statue_of_Ab%C3%A9n_H%C3%A1zam_(Ibn_Hazm)_in_C%C3%B3rdoba,_2021.jpg"
+  },
+  {
+   "id": "manos",
+   "file": "manos.jpg",
+   "title": "Cuero dorado y repujado del tipo llamado «de Córdoba», en un museo de La Haya",
+   "author": "Vassil",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Cuir_de_Cordoue_Gemeentemuseum_16022016_02.jpg"
+  },
+  {
+   "id": "mano-y-llave",
+   "file": "mano-y-llave.jpg",
+   "title": "Puerta de la Justicia de la Alhambra",
+   "author": "Javi Guerra Hernando",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Granada-Alhambra-Puerta_de_la_Justicia-1.JPG"
+  },
+  {
+   "id": "mision-mano-y-llave",
+   "file": "mision-mano-y-llave.jpg",
+   "title": "Llave en la segunda portada de la Puerta de la Justicia, Alhambra",
+   "author": "Merymartin",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Detalle_de_la_puerta_de_la_justicia_Alhambra.jpg"
+  },
+  {
+   "id": "orejas-y-fuego",
+   "file": "orejas-y-fuego.jpg",
+   "title": "Portada del Corral del Carbón",
+   "author": "Rumomo",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Corral_del_Carbon_de_Granada_01.jpg"
+  },
+  {
+   "id": "libros-de-plomo",
+   "file": "libros-de-plomo.jpg",
+   "title": "Plaza de la Abadía del Sacromonte",
+   "author": "Jl FilpoC",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Plaza_de_la_Abad%C3%ADa_del_Sacromonte.jpg"
+  },
+  {
+   "id": "tres-favores",
+   "file": "tres-favores.jpg",
+   "title": "Fachada de la Casa de los Tiros",
+   "author": "Pattiz",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Fachada_del_Museo_Casa_de_los_Tiros.jpg"
+  },
+  {
+   "id": "noches-del-albaicin",
+   "file": "noches-del-albaicin.jpg",
+   "title": "Patio del palacio de Dar al-Horra",
+   "author": "Palickap",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Granada,_Palacio_de_Dar_al-Horra_(08).jpg"
+  },
+  {
+   "id": "fiestas-de-invierno",
+   "file": "fiestas-de-invierno.jpg",
+   "title": "Campana de la Torre de la Vela",
+   "author": "Jebulon",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Bell_Alhambra_Granada_Spain.jpg"
+  },
+  {
+   "id": "cruces-y-corpus",
+   "file": "cruces-y-corpus.jpg",
+   "title": "Cruz de Mayo en el Albaicín, cuadro del siglo XIX",
+   "author": "Plácido Francés y Pascual",
+   "license": "Dominio público",
+   "source": "https://commons.wikimedia.org/wiki/File:Placido_Frances_y_Pascual_Cruz_de_Mayo_en_el_Albaicin.jpg"
+  },
+  {
+   "id": "mariana-pineda",
+   "file": "mariana-pineda.jpg",
+   "title": "Mariana Pineda se despide de las beatas de Santa María Egipciaca (Isidoro Lozano, 1862; Museo del Prado)",
+   "author": "Isidoro Lozano",
+   "license": "Dominio público",
+   "source": "https://commons.wikimedia.org/wiki/File:Mariana_Pineda,_en_el_momento_de_despedirse_de_las_beatas_de_Santa_Mar%C3%ADa_Egipciaca,_en_cuyo_beaterio_estaba_presa,_para_ir_a_la_capilla_(Museo_del_Prado).jpg"
+  }
+ ]
+}

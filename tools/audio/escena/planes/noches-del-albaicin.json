@@ -1,0 +1,75 @@
+{
+ "route": "noches-del-albaicin",
+ "sources": {
+  "dia": {"file": "amb_dia.mp3", "level": -36, "loop": true},
+  "noche": {"file": "amb_noche.mp3", "level": -34, "loop": true},
+  "musica": {"file": "musica_larga.wav", "level": -33},
+  "lluvia": {"file": "lluvia.mp3", "level": -32, "loop": true},
+  "libro_abre": {"file": "fx_libro_abre.mp3", "level": -29},
+  "libro_cierra": {"file": "fx_libro_cierra.mp3", "level": -28},
+  "golpes": {"file": "golpes_puerta.mp3", "level": -27},
+  "buho": {"file": "buho.mp3", "level": -32},
+  "telar": {"file": "telar.mp3", "level": -31},
+  "campanas": {"file": "fx_campanas_tres.mp3", "level": -30},
+  "lechuza": {"file": "lechuza_aljibe.mp3", "level": -28},
+  "galope": {"file": "galope.mp3", "level": -32},
+  "rafaga": {"file": "rafaga.mp3", "level": -28}
+ },
+ "blocks": {
+  "00-presentacion": {
+   "lead": 4.8,
+   "beds": [{"src": "dia", "from": "start", "to": "end"}],
+   "fx": [{"at": 0.4, "src": "libro_abre"}]
+  },
+  "01-arco-de-las-monjas": {
+   "beds": [
+    {"src": "dia", "from": "start", "to": {"before": ["Imaginemos", 1]}, "fade_out": 2.5},
+    {"src": "noche", "from": {"before": ["Imaginemos", 1]}, "to": {"before": ["Unos", 1]}, "fade_in": 2.5, "fade_out": 2.5},
+    {"src": "dia", "from": {"before": ["Unos", 1]}, "to": "end", "fade_in": 2.5},
+    {"src": "musica", "from": {"before": ["memoria", 1]}, "to": "end", "fade_in": 2.5}
+   ],
+   "fx": [
+    {"after": ["empedrado", 1], "src": "golpes", "gap": 2.4},
+    {"after": ["arco", 3], "src": "buho", "gap": 2.6}
+   ]
+  },
+  "02-palacio-de-la-sultana": {
+   "beds": [
+    {"src": "dia", "from": "start", "to": {"before": ["Cuenta", 1]}, "fade_out": 2.5},
+    {"src": "noche", "from": {"before": ["Cuenta", 1]}, "to": {"after": ["leyenda", 1]}, "fade_in": 2.5, "fade_out": 3.0},
+    {"src": "dia", "from": {"after": ["leyenda", 1]}, "to": "end", "fade_in": 2.5},
+    {"src": "musica", "from": {"before": ["capitán", 2]}, "to": {"after": ["leyenda", 1]}, "fade_in": 2.5, "fade_out": 3.0}
+   ],
+   "gaps": [{"after": ["leyenda", 1], "gap": 1.5}]
+  },
+  "03-aljibe-de-la-vieja": {
+   "beds": [
+    {"src": "dia", "from": "start", "to": {"before": ["Imaginemos", 1]}, "fade_out": 2.5},
+    {"src": "noche", "from": {"before": ["Imaginemos", 1]}, "to": {"before": ["Iglesia", 1]}, "fade_in": 2.5, "fade_out": 2.5},
+    {"src": "dia", "from": {"before": ["Iglesia", 1]}, "to": "end", "fade_in": 2.5}
+   ],
+   "fx": [
+    {"after": ["América", 1], "src": "telar", "gap": 3.5},
+    {"after": ["doce", 1], "src": "campanas", "gap": 5.0},
+    {"after": ["aljibe", 3], "src": "lechuza", "gap": 4.0}
+   ]
+  },
+  "04-cruz-de-la-rauda": {
+   "beds": [
+    {"src": "dia", "from": "start", "to": {"before": ["Imaginemos", 1]}, "fade_out": 2.5},
+    {"src": "lluvia", "from": {"before": ["Imaginemos", 1]}, "to": {"before": ["Dos", 1]}, "fade_in": 2.5, "fade_out": 3.5},
+    {"src": "musica", "from": {"before": ["puñal", 1]}, "to": {"after": ["huye", 1]}, "cut": true, "fade_in": 1.5}
+   ],
+   "fx": [
+    {"after": ["torre", 5], "src": "galope", "gap": 2.5},
+    {"after": ["cruz", 3], "src": "rafaga", "gap": 4.0}
+   ],
+   "gaps": [{"after": ["huye", 1], "gap": 1.0}]
+  },
+  "05-cierre": {
+   "beds": [{"src": "dia", "from": "start", "to": "end"}],
+   "fx": [{"after": ["dice", 1], "src": "libro_cierra", "gap": 1.8}],
+   "tail": 3.0
+  }
+ }
+}

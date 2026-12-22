@@ -1,0 +1,162 @@
+{
+ "route": "lo-que-ya-no-esta",
+ "sources": {
+  "dia": {
+   "file": "amb_dia.mp3",
+   "level": -36,
+   "loop": true
+  },
+  "libro_abre": {
+   "file": "fx_libro_abre.mp3",
+   "level": -29
+  },
+  "derribo": {
+   "file": "derribo.mp3",
+   "level": -27
+  },
+  "capa": {
+   "file": "capa.mp3",
+   "level": -26
+  },
+  "excavacion": {
+   "file": "excavacion.mp3",
+   "level": -27
+  },
+  "guitarra": {
+   "file": "guitarra.mp3",
+   "level": -26
+  }
+ },
+ "blocks": {
+  "00-presentacion": {
+   "lead": 2.5,
+   "beds": [
+    {
+     "src": "dia",
+     "from": "start",
+     "to": "end"
+    }
+   ]
+  },
+  "01-puerta-de-gallegos": {
+   "lead": 2.5,
+   "beds": [
+    {
+     "src": "dia",
+     "from": "start",
+     "to": "end"
+    }
+   ],
+   "fx": [
+    {
+     "after": [
+      "vidas",
+      1
+     ],
+     "src": "libro_abre",
+     "gap": 2.4
+    },
+    {
+     "after": [
+      "completo",
+      1
+     ],
+     "src": "derribo",
+     "gap": 3.2
+    }
+   ]
+  },
+  "02-calle-cairuan": {
+   "lead": 2.5,
+   "beds": [
+    {
+     "src": "dia",
+     "from": "start",
+     "to": "end"
+    }
+   ]
+  },
+  "03-puerta-de-sevilla": {
+   "lead": 2.5,
+   "beds": [
+    {
+     "src": "dia",
+     "from": "start",
+     "to": "end"
+    }
+   ],
+   "fx": [
+    {
+     "after": [
+      "original",
+      1
+     ],
+     "src": "capa",
+     "gap": 3.2
+    }
+   ]
+  },
+  "04-cercadilla": {
+   "lead": 2.5,
+   "beds": [
+    {
+     "src": "dia",
+     "from": "start",
+     "to": "end"
+    }
+   ],
+   "fx": [
+    {
+     "after": [
+      "mosaicos",
+      1
+     ],
+     "src": "excavacion",
+     "gap": 2.6
+    }
+   ]
+  },
+  "05-cierre-largo": {
+   "lead": 2.5,
+   "tail": 7.5,
+   "beds": [
+    {
+     "src": "dia",
+     "from": "start",
+     "to": "end"
+    }
+   ],
+   "fx": [
+    {
+     "after": [
+      "mirar",
+      1
+     ],
+     "src": "guitarra",
+     "gap": 0
+    }
+   ]
+  },
+  "05-cierre-corto": {
+   "lead": 2.5,
+   "tail": 7.5,
+   "beds": [
+    {
+     "src": "dia",
+     "from": "start",
+     "to": "end"
+    }
+   ],
+   "fx": [
+    {
+     "after": [
+      "mirar",
+      1
+     ],
+     "src": "guitarra",
+     "gap": 0
+    }
+   ]
+  }
+ }
+}

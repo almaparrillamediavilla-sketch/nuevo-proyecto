@@ -1,0 +1,43 @@
+{
+ "route": "mayo",
+ "sources": {
+  "patios": {"file": "patios.mp3", "level": -37, "loop": true},
+  "feria": {"file": "feria.mp3", "level": -35, "loop": true},
+  "feria_baja": {"file": "feria.mp3", "level": -38, "loop": true},
+  "riego": {"file": "riego.mp3", "level": -28},
+  "ganado": {"file": "ganado.mp3", "level": -31},
+  "pozo": {"file": "pozo.mp3", "level": -29},
+  "palmas": {"file": "palmas.mp3", "level": -26}
+ },
+ "blocks": {
+  "00-presentacion": {
+   "beds": [{"src": "patios", "from": "start", "to": "end"}]
+  },
+  "01-calle-empedrada": {
+   "beds": [{"src": "patios", "from": "start", "to": "end"}]
+  },
+  "02-la-regaora": {
+   "beds": [{"src": "patios", "from": "start", "to": "end"}],
+   "fx": [{"after": ["paredes", 1], "src": "riego", "gap": 3.0}]
+  },
+  "03-paseo-de-la-victoria": {
+   "beds": [{"src": "feria", "from": {"after": ["Arenal", 1]}, "to": "end", "fade_in": 2.5}],
+   "fx": [
+    {"after": ["ganado", 1], "src": "ganado", "gap": 3.6},
+    {"after": ["Virgen", 1], "src": "pozo", "gap": 3.2}
+   ],
+   "gaps": [{"after": ["Arenal", 1], "gap": 2.0}],
+   "tail": 2.5
+  },
+  "04-cierre-largo": {
+   "beds": [{"src": "feria_baja", "from": "start", "to": "end"}],
+   "fx": [{"after": ["maceta", 1], "src": "palmas", "gap": 0.6}],
+   "tail": 3.2
+  },
+  "04-cierre-corto": {
+   "beds": [{"src": "patios", "from": "start", "to": "end"}],
+   "fx": [{"after": ["maceta", 1], "src": "palmas", "gap": 0.6}],
+   "tail": 3.2
+  }
+ }
+}

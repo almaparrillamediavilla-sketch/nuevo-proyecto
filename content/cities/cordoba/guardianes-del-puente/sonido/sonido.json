@@ -1,0 +1,38 @@
+{
+ "flow": "FrwvZgad6yupE4K8aaBC",
+ "generated": "2026-12-06",
+ "plan": "Creator (de pago)",
+ "credit": "Efectos generados con ElevenLabs (elevenlabs.io)",
+ "note": "Los dos efectos nuevos de la ruta, generados al grabar la voz. Los demás sonidos son los de «Misión Malmuerta» (../../mision-malmuerta/sonido/), reutilizados.",
+ "sound": [
+  {
+   "file": "angel.mp3",
+   "piece": "Efecto · brillo del ángel",
+   "id": "nIZHV4P4AjwzfS94irty",
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Soft magical angelic shimmer, gentle high bell chimes and a light airy sparkle rising, warm and luminous, for a children's story, no coins, no voices",
+   "duration": 2.48,
+   "loop": false,
+   "prompt_influence": 0.3,
+   "credits": 8.33,
+   "blocks": [
+    "02-el-puente",
+    "04-el-gran-angel"
+   ]
+  },
+  {
+   "file": "levadizo.mp3",
+   "piece": "Efecto · puente levadizo que sube",
+   "id": "d3T6SasmkXW3Exs709nP",
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Medieval castle drawbridge being raised: heavy iron chains clanking through a winch, old wooden planks creaking, ends with a solid thud, storybook style, not scary, no voices",
+   "duration": 4,
+   "loop": false,
+   "prompt_influence": 0.3,
+   "credits": 13.33,
+   "blocks": [
+    "03-la-torre"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,80 @@
+{
+ "flow": "FrwvZgad6yupE4K8aaBC",
+ "generated": "2026-12-20",
+ "plan": "Creator (de pago)",
+ "credit": "Efectos generados con ElevenLabs (elevenlabs.io)",
+ "note": "Los sonidos nuevos de «Noches del Albaicín» se generaron al grabar la ruta. El resto (ambiente de día y de noche, cuerda grave, libro, campanada, lluvia y galope) son los de las rutas de Córdoba, reutilizados: sus fichas están en sus manifiestos.",
+ "sound": [
+  {
+   "file": "golpes_puerta.mp3",
+   "piece": "Efecto · tres golpes en una puerta claveteada",
+   "id": "UpKcmWNv9MANJEy5Jh8j",
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Three slow, heavy knocks with a fist on an old thick wooden door studded with iron nails, at night in a narrow stone alley, dull and solid, short echo off the walls, then silence, no voices, no music",
+   "duration": 4,
+   "loop": false,
+   "prompt_influence": 0.3,
+   "credits": 6.666,
+   "blocks": [
+    "01-arco-de-las-monjas"
+   ]
+  },
+  {
+   "file": "buho.mp3",
+   "piece": "Efecto · búho lejano que ulula dos veces",
+   "id": "XDCiQd8T9CPdFL5qitRu",
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "A single owl hooting twice in the distance at night over the rooftops of an old quiet town, soft deep hoots far away with a faint echo, calm night air, no voices, no music",
+   "duration": 3.0,
+   "loop": false,
+   "prompt_influence": 0.3,
+   "credits": 8.3325,
+   "blocks": [
+    "01-arco-de-las-monjas"
+   ],
+   "derived": "la toma sin sus primeros 2,0 s de silencio, con ffmpeg"
+  },
+  {
+   "file": "telar.mp3",
+   "piece": "Efecto · telar de madera lejano que se apaga",
+   "id": "cwdsN6wuJFVsolmViRDQ",
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "An old wooden hand loom weaving in a room far away, the rhythmic clack of the wooden beater and the soft slide of the shuttle, steady at first and then slowly fading away into silence, no voices, no music",
+   "duration": 7,
+   "loop": false,
+   "prompt_influence": 0.3,
+   "credits": 11.6655,
+   "blocks": [
+    "03-aljibe-de-la-vieja"
+   ]
+  },
+  {
+   "file": "lechuza_aljibe.mp3",
+   "piece": "Efecto · lechuza y chapoteo hondo en un aljibe",
+   "id": "9pP622nGRByUAcZxe3JL",
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "A barn owl screeching once in the dark night, then a deep heavy splash of something falling into water inside an old underground stone cistern, hollow booming echo, ripples, then silence, no voices, no music",
+   "duration": 6,
+   "loop": false,
+   "prompt_influence": 0.3,
+   "credits": 9.999,
+   "blocks": [
+    "03-aljibe-de-la-vieja"
+   ]
+  },
+  {
+   "file": "rafaga.mp3",
+   "piece": "Efecto · ráfaga de viento que se apaga en silencio",
+   "id": "MDqG5W0HCTlW7GFij0zP",
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "One strong gust of cold winter wind rushing through a narrow stone alley at night, rising quickly, howling briefly and then dying away completely into total silence, no rain, no voices, no music",
+   "duration": 5,
+   "loop": false,
+   "prompt_influence": 0.3,
+   "credits": 8.3325,
+   "blocks": [
+    "04-cruz-de-la-rauda"
+   ]
+  }
+ ]
+}

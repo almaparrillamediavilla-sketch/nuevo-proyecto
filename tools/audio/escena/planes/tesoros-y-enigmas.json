@@ -1,0 +1,53 @@
+{
+ "route": "tesoros-y-enigmas",
+ "sources": {
+  "dia": {"file": "amb_dia.mp3", "level": -36, "loop": true},
+  "noche": {"file": "amb_noche.mp3", "level": -34, "loop": true},
+  "musica": {"file": "musica_larga.wav", "level": -33},
+  "libro_abre": {"file": "fx_libro_abre.mp3", "level": -29},
+  "daga": {"file": "fx_daga.mp3", "level": -24},
+  "campanas": {"file": "fx_campanas_tres.mp3", "level": -30},
+  "libro_cierra": {"file": "fx_libro_cierra.mp3", "level": -28}
+ },
+ "blocks": {
+  "00-presentacion": {
+   "lead": 4.8,
+   "beds": [{"src": "dia", "from": "start", "to": "end"}],
+   "fx": [{"at": 0.4, "src": "libro_abre"}]
+  },
+  "01-puerta-de-gallegos": {
+   "beds": [
+    {"src": "dia", "from": "start", "to": {"before": ["Imagina", 1]}, "fade_out": 2.5},
+    {"src": "musica", "from": "start", "to": {"before": ["Imagina", 1]}, "fade_out": 2.5},
+    {"src": "noche", "from": {"after": ["zanjado", 1]}, "to": {"after": ["acabado", 1]}, "fade_in": 2.5, "cut": true},
+    {"src": "dia", "from": {"after": ["delante", 2]}, "to": "end", "fade_in": 2.5}
+   ],
+   "gaps": [
+    {"after": ["zanjado", 1], "gap": 1.5},
+    {"after": ["acabado", 1], "gap": 1.0},
+    {"after": ["delante", 2], "gap": 1.5}
+   ],
+   "fx": [
+    {"after": ["metal", 1], "src": "daga", "gap": 1.0},
+    {"after": ["golpe", 1], "src": "daga", "gap": 1.0},
+    {"after": ["Otro", 1], "src": "daga", "gap": 1.2}
+   ]
+  },
+  "02-san-nicolas-de-la-villa": {
+   "beds": [
+    {"src": "dia", "from": "start", "to": "end"},
+    {"src": "musica", "from": {"before": ["Una", 2]}, "to": {"after": ["vacío", 1]}, "cut": true}
+   ],
+   "tail": 2.5
+  },
+  "03-calle-del-tesoro": {
+   "beds": [{"src": "dia", "from": "start", "to": "end"}],
+   "fx": [{"after": ["parroquia", 1], "src": "campanas", "gap": 5.0}]
+  },
+  "04-cierre": {
+   "beds": [{"src": "dia", "from": "start", "to": "end"}],
+   "fx": [{"after": ["raros", 1], "src": "libro_cierra", "gap": 1.5}],
+   "tail": 2.5
+  }
+ }
+}

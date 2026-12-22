@@ -1,0 +1,453 @@
+{
+  "about": "Punto aproximado de cada parada, para que el motor de rutas a medida mida distancias y tiempos a pie. Son las coordenadas del artículo de Wikipedia en español del lugar («ref»). Si el artículo no tiene coordenadas, no existe o da otro sitio, el punto sale de OpenStreetMap a través de Overture Maps («src»). Con «near», es un punto cercano: el centro de la calle o la plaza, no el monumento. En el recorrido, una parada sin punto marcado usa este para avisar al acercarse y preguntar al llegar; nunca empieza sola. Al empezarla, se guarda la posición como su punto.",
+  "consulted": "2026-12-21",
+  "stops": {
+    "libros-de-plomo/01-catedral": {
+      "lat": 37.17599,
+      "lon": -3.59904,
+      "ref": "Catedral de Granada"
+    },
+    "libros-de-plomo/02-camino-del-sacromonte": {
+      "lat": 37.1811856,
+      "lon": -3.5886881,
+      "ref": "Sacromonte",
+      "src": "OpenStreetMap (Overture Maps): principio del Camino del Sacromonte, en la Cuesta del Chapiz. El artículo de Wikipedia es el del barrio",
+      "near": true
+    },
+    "libros-de-plomo/03-abadia-del-sacromonte": {
+      "lat": 37.1828227,
+      "lon": -3.57719702,
+      "ref": "Abadía del Sacromonte"
+    },
+    "mano-y-llave/01-cuesta-de-gomerez": {
+      "lat": 37.1767279,
+      "lon": -3.5958902,
+      "ref": "Cuesta de Gomérez (Granada)",
+      "src": "OpenStreetMap (Overture Maps): extremo bajo de la calle Cuesta de Gomérez"
+    },
+    "mano-y-llave/02-puerta-de-las-granadas": {
+      "lat": 37.17583333,
+      "lon": -3.59305556,
+      "ref": "Puerta de las Granadas"
+    },
+    "mano-y-llave/03-puerta-de-la-justicia": {
+      "lat": 37.1761332,
+      "lon": -3.5902005,
+      "ref": "Puerta de la Justicia (Granada)",
+      "src": "OpenStreetMap (Overture Maps): Puerta de la Justicia"
+    },
+    "mano-y-llave/04-puerta-de-los-siete-suelos": {
+      "lat": 37.175105,
+      "lon": -3.586753,
+      "ref": "Puerta de los Siete Suelos (Granada)",
+      "src": "OpenStreetMap (Overture Maps): Puerta de los Siete Suelos"
+    },
+    "mision-mano-y-llave/01-pista-la-mano": {
+      "lat": 37.1761332,
+      "lon": -3.5902005,
+      "ref": "Puerta de la Justicia (Granada)",
+      "src": "OpenStreetMap (Overture Maps): Puerta de la Justicia"
+    },
+    "mision-mano-y-llave/02-pista-la-llave": {
+      "lat": 37.1761332,
+      "lon": -3.5902005,
+      "ref": "Puerta de la Justicia (Granada)",
+      "src": "OpenStreetMap (Overture Maps): Puerta de la Justicia"
+    },
+    "mision-mano-y-llave/03-pista-el-guardian-dormido": {
+      "lat": 37.1761332,
+      "lon": -3.5902005,
+      "ref": "Puerta de la Justicia (Granada)",
+      "src": "OpenStreetMap (Overture Maps): Puerta de la Justicia"
+    },
+    "noches-del-albaicin/01-arco-de-las-monjas": {
+      "lat": 37.181506,
+      "lon": -3.596708,
+      "src": "OpenStreetMap (Overture Maps): centro del callejón de las Monjas, donde F1 sitúa el arco. No hay artículo de Wikipedia del arco",
+      "near": true
+    },
+    "noches-del-albaicin/02-palacio-de-la-sultana": {
+      "lat": 37.18163333,
+      "lon": -3.59636667,
+      "ref": "Dar al-Horra"
+    },
+    "noches-del-albaicin/03-aljibe-de-la-vieja": {
+      "lat": 37.18349,
+      "lon": -3.591779,
+      "src": "OpenStreetMap (Overture Maps): placeta del Aljibe de la Vieja, junto a la del Mentidero. No hay artículo de Wikipedia del aljibe",
+      "near": true
+    },
+    "noches-del-albaicin/04-cruz-de-la-rauda": {
+      "lat": 37.183343,
+      "lon": -3.58969,
+      "src": "OpenStreetMap (Overture Maps): centro de la calle Cruz de la Rauda. No hay artículo de Wikipedia de la cruz",
+      "near": true
+    },
+    "orejas-y-fuego/01-arco-de-las-orejas": {
+      "lat": 37.1746364,
+      "lon": -3.599744,
+      "ref": "Puerta de Bib-Rambla",
+      "src": "OpenStreetMap (Overture Maps): esquina de la calle Arco de las Orejas, donde estuvo la puerta según el Patronato. El artículo de Wikipedia da el sitio actual, en el bosque de la Alhambra",
+      "near": true
+    },
+    "orejas-y-fuego/02-alcaiceria": {
+      "lat": 37.1754531,
+      "lon": -3.5988171,
+      "ref": "Alcaicería de Granada",
+      "src": "OpenStreetMap (Overture Maps): centro de la calle Alcaicería",
+      "near": true
+    },
+    "orejas-y-fuego/03-corral-del-carbon": {
+      "lat": 37.17492722,
+      "lon": -3.59797634,
+      "ref": "Corral del Carbón"
+    },
+    "tres-favores/01-casa-de-los-tiros": {
+      "lat": 37.17481956,
+      "lon": -3.59538101,
+      "ref": "Casa de los Tiros"
+    },
+    "tres-favores/02-san-cecilio": {
+      "lat": 37.17350167,
+      "lon": -3.59053379,
+      "ref": "Iglesia de San Cecilio"
+    },
+    "tres-favores/03-cristo-de-los-favores": {
+      "lat": 37.1728941,
+      "lon": -3.5923659,
+      "ref": "Cristo de los Favores",
+      "src": "OpenStreetMap (Overture Maps): centro del paseo de la plaza Campo del Príncipe",
+      "near": true
+    },
+    "fiestas-de-invierno/01-el-balcon": {
+      "lat": 37.1740603,
+      "lon": -3.5988166,
+      "src": "OpenStreetMap (Overture Maps): plaza del Carmen, delante de la Casa Consistorial (37.174347, -3.5984653). No se pudieron leer las coordenadas del artículo de Wikipedia"
+    },
+    "fiestas-de-invierno/02-la-hoguera": {
+      "lat": 37.1751776,
+      "lon": -3.5998024,
+      "src": "OpenStreetMap (Overture Maps): plaza de Bib-Rambla"
+    },
+    "fiestas-de-invierno/03-la-madraza": {
+      "lat": 37.1760087,
+      "lon": -3.5986059,
+      "src": "OpenStreetMap (Overture Maps): calle Oficios, entre la Capilla Real (37.1762923, -3.5986195) y el palacio de la Madraza (37.1760752, -3.5982474)"
+    },
+    "fiestas-de-invierno/04-la-campana": {
+      "lat": 37.176864,
+      "lon": -3.5959124,
+      "src": "OpenStreetMap (Overture Maps): Plaza Nueva. La torre de la Vela, que se mira desde aquí, no es el punto de la parada"
+    },
+    "fiestas-de-invierno/05-la-comedia-y-los-reyes": {
+      "lat": 37.17583333,
+      "lon": -3.59305556,
+      "ref": "Puerta de las Granadas"
+    },
+    "cruces-y-corpus/01-la-cruz-del-patio": {
+      "lat": 37.1690725,
+      "lon": -3.598302,
+      "src": "OpenStreetMap (Overture Maps): centro de la calle Nueva de la Virgen",
+      "near": true
+    },
+    "cruces-y-corpus/02-el-baile": {
+      "lat": 37.1702313,
+      "lon": -3.5968402,
+      "src": "OpenStreetMap (Overture Maps): carrera de la Virgen, delante de la basílica de las Angustias (37.169955, -3.597111). El artículo de Wikipedia no tiene coordenadas"
+    },
+    "cruces-y-corpus/03-las-carocas": {
+      "lat": 37.1751776,
+      "lon": -3.5998024,
+      "src": "OpenStreetMap (Overture Maps): plaza de Bib-Rambla"
+    },
+    "cruces-y-corpus/04-la-tarasca": {
+      "lat": 37.1755037,
+      "lon": -3.5985629,
+      "src": "OpenStreetMap (Overture Maps): centro de la calle Zacatín",
+      "near": true
+    },
+    "mariana-pineda/01-la-bandera": {
+      "lat": 37.1729909,
+      "lon": -3.6023761,
+      "src": "OpenStreetMap (Overture Maps): esquina de la calle Águila con la calle Verónica de la Magdalena, donde F3 sitúa la casa"
+    },
+    "mariana-pineda/02-las-recogidas": {
+      "lat": 37.1730257,
+      "lon": -3.6005591,
+      "src": "OpenStreetMap (Overture Maps): punto de la calle Recogidas más cercano a la iglesia de San Antón (37.172892, -3.600482). El beaterio ya no existe",
+      "near": true
+    },
+    "mariana-pineda/03-la-carcel-baja": {
+      "lat": 37.1767319,
+      "lon": -3.5995471,
+      "src": "OpenStreetMap (Overture Maps): punto de la calle Cárcel Baja más cercano a la catedral, delante de la puerta del Perdón",
+      "near": true
+    },
+    "mariana-pineda/04-la-puerta-de-elvira": {
+      "lat": 37.1819488,
+      "lon": -3.5993467,
+      "src": "OpenStreetMap (Overture Maps): final de la calle Elvira, junto a la puerta. El artículo de Wikipedia no trae coordenadas",
+      "near": true
+    },
+    "mariana-pineda/05-la-cruz-de-1840": {
+      "lat": 37.183081,
+      "lon": -3.600712,
+      "src": "OpenStreetMap (Overture Maps): plaza de la Libertad. La cruz está contra la tapia del colegio, sin punto propio en el mapa",
+      "near": true
+    },
+    "irving/01-donde-el-darro-se-esconde": {
+      "lat": 37.1772741,
+      "lon": -3.5951903,
+      "src": "OpenStreetMap (Overture Maps): plaza de Santa Ana",
+      "near": true
+    },
+    "irving/02-el-rio-que-arrastra-oro": {
+      "lat": 37.177962,
+      "lon": -3.593708,
+      "src": "OpenStreetMap (Overture Maps): puente de Cabrera, sobre el Darro"
+    },
+    "irving/03-el-balcon-de-irving": {
+      "lat": 37.178889,
+      "lon": -3.589444,
+      "src": "OpenStreetMap (Overture Maps): paseo de los Tristes",
+      "near": true
+    },
+    "irving/04-la-fuente-de-las-lagrimas": {
+      "lat": 37.1804,
+      "lon": -3.58076,
+      "src": "OpenStreetMap (Overture Maps): final del camino del Avellano; la fuente se sitúa sobre el terreno",
+      "near": true
+    },
+    "agua-del-albaicin/01-la-puerta-del-agua": {
+      "lat": 37.186227,
+      "lon": -3.591521,
+      "src": "OpenStreetMap (Overture Maps): puerta de Fajalauza"
+    },
+    "agua-del-albaicin/02-el-agua-de-la-noche": {
+      "lat": 37.182335,
+      "lon": -3.590891,
+      "src": "OpenStreetMap (Overture Maps): plaza del Salvador",
+      "near": true
+    },
+    "agua-del-albaicin/03-el-aljibe-viejo": {
+      "lat": 37.18159,
+      "lon": -3.595255,
+      "src": "OpenStreetMap (Overture Maps): placeta del Cristo de las Azucenas, junto al aljibe del Rey según F2 de la ruta",
+      "near": true
+    },
+    "agua-del-albaicin/04-el-aljibe-de-los-morabitos": {
+      "lat": 37.178624,
+      "lon": -3.595797,
+      "src": "OpenStreetMap (Overture Maps): placeta de San José",
+      "near": true
+    },
+    "guardianes-del-agua/01-pista-el-aljibe-de-la-plaza": {
+      "lat": 37.182335,
+      "lon": -3.590891,
+      "src": "OpenStreetMap (Overture Maps): plaza del Salvador",
+      "near": true
+    },
+    "guardianes-del-agua/02-pista-calles-con-aljibe": {
+      "lat": 37.18265,
+      "lon": -3.593315,
+      "src": "OpenStreetMap (Overture Maps): plaza Larga",
+      "near": true
+    },
+    "guardianes-del-agua/03-pista-el-aljibe-gigante": {
+      "lat": 37.18159,
+      "lon": -3.595255,
+      "src": "OpenStreetMap (Overture Maps): placeta del Cristo de las Azucenas, junto al aljibe del Rey según F2 de la ruta",
+      "near": true
+    },
+    "sedas-y-cintas/01-el-mercado-de-la-seda": {
+      "lat": 37.175453,
+      "lon": -3.598817,
+      "src": "OpenStreetMap (Overture Maps): calle Alcaicería",
+      "near": true
+    },
+    "sedas-y-cintas/02-la-casa-del-contraste": {
+      "lat": 37.180994,
+      "lon": -3.588383,
+      "src": "OpenStreetMap (Overture Maps): casa del Chapiz",
+      "near": true
+    },
+    "sedas-y-cintas/03-los-telares-del-diablo": {
+      "lat": 37.184855,
+      "lon": -3.592735,
+      "src": "OpenStreetMap (Overture Maps): iglesia de San Gregorio, calle San Gregorio Alto",
+      "near": true
+    },
+    "sedas-y-cintas/04-el-barro-de-fajalauza": {
+      "lat": 37.186227,
+      "lon": -3.591521,
+      "src": "OpenStreetMap (Overture Maps): puerta de Fajalauza"
+    },
+    "iliberri-garnata/01-la-puerta-nueva": {
+      "lat": 37.18265,
+      "lon": -3.593315,
+      "src": "OpenStreetMap (Overture Maps): plaza Larga, junto al arco de las Pesas",
+      "near": true
+    },
+    "iliberri-garnata/02-el-foro-enterrado": {
+      "lat": 37.181845,
+      "lon": -3.594023,
+      "src": "OpenStreetMap (Overture Maps): placeta de las Minas",
+      "near": true
+    },
+    "iliberri-garnata/03-el-gallo-de-viento": {
+      "lat": 37.18057,
+      "lon": -3.59723,
+      "src": "OpenStreetMap (Overture Maps): placeta de San Miguel Bajo",
+      "near": true
+    },
+    "iliberri-garnata/04-la-puerta-de-la-bandera": {
+      "lat": 37.182471,
+      "lon": -3.597831,
+      "src": "OpenStreetMap (Overture Maps): cuesta de la Alhacaba; punto aproximado de la puerta Monaita",
+      "near": true
+    },
+    "iliberri-garnata/05-la-puerta-de-elvira": {
+      "lat": 37.1819488,
+      "lon": -3.5993467,
+      "src": "OpenStreetMap (Overture Maps): final de la calle Elvira, junto a la puerta",
+      "near": true
+    },
+    "mezquita-bano-y-casa/01-la-mezquita-escondida": {
+      "lat": 37.176006,
+      "lon": -3.598603,
+      "src": "OpenStreetMap (Overture Maps): calle Oficios, entre la Madraza y el Sagrario",
+      "near": true
+    },
+    "mezquita-bano-y-casa/02-el-bano-del-nogal": {
+      "lat": 37.178461,
+      "lon": -3.592997,
+      "src": "OpenStreetMap (Overture Maps): El Bañuelo"
+    },
+    "mezquita-bano-y-casa/03-una-casa-hacia-dentro": {
+      "lat": 37.179376,
+      "lon": -3.589703,
+      "src": "OpenStreetMap (Overture Maps): calle Horno del Oro; la casa no tiene punto propio",
+      "near": true
+    },
+    "despues-de-1492/01-el-hospital-del-osario": {
+      "lat": 37.184927,
+      "lon": -3.60104,
+      "src": "OpenStreetMap (Overture Maps): Hospital Real",
+      "near": true
+    },
+    "despues-de-1492/02-la-catedral-a-medio-hacer": {
+      "lat": 37.176508,
+      "lon": -3.599145,
+      "src": "OpenStreetMap (Overture Maps): Catedral de Granada; la fachada da a la plaza de las Pasiegas",
+      "near": true
+    },
+    "despues-de-1492/03-cinco-cajas-de-plomo": {
+      "lat": 37.17606,
+      "lon": -3.598817,
+      "src": "OpenStreetMap (Overture Maps): Lonja de la Capilla Real, en la calle Oficios",
+      "near": true
+    },
+    "despues-de-1492/04-el-leon-del-tribunal": {
+      "lat": 37.176672,
+      "lon": -3.596079,
+      "src": "OpenStreetMap (Overture Maps): plaza Nueva; la Chancillería no tiene punto propio",
+      "near": true
+    },
+    "pregones-del-cerro/01-la-placeta-de-abajo": {
+      "lat": 37.185629,
+      "lon": -3.590984,
+      "src": "OpenStreetMap (Overture Maps): arranque del carril de San Miguel, junto a la puerta de Fajalauza",
+      "near": true
+    },
+    "pregones-del-cerro/02-la-cuesta-de-los-chumbos": {
+      "lat": 37.184687,
+      "lon": -3.589578,
+      "src": "Punto medio aproximado de la subida (Overture Maps); por fijar en la pasada de marcado",
+      "near": true
+    },
+    "pregones-del-cerro/03-el-santo-de-barro": {
+      "lat": 37.183744,
+      "lon": -3.588172,
+      "src": "OpenStreetMap (Overture Maps): lugar San Miguel Alto; la ermita no tiene punto propio",
+      "near": true
+    },
+    "pregones-del-cerro/04-los-pregones": {
+      "lat": 37.183744,
+      "lon": -3.588172,
+      "src": "OpenStreetMap (Overture Maps): lugar San Miguel Alto; en el mismo sitio que la parada 3",
+      "near": true
+    },
+    "versos-en-las-paredes/01-la-puerta-que-habla": {
+      "lat": 37.174906,
+      "lon": -3.597992,
+      "src": "OpenStreetMap (Overture Maps): edificio del Corral del Carbón",
+      "near": true
+    },
+    "versos-en-las-paredes/02-la-casa-de-los-girones": {
+      "lat": 37.174029,
+      "lon": -3.595312,
+      "src": "OpenStreetMap (Overture Maps): plaza de los Girones",
+      "near": true
+    },
+    "versos-en-las-paredes/03-el-cuarto-del-silencio": {
+      "lat": 37.172326,
+      "lon": -3.596005,
+      "src": "OpenStreetMap (Overture Maps): plaza de los Campos",
+      "near": true
+    },
+    "versos-en-las-paredes/04-el-alcazar-del-rio": {
+      "lat": 37.164756,
+      "lon": -3.600533,
+      "src": "OpenStreetMap (Overture Maps): edificio del Alcázar Genil",
+      "near": true
+    },
+    "lo-que-falta/01-dos-puertas-sin-puerta": {
+      "lat": 37.172388,
+      "lon": -3.597992,
+      "src": "OpenStreetMap (Overture Maps): plaza del Campillo",
+      "near": true
+    },
+    "lo-que-falta/02-una-plaza-hecha-de-conventos": {
+      "lat": 37.1748,
+      "lon": -3.599551,
+      "src": "OpenStreetMap (Overture Maps): plaza de Bib-Rambla",
+      "near": true
+    },
+    "lo-que-falta/03-la-fuente-que-se-llevo-el-rio": {
+      "lat": 37.176672,
+      "lon": -3.596079,
+      "src": "OpenStreetMap (Overture Maps): plaza Nueva, delante de la Real Chancillería",
+      "near": true
+    },
+    "lo-que-falta/04-la-tumba-vacia": {
+      "lat": 37.179153,
+      "lon": -3.604593,
+      "src": "OpenStreetMap (Overture Maps): edificio del monasterio de San Jerónimo",
+      "near": true
+    },
+    "granada-de-lorca/01-la-huerta-de-san-vicente": {
+      "lat": 37.170979,
+      "lon": -3.609461,
+      "src": "OpenStreetMap (Overture Maps): parque Federico García Lorca, donde está la Huerta",
+      "near": true
+    },
+    "granada-de-lorca/02-el-rinconcillo": {
+      "lat": 37.172388,
+      "lon": -3.597992,
+      "src": "OpenStreetMap (Overture Maps): plaza del Campillo",
+      "near": true
+    },
+    "granada-de-lorca/03-las-dos-caras-del-albayzin": {
+      "lat": 37.18067,
+      "lon": -3.595791,
+      "src": "OpenStreetMap (Overture Maps): calle Santa Isabel la Real",
+      "near": true
+    },
+    "granada-de-lorca/04-la-ciudad-que-suena": {
+      "lat": 37.181209,
+      "lon": -3.59354,
+      "src": "OpenStreetMap (Overture Maps): plaza de San Nicolás",
+      "near": true
+    }
+  }
+}

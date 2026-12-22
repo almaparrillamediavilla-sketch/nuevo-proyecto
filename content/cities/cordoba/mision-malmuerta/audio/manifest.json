@@ -1,0 +1,230 @@
+{
+ "voices": [
+  {
+   "provider": "ElevenLabs",
+   "model": "eleven_v4",
+   "role": "Narrador",
+   "name": "Elena - Resolute, Engaging and Lively",
+   "voice_id": "tXgbXPnsMpKXkuTgvE3h"
+  }
+ ],
+ "flow": "FrwvZgad6yupE4K8aaBC",
+ "generated": "2026-12-06",
+ "plan": "Creator (de pago)",
+ "credit": "Voz, música y efectos generados con ElevenLabs (elevenlabs.io)",
+ "mixer": "tools/audio/escena/ruta.py (plan: tools/audio/escena/planes/mision-malmuerta.json)",
+ "sound": [
+  {
+   "piece": "Música · toque de misión",
+   "id": "8SfP7ppbBowGs9dpWs59",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 10,
+   "note": "generado antes, con el plan gratuito (uso no comercial y con atribución); niveles ajustados en la mezcla",
+   "blocks": [
+    "00-presentacion",
+    "01-pista-los-lados",
+    "02-pista-la-lapida",
+    "03-pista-quien-pago"
+   ]
+  },
+  {
+   "piece": "Efecto · acierto",
+   "id": "ifP4jPJYhXcH2vQpnPvo",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 6.67,
+   "note": "generado antes, con el plan gratuito (uso no comercial y con atribución); niveles ajustados en la mezcla",
+   "blocks": [
+    "01-pista-los-lados",
+    "02-pista-la-lapida"
+   ]
+  },
+  {
+   "piece": "Efecto · caballo al galope bajo el arco",
+   "id": "XTnQkrv618VeJf74VUUP",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 13.33,
+   "note": "generado antes, con el plan gratuito (uso no comercial y con atribución); niveles ajustados en la mezcla",
+   "blocks": [
+    "02-pista-la-lapida"
+   ]
+  },
+  {
+   "piece": "Efecto · brillo del tesoro",
+   "id": "CMnncz9M1GBW0zWuifGs",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 8.33,
+   "note": "generado antes, con el plan gratuito (uso no comercial y con atribución); niveles ajustados en la mezcla",
+   "blocks": [
+    "02-pista-la-lapida"
+   ]
+  },
+  {
+   "piece": "Efecto · monedas en una hucha",
+   "id": "UCh685EshKshVx80GiXv",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 6.67,
+   "note": "generado antes, con el plan gratuito (uso no comercial y con atribución); niveles ajustados en la mezcla",
+   "blocks": [
+    "03-pista-quien-pago"
+   ]
+  },
+  {
+   "piece": "Música · toque de misterio",
+   "id": "jfVt18yjwKRP4qnZbWJa",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 10,
+   "note": "generado antes, con el plan gratuito (uso no comercial y con atribución); niveles ajustados en la mezcla",
+   "blocks": [
+    "03-pista-quien-pago",
+    "04-cierre"
+   ]
+  },
+  {
+   "piece": "Música · fanfarria de misión cumplida",
+   "id": "3TuJePHZUm6YnAvxQYz1",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 13.33,
+   "note": "generado antes, con el plan gratuito (uso no comercial y con atribución); niveles ajustados en la mezcla",
+   "blocks": [
+    "04-cierre"
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "id": "00-presentacion",
+   "file": "00-presentacion.mp3",
+   "paragraphs": 3,
+   "fingerprint": "ae6f23ee",
+   "duration": 37.512,
+   "starts": [
+    3.72,
+    11.12,
+    22.341
+   ],
+   "ends": [
+    10.519,
+    21.643,
+    35.76
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "toque de misión al empezar; sin ambiente. Voz a -19 LUFS, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "WMkCw7RKPrEAOlIwN3vB",
+    "generation": "2Pzi6Rfu8M0OWyt1k0Wy",
+    "credits": 471
+   }
+  },
+  {
+   "id": "01-pista-los-lados",
+   "file": "01-pista-los-lados.mp3",
+   "paragraphs": 4,
+   "fingerprint": "559860c5",
+   "duration": 48.718,
+   "starts": [
+    3.6,
+    13.924,
+    22.08,
+    41.2
+   ],
+   "ends": [
+    12.48,
+    21.477,
+    40.72,
+    46.96
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "toque de misión al empezar y el acierto tras «¡Ocho!»; sin ambiente. Voz a -19 LUFS, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "oHQFbDNgYDKJbWaP5P9J",
+    "generation": "R7xsXTQDO422OPMQPNHX",
+    "credits": 550
+   }
+  },
+  {
+   "id": "02-pista-la-lapida",
+   "file": "02-pista-la-lapida.mp3",
+   "paragraphs": 5,
+   "fingerprint": "c88082c6",
+   "duration": 73.352,
+   "starts": [
+    3.6,
+    14.08,
+    34.436,
+    39.54,
+    59.58
+   ],
+   "ends": [
+    13.539,
+    33.621,
+    38.603,
+    56.87,
+    71.58
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "toque de misión al empezar; en la leyenda, el galope tras «sobre esa misma lápida» y el brillo del tesoro tras «un tesoro escondido»; el acierto tras el último «Leyenda»; sin ambiente. Voz a -19 LUFS, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "dwDOyJ3nLaVJ0eMnSsPL",
+    "generation": "04Y5KbZJqW0Rka8Muu6m",
+    "credits": 752
+   }
+  },
+  {
+   "id": "03-pista-quien-pago",
+   "file": "03-pista-quien-pago.mp3",
+   "paragraphs": 5,
+   "fingerprint": "2ea66d0c",
+   "duration": 63.242,
+   "starts": [
+    3.6,
+    10.4,
+    22.613,
+    31.4,
+    43.13
+   ],
+   "ends": [
+    9.787,
+    22.334,
+    28.656,
+    42.409,
+    61.48
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "toque de misión al empezar, monedas tras «crecía un poquito» y el toque de misterio tras «sigue sin resolver»; sin ambiente. Voz a -19 LUFS, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "UigYAMXDKQDsY1Zn5OoH",
+    "generation": "1uIosH8uVbImaHtdYrAa",
+    "credits": 720
+   }
+  },
+  {
+   "id": "04-cierre",
+   "file": "04-cierre.mp3",
+   "paragraphs": 3,
+   "fingerprint": "cd162162",
+   "duration": 35.161,
+   "starts": [
+    4.669,
+    18.221,
+    23.816
+   ],
+   "ends": [
+    17.563,
+    23.338,
+    33.4
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "fanfarria de misión cumplida al empezar y el toque de misterio tras «¿Y el nombre?»; sin ambiente. Voz a -19 LUFS, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "ssuDtXCKrSWseb7I8aiY",
+    "generation": "ixIThcrhwgiPU8AXIP5Z",
+    "credits": 356
+   }
+  }
+ ]
+}

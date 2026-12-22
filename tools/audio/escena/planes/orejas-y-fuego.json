@@ -1,0 +1,266 @@
+{
+ "route": "orejas-y-fuego",
+ "sources": {
+  "dia": {
+   "file": "amb_dia.mp3",
+   "level": -36,
+   "loop": true
+  },
+  "noche": {
+   "file": "amb_noche.mp3",
+   "level": -34,
+   "loop": true
+  },
+  "musica": {
+   "file": "musica_larga.wav",
+   "level": -33
+  },
+  "guitarra": {
+   "file": "guitarra.mp3",
+   "level": -33
+  },
+  "fuego": {
+   "file": "fuego.mp3",
+   "level": -32,
+   "loop": true
+  },
+  "rebato": {
+   "file": "rebato.mp3",
+   "level": -30
+  },
+  "perros": {
+   "file": "perros.mp3",
+   "level": -31
+  },
+  "porton": {
+   "file": "porton.mp3",
+   "level": -27
+  },
+  "animales": {
+   "file": "animales.mp3",
+   "level": -37,
+   "loop": true
+  }
+ },
+ "blocks": {
+  "00-presentacion": {
+   "beds": [
+    {
+     "src": "dia",
+     "from": "start",
+     "to": "end"
+    },
+    {
+     "src": "musica",
+     "from": {
+      "before": [
+       "Esta",
+       2
+      ]
+     },
+     "to": "end",
+     "fade_in": 3.0
+    }
+   ]
+  },
+  "01-arco-de-las-orejas": {
+   "beds": [
+    {
+     "src": "dia",
+     "from": "start",
+     "to": "end"
+    },
+    {
+     "src": "musica",
+     "from": "start",
+     "to": {
+      "after": [
+       "decirlo",
+       1
+      ]
+     },
+     "fade_out": 3.0
+    }
+   ]
+  },
+  "02-alcaiceria": {
+   "beds": [
+    {
+     "src": "dia",
+     "from": "start",
+     "to": {
+      "before": [
+       "Lo",
+       1
+      ]
+     },
+     "fade_out": 2.5
+    },
+    {
+     "src": "noche",
+     "from": {
+      "before": [
+       "Lo",
+       1
+      ]
+     },
+     "to": "end",
+     "fade_in": 2.5
+    },
+    {
+     "src": "guitarra",
+     "from": {
+      "after": [
+       "guitarra",
+       1
+      ]
+     },
+     "to": {
+      "before": [
+       "una",
+       2
+      ]
+     },
+     "cut": true,
+     "fade_in": 0.5
+    },
+    {
+     "src": "fuego",
+     "from": {
+      "after": [
+       "Fuego",
+       1
+      ]
+     },
+     "to": {
+      "after": [
+       "ruinas",
+       1
+      ]
+     },
+     "fade_in": 1.0,
+     "fade_out": 5.0
+    }
+   ],
+   "fx": [
+    {
+     "after": [
+      "Fuego",
+      1
+     ],
+     "src": "rebato",
+     "gap": 3.0
+    },
+    {
+     "after": [
+      "guardianes",
+      1
+     ],
+     "src": "perros",
+     "gap": 2.5
+    }
+   ],
+   "gaps": [
+    {
+     "after": [
+      "Recuérdalo",
+      1
+     ],
+     "gap": 1.5
+    },
+    {
+     "after": [
+      "guitarra",
+      1
+     ],
+     "gap": 2.0
+    },
+    {
+     "after": [
+      "ruinas",
+      1
+     ],
+     "gap": 1.5
+    }
+   ],
+   "tail": 2.5
+  },
+  "03-corral-del-carbon": {
+   "beds": [
+    {
+     "src": "dia",
+     "from": "start",
+     "to": {
+      "after": [
+       "cerraba",
+       1
+      ]
+     },
+     "fade_out": 2.0
+    },
+    {
+     "src": "animales",
+     "from": {
+      "after": [
+       "cerraba",
+       1
+      ]
+     },
+     "to": {
+      "after": [
+       "suyo",
+       2
+      ]
+     },
+     "fade_in": 2.5,
+     "fade_out": 2.5
+    },
+    {
+     "src": "dia",
+     "from": {
+      "after": [
+       "suyo",
+       2
+      ]
+     },
+     "to": "end",
+     "fade_in": 2.5
+    }
+   ],
+   "fx": [
+    {
+     "after": [
+      "cerraba",
+      1
+     ],
+     "src": "porton",
+     "gap": 3.0
+    }
+   ],
+   "gaps": [
+    {
+     "after": [
+      "suyo",
+      2
+     ],
+     "gap": 1.0
+    }
+   ]
+  },
+  "04-cierre": {
+   "beds": [
+    {
+     "src": "dia",
+     "from": "start",
+     "to": "end"
+    },
+    {
+     "src": "musica",
+     "from": "start",
+     "to": "end"
+    }
+   ],
+   "tail": 3.0
+  }
+ }
+}

@@ -1,0 +1,335 @@
+{
+ "voices": [
+  {
+   "provider": "ElevenLabs",
+   "model": "eleven_v4",
+   "role": "Narrador",
+   "name": "Carmelo - Mysterious & Deep",
+   "voice_id": "5egO01tkUjEzu7xSSE8M"
+  },
+  {
+   "provider": "ElevenLabs",
+   "model": "eleven_v4",
+   "role": "Granadino",
+   "name": "Toribio - Crafty and Playful",
+   "voice_id": "iQXWnPwmu2KxbSS9c8R6"
+  }
+ ],
+ "flow": "FrwvZgad6yupE4K8aaBC",
+ "generated": "2026-12-20",
+ "plan": "Creator (de pago)",
+ "credit": "Voz, música y efectos generados con ElevenLabs (elevenlabs.io)",
+ "mixer": "tools/audio/escena/ruta.py (plan: tools/audio/escena/planes/tres-favores.json)",
+ "sound": [
+  {
+   "piece": "Efecto · pasos con eco en un pasadizo",
+   "id": "zsOn8NWOyk0CD27Mlw4U",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 10,
+   "note": "generado al grabar la ruta, con el plan Creator",
+   "blocks": [
+    "01-casa-de-los-tiros"
+   ]
+  },
+  {
+   "piece": "Ambiente · gente que habla en voz baja (15 s, en bucle)",
+   "id": "xXOTcFxcMdLvvYsxCxpO",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 25,
+   "note": "generado al grabar la ruta, con el plan Creator",
+   "blocks": [
+    "02-san-cecilio",
+    "03-cristo-de-los-favores"
+   ]
+  },
+  {
+   "piece": "Efecto · farolillo que cruje (10 s, en bucle)",
+   "id": "0lloHAZQKgkKohIFmw6j",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 17,
+   "note": "generado al grabar la ruta, con el plan Creator",
+   "blocks": [
+    "02-san-cecilio"
+   ]
+  },
+  {
+   "piece": "Ambiente · día en el casco antiguo (20 s, en bucle)",
+   "id": "ulgur9l30iE38Atms6kw",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "el de las rutas de misterio de Córdoba, reutilizado",
+   "blocks": [
+    "00-presentacion",
+    "01-casa-de-los-tiros",
+    "02-san-cecilio"
+   ]
+  },
+  {
+   "piece": "Ambiente · noche en una calle estrecha (12 s, en bucle)",
+   "id": "HG4Sex4sGDHpAJS6ocPw",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "el de «A la luz de los faroles», reutilizado. Se generó con el plan gratuito (uso no comercial y con atribución): hay que volver a generarlo antes de publicar (D-08).",
+   "blocks": [
+    "02-san-cecilio",
+    "03-cristo-de-los-favores",
+    "04-cierre"
+   ]
+  },
+  {
+   "piece": "Música · cuerda grave de la leyenda del Potro",
+   "id": "hgYKSggYESMLxdRIiSvR",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "la de las leyendas de misterio de Córdoba, reutilizada. Se generó con el plan gratuito (uso no comercial y con atribución): hay que volver a generarlo antes de publicar (D-08).",
+   "blocks": [
+    "03-cristo-de-los-favores"
+   ]
+  },
+  {
+   "piece": "Efecto · libro viejo que se abre y pasa páginas",
+   "id": "K73Zlz0duDrn41Tdtlco",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "el de «Tesoros y enigmas», reutilizado",
+   "blocks": [
+    "00-presentacion"
+   ]
+  },
+  {
+   "piece": "Efecto · libro viejo que se cierra",
+   "id": "oJcmgXGjDjL9ZI9bJhxs",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "el de «Tesoros y enigmas», reutilizado",
+   "blocks": [
+    "04-cierre"
+   ]
+  },
+  {
+   "piece": "Efecto · tres campanadas lejanas",
+   "id": "Psy4CF0ch93713s1J9Yk",
+   "model": "eleven_text_to_sound_v3",
+   "credits": 0,
+   "note": "la campanada de «Tesoros y enigmas», repetida tres veces; reutilizada",
+   "blocks": [
+    "02-san-cecilio"
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "id": "00-presentacion",
+   "file": "00-presentacion.mp3",
+   "paragraphs": 4,
+   "fingerprint": "2597d16e",
+   "duration": 50.469,
+   "starts": [
+    4.88,
+    10.893,
+    31.808,
+    42.501
+   ],
+   "ends": [
+    10.284,
+    30.64,
+    41.624,
+    48.72
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "el ambiente de día de principio a fin; un libro viejo que se abre antes de la primera palabra. Voz a -19 LUFS, ambiente atenuado bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "nOvaTvOXGInT5RnUgWbB",
+    "generation": "c1R5ao51jvGP4AoXFgYY",
+    "credits": 323
+   }
+  },
+  {
+   "id": "01-casa-de-los-tiros",
+   "file": "01-casa-de-los-tiros.mp3",
+   "paragraphs": 10,
+   "fingerprint": "fdafce7c",
+   "duration": 113.424,
+   "speakers": [
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Granadino",
+    "Narrador",
+    "Narrador",
+    "Narrador",
+    "Narrador"
+   ],
+   "starts": [
+    1.5,
+    8.54,
+    24.86,
+    37.3,
+    50.02,
+    61.373,
+    66.669,
+    78.753,
+    85.549,
+    100.748
+   ],
+   "ends": [
+    7.835,
+    23.82,
+    33.441,
+    49.429,
+    60.595,
+    65.671,
+    78.14,
+    84.528,
+    99.682,
+    111.66
+   ],
+   "timing": "palabras de ElevenLabs de cada toma, desplazadas en la mezcla",
+   "mix": "el ambiente de día de principio a fin; unos pasos con eco que se alejan por un pasadizo tras «con algo más debajo», en un silencio abierto. Dos voces: el narrador y un granadino. Voz a -19 LUFS, ambiente atenuado bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "credits": 733,
+    "generations": [
+     {
+      "piece": "Narrador 1",
+      "session": "1ryssmWfv2OZdMVQZrt1",
+      "id": "q1T1e3b7sATor8DQV0vQ",
+      "model": "eleven_v4",
+      "credits": 392
+     },
+     {
+      "piece": "Granadino",
+      "session": "6BUKLlcQfdsAN8wfQE64",
+      "id": "Kc6dMd2lmk0ZSgo0vR40",
+      "model": "eleven_v4",
+      "credits": 39
+     },
+     {
+      "piece": "Narrador 2",
+      "session": "KLrzqArS4EGx6CnU6p4Y",
+      "id": "SPExP9S4Rnzzyp8RoQFc",
+      "model": "eleven_v4",
+      "credits": 302
+     }
+    ]
+   }
+  },
+  {
+   "id": "02-san-cecilio",
+   "file": "02-san-cecilio.mp3",
+   "paragraphs": 9,
+   "fingerprint": "e0e01c59",
+   "duration": 101.747,
+   "starts": [
+    1.5,
+    5.921,
+    25.016,
+    36.022,
+    46.132,
+    57.96,
+    72.4,
+    83.36,
+    97.846
+   ],
+   "ends": [
+    5.204,
+    19.133,
+    35.358,
+    44.85,
+    55.612,
+    71.561,
+    82.624,
+    97.056,
+    99.28
+   ],
+   "timing": "palabras de ElevenLabs Scribe, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "el ambiente de día hasta «Cuarenta años después» y desde ahí la noche, el rumor de gente en voz baja y un farolillo que cruje, hasta el final; tres campanadas lejanas tras «para llamar a los fieles», en un silencio abierto. Voz a -19 LUFS, ambientes atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "F2KMAhePmjy4MAobCJE9",
+    "generation": "nKvQwPZMBj5LmlGMJURm",
+    "credits": 618
+   }
+  },
+  {
+   "id": "03-cristo-de-los-favores",
+   "file": "03-cristo-de-los-favores.mp3",
+   "paragraphs": 17,
+   "fingerprint": "cfaa4f56",
+   "duration": 211.644,
+   "starts": [
+    1.5,
+    17.98,
+    32.38,
+    38.738,
+    47.007,
+    61.58,
+    71.26,
+    80.62,
+    96.604,
+    112.38,
+    122.86,
+    136.753,
+    145.5,
+    155.74,
+    166.3,
+    176.78,
+    195.468
+   ],
+   "ends": [
+    17.0,
+    31.34,
+    37.687,
+    46.197,
+    60.531,
+    70.674,
+    79.587,
+    95.632,
+    111.369,
+    122.14,
+    135.723,
+    144.57,
+    154.829,
+    165.372,
+    175.841,
+    194.244,
+    209.26
+   ],
+   "timing": "palabras de ElevenLabs Scribe, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "el ambiente de noche de principio a fin; la cuerda grave hasta «el nombre viene de ahí»; el rumor de gente en voz baja desde «Los otros dos favores» hasta el final. Voz a -19 LUFS, ambientes y música atenuados bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "5kz8SmNBMPzbVFko3nGS",
+    "generation": "emXsODKYWiqz83veYYZu",
+    "credits": 1362
+   }
+  },
+  {
+   "id": "04-cierre",
+   "file": "04-cierre.mp3",
+   "paragraphs": 3,
+   "fingerprint": "80bae036",
+   "duration": 40.333,
+   "starts": [
+    1.5,
+    14.973,
+    30.36
+   ],
+   "ends": [
+    14.043,
+    27.567,
+    37.88
+   ],
+   "timing": "palabras de ElevenLabs, desplazadas en la mezcla",
+   "voice": "Narrador",
+   "mix": "el ambiente de noche de principio a fin; el libro que se cierra tras «nunca murió aquí». Voz a -19 LUFS, ambiente atenuado bajo la voz, todo a -17 LUFS; estéreo, 160 kbps",
+   "elevenlabs": {
+    "session": "oKSkCTdvo88xMhKAsGgS",
+    "generation": "50H0Aw93ZMrEzWM4Wc8Y",
+    "credits": 225
+   }
+  }
+ ]
+}
