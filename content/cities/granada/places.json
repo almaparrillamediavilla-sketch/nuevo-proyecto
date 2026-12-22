@@ -352,6 +352,30 @@
       "lon": -3.596079,
       "src": "OpenStreetMap (Overture Maps): plaza Nueva; la Chancillería no tiene punto propio",
       "near": true
+    },
+    "pregones-del-cerro/01-la-placeta-de-abajo": {
+      "lat": 37.185629,
+      "lon": -3.590984,
+      "src": "OpenStreetMap (Overture Maps): arranque del carril de San Miguel, junto a la puerta de Fajalauza",
+      "near": true
+    },
+    "pregones-del-cerro/02-la-cuesta-de-los-chumbos": {
+      "lat": 37.184687,
+      "lon": -3.589578,
+      "src": "Punto medio aproximado de la subida (Overture Maps); por fijar en la pasada de marcado",
+      "near": true
+    },
+    "pregones-del-cerro/03-el-santo-de-barro": {
+      "lat": 37.183744,
+      "lon": -3.588172,
+      "src": "OpenStreetMap (Overture Maps): lugar San Miguel Alto; la ermita no tiene punto propio",
+      "near": true
+    },
+    "pregones-del-cerro/04-los-pregones": {
+      "lat": 37.183744,
+      "lon": -3.588172,
+      "src": "OpenStreetMap (Overture Maps): lugar San Miguel Alto; en el mismo sitio que la parada 3",
+      "near": true
     }
   }
 }

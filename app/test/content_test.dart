@@ -397,6 +397,34 @@ void main() {
     expect(speakers, isEmpty);
   });
 
+  test('Pregones del cerro: la feria de San Miguel, con sus vendedores', () {
+    final r = loadRealRoute('pregones-del-cerro', 'granada');
+    expect(r.title, 'Pregones del cerro');
+    expect(r.stops.map((s) => s.title), [
+      'La placeta de abajo',
+      'La cuesta de los chumbos',
+      'El santo de barro',
+      'Los pregones',
+    ]);
+    expect(r.sources.map((s) => s.id), ['F1', 'F2']);
+    final speakers = {
+      for (final s in r.stops)
+        for (final seg in s.segments)
+          for (var i = 0; i < seg.paragraphs.length; i++) seg.speakerOf(i),
+    }..remove(null);
+    expect(speakers, {
+      'El mayordomo',
+      'El municipal',
+      'Un mozo',
+      'Juan Antonio',
+      'Otro frutero',
+      'Otro más',
+      'El de las nueces',
+      'El de los bollos',
+      'Los aguadores',
+    });
+  });
+
   test('misión en la Puerta de la Justicia: tres pistas en el mismo sitio', () {
     final r = loadRealRoute('mision-mano-y-llave', 'granada');
     expect(r.title, 'Misión: la mano y la llave');

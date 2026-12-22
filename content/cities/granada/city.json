@@ -232,15 +232,17 @@
     },
     {
       "id": "gra.exp.mercados-y-tapas",
-      "title": "Mercados y tapas",
+      "title": "Pregones del cerro",
       "theme": "oficios-y-sabores",
-      "status": "idea",
-      "pitch": "Una alhóndiga para guardar el grano, un corral para el carbón y un mercado de hoy. Lo que se compraba y se comía.",
+      "status": "en-preparacion",
+      "scripts": "pregones-del-cerro",
+      "minutes": "30 min (estimado, 400 m de cuesta)",
+      "pitch": "Vendedores que velaban toda la noche para guardar el sitio, higos chumbos a media cuesta, un santo de barro para los niños y nueces a dos reales el ciento. La feria de San Miguel en el cerro, como la contó un granadino en 1885.",
       "places": [
-        { "name": "Corral del Carbón", "check": "contrastado" },
-        { "name": "La alhóndiga", "check": "pendiente" },
-        { "name": "Mercado de San Agustín", "check": "pendiente" },
-        { "name": "La costumbre de la tapa", "check": "por-investigar" }
+        { "name": "La placeta de abajo", "check": "contrastado", "note": "Falta confirmar que es la que describe Afán" },
+        { "name": "La cuesta de los chumbos", "check": "contrastado" },
+        { "name": "Ermita de San Miguel Alto", "check": "contrastado" },
+        { "name": "Los pregones", "check": "contrastado" }
       ]
     },
     {

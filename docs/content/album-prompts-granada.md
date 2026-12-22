@@ -6,7 +6,7 @@ Cada bloque es un prompt entero: se copia y se pega en Flow tal cual. Granada ti
 
 Al descargar cada imagen, se le pone el nombre del archivo que va delante de su prompt (`ml-01.png`). El acabado lo pinta la app encima: la imagen de Flow va sin brillos, sin oro y sin marco.
 
-En total: 61 cromos, 2 pegatinas y 1 fondo. Ya están en la app: 25 cromos, 1 pegatina y 1 fondo. Van marcados, y su prompt se queda por si hay que repetirlos.
+En total: 65 cromos, 2 pegatinas y 1 fondo. Ya están en la app: 25 cromos, 1 pegatina y 1 fondo. Van marcados, y su prompt se queda por si hay que repetirlos.
 
 ## Cromos
 
@@ -580,6 +580,56 @@ Ojo: Sin personas y sin letras. Alegre y luminoso, con el blanco del esmalte muy
 
 ```
 Un plato de cerámica de esmalte blanco pintado a mano en azul y verde con un pájaro, flores y una granada, apoyado junto a un torno de alfarero hundido en el suelo con un trozo de barro húmedo encima; al fondo, el arco de piedra de una puerta de muralla.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
+```
+
+### Pregones del cerro
+
+**`pc-01` · La placeta de abajo** · escena · cromo con brillo
+
+Ojo: Sin letras. Personajes pequeños, de espaldas o de lejos, con humor.
+
+```
+Un borrico manso cargado con dos capachos de esparto enormes y, encima, dos botas de vino gordas como timbales, subiendo una cuesta empedrada del Albaicín al amanecer, junto a un arco de muralla y un altar improvisado con velas contra una tapia blanca.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
+```
+
+**`pc-02` · La cuesta de los chumbos** · objeto · cromo con brillo
+
+Ojo: Sin personas y sin letras. Fresco y jugoso, de mañana.
+
+```
+Un puesto de higos chumbos en una cuesta de tierra: una cesta llena de chumbos con sus pinchos, unos cuantos partidos y abiertos, de pulpa naranja, sobre una tabla con un cuchillo; al fondo, chumberas y la ciudad abajo.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
+```
+
+**`pc-03` · El santo de barro** · objeto · cromo con brillo
+
+Ojo: Sin personas y sin letras. Tierno, de juguete popular.
+
+```
+Una figurita de barro pintado de San Miguel arcángel, con túnica azul celeste, alas y una espada de fuego, pisando a un diablillo, entre otras figuras de barro, pitos y carracas de madera en una mesilla de feria.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
+```
+
+**`pc-04` · Los pregones** · objeto · cromo con brillo
+
+Ojo: Sin personas y sin letras. Colorido y abundante.
+
+```
+Un bodegón de feria sobre un lienzo: melocotones dorados, acerolas pequeñas y rojas, azufaifas, granadas abiertas como rubíes, un montón de nueces, una tabla de bollos y un cántaro con un vaso de vidrio; detrás, la lona de una tienda de campaña movida por el viento.
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
