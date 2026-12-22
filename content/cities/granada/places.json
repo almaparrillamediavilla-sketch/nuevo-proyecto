@@ -400,6 +400,30 @@
       "lon": -3.600533,
       "src": "OpenStreetMap (Overture Maps): edificio del Alcázar Genil",
       "near": true
+    },
+    "lo-que-falta/01-dos-puertas-sin-puerta": {
+      "lat": 37.172388,
+      "lon": -3.597992,
+      "src": "OpenStreetMap (Overture Maps): plaza del Campillo",
+      "near": true
+    },
+    "lo-que-falta/02-una-plaza-hecha-de-conventos": {
+      "lat": 37.1748,
+      "lon": -3.599551,
+      "src": "OpenStreetMap (Overture Maps): plaza de Bib-Rambla",
+      "near": true
+    },
+    "lo-que-falta/03-la-fuente-que-se-llevo-el-rio": {
+      "lat": 37.176672,
+      "lon": -3.596079,
+      "src": "OpenStreetMap (Overture Maps): plaza Nueva, delante de la Real Chancillería",
+      "near": true
+    },
+    "lo-que-falta/04-la-tumba-vacia": {
+      "lat": 37.179153,
+      "lon": -3.604593,
+      "src": "OpenStreetMap (Overture Maps): edificio del monasterio de San Jerónimo",
+      "near": true
     }
   }
 }

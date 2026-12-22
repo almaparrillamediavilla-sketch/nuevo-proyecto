@@ -152,13 +152,15 @@
       "id": "gra.exp.lo-que-ya-no-esta",
       "title": "Lo que ya no está",
       "theme": "capas",
-      "status": "idea",
-      "pitch": "Una alcaicería que ardió, una puerta que se desmontó, un río que se tapó y una gran calle que se abrió a costa de un barrio.",
+      "status": "en-preparacion",
+      "scripts": "lo-que-falta",
+      "minutes": "45 min (estimado, 1,8 km por el centro)",
+      "pitch": "Dos puertas de la muralla de las que solo queda el nombre, dos conventos convertidos en el suelo de una plaza, una fuente que se llevó el río y la tumba del Gran Capitán, vacía. Lo que ya no encontró un viajero en 1843.",
       "places": [
-        { "name": "La Alcaicería antes del fuego", "check": "contrastado" },
-        { "name": "La Puerta de las Orejas", "check": "contrastado" },
-        { "name": "El Darro embovedado", "check": "pendiente" },
-        { "name": "La Gran Vía", "check": "pendiente" }
+        { "name": "El Campillo y la Puerta Real", "check": "contrastado" },
+        { "name": "Plaza de Bib-Rambla", "check": "contrastado", "note": "Falta ver si queda algo de la explanada de 1837" },
+        { "name": "Plaza Nueva", "check": "contrastado" },
+        { "name": "Monasterio de San Jerónimo", "check": "contrastado", "note": "Falta ver si el letrero se ve desde la calle" }
       ]
     },
     {

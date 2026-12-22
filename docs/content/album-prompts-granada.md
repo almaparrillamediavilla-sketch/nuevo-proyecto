@@ -6,7 +6,7 @@ Cada bloque es un prompt entero: se copia y se pega en Flow tal cual. Granada ti
 
 Al descargar cada imagen, se le pone el nombre del archivo que va delante de su prompt (`ml-01.png`). El acabado lo pinta la app encima: la imagen de Flow va sin brillos, sin oro y sin marco.
 
-En total: 69 cromos, 2 pegatinas y 1 fondo. Ya están en la app: 25 cromos, 1 pegatina y 1 fondo. Van marcados, y su prompt se queda por si hay que repetirlos.
+En total: 73 cromos, 2 pegatinas y 1 fondo. Ya están en la app: 25 cromos, 1 pegatina y 1 fondo. Van marcados, y su prompt se queda por si hay que repetirlos.
 
 ## Cromos
 
@@ -430,6 +430,56 @@ Ojo: Sin personas y sin letras: la tarjeta, lisa.
 
 ```
 Un león de piedra tallada sentado sobre la cornisa de una portada clásica entre columnas de jaspe, sujetando entre las garras una tarjeta lisa; encima, un balcón de hierro con dos estatuas alegóricas de mujer.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
+```
+
+### Lo que ya no está
+
+**`lf-01` · Dos puertas sin puerta** · lugar · cromo con brillo
+
+Ojo: Sin personas y sin letras. Nostálgico, de recuerdo que se borra.
+
+```
+Una puerta de muralla con dos torres de ladrillo y unas hojas de madera claveteadas de hierro, dibujada como un recuerdo que se desvanece por los bordes en el papel, sobre una plaza vacía de hoy apenas insinuada.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
+```
+
+**`lf-02` · Una plaza hecha de conventos** · escena · cromo con brillo
+
+Ojo: Sin personas y sin letras. Sorprendente, de corte de tierra.
+
+```
+Un corte de la tierra bajo una plaza: arriba, el empedrado con una farola de reverbero sobre una columna de jaspe; debajo, como capas de tarta, trozos de arcos, una pila de agua bendita, tejas y piedras labradas de dos conventos.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
+```
+
+**`lf-03` · La fuente que se llevó el río** · objeto · cromo con brillo
+
+Ojo: Sin personas y sin letras. Dramático, de agua revuelta.
+
+```
+Una fuente de piedra con columnas, un escudo y dos leones labrados, medio arrastrada por una riada de agua marrón y espumosa que baja con ramas y piedras, bajo un cielo de tormenta de verano.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
+```
+
+**`lf-04` · La tumba vacía** · objeto · cromo con brillo
+
+Ojo: Sin personas y sin letras legibles. Solemne, de misterio.
+
+```
+Una cripta abovedada de piedra con un sepulcro abierto y vacío; alrededor, en penumbra, estandartes y banderas antiguas rotas y descoloridas cuelgan de las paredes, y una luz fina entra desde arriba.
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 

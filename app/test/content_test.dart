@@ -443,6 +443,24 @@ void main() {
     expect(speakers, isEmpty);
   });
 
+  test('Lo que ya no está en Granada: lo que Lafuente no encontró en 1843', () {
+    final r = loadRealRoute('lo-que-falta', 'granada');
+    expect(r.title, 'Lo que ya no está');
+    expect(r.stops.map((s) => s.title), [
+      'Dos puertas sin puerta',
+      'Una plaza hecha de conventos',
+      'La fuente que se llevó el río',
+      'La tumba vacía',
+    ]);
+    expect(r.sources.map((s) => s.id), ['F1', 'F2']);
+    final speakers = {
+      for (final s in r.stops)
+        for (final seg in s.segments)
+          for (var i = 0; i < seg.paragraphs.length; i++) seg.speakerOf(i),
+    }..remove(null);
+    expect(speakers, isEmpty);
+  });
+
   test('misión en la Puerta de la Justicia: tres pistas en el mismo sitio', () {
     final r = loadRealRoute('mision-mano-y-llave', 'granada');
     expect(r.title, 'Misión: la mano y la llave');
