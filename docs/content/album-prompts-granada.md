@@ -6,7 +6,7 @@ Cada bloque es un prompt entero: se copia y se pega en Flow tal cual. Granada ti
 
 Al descargar cada imagen, se le pone el nombre del archivo que va delante de su prompt (`ml-01.png`). El acabado lo pinta la app encima: la imagen de Flow va sin brillos, sin oro y sin marco.
 
-En total: 65 cromos, 2 pegatinas y 1 fondo. Ya están en la app: 25 cromos, 1 pegatina y 1 fondo. Van marcados, y su prompt se queda por si hay que repetirlos.
+En total: 69 cromos, 2 pegatinas y 1 fondo. Ya están en la app: 25 cromos, 1 pegatina y 1 fondo. Van marcados, y su prompt se queda por si hay que repetirlos.
 
 ## Cromos
 
@@ -530,6 +530,56 @@ Ojo: Sin personas y sin inscripción que se lea. Fresco, de sombra y agua.
 
 ```
 Un cántaro de barro de forma antigua, con el cuello estrecho y dos asas, junto a una cesta de esparto con vasos de cristal y un frasco de anís, al lado del caño de una fuente de piedra que echa agua; alrededor, ramas de avellano con sus avellanas y, enfrente, al otro lado de un valle, una abadía blanca en una ladera.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
+```
+
+### Versos en las paredes
+
+**`vp-01` · La puerta que habla** · lugar · cromo con brillo
+
+Ojo: Sin personas y sin letras legibles. Cálido, de luz de tarde.
+
+```
+Una gran puerta de arco de herradura en una fachada de ladrillo, con dos ventanitas geminadas encima y bandas de yesería con adornos de lazo y hojas alrededor; un sol bajo dora el yeso y una hoja de higuera asoma de la esquina.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
+```
+
+**`vp-02` · La casa de los Girones** · objeto · cromo con brillo
+
+Ojo: Sin personas y sin letras legibles. Delicado, de descubrimiento.
+
+```
+Un trozo de pintura al fresco recién descubierto bajo una capa de cal que se desprende: medallones rojos, una banda pequeña azul y motivos violetas de hojas, con un pincel de restaurador y una espátula apoyados al lado.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
+```
+
+**`vp-03` · El cuarto del silencio** · lugar · cromo con brillo
+
+Ojo: Sin personas y sin letras legibles. Silencioso, recogido.
+
+```
+Una sala cuadrada y alta, vista desde la puerta, con un zócalo de azulejos de estrellas de colores, paredes de yesería dorada y tres ventanas de arco por las que entra una luz suave; en el suelo, la sombra de una celosía.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
+```
+
+**`vp-04` · El alcázar del río** · escena · cromo con brillo
+
+Ojo: Sin personas y sin letras legibles. Festivo y nocturno.
+
+```
+Un pabellón con techo alto y arcos junto a un gran estanque de noche; en el agua flota una barquita de juguete con una vela pequeña que arde, y sus reflejos naranjas tiemblan sobre el agua.
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 

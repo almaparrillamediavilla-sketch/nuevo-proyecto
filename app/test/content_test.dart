@@ -425,6 +425,24 @@ void main() {
     });
   });
 
+  test('Versos en las paredes: cuatro paredes que dicen lo mismo', () {
+    final r = loadRealRoute('versos-en-las-paredes', 'granada');
+    expect(r.title, 'Versos en las paredes');
+    expect(r.stops.map((s) => s.title), [
+      'La puerta que habla',
+      'La casa de los Girones',
+      'El cuarto del silencio',
+      'El alcázar del río',
+    ]);
+    expect(r.sources.map((s) => s.id), ['F1', 'F2']);
+    final speakers = {
+      for (final s in r.stops)
+        for (final seg in s.segments)
+          for (var i = 0; i < seg.paragraphs.length; i++) seg.speakerOf(i),
+    }..remove(null);
+    expect(speakers, isEmpty);
+  });
+
   test('misión en la Puerta de la Justicia: tres pistas en el mismo sitio', () {
     final r = loadRealRoute('mision-mano-y-llave', 'granada');
     expect(r.title, 'Misión: la mano y la llave');

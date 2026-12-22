@@ -207,12 +207,15 @@
       "id": "gra.exp.versos-en-las-paredes",
       "title": "Versos en las paredes",
       "theme": "amor-y-palabra",
-      "status": "idea",
-      "pitch": "Una ciudad donde los poemas se escribían en las paredes de los palacios y los sabios enseñaban en una madraza.",
+      "status": "en-preparacion",
+      "scripts": "versos-en-las-paredes",
+      "minutes": "55 min (estimado, 2 km: del centro al Realejo y luego llano junto al Genil)",
+      "pitch": "Una frase que se repite de casa en casa como un estribillo, una torre donde quizá rezaban los reyes y un palacio junto al río al que un colono partió en dos. Lo que dicen las paredes de Granada fuera de la Alhambra.",
       "places": [
-        { "name": "Poemas de la Alhambra", "check": "pendiente" },
-        { "name": "Madraza", "check": "pendiente" },
-        { "name": "Carmen de los Mártires", "check": "pendiente" }
+        { "name": "Puerta del Corral del Carbón", "check": "contrastado", "note": "Falta ver si se leen hoy las tres inscripciones" },
+        { "name": "Casa de los Girones", "check": "contrastado", "note": "Falta ver si el arco y los frescos se ven desde la calle" },
+        { "name": "Cuarto Real de Santo Domingo", "check": "contrastado", "note": "Falta confirmar horarios y entrada" },
+        { "name": "Alcázar Genil", "check": "contrastado", "note": "Falta confirmar si se puede visitar" }
       ]
     },
     {

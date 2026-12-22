@@ -376,6 +376,30 @@
       "lon": -3.588172,
       "src": "OpenStreetMap (Overture Maps): lugar San Miguel Alto; en el mismo sitio que la parada 3",
       "near": true
+    },
+    "versos-en-las-paredes/01-la-puerta-que-habla": {
+      "lat": 37.174906,
+      "lon": -3.597992,
+      "src": "OpenStreetMap (Overture Maps): edificio del Corral del Carbón",
+      "near": true
+    },
+    "versos-en-las-paredes/02-la-casa-de-los-girones": {
+      "lat": 37.174029,
+      "lon": -3.595312,
+      "src": "OpenStreetMap (Overture Maps): plaza de los Girones",
+      "near": true
+    },
+    "versos-en-las-paredes/03-el-cuarto-del-silencio": {
+      "lat": 37.172326,
+      "lon": -3.596005,
+      "src": "OpenStreetMap (Overture Maps): plaza de los Campos",
+      "near": true
+    },
+    "versos-en-las-paredes/04-el-alcazar-del-rio": {
+      "lat": 37.164756,
+      "lon": -3.600533,
+      "src": "OpenStreetMap (Overture Maps): edificio del Alcázar Genil",
+      "near": true
     }
   }
 }
