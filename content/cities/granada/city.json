@@ -197,12 +197,15 @@
       "id": "gra.exp.lorca",
       "title": "La Granada de Lorca",
       "theme": "amor-y-palabra",
-      "status": "idea",
-      "pitch": "Los lugares de Federico García Lorca en su ciudad y lo que escribió de ella. Antes de escribirla hay que comprobar los derechos de sus textos.",
+      "status": "en-preparacion",
+      "scripts": "granada-de-lorca",
+      "minutes": "70 min (estimado, 2,7 km: llano hasta el centro y luego cuesta arriba por el Albaicín)",
+      "pitch": "Una casa blanca donde pasó sus últimos veranos, un rincón de café con un poeta que no existía y el barrio que describió con menos de veinte años, con sus dos caras. Una ruta hacia atrás en el tiempo que termina escuchando la ciudad como la escuchaba él.",
       "places": [
-        { "name": "Huerta de San Vicente", "check": "pendiente" },
-        { "name": "El Rinconcillo", "check": "pendiente" },
-        { "name": "Derechos de sus textos", "check": "por-investigar" }
+        { "name": "Huerta de San Vicente", "check": "contrastado", "note": "Falta confirmar horarios del parque y de la casa museo" },
+        { "name": "El Rinconcillo, en la plaza del Campillo", "check": "contrastado", "note": "Las fuentes no coinciden en cuándo empezó la tertulia" },
+        { "name": "Compás de Santa Isabel la Real", "check": "contrastado", "note": "Falta ver si el compás se ve desde la calle" },
+        { "name": "Mirador de San Nicolás", "check": "contrastado", "note": "Falta ver si se puede escuchar con calma" }
       ]
     },
     {

@@ -461,6 +461,24 @@ void main() {
     expect(speakers, isEmpty);
   });
 
+  test('La Granada de Lorca: hacia atrás, de la Huerta a su primer libro', () {
+    final r = loadRealRoute('granada-de-lorca', 'granada');
+    expect(r.title, 'La Granada de Lorca');
+    expect(r.stops.map((s) => s.title), [
+      'La Huerta de San Vicente',
+      'El Rinconcillo',
+      'Las dos caras del Albayzín',
+      'La ciudad que suena',
+    ]);
+    expect(r.sources.map((s) => s.id), ['F1', 'F2', 'F3', 'F4', 'F5']);
+    final speakers = {
+      for (final s in r.stops)
+        for (final seg in s.segments)
+          for (var i = 0; i < seg.paragraphs.length; i++) seg.speakerOf(i),
+    }..remove(null);
+    expect(speakers, isEmpty);
+  });
+
   test('misión en la Puerta de la Justicia: tres pistas en el mismo sitio', () {
     final r = loadRealRoute('mision-mano-y-llave', 'granada');
     expect(r.title, 'Misión: la mano y la llave');

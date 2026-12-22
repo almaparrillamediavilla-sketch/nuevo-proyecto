@@ -424,6 +424,30 @@
       "lon": -3.604593,
       "src": "OpenStreetMap (Overture Maps): edificio del monasterio de San Jerónimo",
       "near": true
+    },
+    "granada-de-lorca/01-la-huerta-de-san-vicente": {
+      "lat": 37.170979,
+      "lon": -3.609461,
+      "src": "OpenStreetMap (Overture Maps): parque Federico García Lorca, donde está la Huerta",
+      "near": true
+    },
+    "granada-de-lorca/02-el-rinconcillo": {
+      "lat": 37.172388,
+      "lon": -3.597992,
+      "src": "OpenStreetMap (Overture Maps): plaza del Campillo",
+      "near": true
+    },
+    "granada-de-lorca/03-las-dos-caras-del-albayzin": {
+      "lat": 37.18067,
+      "lon": -3.595791,
+      "src": "OpenStreetMap (Overture Maps): calle Santa Isabel la Real",
+      "near": true
+    },
+    "granada-de-lorca/04-la-ciudad-que-suena": {
+      "lat": 37.181209,
+      "lon": -3.59354,
+      "src": "OpenStreetMap (Overture Maps): plaza de San Nicolás",
+      "near": true
     }
   }
 }

@@ -6,7 +6,7 @@ Cada bloque es un prompt entero: se copia y se pega en Flow tal cual. Granada ti
 
 Al descargar cada imagen, se le pone el nombre del archivo que va delante de su prompt (`ml-01.png`). El acabado lo pinta la app encima: la imagen de Flow va sin brillos, sin oro y sin marco.
 
-En total: 73 cromos, 2 pegatinas y 1 fondo. Ya están en la app: 25 cromos, 1 pegatina y 1 fondo. Van marcados, y su prompt se queda por si hay que repetirlos.
+En total: 77 cromos, 2 pegatinas y 1 fondo. Ya están en la app: 25 cromos, 1 pegatina y 1 fondo. Van marcados, y su prompt se queda por si hay que repetirlos.
 
 ## Cromos
 
@@ -580,6 +580,56 @@ Ojo: Sin personas y sin inscripción que se lea. Fresco, de sombra y agua.
 
 ```
 Un cántaro de barro de forma antigua, con el cuello estrecho y dos asas, junto a una cesta de esparto con vasos de cristal y un frasco de anís, al lado del caño de una fuente de piedra que echa agua; alrededor, ramas de avellano con sus avellanas y, enfrente, al otro lado de un valle, una abadía blanca en una ladera.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
+```
+
+### La Granada de Lorca
+
+**`gl-01` · La Huerta de San Vicente** · lugar · cromo con brillo
+
+Ojo: Sin personas y sin letras. Cálido y un poco melancólico, de último verano.
+
+```
+Una casa de campo blanca y sencilla, de dos plantas, entre árboles frutales y una huerta, a la luz dorada de una tarde de verano; por una ventana abierta se adivina un gramófono de bocina.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
+```
+
+**`gl-02` · El Rinconcillo** · escena · cromo con brillo
+
+Ojo: Sin personas y sin letras legibles. Bohemio y alegre, de tertulia.
+
+```
+Un rincón de café antiguo entre dos columnas: divanes, mesas de mármol con patas de hierro, tazas, ceniceros y unas hojas sueltas con garabatos; al fondo, un pequeño tablado con un piano.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
+```
+
+**`gl-03` · Las dos caras del Albayzín** · escena · cromo con brillo
+
+Ojo: Sin personas y sin letras. Misterioso y lírico a la vez.
+
+```
+Una calle empinada del Albaicín partida en dos mitades: a un lado, de noche, tapias blancas con jazmines y la sombra de un perro; al otro, de día, la celosía polvorienta de un convento, palomas y un ciprés.
+
+Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
+
+Estilo libro ilustrado de cuentos de los años cincuenta: gouache opaco y mate en manchas planas con textura de pincel seco, formas sencillas y algo geométricas, perspectiva un poco ingenua; paleta corta de azul noche, rosa terracota, ocre, verde salvia y crema; casi sin líneas: los contornos los marcan las manchas de color.
+```
+
+**`gl-04` · La ciudad que suena** · objeto · cromo con brillo
+
+Ojo: Sin personas y sin letras. Musical y luminoso.
+
+```
+Unas campanas de bronce de distintos tamaños sobre la silueta de unas torres rojizas en una colina, con el sonido dibujado como cintas de colores rosa, rojo, amarillo y azul que se mezclan con la luz del atardecer.
 
 Ilustración vertical para un cromo de colección. Sin texto, sin letras, sin números, sin marcos ni bordes. Si salen personas, son personajes ilustrados con rasgos sencillos, nunca realistas ni retratos de personas reales. Un motivo principal, centrado y grande, que se entienda en pequeño; la parte de abajo de la imagen, tranquila y sin detalles importantes.
 
